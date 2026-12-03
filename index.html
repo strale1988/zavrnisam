@@ -90,8 +90,8 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:co
 .who>.yes{border:2px solid var(--accent)}
 .who>.majstor{border:2px solid var(--yellow);background:var(--bg)}
 .majstor p{color:var(--muted);margin-top:14px}
-.item-panel{display:none;grid-template-columns:1fr 1fr;gap:14px;padding:16px;border:1px solid var(--line);border-radius:12px}.item-panel.on{display:grid}.item-panel label{min-width:0}.item-panel textarea{min-height:86px}.item-panel .wide{grid-column:1/-1}.item-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.item-head strong{font-size:1rem}.item-head .remove-item{width:auto;padding:7px 12px;font-size:.85rem}.item-panel .est{grid-column:1/-1}
-@media(max-width:560px){.item-panel{grid-template-columns:1fr}.item-panel .wide{grid-column:auto}.item-head,.item-panel .est{grid-column:auto}}
+.item-panel{display:none;grid-template-columns:1fr 1fr;gap:14px;padding:16px;border:1px solid var(--line);border-radius:12px}.item-panel.on{display:grid}.item-panel label{min-width:0}.item-panel textarea{min-height:86px}.item-panel .wide{grid-column:1/-1}.item-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.item-head strong{font-size:1rem}.item-head .remove-item{width:auto;padding:7px 12px;font-size:.85rem}
+@media(max-width:560px){.item-panel{grid-template-columns:1fr}.item-panel .wide{grid-column:auto}.item-head{grid-column:auto}}
 .faq{max-width:760px}
 details{border-bottom:1px solid var(--line);padding:4px 0}
 summary{cursor:pointer;list-style:none;font:600 1.08rem var(--sans);padding:18px 36px 18px 0;position:relative}
@@ -558,7 +558,7 @@ header{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
         <label>Prezime<input name="prezime" type="text" autocomplete="family-name" autocapitalize="words" maxlength="60" required placeholder="Vaše prezime"></label>
       </div>
       <div class='row2'>
-        <label>Broj telefona<div class="phone-field"><span class="phone-prefix" aria-hidden="true">+381 0</span><input name="telefon" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" pattern="[0-9 ()-]{8,13}" title="Posle fiksnog prefiksa +381 0 unesite ostatak broja (8 ili 9 cifara)." required placeholder="64 123 4567" aria-label="Ostatak broja telefona posle +381 0"></div></label>
+        <label>Broj telefona<div class="phone-field"><span class="phone-prefix" aria-hidden="true">+381</span><input name="telefon" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" pattern="[0-9 ()-]{8,13}" title="Posle fiksnog prefiksa +381 unesite ostatak broja (8 ili 9 cifara)." required placeholder="64 123 4567" aria-label="Ostatak broja telefona posle +381"></div></label>
         <label>Email<input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required placeholder="ime@primer.com"></label>
       </div>
       <section class='extra-items' style='padding:8px 0 0'>
@@ -615,9 +615,9 @@ document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click'
   el('text',Object.assign({transform:'translate(112 '+(y0+H*k/2)+') rotate(-90)'},t),'2625');
 })();
 
-/* ===== Cenovnik i okvirna cena po svakom elementu ===== */
+/* ===== Cenovnik ===== */
 (function(){
-  var Z=window.ZSCene,C=null;
+  var Z=window.ZSCene;
   var esc=function(t){return String(t).replace(/[&<>\"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]})};
   function render(c){
     var k=c.crtanje,h='',fmt=Z.fmt;
@@ -632,28 +632,7 @@ document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click'
     document.getElementById('cenik-disc').innerHTML=d;
     document.getElementById('cenik-cnc').textContent='+'+k.dodaci.cnc_procenat+'%';
   }
-  function value(panel,key){var el=panel.querySelector('[data-field="'+key+'"]');return el?String(el.value||'').trim():''}
-  function number(panel,key){var n=parseFloat(value(panel,key).replace(',','.'));return isNaN(n)?0:n}
-  function checked(panel,key,val){return !!panel.querySelector('[data-field="'+key+'"][value="'+val+'"]:checked')}
-  function estimatePanel(panel){
-    var est=panel.querySelector('.item-est');
-    if(!est)return;
-    var w=number(panel,'width'),h=number(panel,'height'),unit=value(panel,'unit')||'cm';
-    if(!C||!Z||!w||!h){est.hidden=true;return;}
-    var mul=unit==='cm'?10:1;
-    var features=Array.from(panel.querySelectorAll('[data-field="feature"]:checked')).map(function(x){return x.value});
-    var extras=Array.from(panel.querySelectorAll('[data-field="extra"]:checked')).map(function(x){return x.value});
-    var r=Z.cenaCrtanja(C,{tip:value(panel,'type'),sirina_mm:w*mul,visina_mm:h*mul,komada:1,fioke:features.indexOf('Fioke')>-1?1:0,klizna:features.indexOf('Klizna vrata')>-1,cnc:extras.indexOf('Priprema za CNC bušenje')>-1});
-    if(!r){est.hidden=true;return;}
-    est.querySelector('.item-est-value').textContent=Z.fmt(r.od/2)+' – '+Z.fmt(r['do']/2)+' '+C.valuta;
-    var notes=[];if(r.popust)notes.push('uračunat popust −'+r.popust+'%');if(r.cnc)notes.push('uračunat dodatak +'+r.cnc+'% za CNC');notes.push('Tačnu ponudu dobijate pre početka rada.');
-    est.querySelector('.item-est-note').textContent=notes.join('. ');
-    est.hidden=false;
-  }
-  window.zsRefreshEstimates=function(){document.querySelectorAll('.item-panel').forEach(estimatePanel)};
-  document.addEventListener('input',function(e){var p=e.target.closest&&e.target.closest('.item-panel');if(p)estimatePanel(p)});
-  document.addEventListener('change',function(e){var p=e.target.closest&&e.target.closest('.item-panel');if(p)estimatePanel(p)});
-  if(Z)Z.ucitaj('cene.json').then(function(c){C=c;render(c);window.zsRefreshEstimates()}).catch(function(){/* ostaju cene upisane u HTML */});
+  if(Z)Z.ucitaj('cene.json').then(render).catch(function(){/* ostaju cene upisane u HTML */});
 })();
 
 /* Svaki element ima svoj kompletan upit i zaseban tab. */
@@ -683,14 +662,13 @@ document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click'
     '<label>Odabrani dekor (ako znate)<input data-field="decor" name="item_'+n+'_decor" placeholder="npr. bela glat, hrast..."></label>'+
     '<label class="wide">Opis i želje<textarea data-field="description" name="item_'+n+'_description" placeholder="Opišite raspored, police, fioke, vrata, način otvaranja i sve što vam je važno..."></textarea></label>'+
     '<label class="wide">Komentar / napomena<textarea data-field="comment" name="item_'+n+'_comment" placeholder="Dodatne napomene za ovaj element..."></textarea></label>'+
-    '<div class="est item-est" hidden><strong>Okvirna cena crtanja ovog elementa</strong><span class="ev item-est-value"></span><p class="item-est-note"></p></div>';
+    '';
    panels.appendChild(panel);
    var name=panel.querySelector('[data-field="name"]');
    name.addEventListener('input',function(){var label=name.value.trim()||'Element '+n;tab.textContent=label.length>22?label.slice(0,20)+'…':label;panel.querySelector('.item-head strong').textContent='Detalji: '+label});
    panel.querySelector('[data-field="position"]').addEventListener('change',function(){var pos=this.value;panel.querySelector('[data-soklaf]').hidden=!(pos==='Na podu, sa soklom'||pos==='Na nogicama')});
    panel.querySelector('[data-remove]').addEventListener('click',function(){if(panels.querySelectorAll('.item-panel').length<=1)return;var wasActive=panel.classList.contains('on');var prev=tab.previousElementSibling;var next=tab.nextElementSibling;tab.remove();panel.remove();if(wasActive)activate(+(prev||next).dataset.item);});
    activate(n);
-   if(window.zsRefreshEstimates)window.zsRefreshEstimates();
  }
  add.addEventListener('click',create);
  create();
@@ -708,9 +686,7 @@ document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click'
      var features=Array.from(panel.querySelectorAll('[data-field="feature"]:checked')).map(function(x){return x.value;});
      var extras=Array.from(panel.querySelectorAll('[data-field="extra"]:checked')).map(function(x){return x.value;});
      if(extras.some(function(x){return x.indexOf('Hitno')===0}))hasUrgent=true;
-     var estimate=panel.querySelector('.item-est:not([hidden]) .item-est-value');
      var bits=['ELEMENT '+(i+1)+': '+title,'Tip: '+get('type'),'Dimenzije: '+dims,'Tačnost mera: '+(panel.querySelector('[data-field="accuracy"]:checked')||{}).value,'Kako stoji: '+get('position'),'Visina sokle / nogica: '+(get('sokla')?get('sokla')+' mm':'nije navedeno'),'Debljina ploče: '+get('board'),'Šta treba da sadrži: '+(features.join(', ')||'nije navedeno'),'Dodatno: '+(extras.join(', ')||'nije navedeno'),'Dekor: '+(get('decor')||'nije navedeno'),'Opis i želje: '+(description||'nije navedeno'),'Komentar / napomena: '+(comment||'nije navedeno')];
-     if(estimate)bits.push('Okvirna cena crtanja: '+estimate.textContent);
      output.push(bits.join('\n'));
    });
    return {text:output.join('\n\n--------------------\n\n'),problems:problems,urgent:hasUrgent,count:output.length};
@@ -732,10 +708,10 @@ f.addEventListener('submit',function(e){
     err.textContent='Popunite ime, prezime, broj telefona i email adresu.';return;
   }
   var cifreTelefona=telefonUnet.replace(/\D/g,'');
-  if(!/^[0-9 ()-]+$/.test(telefonUnet)||cifreTelefona.length<8||cifreTelefona.length>9){
-    err.textContent='Posle prefiksa +381 0 unesite ostatak broja telefona (8 ili 9 cifara).';return;
+  if(!/^[0-9 ()-]+$/.test(telefonUnet)||cifreTelefona.length<8||cifreTelefona.length>9||cifreTelefona.charAt(0)==='0'){
+    err.textContent='Unesite broj bez početne nule, jer je prefiks +381 već dodat (8 ili 9 cifara).';return;
   }
-  var telefon='+381 0 '+telefonUnet;
+  var telefon='+381 '+telefonUnet;
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Proverite email adresu.';return;}
   var items=window.zsCollectItems?window.zsCollectItems():{text:'',problems:['Dodajte bar jedan element.'],urgent:false,count:0};
   if(items.problems.length){err.textContent=items.problems.join(' ');return;}
