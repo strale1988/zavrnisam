@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ZavrniSam: nameštaj po meri, sklopite sami uz tačan nacrt</title>
 <meta name="description" content="Crtamo kutijasti nameštaj po meri i pripremamo krojnu listu za sečenje i kantovanje. Vi poručujete materijal i sklapate sami, za upola manje para.">
+<meta name="theme-color" content="#0058a3">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -39,9 +45,8 @@ section{padding:84px 0}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:3px solid var(--yellow)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:1.3rem;text-decoration:none}
-.logo .wm{display:inline-flex;background:var(--accent);border-radius:8px;padding:3px 11px 5px;line-height:1.2}
-.logo .wm b{color:var(--yellow);font-weight:700}
-.logo .wm span{color:#fff}
+.logo .wm{display:inline-flex;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.logo .wm b,.logo .wm span{color:var(--text);font-weight:800}
 .nav nav{display:flex;gap:26px;align-items:center;font-size:.95rem}
 .nav nav a{text-decoration:none;color:var(--muted)}
 .nav nav a:hover{color:var(--text)}
@@ -83,7 +88,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:co
 .who li::before{position:absolute;left:0;font-weight:700}
 .yes li::before{content:"✓";color:var(--accent)}
 .who>.yes{border:2px solid var(--accent)}
-.who>.majstor{border:2px solid var(--yellow);background:var(--bg)}
+.who>.majstor{border:2px solid var(--accent);background:var(--bg)}
 .majstor p{color:var(--muted);margin-top:14px}
 .faq{max-width:760px}
 details{border-bottom:1px solid var(--line);padding:4px 0}
@@ -193,7 +198,6 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
   .steps,.cards{grid-template-columns:1fr 1fr}
   .prices,.extras{grid-template-columns:1fr}
   .prices .price{grid-column:auto!important}
-  .nav nav a:not(.btn){display:none}
 }
 @media (max-width:560px){
   body{font-size:16px}
@@ -217,6 +221,58 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
 .v3hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);max-width:calc(100% - 24px);text-align:center;background:var(--yellow);color:#1b1a19;font:700 .82rem var(--sans);padding:8px 14px;border-radius:999px;pointer-events:none;box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}
 .v3l{position:absolute;transform:translate(-50%,-50%);background:var(--accent);color:#fff;font:700 .72rem var(--sans);padding:2px 7px;border-radius:999px;pointer-events:none;z-index:2}
 @media (max-width:700px){.v3stage{height:clamp(400px,62vh,520px)}.v3m{padding:7px 11px}}
+.dims.qty{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.est{border:2px solid var(--accent);border-radius:12px;padding:14px 16px;background:var(--soft)}
+.est strong{display:block;font-size:.85rem;color:var(--muted);font-weight:600}
+.est .ev{font:700 1.25rem var(--serif);color:var(--accent)}
+.est p{color:var(--muted);font-size:.85rem;margin-top:4px}
+
+/* ===== Header: single-line desktop nav + hamburger dropdown ===== */
+.nav{gap:12px}
+.logo{margin-right:auto;flex-shrink:0;white-space:nowrap}
+.nav nav{gap:clamp(14px,1.9vw,26px);font-size:.95rem;white-space:nowrap}
+.nav nav a:not(.btn){position:relative;padding:6px 0;transition:color .15s}
+.nav nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.nav nav a:not(.btn):hover::after,.nav nav a:not(.btn):focus-visible::after{transform:scaleX(1)}
+.nav .btn{white-space:nowrap;width:auto}
+.nav-cta,.burger{display:none}
+.burger{width:44px;height:44px;flex-shrink:0;padding:0;border-radius:11px;border:0;background:var(--accent);cursor:pointer;position:relative;box-shadow:0 3px 0 var(--accent-d);transition:transform .15s,box-shadow .15s,background .15s}
+.burger:hover{background:var(--accent-d)}
+.burger:active{transform:translateY(3px);box-shadow:0 0 0 var(--accent-d)}
+.burger:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.burger span{position:absolute;left:12px;width:20px;height:3px;border-radius:3px;background:var(--yellow);transition:transform .35s cubic-bezier(.34,1.56,.64,1),width .25s,left .25s,top .25s,opacity .15s}
+.burger span:nth-child(1){top:14px}
+.burger span:nth-child(2){top:20.5px;width:13px}
+.burger span:nth-child(3){top:27px}
+.burger:hover span:nth-child(2){width:20px}
+.burger[aria-expanded="true"] span:nth-child(1){top:20.5px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){width:0;left:22px;opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){top:20.5px;transform:rotate(-45deg)}
+@media (max-width:1020px){
+  .nav-cta{display:inline-block}
+  .burger{display:block}
+  .nav nav{
+    position:absolute;top:calc(100% + 3px);left:0;right:0;
+    display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;
+    padding:4px 24px 22px;background:var(--bg);border-bottom:1px solid var(--line);
+    box-shadow:0 22px 30px -18px rgba(0,0,0,.28);
+    font-size:1.05rem;
+    opacity:0;visibility:hidden;transform:translateY(-8px);
+    transition:opacity .2s,transform .2s,visibility 0s linear .2s;
+    max-height:calc(100vh - 72px - env(safe-area-inset-top,0px));overflow-y:auto;
+  }
+  header.menu-open .nav nav{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+  .nav nav a:not(.btn){flex:1 0 100%;padding:14px 2px;color:var(--text);font-weight:500;border-bottom:1px solid var(--line)}
+  .nav nav a:not(.btn)::after{display:none}
+  .nav nav a:not(.btn):hover{color:var(--accent)}
+  .nav nav .lang{height:46px;padding:0 16px;margin-top:18px}
+  .nav nav .nav-inline-cta{display:none;margin-top:18px}
+}
+@media (max-width:559px){
+  .nav-cta{display:none}
+  .nav nav .nav-inline-cta{display:inline-flex;align-items:center;justify-content:center;flex:1;height:46px;padding:0 18px;font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){.nav nav,.burger span{transition:none}}
 </style>
 </head>
 <body>
@@ -224,15 +280,17 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="ZavrniSam"><svg viewBox='0 0 32 32' width='34' height='34' aria-hidden='true'><rect width='32' height='32' rx='8' style='fill:var(--accent)'/><circle cx='16' cy='16' r='9.5' style='fill:var(--yellow)'/><g style='stroke:var(--accent)' stroke-width='2.6' stroke-linecap='round'><line x1='10.5' y1='16' x2='21.5' y2='16'/><line x1='16' y1='10.5' x2='16' y2='21.5'/></g></svg><span class="wm"><b>Zavrni</b><span>Sam</span></span></a>
-    <nav>
+    <nav id="menu" aria-label="Glavni meni">
       <a href="#kako">Kako funkcioniše</a>
       <a href="#primer">Primer projekta</a>
       <a href="#cenovnik">Cenovnik</a>
       <a href="#sigurnost">Plaćanje</a>
       <a href="#faq">Pitanja</a>
       <button type="button" class="lang" id="lang" data-notr aria-label="Prebaci na ćirilicu">ЋИР</button>
-      <a class="btn btn-p" href="#upit">Pošalji upit</a>
+      <a class="btn btn-p nav-inline-cta" href="#upit">Pošaljite upit</a>
     </nav>
+    <a class="btn btn-p nav-cta" href="#upit">Pošaljite upit</a>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Meni"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -243,10 +301,9 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
     <h1>Majstori skupi i spori? Sklopite nameštaj po meri <mark>sami</mark>, uz tačan nacrt.</h1>
     <p class="lead">Pošaljete dimenzije i grub opis, mi iscrtamo kutijaste elemente i pripremimo sve za krojenje i kantovanje. Vi poručite sečenje u omiljenoj firmi za pločaste materijale i sklopite svojim tempom, za upola manje para.</p>
     <div class="cta">
-      <a class="btn btn-p" href="#cenovnik">Pogledaj cenovnik</a>
-      <a class="btn btn-o" href="#upit">Pošalji upit / mere</a>
+      <a class="btn btn-p" href="#cenovnik">Pogledajte cenovnik</a>
+      <a class="btn btn-o" href="#upit">Pošaljite upit / mere</a>
     </div>
-    <small>Brzo, precizno, online. Žurite? Moguće i danas za sutra.</small>
   </div>
   <figure class="plan" aria-label="Ilustracija nacrta komode"><span class="badge">Hitno? Danas za sutra</span>
     <svg viewBox='0 0 330 392' role='img' aria-label='Nacrt komode 1000 x 800 x 420 mm sa kotama' style='display:block;width:100%;height:auto' font-family='Inter,Arial,sans-serif'>
@@ -325,17 +382,15 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
     <div class='v3g' role='group' aria-label='Primer'><button type='button' class='v3m on' data-m='plakar' aria-pressed='true'>Plakar · primer projekta</button><button type='button' class='v3m' data-m='komoda' aria-pressed='false'>Komoda · sa fiokama</button></div>
   </div>
   <div class='v3stage' id='v3stage'>
-    <div class='v3load'>Učitavam 3D…</div>
+    <div class='v3load'>Učitavamo 3D…</div>
     <div class='v3tip' hidden></div>
     <div class='v3hint'>Kliknite na vrata da ih otvorite · prevucite za rotaciju</div>
   </div>
-  <p class='note' data-for='plakar' style='margin-top:0'>Ovo je isti 3D prikaz kao u programu u kom crtamo. Gornja klapna i dva krila otvaraju se klikom, levo krilo je ogledalo. Prevucite prstom ili mišem da okrenete element.</p>
-  <p class='note' data-for='komoda' style='margin-top:0' hidden>Dodatni primer: komoda 1000 × 800 × 420 mm sa tri fioke i jednim krilom, na nogicama. Izvucite fioke klikom. Ostale kartice (crteži, krojna lista, bušenje, okov) prikazuju plakar.</p>
 </div>
 </div>
 
       <div class='pane' id='t1'>
-<div class='views'><figure class=''><svg viewBox='0 0 340 500' role='img' aria-label='Pogled spreda sa kotama' style='display:block;width:100%;max-width:340px;height:auto;margin:auto' font-family='Inter,Arial,sans-serif'><rect x='110' y='40' width='124' height='400' style='fill:color-mix(in srgb,var(--accent) 12%,var(--surface));stroke:currentColor' stroke-width='1.6'/><g stroke='currentColor' stroke-width='1.6'><line x1='110' y1='124' x2='234' y2='124'/><line x1='172' y1='124' x2='172' y2='432'/><line x1='110' y1='432' x2='234' y2='432'/></g><g stroke='currentColor' stroke-width='1' opacity='.3'><line x1='112' y1='185.6' x2='232' y2='185.6'/><line x1='112' y1='247.2' x2='232' y2='247.2'/><line x1='112' y1='308.8' x2='232' y2='308.8'/><line x1='112' y1='370.4' x2='232' y2='370.4'/></g><g fill='none' stroke='currentColor' stroke-width='1' stroke-dasharray='4 3' opacity='.6'><path d='M110 124L172 40L234 124'/><path d='M172 124L110 278L172 432'/><path d='M172 124L234 278L172 432'/></g><g font-size='11' font-weight='600' text-anchor='middle' style='fill:var(--muted)'><text x='172' y='100'>V1</text><text x='141' y='150'>V2</text><text x='203' y='150'>V2</text></g><g stroke='var(--muted)' stroke-width='1' fill='none'><line x1='78' y1='40' x2='78' y2='220.2'/><line x1='78' y1='259.8' x2='78' y2='440'/><line x1='70' y1='40' x2='104' y2='40' stroke-width='.8'/><line x1='70' y1='440' x2='104' y2='440' stroke-width='.8'/></g><g transform='translate(78.0 240.0) rotate(-90)'><rect x='-19.8' y='-8' width='39.6' height='16' rx='7' style='fill:var(--surface);stroke:var(--muted)' stroke-width='1'/><text text-anchor='middle' dominant-baseline='central' font-size='10' font-weight='700' style='fill:var(--text)'>2625</text></g><g stroke='var(--muted)' stroke-width='1' fill='none'><line x1='262' y1='40' x2='262' y2='65.4'/><line x1='262' y1='98.6' x2='262' y2='124'/><line x1='240' y1='40' x2='270' y2='40' stroke-width='.8'/><line x1='240' y1='124' x2='270' y2='124' stroke-width='.8'/></g><g transform='translate(262.0 82.0) rotate(-90)'><rect x='-16.6' y='-8' width='33.2' height='16' rx='7' style='fill:var(--surface);stroke:var(--muted)' stroke-width='1'/><text text-anchor='middle' dominant-baseline='central' font-size='10' font-weight='700' style='fill:var(--text)'>550</text></g><g stroke='var(--muted)' stroke-width='1' fill='none'><line x1='262' y1='124' x2='262' y2='258.2'/><line x1='262' y1='297.8' x2='262' y2='432'/><line x1='240' y1='124' x2='270' y2='124' stroke-width='.8'/><line x1='240' y1='432' x2='270' y2='432' stroke-width='.8'/></g><g transform='translate(262.0 278.0) rotate(-90)'><rect x='-19.8' y='-8' width='39.6' height='16' rx='7' style='fill:var(--surface);stroke:var(--muted)' stroke-width='1'/><text text-anchor='middle' dominant-baseline='central' font-size='10' font-weight='700' style='fill:var(--text)'>2019</text></g><g stroke='var(--muted)' stroke-width='1' fill='none'><line x1='110' y1='470' x2='155.4' y2='470'/><line x1='188.6' y1='470' x2='234' y2='470'/><line x1='110' y1='446' x2='110' y2='478' stroke-width='.8'/><line x1='234' y1='446' x2='234' y2='478' stroke-width='.8'/></g><g transform='translate(172.0 470.0) rotate(0)'><rect x='-16.6' y='-8' width='33.2' height='16' rx='7' style='fill:var(--surface);stroke:var(--muted)' stroke-width='1'/><text text-anchor='middle' dominant-baseline='central' font-size='10' font-weight='700' style='fill:var(--text)'>815</text></g></svg><figcaption>Pogled spreda</figcaption></figure><figure class=''><svg viewBox='0 0 340 500' role='img' aria-label='Bočni pogled sa kotama' style='display:block;width:100%;max-width:340px;height:auto;margin:auto' font-family='Inter,Arial,sans-serif'><rect x='132' y='40' width='76' height='400' style='fill:color-mix(in srgb,var(--accent) 12%,var(--surface));stroke:currentColor' stroke-width='1.6'/><rect x='204' y='40' width='4' height='392' fill='currentColor' opacity='.75'/><rect x='132' y='40' width='2' height='400' fill='currentColor' opacity='.5'/><line x1='132' y1='432' x2='208' y2='432' stroke='currentColor' stroke-width='1.2'/><text x='208' y='28' font-size='9' text-anchor='end' style='fill:var(--muted)'>napred →</text><text x='214' y='436' font-size='9' style='fill:var(--muted)'>sokla</text><g stroke='var(--muted)' stroke-width='1' fill='none'><line x1='100' y1='40' x2='100' y2='220.2'/><line x1='100' y1='259.8' x2='100' y2='440'/><line x1='94' y1='40' x2='126' y2='40' stroke-width='.8'/><line x1='94' y1='440' x2='126' y2='440' stroke-width='.8'/></g><g transform='translate(100.0 240.0) rotate(-90)'><rect x='-19.8' y='-8' width='39.6' height='16' rx='7' style='fill:var(--surface);stroke:var(--muted)' stroke-width='1'/><text text-anchor='middle' dominant-baseline='central' font-size='10' font-weight='700' style='fill:var(--text)'>2625</text></g><g stroke='var(--muted)' stroke-width='1' fill='none'><line x1='132' y1='470' x2='153.4' y2='470'/><line x1='186.6' y1='470' x2='208' y2='470'/><line x1='132' y1='446' x2='132' y2='478' stroke-width='.8'/><line x1='208' y1='446' x2='208' y2='478' stroke-width='.8'/></g><g transform='translate(170.0 470.0) rotate(0)'><rect x='-16.6' y='-8' width='33.2' height='16' rx='7' style='fill:var(--surface);stroke:var(--muted)' stroke-width='1'/><text text-anchor='middle' dominant-baseline='central' font-size='10' font-weight='700' style='fill:var(--text)'>500</text></g></svg><figcaption>Bočni pogled · vrata 18 + korpus 479 + leđa 3</figcaption></figure><figure class='wide'><svg viewBox='0 0 340 212' role='img' aria-label='Pogled odozgo sa kotama' style='display:block;width:100%;max-width:340px;height:auto;margin:auto' font-family='Inter,Arial,sans-serif'><rect x='110' y='44' width='124' height='76' style='fill:color-mix(in srgb,var(--accent) 12%,var(--surface));stroke:currentColor' stroke-width='1.6'/><line x1='110' y1='120' x2='234' y2='120' stroke='currentColor' stroke-width='3'/><g fill='none' stroke='currentColor' stroke-width='1' stroke-dasharray='4 3' opacity='.6'><path d='M172 120A62 62 0 0 1 110 182'/><path d='M172 120A62 62 0 0 0 234 182'/><line x1='110' y1='120' x2='110' y2='182'/><line x1='234' y1='120' x2='234' y2='182'/></g><text x='172' y='204' font-size='9' text-anchor='middle' style='fill:var(--muted)'>otvaranje vrata do 405 mm</text><g stroke='var(--muted)' stroke-width='1' fill='none'><line x1='110' y1='24' x2='155.4' y2='24'/><line x1='188.6' y1='24' x2='234' y2='24'/><line x1='110' y1='18' x2='110' y2='40' stroke-width='.8'/><line x1='234' y1='18' x2='234' y2='40' stroke-width='.8'/></g><g transform='translate(172.0 24.0) rotate(0)'><rect x='-16.6' y='-8' width='33.2' height='16' rx='7' style='fill:var(--surface);stroke:var(--muted)' stroke-width='1'/><text text-anchor='middle' dominant-baseline='central' font-size='10' font-weight='700' style='fill:var(--text)'>815</text></g><g stroke='var(--muted)' stroke-width='1' fill='none'><line x1='262' y1='44' x2='262' y2='65.4'/><line x1='262' y1='98.6' x2='262' y2='120'/><line x1='240' y1='44' x2='270' y2='44' stroke-width='.8'/><line x1='240' y1='120' x2='270' y2='120' stroke-width='.8'/></g><g transform='translate(262.0 82.0) rotate(-90)'><rect x='-16.6' y='-8' width='33.2' height='16' rx='7' style='fill:var(--surface);stroke:var(--muted)' stroke-width='1'/><text text-anchor='middle' dominant-baseline='central' font-size='10' font-weight='700' style='fill:var(--text)'>500</text></g></svg><figcaption>Pogled odozgo · napred je dole</figcaption></figure></div>
+<div class='views'><figure class=''><svg viewBox='0 0 340 500' role='img' aria-label='Pogled spreda sa kotama' style='display:block;width:100%;max-width:340px;height:auto;margin:auto' font-family='Inter,Arial,sans-serif'><rect x='110' y='40' width='124' height='400' style='fill:color-mix(in srgb,var(--accent) 12%,var(--surface));stroke:currentColor' stroke-width='1.6'/><g stroke='currentColor' stroke-width='1.6'><line x1='110' y1='124' x2='234' y2='124'/><line x1='172' y1='124' x2='172' y2='432'/><line x1='110' y1='432' x2='234' y2='432'/></g><g stroke='currentColor' stroke-width='1' opacity='.3'><line x1='112' y1='185.6' x2='232' y2='185.6'/><line x1='112' y1='247.2' x2='232' y2='247.2'/><line x1='112' y1='308.8' x2='232' y2='308.8'/><line x1='112' y1='370.4' x2='232' y2='370.4'/></g><g fill='none' stroke='currentColor' stroke-width='1' stroke-dasharray='4 3' opacity='.6'><path d='M110 124L172 40L234 124'/><path d='M172 124L110 278L172 432'/><path d='M172 124L234 278L172 432'/></g><g font-size='11' font-weight='600' text-anchor='middle' style='fill:var(--muted)'><text x='172' y='100'>V1</text><text x='141' y='150'>V2</text><text x='203' y='150'>V2</text></g><g stroke='var(--muted)' stroke-width='1' fill='none'><line x1='78' y1='40' x2='78' y2='220.2'/><line x1='78' y1='259.8' x2='78' y2='440'/><line x1='70' y1='40' x2='104' y2='40' stroke-width='.8'/><line x1='70' y1='440' x2='104' y2='440' stroke-width='.8'/></g><g transform='translate(78.0 240.0) rotate(-90)'><rect x='-19.8' y='-8' width='39.6' height='16' rx='7' style='fill:var(--surface);stroke:var(--muted)' stroke-width='1'/><text text-anchor='middle' dominant-baseline='central' font-size='10' font-weight='700' style='fill:var(--text)'>2625</text></g><g stroke='var(--muted)' stroke-width='1' fill='none'><line x1='262' y1='40' x2='262' y2='65.4'/><line x1='262' y1='98.6' x2='262' y2='124'/><line x1='240' y1='40' x2='270' y2='40' stroke-width='.8'/><line x1='240' y1='124' x2='270' y2='124' stroke-width='.8'/></g><g transform='translate(262.0 82.0) rotate(-90)'><rect x='-16.6' y='-8' width='33.2' height='16' rx='7' style='fill:var(--surface);stroke:var(--muted)' stroke-width='1'/><text text-anchor='middle' dominant-baseline='central' font-size='10' font-weight='700' style='fill:var(--text)'>550</text></g><g stroke='var(--muted)' stroke-width='1' fill='none'><line x1='262' y1='124' x2='262' y2='258.2'/><line x1='262' y1='297.8' x2='262' y2='432'/><line x1='240' y1='124' x2='270' y2='124' stroke-width='.8'/><line x1='240' y1='432' x2='270' y2='432' stroke-width='.8'/></g><g transform='translate(262.0 278.0) rotate(-90)'><rect x='-19.8' y='-8' width='39.6' height='16' rx='7' style='fill:var(--surface);stroke:var(--muted)' stroke-width='1'/><text text-anchor='middle' dominant-baseline='central' font-size='10' font-weight='700' style='fill:var(--text)'>2019</text></g><g stroke='var(--muted)' stroke-width='1' fill='none'><line x1='110' y1='470' x2='155.4' y2='470'/><line x1='188.6' y1='470' x2='234' y2='470'/><line x1='110' y1='446' x2='110' y2='478' stroke-width='.8'/><line x1='234' y1='446' x2='234' y2='478' stroke-width='.8'/></g><g transform='translate(172.0 470.0) rotate(0)'><rect x='-16.6' y='-8' width='33.2' height='16' rx='7' style='fill:var(--surface);stroke:var(--muted)' stroke-width='1'/><text text-anchor='middle' dominant-baseline='central' font-size='10' font-weight='700' style='fill:var(--text)'>815</text></g></svg><figcaption>Pogled spreda</figcaption></figure><figure class=''><svg viewBox='0 0 340 500' role='img' aria-label='Bočni pogled sa kotama' style='display:block;width:100%;max-width:340px;height:auto;margin:auto' font-family='Inter,Arial,sans-serif'><rect x='132' y='40' width='76' height='400' style='fill:color-mix(in srgb,var(--accent) 12%,var(--surface));stroke:currentColor' stroke-width='1.6'/><rect x='204' y='40' width='4' height='392' fill='currentColor' opacity='.75'/><rect x='132' y='40' width='2' height='400' fill='currentColor' opacity='.5'/><text x='208' y='28' font-size='9' text-anchor='end' style='fill:var(--muted)'>napred →</text><g stroke='var(--muted)' stroke-width='1' fill='none'><line x1='100' y1='40' x2='100' y2='220.2'/><line x1='100' y1='259.8' x2='100' y2='440'/><line x1='94' y1='40' x2='126' y2='40' stroke-width='.8'/><line x1='94' y1='440' x2='126' y2='440' stroke-width='.8'/></g><g transform='translate(100.0 240.0) rotate(-90)'><rect x='-19.8' y='-8' width='39.6' height='16' rx='7' style='fill:var(--surface);stroke:var(--muted)' stroke-width='1'/><text text-anchor='middle' dominant-baseline='central' font-size='10' font-weight='700' style='fill:var(--text)'>2625</text></g><g stroke='var(--muted)' stroke-width='1' fill='none'><line x1='132' y1='470' x2='153.4' y2='470'/><line x1='186.6' y1='470' x2='208' y2='470'/><line x1='132' y1='446' x2='132' y2='478' stroke-width='.8'/><line x1='208' y1='446' x2='208' y2='478' stroke-width='.8'/></g><g transform='translate(170.0 470.0) rotate(0)'><rect x='-16.6' y='-8' width='33.2' height='16' rx='7' style='fill:var(--surface);stroke:var(--muted)' stroke-width='1'/><text text-anchor='middle' dominant-baseline='central' font-size='10' font-weight='700' style='fill:var(--text)'>500</text></g></svg><figcaption>Bočni pogled · vrata 18 + korpus 479 + leđa 3</figcaption></figure><figure class='wide'><svg viewBox='0 0 340 212' role='img' aria-label='Pogled odozgo sa kotama' style='display:block;width:100%;max-width:340px;height:auto;margin:auto' font-family='Inter,Arial,sans-serif'><rect x='110' y='44' width='124' height='76' style='fill:color-mix(in srgb,var(--accent) 12%,var(--surface));stroke:currentColor' stroke-width='1.6'/><line x1='110' y1='120' x2='234' y2='120' stroke='currentColor' stroke-width='3'/><g fill='none' stroke='currentColor' stroke-width='1' stroke-dasharray='4 3' opacity='.6'><path d='M172 120A62 62 0 0 1 110 182'/><path d='M172 120A62 62 0 0 0 234 182'/><line x1='110' y1='120' x2='110' y2='182'/><line x1='234' y1='120' x2='234' y2='182'/></g><text x='172' y='204' font-size='9' text-anchor='middle' style='fill:var(--muted)'>otvaranje vrata do 405 mm</text><g stroke='var(--muted)' stroke-width='1' fill='none'><line x1='110' y1='24' x2='155.4' y2='24'/><line x1='188.6' y1='24' x2='234' y2='24'/><line x1='110' y1='18' x2='110' y2='40' stroke-width='.8'/><line x1='234' y1='18' x2='234' y2='40' stroke-width='.8'/></g><g transform='translate(172.0 24.0) rotate(0)'><rect x='-16.6' y='-8' width='33.2' height='16' rx='7' style='fill:var(--surface);stroke:var(--muted)' stroke-width='1'/><text text-anchor='middle' dominant-baseline='central' font-size='10' font-weight='700' style='fill:var(--text)'>815</text></g><g stroke='var(--muted)' stroke-width='1' fill='none'><line x1='262' y1='44' x2='262' y2='65.4'/><line x1='262' y1='98.6' x2='262' y2='120'/><line x1='240' y1='44' x2='270' y2='44' stroke-width='.8'/><line x1='240' y1='120' x2='270' y2='120' stroke-width='.8'/></g><g transform='translate(262.0 82.0) rotate(-90)'><rect x='-16.6' y='-8' width='33.2' height='16' rx='7' style='fill:var(--surface);stroke:var(--muted)' stroke-width='1'/><text text-anchor='middle' dominant-baseline='central' font-size='10' font-weight='700' style='fill:var(--text)'>500</text></g></svg><figcaption>Pogled odozgo · napred je dole</figcaption></figure></div>
 <p class='note' style='text-align:center'>Pune linije su okviri vrata, a isprekidane pokazuju kako se vrata otvaraju (V1, V2).</p>
 </div>
 
@@ -385,7 +440,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
 <section id="cenovnik">
   <div class="wrap">
     <div class="head"><div class="eyebrow">Okvirni cenovnik</div><h2>Jasne cene, bez iznenađenja</h2><p class="lead" style="margin-top:12px">Cena zavisi od veličine i složenosti. Što više elemenata, to manja cena po komadu.</p></div>
-    <div class="prices">
+    <div class="prices" id="cenik-prices">
       <div class="price"><span class="tag">Mali elementi</span><div class="amt">2.000 – 3.500 <small>RSD</small></div><p>Cipelarnik, manja komoda, TV polica, radni sto.</p></div>
       <div class="price hl"><span class="tag">Srednji elementi / plakari</span><div class="amt">3.500 – 6.500 <small>RSD</small></div><p>Garderober do 2 m, komoda sa fiokama.</p></div>
       <div class="price"><span class="tag">Veliki / američki plakari</span><div class="amt">6.500 – 10.000 <small>RSD</small></div><p>Od poda do plafona, klizni sistemi.</p></div>
@@ -394,10 +449,10 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
     </div>
     <div class="extras">
       <div class="price"><span class="tag">U ceni</span><h3 style="margin-top:8px">Jedna runda izmena</h3><p style="margin-top:6px">Posle 3D pregleda ispravljamo sve što treba. Dodatne izmene po dogovoru.</p></div>
-      <div class="price"><span class="tag">Dodatno</span><h3 style="margin-top:8px">Priprema za CNC bušenje</h3><p style="margin-top:6px"><strong>+30%</strong> na cenu projekta.</p></div>
+      <div class="price"><span class="tag">Dodatno</span><h3 style="margin-top:8px">Priprema za CNC bušenje</h3><p style="margin-top:6px"><strong id="cenik-cnc">+30%</strong> na cenu projekta.</p></div>
       <div class="price"><span class="tag">Napomena</span><h3 style="margin-top:8px">Cene su okvirne</h3><p style="margin-top:6px">Tačnu ponudu dobijate pre početka rada, bez obaveze.</p></div>
     </div>
-  <div class='disc'>
+  <div class='disc' id='cenik-disc'>
       <div class='price'><span class='tag'>Popust na količinu</span><div class='amt'>−10% <small>za 2 elementa</small></div><p>Pravite komodu i TV policu? Drugi element je jeftiniji.</p></div>
       <div class='price'><span class='tag'>Popust na količinu</span><div class='amt'>−15% <small>za 3 do 4 elementa</small></div><p>Cela dnevna soba ili hodnik u jednom projektu.</p></div>
       <div class='price'><span class='tag'>Popust na količinu</span><div class='amt'>−20% <small>za 5 i više elemenata</small></div><p>Opremate stan? Ovo je vaša kategorija. Kuhinje: −10% od 5 metara.</p></div>
@@ -459,7 +514,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
     <form id="f" novalidate>
       <div class='row2'><label>Ime<input name="ime" autocomplete="name" required></label><label>Kontakt (telefon / Viber / WhatsApp / email)<input name="kontakt" required></label></div>
       <label>Tip elementa
-        <select name="tip"><option>Komoda / cipelarnik</option><option>Plakar</option><option>Kuhinja</option><option>TV komoda / polica</option><option>Radni sto</option><option>Regal / biblioteka</option><option>Ostalo</option></select></label>
+        <select name="tip"><option value="Komoda / cipelarnik">Komoda / cipelarnik</option><option value="Plakar">Plakar</option><option value="Kuhinja">Kuhinja</option><option value="TV komoda / polica">TV komoda / polica</option><option value="Radni sto">Radni sto</option><option value="Regal / biblioteka">Regal / biblioteka</option><option value="Ostalo">Ostalo</option></select></label>
       <fieldset class='fs'><legend>Ukupne dimenzije komada</legend>
         <div class='dims'>
           <label>Širina<input name="sirina" type="number" inputmode="decimal" step="any" min="1" placeholder="240"></label>
@@ -467,33 +522,41 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
           <label>Dubina<input name="dubina" type="number" inputmode="decimal" step="any" min="1" placeholder="60"></label>
           <label>Jedinica<select name="jed"><option>cm</option><option>mm</option></select></label>
         </div>
+        <div class='dims' style='margin-top:12px'>
+          <label>Ukupno komada<input name="komada" type="number" inputmode="numeric" step="1" min="1" value="1" placeholder="1"></label>
+          <label data-soklaf hidden>Visina sokle / nogica (mm)<input name="sokla" type="number" inputmode="decimal" step="any" min="0" placeholder="50"></label>
+        </div>
         <div class='chips radios'>
           <label><input type='radio' name='tacnost' value='Mere su izmerene' checked> Izmereno</label>
           <label><input type='radio' name='tacnost' value='Mere su okvirne, treba ih proveriti'> Okvirno</label>
           <label><input type='radio' name='tacnost' value='Još nemam mere'> Još nemam mere</label>
         </div>
       </fieldset>
-      <fieldset class='fs'><legend>Koliko čega (ako znate)</legend>
-        <div class='dims three'>
-          <label>Polica<input name="police" type="number" inputmode="numeric" step="1" min="0" placeholder="4"></label>
-          <label>Fioka<input name="fioke" type="number" inputmode="numeric" step="1" min="0" placeholder="3"></label>
-          <label>Vrata / krila<input name="vrata" type="number" inputmode="numeric" step="1" min="0" placeholder="2"></label>
+      <fieldset class='fs' id='qtyset' hidden><legend>Koliko čega (ako znate)</legend>
+        <div class='dims qty'>
+          <label data-qf='police' hidden>Polica<input name="police" type="number" inputmode="numeric" step="1" min="0" placeholder="4"></label>
+          <label data-qf='fioke' hidden>Fioka<input name="fioke" type="number" inputmode="numeric" step="1" min="0" placeholder="3"></label>
+          <label data-qf='vrata' hidden>Krila na šarke<input name="vrata" type="number" inputmode="numeric" step="1" min="0" placeholder="2"></label>
+          <label data-qf='klizna' hidden>Klizna krila<input name="klizna" type="number" inputmode="numeric" step="1" min="0" placeholder="2"></label>
+          <label data-qf='ogledala' hidden>Krila sa ogledalom<input name="ogledala" type="number" inputmode="numeric" step="1" min="0" placeholder="1"></label>
+          <label data-qf='sipke' hidden>Šipki za garderobu<input name="sipke" type="number" inputmode="numeric" step="1" min="0" placeholder="1"></label>
         </div>
       </fieldset>
       <div class='row2'>
         <label>Kako stoji
-          <select name="postavka"><option>Nisam siguran/na, predložite</option><option>Na podu, sa soklom</option><option>Na nogicama</option><option>Viseći na zid</option><option>Ugradni u nišu</option></select></label>
+          <select name="postavka"><option value="Nisam siguran/na, predložite">Nisam siguran/na, predložite</option><option value="Na podu, sa soklom">Na podu, sa soklom</option><option value="Na nogicama">Na nogicama</option><option value="Viseći na zid">Viseći na zid</option><option value="Ugradni u nišu">Ugradni u nišu</option></select></label>
         <label>Debljina ploče
           <select name="debljina"><option>18 mm (standard)</option><option>16 mm</option><option>25 mm</option><option>Ne znam, predložite</option></select></label>
       </div>
       <label>Opis i želje<textarea name="opis" placeholder="npr. plakar sa 3 vrata, sa leve strane police, sa desne šipka za garderobu, ogledalo na jednom krilu…"></textarea></label>
       <label>Dekor ploče (ako već znate)<input name="dekor" placeholder="npr. bela glat, hrast…"></label>
       <fieldset class='chips'><legend>Šta treba da sadrži?</legend>
-        <label><input type='checkbox' name='opcija' value='Police'> Police</label>
-        <label><input type='checkbox' name='opcija' value='Fioke'> Fioke</label>
-        <label><input type='checkbox' name='opcija' value='Vrata na šarke'> Vrata na šarke</label>
-        <label><input type='checkbox' name='opcija' value='Klizna vrata'> Klizna vrata</label>
-        <label><input type='checkbox' name='opcija' value='Ogledalo na vratima'> Ogledalo na vratima</label>
+        <label><input type='checkbox' name='opcija' value='Police' data-q='police'> Police</label>
+        <label><input type='checkbox' name='opcija' value='Fioke' data-q='fioke'> Fioke</label>
+        <label><input type='checkbox' name='opcija' value='Vrata na šarke' data-q='vrata'> Vrata na šarke</label>
+        <label><input type='checkbox' name='opcija' value='Klizna vrata' data-q='klizna'> Klizna vrata</label>
+        <label><input type='checkbox' name='opcija' value='Ogledalo na vratima' data-q='ogledala'> Ogledalo na vratima</label>
+        <label><input type='checkbox' name='opcija' value='Šipka za garderobu' data-q='sipke'> Šipka za garderobu</label>
         <label><input type='checkbox' name='opcija' value='Bez ručica (push)'> Bez ručica (push)</label>
       </fieldset>
       <fieldset class='chips'><legend>Šta već imate?</legend>
@@ -506,8 +569,9 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
         <label><input type='checkbox' name='opcija' value='Hitno: treba mi danas za sutra'> Hitno: danas za sutra</label>
       </fieldset>
       <p class='note' style='margin:0'>Što više štikliranog, to brža ponuda.</p>
+      <div class='est' id='est' hidden><strong>Okvirna cena crtanja</strong><span class='ev' id='estv'></span><p id='estn'></p></div>
       <div class="err" id="err" role="alert"></div>
-      <button class="btn btn-p" type="submit">Pošalji upit</button>
+      <button class="btn btn-p" type="submit">Pošaljite upit</button>
       <div class='ok' id='ok' role='status'>
         <strong>Upit je spreman. Izaberite kako da ga pošaljete:</strong>
         <div class='send'>
@@ -515,7 +579,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
           <a class='btn btn-o' id='s-gm' href='#' target='_blank' rel='noopener'>Gmail u browseru</a>
           <a class='btn btn-o' id='s-wa' href='#' target='_blank' rel='noopener' hidden>WhatsApp</a>
           <a class='btn btn-o' id='s-vb' href='#' hidden>Viber</a>
-          <button class='btn btn-o' type='button' id='s-cp'>Kopiraj upit</button>
+          <button class='btn btn-o' type='button' id='s-cp'>Kopirajte upit</button>
         </div>
         <p class='note' style='margin:0'>Upit stiže na zavrnisam@gmail.com. Odgovaramo uz ponudu i rok, bez obaveze.</p>
       </div>
@@ -524,7 +588,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
 </section>
 </main>
 
-<div class='mcta hide'><a class='btn btn-p' href='#upit'>Pošalji upit</a></div>
+<div class='mcta hide'><a class='btn btn-p' href='#upit'>Pošaljite upit</a></div>
 
 <footer>
   <div class="wrap foot">
@@ -534,6 +598,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
   </div>
 </footer>
 
+<script src="cene-racun.js"></script>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.t)})})});
@@ -548,6 +613,59 @@ document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click'
   var t={'font-size':10,style:'fill:var(--accent)','text-anchor':'middle','font-family':'Inter,Arial,sans-serif'};
   el('text',Object.assign({x:x0+W*k/2,y:11},t),'479');
   el('text',Object.assign({transform:'translate(112 '+(y0+H*k/2)+') rotate(-90)'},t),'2625');
+})();
+
+/* ===== cenovnik i okvirna cena iz cene.json ===== */
+(function(){
+  var Z=window.ZSCene,C=null,F=document.getElementById('f');
+  var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  function render(c){
+    var k=c.crtanje,h='',f=Z.fmt;
+    k.kategorije.forEach(function(x){h+='<div class="price'+(x.istaknuto?' hl':'')+'"><span class="tag">'+esc(x.naziv)+'</span><div class="amt">'+f(x.od)+' – '+f(x['do'])+' <small>'+esc(x.jedinica)+'</small></div><p>'+esc(x.opis)+'</p></div>'});
+    h+='<div class="price"><span class="tag">'+esc(k.kuhinja.naziv)+'</span><div class="amt">'+f(k.kuhinja.od)+' – '+f(k.kuhinja['do'])+' <small>'+esc(k.kuhinja.jedinica)+'</small></div><p>'+esc(k.kuhinja.opis)+'</p></div>';
+    var a=k.alternativni_model;
+    h+='<div class="price" style="grid-column:span 2"><span class="tag">'+esc(a.naziv)+'</span><div class="amt">'+a.od_procenat+'% – '+a.do_procenat+'% <small>od vrednosti materijala i okova</small></div><p>'+esc(a.opis)+'</p></div>';
+    document.getElementById('cenik-prices').innerHTML=h;
+    var d='';
+    k.popusti_kolicina.forEach(function(p){d+='<div class="price"><span class="tag">Popust na količinu</span><div class="amt">−'+p.procenat+'% <small>'+esc(p.naslov)+'</small></div><p>'+esc(p.opis)+'</p></div>'});
+    d+='<div class="price hl"><span class="tag">Popust za prijatelje</span><div class="amt">'+k.prijatelji.od_procenat+'% – '+k.prijatelji.do_procenat+'% <small>manje</small></div><p>'+esc(k.prijatelji.opis)+'</p></div>';
+    document.getElementById('cenik-disc').innerHTML=d;
+    document.getElementById('cenik-cnc').textContent='+'+k.dodaci.cnc_procenat+'%';
+  }
+  function num(n){var v=parseFloat(String(F.elements[n].value||'').replace(',','.'));return isNaN(v)?0:v}
+  function estimate(){
+    var el=document.getElementById('est');
+    if(!C||!Z){el.hidden=true;return ''}
+    var chk=function(v){return !!F.querySelector('input[name=opcija][value="'+v+'"]:checked')};
+    var m=F.elements.jed.value==='cm'?10:1;
+    var fi=chk('Fioke')?(num('fioke')||1):0;
+    var r=Z.cenaCrtanja(C,{tip:F.elements.tip.value,sirina_mm:num('sirina')*m,visina_mm:num('visina')*m,komada:num('komada')||1,fioke:fi,klizna:chk('Klizna vrata'),cnc:chk('Priprema za CNC bušenje')});
+    if(!r){el.hidden=true;return ''}
+    var v=Z.fmt(r.od)+' – '+Z.fmt(r['do'])+' '+C.valuta, n=[];
+    if(r.popust)n.push('uračunat popust −'+r.popust+'%');
+    if(r.cnc)n.push('uračunat dodatak +'+r.cnc+'% za CNC');
+    n.push('Tačnu ponudu dobijate pre početka rada.');
+    document.getElementById('estv').textContent=v;
+    document.getElementById('estn').textContent=n.join('. ');
+    el.hidden=false;
+    return v;
+  }
+  window.zsEst=function(){return estimate()};
+  /* check lista: broj komada po stavci pokazuje se samo za štiklirano */
+  function sync(){
+    var any=false;
+    F.querySelectorAll('input[data-q]').forEach(function(c){
+      var l=F.querySelector('[data-qf="'+c.dataset.q+'"]');if(l){l.hidden=!c.checked}
+      if(c.checked)any=true;
+    });
+    document.getElementById('qtyset').hidden=!any;
+    var ps=F.elements.postavka.value, sl=F.querySelector('[data-soklaf]');
+    sl.hidden=!(ps==='Na podu, sa soklom'||ps==='Na nogicama');
+  }
+  F.addEventListener('input',function(){sync();estimate()});
+  F.addEventListener('change',function(){sync();estimate()});
+  sync();
+  if(Z)Z.ucitaj('cene.json').then(function(c){C=c;render(c);estimate()}).catch(function(){/* ostaju cene upisane u HTML */});
 })();
 var f=document.getElementById('f');
 var TO='zavrnisam@gmail.com', PHONE=''; // za WhatsApp / Viber upišite broj bez + i razmaka, npr. '381601234567'
@@ -564,16 +682,16 @@ f.addEventListener('submit',function(e){
   err.textContent='';
   var o=d.getAll('opcija').join(', ')||'nije navedeno', hit=o.indexOf('Hitno')>-1, enc=encodeURIComponent;
   var dimTxt=hasDims?(W+' × '+H+' × '+D+' '+u):(W||H||D?[W&&('širina '+W),H&&('visina '+H),D&&('dubina '+D)].filter(Boolean).join(', ')+' '+u:'nije navedeno');
-  var qty=[['police','Polica'],['fioke','Fioka'],['vrata','Vrata / krila']].map(function(p){return d.get(p[0])?T(p[1])+': '+d.get(p[0]):''}).filter(Boolean).join(', ')||'nije navedeno';
-  lastText=T('Ime')+': '+d.get('ime')+'\n'+T('Kontakt')+': '+d.get('kontakt')+'\n'+T('Tip elementa')+': '+d.get('tip')+'\n'+T('Ukupne dimenzije (Š × V × D)')+': '+dimTxt+'\n'+T('Tačnost mera')+': '+T(d.get('tacnost')||'nije navedeno')+'\n'+T('Količine')+': '+qty+'\n'+T('Kako stoji')+': '+d.get('postavka')+'\n'+T('Debljina ploče')+': '+d.get('debljina')+'\n'+T('Dekor')+': '+(d.get('dekor')||T('nije navedeno'))+'\n'+T('Opcije')+': '+T(o)+'\n\n'+T('Opis i želje')+':\n'+(d.get('opis')||T('nije navedeno'));
-  var sub=(hit?T('HITNO')+': ':'')+T('Upit')+': '+d.get('tip')+(hasDims?' '+W+' × '+H+' × '+D+' '+u:'');
+  var qty=[['police','Polica'],['fioke','Fioka'],['vrata','Krila na šarke'],['klizna','Klizna krila'],['ogledala','Krila sa ogledalom'],['sipke','Šipki za garderobu']].map(function(p){return d.get(p[0])?T(p[1])+': '+d.get(p[0]):''}).filter(Boolean).join(', ')||'nije navedeno';
+  lastText=T('Ime')+': '+d.get('ime')+'\n'+T('Kontakt')+': '+d.get('kontakt')+'\n'+T('Tip elementa')+': '+T(d.get('tip'))+'\n'+T('Ukupne dimenzije (Š × V × D)')+': '+dimTxt+'\n'+T('Ukupno komada')+': '+(Math.max(1,parseInt(d.get('komada'))||1))+'\n'+(num('sokla')>0?T('Visina sokle / nogica')+': '+num('sokla')+' mm\n':'')+T('Tačnost mera')+': '+T(d.get('tacnost')||'nije navedeno')+'\n'+T('Količine')+': '+qty+'\n'+T('Kako stoji')+': '+T(d.get('postavka'))+'\n'+T('Debljina ploče')+': '+d.get('debljina')+'\n'+T('Dekor')+': '+(d.get('dekor')||T('nije navedeno'))+'\n'+T('Opcije')+': '+T(o)+'\n\n'+(window.zsEst&&window.zsEst()?T('Okvirna cena crtanja')+': '+window.zsEst()+'\n':'')+T('Opis i želje')+':\n'+(d.get('opis')||T('nije navedeno'));
+  var sub=(hit?T('HITNO')+': ':'')+T('Upit')+': '+T(d.get('tip'))+(hasDims?' '+W+' × '+H+' × '+D+' '+u:'');
   qs('s-mail').href='mailto:'+TO+'?subject='+enc(sub)+'&body='+enc(lastText);
   qs('s-gm').href='https://mail.google.com/mail/?view=cm&fs=1&to='+TO+'&su='+enc(sub)+'&body='+enc(lastText);
   if(PHONE){qs('s-wa').href='https://wa.me/'+PHONE+'?text='+enc(sub+'\n\n'+lastText);qs('s-wa').hidden=false;qs('s-vb').href='viber://chat?number=%2B'+PHONE;qs('s-vb').hidden=false}
   var ok=qs('ok');ok.classList.add('show');ok.scrollIntoView({behavior:'smooth',block:'nearest'});
 });
 qs('s-cp').addEventListener('click',function(){
-  var b=this;function done(){b.textContent='Kopirano';setTimeout(function(){b.textContent='Kopiraj upit'},2000)}
+  var b=this;function done(){b.textContent='Kopirano';setTimeout(function(){b.textContent='Kopirajte upit'},2000)}
   function fb(){var t=document.createElement('textarea');t.value=lastText;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,fb)}else{fb()}
 });
@@ -765,7 +883,7 @@ function init(){
 /* ---------- UI i lenjo učitavanje ---------- */
 V.tip=st.querySelector('.v3tip');V.hint=st.querySelector('.v3hint');
 document.querySelectorAll('.v3m').forEach(function(b){b.addEventListener('click',function(){if(V.ready)setModel(b.dataset.m);else V.model=b.dataset.m})});
-function boot(){if(V.started)return;V.started=1;msg('Učitavam 3D…');
+function boot(){if(V.started)return;V.started=1;msg('Učitavamo 3D…');
  ld(CDN+'build/three.min.js').then(function(){return Promise.all([ld(CDN+'examples/js/controls/OrbitControls.js'),ld(CDN+'examples/js/objects/Reflector.js').catch(function(){})])})
  .then(init).catch(function(){V.fail=1;msg('3D biblioteka nije učitana (proverite internet vezu). Pogledajte karticu „Crteži“.')})}
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting})){io.disconnect();boot()}},{rootMargin:'500px 0px'});io.observe(document.getElementById('primer'))}else boot();
@@ -868,6 +986,18 @@ btn.addEventListener('click',function(){apply(!cyr,true)});
 var want=null;
 try{want=/[?&]pismo=cir/.test(location.search)?'cir':localStorage.getItem('zs-pismo')}catch(e){}
 if(want==='cir')apply(true,false);
+})();
+</script>
+<script>
+(function(){
+var h=document.querySelector('header'),b=document.getElementById('burger'),m=document.getElementById('menu');
+if(!h||!b||!m)return;
+function set(o){h.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o?'true':'false')}
+b.addEventListener('click',function(e){e.stopPropagation();set(!h.classList.contains('menu-open'))});
+m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('click',function(e){if(!h.contains(e.target))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('menu-open')){set(false);b.focus()}});
+window.matchMedia('(min-width:1021px)').addEventListener('change',function(q){if(q.matches)set(false)});
 })();
 </script>
 </body>
