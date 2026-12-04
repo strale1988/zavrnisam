@@ -1,0 +1,78 @@
+{
+  "verzija": "1.0",
+  "valuta": "RSD",
+  "azurirano": "2026-12-03",
+  "napomena": "Jedini izvor cena. Učitava ga sajt (cenovnik i okvirna cena u upitu) i aplikacija za crtanje (cena finalnog nameštaja). Cene u odeljcima 'materijali', 'kantovanje', 'secenje' i 'okovi' su PRIMERI: zamenite ih stvarnim cenama iz vašeg cenovnika.",
+
+  "crtanje": {
+    "kategorije": [
+      { "id": "mali",    "naziv": "Mali elementi",              "od": 2000, "do": 3500,  "jedinica": "RSD", "opis": "Cipelarnik, manja komoda, TV polica, radni sto.", "istaknuto": false },
+      { "id": "srednji", "naziv": "Srednji elementi / plakari", "od": 3500, "do": 6500,  "jedinica": "RSD", "opis": "Garderober do 2 m, komoda sa fiokama.",           "istaknuto": true  },
+      { "id": "veliki",  "naziv": "Veliki / američki plakari",  "od": 6500, "do": 10000, "jedinica": "RSD", "opis": "Od poda do plafona, klizni sistemi.",             "istaknuto": false }
+    ],
+    "kuhinja": {
+      "naziv": "Kuhinje po meri", "od": 2500, "do": 3500, "jedinica": "RSD / dužni metar",
+      "opis": "Donji i gornji elementi.", "popust_od_metara": 5, "popust_procenat": 10
+    },
+    "alternativni_model": {
+      "naziv": "Alternativni model", "od_procenat": 8, "do_procenat": 12, "minimum": 2000,
+      "opis": "Minimum 2.000 RSD. Pogodno kada je projekat velik, a materijal skup."
+    },
+    "dodaci": { "cnc_procenat": 30 },
+    "popusti_kolicina": [
+      { "od": 2, "do": 2,    "procenat": 10, "naslov": "za 2 elementa",       "opis": "Pravite komodu i TV policu? Drugi element je jeftiniji." },
+      { "od": 3, "do": 4,    "procenat": 15, "naslov": "za 3 do 4 elementa",  "opis": "Cela dnevna soba ili hodnik u jednom projektu." },
+      { "od": 5, "do": null, "procenat": 20, "naslov": "za 5 i više elemenata", "opis": "Opremate stan? Ovo je vaša kategorija. Kuhinje: −10% od 5 metara." }
+    ],
+    "popust_primena": "ukupan_iznos",
+    "prijatelji": { "od_procenat": 50, "do_procenat": 75, "opis": "Tačan procenat zavisi od staža prijateljstva i broja kafa koje ste nam platili." },
+    "tip_u_kategoriju": {
+      "Komoda / cipelarnik": { "kategorija": "mali", "ako_fioke": "srednji" },
+      "TV komoda / polica":  { "kategorija": "mali", "ako_fioke": "srednji" },
+      "Radni sto":           { "kategorija": "mali", "ako_fioke": "srednji" },
+      "Regal / biblioteka":  { "kategorija": "mali", "ako_visina_mm": [2000, "srednji"] },
+      "Plakar":              { "kategorija": "srednji", "ako_visina_mm": [2000, "veliki"], "ako_klizna": "veliki" },
+      "Kuhinja":             { "kuhinja": true },
+      "Ostalo":              { "kategorija": "srednji" }
+    }
+  },
+
+  "materijali": {
+    "ploce": [
+      { "id": "lmdp18", "naziv": "Iverica (LMDP) 18 mm, dekor", "debljina_mm": 18, "cena_m2": 1500 },
+      { "id": "lmdp16", "naziv": "Iverica (LMDP) 16 mm, dekor", "debljina_mm": 16, "cena_m2": 1350 },
+      { "id": "lmdp25", "naziv": "Iverica (LMDP) 25 mm, dekor", "debljina_mm": 25, "cena_m2": 2100 },
+      { "id": "hdf3",   "naziv": "HDF 3 mm (leđa)",             "debljina_mm": 3,  "cena_m2": 380 }
+    ],
+    "ogledalo": { "naziv": "Ogledalo na vratima", "cena_m2": 4500 },
+    "otpad_procenat": 15
+  },
+
+  "kantovanje": {
+    "abs_04": { "naziv": "ABS kant 0,4 mm", "cena_m": 25 },
+    "abs_2":  { "naziv": "ABS kant 2 mm",   "cena_m": 55 }
+  },
+
+  "secenje": { "cena_m": 15, "minimum": 500 },
+
+  "okovi": [
+    { "id": "sarka",       "naziv": "Šarka, lonac Ø35, 110°, sa amortizerom", "cena": 180 },
+    { "id": "konfirmat",   "naziv": "Konfirmat 7 × 50",                        "cena": 6 },
+    { "id": "kapica",      "naziv": "Kapica za konfirmat",                     "cena": 4 },
+    { "id": "nosac_police","naziv": "Nosač police",                            "cena": 8 },
+    { "id": "push",        "naziv": "Magnetni push zatvarač",                  "cena": 350 },
+    { "id": "rucka",       "naziv": "Ručka",                                   "cena": 400 },
+    { "id": "klizac",      "naziv": "Klizač za fioku (par)",                   "cena": 900 },
+    { "id": "nogica",      "naziv": "Nogica, podesiva",                        "cena": 150 },
+    { "id": "sipka",       "naziv": "Šipka za garderobu (komplet)",            "cena": 700 },
+    { "id": "klizni_set",  "naziv": "Klizni sistem, komplet po krilu",         "cena": 9000 }
+  ],
+
+  "pravila_obracuna": {
+    "povrsina_ploce": "zbir (dužina × širina) svih delova u m², uvećan za otpad_procenat",
+    "kant_m": "zbir dužina ivica označenih za kantovanje; 0,4 mm za unutrašnje, 2 mm za vidljive ivice",
+    "secenje_m": "obim svih delova / 2, uz minimum",
+    "okov": "količina × cena po stavci iz liste 'okovi'",
+    "ukupno": "ploče + ogledalo + kant + sečenje + okovi"
+  }
+}
