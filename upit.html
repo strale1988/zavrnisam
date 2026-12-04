@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pošaljite upit | ZavrniSam</title>
+<meta name="description" content="Pošaljite mere i opis nameštaja koji pravite. Javljamo se sa ponudom i rokom, bez obaveze.">
+<meta name="theme-color" content="#0058a3">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html" aria-label="ZavrniSam"><svg viewBox='0 0 32 32' width='34' height='34' aria-hidden='true'><rect width='32' height='32' rx='8' style='fill:var(--accent)'/><circle cx='16' cy='16' r='9.5' style='fill:var(--yellow)'/><g style='stroke:var(--accent)' stroke-width='2.6' stroke-linecap='round'><line x1='10.5' y1='16' x2='21.5' y2='16'/><line x1='16' y1='10.5' x2='16' y2='21.5'/></g></svg><span class="wm"><b>Zavrni</b><span>Sam</span></span></a>
+    <nav id="menu" aria-label="Glavni meni">
+      <a href="index.html#kako">Kako funkcioniše</a>
+      <a href="index.html#primer">Primer projekta</a>
+      <a href="index.html#cenovnik">Cenovnik</a>
+      <a href="index.html#utisci">Utisci</a>
+      <a href="index.html#faq">Pitanja</a>
+      <button type="button" class="lang" id="lang" data-notr aria-label="Prebaci na ćirilicu">ЋИР</button>
+      <a class="btn btn-p nav-inline-cta" href="index.html#saveti">Saveti pre slanja</a>
+    </nav>
+    <a class="btn btn-p nav-cta" href="index.html#saveti">Saveti</a>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Meni"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+<section style="padding-top:48px">
+  <div class="wrap contact">
+    <div>
+      <div class="eyebrow">Upit</div>
+      <h1 style="font-size:clamp(1.8rem,4vw,2.6rem)">Opišite šta pravite, javljamo se sa ponudom</h1>
+      <p class="lead" style="margin-top:16px">Dodajte do 10 elemenata, za svaki unesite dimenzije i želje. Nemate ideju kako da ga rešite? Predložićemo vam rešenje.</p>
+      <p class="note">Pre slanja pogledajte <a href="index.html#saveti" target="_blank" rel="noopener">savete šta proveriti</a> i <a href="index.html#faq" target="_blank" rel="noopener">česta pitanja</a>. Otvaraju se u novoj kartici, pa upit koji ste uneli ostaje na mestu.</p>
+      <p class="note">Dekor (boju) ploče ne birate sada: njega biramo u radnji kada nosite krojnu listu, pa ga ne morate znati unapred.</p>
+    </div>
+    <form id="f" novalidate>
+      <div class='row2'>
+        <label data-v><span class="lt">Ime<i class="rq">*</i></span><input name="ime" type="text" autocomplete="given-name" autocapitalize="words" maxlength="60" required placeholder="Vaše ime"><span class="fe" role="alert"></span></label>
+        <label data-v><span class="lt">Prezime<i class="rq">*</i></span><input name="prezime" type="text" autocomplete="family-name" autocapitalize="words" maxlength="60" required placeholder="Vaše prezime"><span class="fe" role="alert"></span></label>
+      </div>
+      <div class='row2'>
+        <label data-v><span class="lt">Broj telefona<i class="rq">*</i></span><div class="phone-field"><span class="phone-prefix" aria-hidden="true">+381</span><input name="telefon" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" required placeholder="64 123 4567" aria-label="Ostatak broja telefona posle +381"></div><span class="fe" role="alert"></span></label>
+        <label data-v><span class="lt">Email<i class="rq">*</i></span><input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required placeholder="ime@primer.com"><span class="fe" role="alert"></span></label>
+      </div>
+      <div class='row2'>
+        <label>Do kada vam treba (neobavezno)<input name="rok" type="date"></label>
+        <label>Kako da vas kontaktiramo<select name="kontakt"><option value="">Bilo kako</option><option>Viber</option><option>WhatsApp</option><option>Poziv</option><option>Email</option></select></label>
+      </div>
+      <div class='row2'>
+        <label>Grad / adresa (neobavezno)<input name="adresa" type="text" autocomplete="street-address" maxlength="120" placeholder="npr. Novi Sad, Bulevar oslobođenja 1"></label>
+      </div>
+      <section class='extra-items' style='padding:8px 0 0'>
+        <div style='display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px'>
+          <h3>Elementi u upitu<span class="cnt" id="item-count">1/10</span></h3>
+          <button class='btn btn-o' type='button' id='add-item' style='width:auto;padding:8px 14px'>+ Dodaj element</button>
+        </div>
+        <p class='note' style='margin:0 0 14px' id="item-limit">Svaki element ima zasebna polja za dimenzije, opcije i opis. Najviše 10 elemenata po upitu.</p>
+        <div class='tabs' id='item-tabs' role='tablist' aria-label='Elementi u upitu'></div>
+        <div id='item-panels'></div>
+      </section>
+      <fieldset class="fs wide" id="slike-box" style="margin:14px 0"><legend>Slike, skice, fotografije prostora (neobavezno)</legend>
+        <input type="file" id="slike" accept="image/*,application/pdf" multiple>
+        <p class="note" style="margin:8px 0 0">Do 10 fajlova. Slike se pre slanja automatski smanjuju, a PDF može do 5 MB.</p>
+        <p class="note" id="slike-err" style="margin:6px 0 0;color:#c0392b" hidden></p>
+        <div id="slike-list"></div>
+      </fieldset>
+      <div class="rdy" id="need" aria-live="polite"></div>
+      <div class="err" id="err" role="alert"></div>
+      <p class="note" style="margin:0 0 10px">Posle slanja dobijate <b>broj upita</b>. Zapišite ga ili ga zapamtite, da bismo vas lakše pronašli.</p>
+      <button class="btn btn-p" type="submit">Pošaljite upit</button>
+      <div class='ok' id='ok' role='status'>
+        <strong>Upit je spreman kao fajl. Izaberite kako da ga pošaljete:</strong>
+        <div id='s-idbox' hidden style='margin:10px 0;padding:12px 14px;border:1px dashed currentColor;border-radius:10px'><div class='note' style='margin:0 0 6px'>Vaš broj upita. Zapišite ga ili napravite screenshot, njime vas lakše pronalazimo:</div><div style='display:flex;gap:10px;align-items:center;flex-wrap:wrap'><span id='s-id' style='font-size:1.25em;font-weight:700;letter-spacing:.03em'></span><button class='btn btn-o' type='button' id='s-copy' style='width:auto;padding:6px 12px'>Kopiraj broj</button></div></div>
+        <div class='send'>
+          <button class='btn btn-p' type='button' id='s-share' hidden>Pošalji fajl upita</button>
+          <a class='btn btn-p' id='s-mail' href='#'>Email program</a>
+          <a class='btn btn-o' id='s-gm' href='#' target='_blank' rel='noopener'>Gmail u browseru</a>
+          <button class='btn btn-o' type='button' id='s-dl'>Preuzmi fajl (.json)</button>
+        </div>
+        <p class='note' style='margin:0' id='s-help'>Fajl se preuzima na vaš uređaj. U mejl ga dodajte kao prilog (attachment) i pošaljite na zavrnisam@gmail.com. Odgovaramo uz ponudu i rok, bez obaveze.</p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong>ZavrniSam</strong><br>Nameštaj po meri na papiru, ostalo je šrafilica</div>
+    <div>Tel / Viber / WhatsApp: [BROJ TELEFONA]<br>Email: <a href='mailto:zavrnisam@gmail.com'>zavrnisam@gmail.com</a><br>Tekući račun: [BROJ RAČUNA]<br>Poslujemo online, širom Srbije</div>
+    <div>© <span id="y"></span> ZavrniSam</div>
+  </div>
+</footer>
+
+<script>
+/* Svaki element ima svoj kompletan upit i zaseban tab. */
+(function(){
+ var tabs=document.getElementById('item-tabs'),panels=document.getElementById('item-panels'),add=document.getElementById('add-item');
+ if(!tabs||!panels||!add)return;
+ var count=0;
+ function activate(n){
+   tabs.querySelectorAll('button.tab').forEach(function(b){var active=+b.dataset.item===n;b.classList.toggle('on',active);b.setAttribute('aria-selected',active?'true':'false')});
+   panels.querySelectorAll('.item-panel').forEach(function(p){p.classList.toggle('on',+p.dataset.item===n)});
+ }
+ var MAX=10,cntEl=document.getElementById('item-count'),limEl=document.getElementById('item-limit');
+ function sync(){var k=panels.querySelectorAll('.item-panel').length;if(cntEl)cntEl.textContent=k+'/'+MAX;add.disabled=k>=MAX;if(limEl)limEl.textContent=k>=MAX?'Dostigli ste najviše od 10 elemenata po upitu. Za više pošaljite drugi upit.':'Svaki element ima zasebna polja za dimenzije, opcije i opis. Najviše 10 elemenata po upitu.';panels.querySelectorAll('[data-remove]').forEach(function(b){b.disabled=k<=1;b.title=k<=1?'Upit mora da ima bar jedan element':''})}
+ function create(){
+   if(panels.querySelectorAll('.item-panel').length>=MAX)return;
+   count++;var n=count;
+   var tab=document.createElement('button');tab.type='button';tab.className='tab';tab.dataset.item=n;tab.setAttribute('role','tab');tab.setAttribute('aria-selected','false');tab.textContent='Element '+n;tab.addEventListener('click',function(){activate(n)});tabs.appendChild(tab);
+   var panel=document.createElement('div');panel.className='item-panel';panel.dataset.item=n;
+   panel.innerHTML=
+    '<div class="item-head wide"><strong>Detalji elementa '+n+'</strong><button class="btn remove-item" type="button" data-remove="'+n+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>Obriši element</button></div>'+
+    '<label>Naziv elementa<input data-field="name" maxlength="100" name="item_'+n+'_name" value="Element '+n+'" placeholder="npr. TV komoda"></label>'+
+    '<label>Tip elementa<select data-field="type" name="item_'+n+'_type"><option value="Komoda / cipelarnik">Komoda / cipelarnik</option><option value="Plakar">Plakar</option><option value="Kuhinja">Kuhinja</option><option value="TV komoda / polica">TV komoda / polica</option><option value="Radni sto">Radni sto</option><option value="Regal / biblioteka">Regal / biblioteka</option><option value="Ostalo / nisam siguran">Ostalo / nisam siguran</option></select></label>'+
+    '<fieldset class="fs wide"><legend>Dimenzije elementa (Š × V × D), obavezno</legend><div class="dims"><label><span class="lt">Širina<i class="rq">*</i></span><input data-field="width" name="item_'+n+'_width" type="number" inputmode="decimal" step="any" min="0" placeholder="240"><span class="fe"></span></label><label><span class="lt">Visina<i class="rq">*</i></span><input data-field="height" name="item_'+n+'_height" type="number" inputmode="decimal" step="any" min="0" placeholder="260"><span class="fe"></span></label><label><span class="lt">Dubina<i class="rq">*</i></span><input data-field="depth" name="item_'+n+'_depth" type="number" inputmode="decimal" step="any" min="0" placeholder="60"><span class="fe"></span></label><label>Jedinica<select data-field="unit" name="item_'+n+'_unit"><option>cm</option><option>mm</option></select></label></div></fieldset>'+
+    '<label>Kako stoji<select data-field="position" name="item_'+n+'_position"><option value="Nisam siguran/na, predložite">Nisam siguran/na, predložite</option><option value="Na podu, sa soklom">Na podu, sa soklom</option><option value="Na nogicama">Na nogicama</option><option value="Viseći na zid">Viseći na zid</option><option value="Ugradni u nišu">Ugradni u nišu</option></select></label>'+
+    '<label>Debljina ploče (dekor birate u radnji)<select data-field="board" name="item_'+n+'_board"><option>18 mm (standard)</option><option>16 mm</option><option>25 mm</option><option>Ne znam, predložite</option></select></label>'+
+    '<label data-soklaf hidden>Visina sokle / nogica (mm)<input data-field="sokla" name="item_'+n+'_sokla" type="number" min="0" step="any" placeholder="50"></label>'+
+    '<fieldset class="chips wide"><legend>Šta treba da sadrži?</legend><label><input type="checkbox" data-field="feature" name="item_'+n+'_feature" value="Police"> Police</label><label><input type="checkbox" data-field="feature" name="item_'+n+'_feature" value="Fioke"> Fioke</label><label><input type="checkbox" data-field="feature" name="item_'+n+'_feature" value="Vrata na šarke"> Vrata na šarke</label><label><input type="checkbox" data-field="feature" name="item_'+n+'_feature" value="Klizna vrata"> Klizna vrata</label><label><input type="checkbox" data-field="feature" name="item_'+n+'_feature" value="Ogledalo na vratima"> Ogledalo na vratima</label><label><input type="checkbox" data-field="feature" name="item_'+n+'_feature" value="Šipka za garderobu"> Šipka za garderobu</label><label><input type="checkbox" data-field="feature" name="item_'+n+'_feature" value="Bez ručica (push)"> Bez ručica (push)</label></fieldset>'+
+    '<div class="dims three wide" data-counts hidden><label data-cnt="Police" hidden>Broj polica (neobavezno)<input data-field="n_police" name="item_'+n+'_n_police" type="number" inputmode="numeric" min="0" max="30" step="1" placeholder="npr. 4"></label><label data-cnt="Fioke" hidden>Broj fioka (neobavezno)<input data-field="n_fioke" name="item_'+n+'_n_fioke" type="number" inputmode="numeric" min="0" max="20" step="1" placeholder="npr. 3"></label><label data-cnt="Vrata na šarke" hidden>Broj vrata / krila (neobavezno)<input data-field="n_vrata" name="item_'+n+'_n_vrata" type="number" inputmode="numeric" min="0" max="12" step="1" placeholder="npr. 2"></label></div>'+
+    '<label data-sidef hidden>Šarke na strani<select data-field="side" name="item_'+n+'_side"><option value="">Nije bitno / ne znam</option><option>Levo</option><option>Desno</option></select></label>'+
+    '<div class="sub-box wide" data-kuh hidden><strong>Kuhinja – kako izgleda prostor</strong><div class="dims" style="margin-top:10px"><label>Oblik<select data-field="k_oblik" name="item_'+n+'_k_oblik"><option value="Ravna">Ravna (jedan zid)</option><option value="L">L (dva zida)</option><option value="U">U (tri zida)</option></select></label><label>Zid A<input data-field="k_a" name="item_'+n+'_k_a" type="number" inputmode="decimal" min="0" step="any" placeholder="dužina"></label><label data-kb hidden>Zid B<input data-field="k_b" name="item_'+n+'_k_b" type="number" inputmode="decimal" min="0" step="any" placeholder="dužina"></label><label data-kc hidden>Zid C<input data-field="k_c" name="item_'+n+'_k_c" type="number" inputmode="decimal" min="0" step="any" placeholder="dužina"></label></div><p class="note" style="margin:6px 0 10px">Dužine zidova upišite u istoj jedinici kao dimenzije iznad (cm ili mm). U polja Š × V × D iznad upišite najdužu stranu, visinu i dubinu elemenata.</p><fieldset class="chips" style="border:0;padding:0;margin:0"><legend>Aparati koji treba da uđu</legend><label><input type="checkbox" data-field="k_ap" name="item_'+n+'_k_ap" value="Sudopera"> Sudopera</label><label><input type="checkbox" data-field="k_ap" name="item_'+n+'_k_ap" value="Šporet / ploča za kuvanje"> Šporet / ploča</label><label><input type="checkbox" data-field="k_ap" name="item_'+n+'_k_ap" value="Sudomašina"> Sudomašina</label><label><input type="checkbox" data-field="k_ap" name="item_'+n+'_k_ap" value="Frižider"> Frižider</label><label><input type="checkbox" data-field="k_ap" name="item_'+n+'_k_ap" value="Visoki element"> Visoki element</label></fieldset></div>'+
+    '<fieldset class="chips wide"><legend>Dodatno za ovaj element</legend><label><input type="checkbox" data-field="extra" name="item_'+n+'_extra" value="Imam fotografiju / skicu"> Imam fotografiju / skicu</label><label><input type="checkbox" data-field="extra" name="item_'+n+'_extra" value="Nemam ideju, predložite mi rešenje"> Predložite mi rešenje</label><label><input type="checkbox" data-field="extra" name="item_'+n+'_extra" value="Priprema za CNC bušenje"> Priprema za CNC bušenje</label><label><input type="checkbox" data-field="extra" name="item_'+n+'_extra" value="Hitno: treba mi danas za sutra"> Hitno</label></fieldset>'+
+    '<div class="rdy wide" data-ready></div>'+
+    '<label class="wide">Opis i želje<textarea data-field="description" name="item_'+n+'_description" placeholder="Opišite raspored, police, fioke, vrata, način otvaranja i sve što vam je važno..."></textarea></label>'+
+    '<label class="wide">Komentar / napomena<textarea data-field="comment" name="item_'+n+'_comment" placeholder="Dodatne napomene za ovaj element..."></textarea></label>'+
+    '';
+   panels.appendChild(panel);
+   var name=panel.querySelector('[data-field="name"]');
+   name.addEventListener('input',function(){var label=name.value.trim()||'Element '+n;tab.textContent=label.length>22?label.slice(0,20)+'…':label;panel.querySelector('.item-head strong').textContent='Detalji: '+label});
+   panel.querySelector('[data-field="position"]').addEventListener('change',function(){var pos=this.value;panel.querySelector('[data-soklaf]').hidden=!(pos==='Na podu, sa soklom'||pos==='Na nogicama')});
+   var chipsF=panel.querySelector('[data-field="feature"]').closest('fieldset'),cnts=panel.querySelector('[data-counts]');
+   function syncCounts(){var on=Array.from(chipsF.querySelectorAll('[data-field="feature"]:checked')).map(function(x){return x.value});var any=false;cnts.querySelectorAll('[data-cnt]').forEach(function(l){var show=on.indexOf(l.dataset.cnt)>-1;l.hidden=!show;if(show)any=true});cnts.hidden=!any}
+   chipsF.addEventListener('change',syncCounts);syncCounts();
+   var sideL=panel.querySelector('[data-sidef]'),kuhB=panel.querySelector('[data-kuh]'),RD=panel.querySelector('[data-ready]');
+   function syncOpt(){var on=Array.from(chipsF.querySelectorAll('[data-field="feature"]:checked')).map(function(x){return x.value});sideL.hidden=on.indexOf('Vrata na šarke')<0;
+     kuhB.hidden=panel.querySelector('[data-field="type"]').value!=='Kuhinja';var ob=panel.querySelector('[data-field="k_oblik"]').value;panel.querySelector('[data-kb]').hidden=ob==='Ravna';panel.querySelector('[data-kc]').hidden=ob!=='U'}
+   function ready(){var g=function(k){var x=panel.querySelector('[data-field="'+k+'"]');return x?String(x.value||'').trim():''};
+     var feats=panel.querySelectorAll('[data-field="feature"]:checked').length,chk=panel.querySelectorAll('[data-field="check"]').length,chkOn=panel.querySelectorAll('[data-field="check"]:checked').length;
+     var ex=Array.from(panel.querySelectorAll('[data-field="extra"]:checked')).map(function(x){return x.value});
+     var L=[['Mere',parseFloat(g('width'))>0&&parseFloat(g('height'))>0&&parseFloat(g('depth'))>0],['Kako stoji',g('position').indexOf('Nisam')!==0],['Sadržaj',feats>0]];
+     var d=L.filter(function(x){return x[1]}).length;RD.innerHTML='<b>Spremnost upita '+d+'/'+L.length+':</b>'+L.map(function(x){return '<span class="'+(x[1]?'y':'')+'">'+(x[1]?'✓ ':'○ ')+x[0]+'</span>'}).join('')}
+   panel.addEventListener('input',function(){syncOpt();ready()});panel.addEventListener('change',function(){syncOpt();ready()});syncOpt();ready();
+   panel.querySelector('[data-remove]').addEventListener('click',function(){var all=panels.querySelectorAll('.item-panel');if(all.length<=1)return;var lbl=name.value.trim()||'Element '+n;if(!confirm('Obrisati „'+lbl+'“ iz upita?'))return;var wasActive=panel.classList.contains('on');var prev=tab.previousElementSibling;var next=tab.nextElementSibling;tab.remove();panel.remove();if(wasActive)activate(+(prev||next).dataset.item);sync();if(window.zsRefresh)window.zsRefresh()});
+   activate(n);sync();if(window.zsRefresh)window.zsRefresh();
+ }
+ window.zsActivate=activate;
+ add.addEventListener('click',create);
+ create();
+ window.zsCollectItems=function(){
+   var output=[],data=[],hasUrgent=false,problems=[];
+   panels.querySelectorAll('.item-panel').forEach(function(panel,i){
+     var get=function(k){var x=panel.querySelector('[data-field="'+k+'"]');return x?String(x.value||'').trim():''};
+     var num=function(k){var v=parseFloat(get(k).replace(',','.'));return isNaN(v)?0:v};
+     var title=get('name')||'Element '+(i+1),unit=get('unit')||'cm',w=num('width'),h=num('height'),d=num('depth');
+     var description=get('description'),comment=get('comment');
+     if(!(w>0&&h>0&&d>0)){problems.push(title+': unesite širinu, visinu i dubinu.');return;}
+     var max=unit==='cm'?500:5000,min=unit==='mm'?10:0.5;
+     if([w,h,d].some(function(v){return v>max||(v>0&&v<min)})){problems.push(title+': proverite dimenzije i jedinicu ('+unit+').');return;}
+     var dims='Širina '+w+', Visina '+h+', Dubina '+d+' '+unit;
+     var features=Array.from(panel.querySelectorAll('[data-field="feature"]:checked')).map(function(x){return x.value;});
+     var extras=Array.from(panel.querySelectorAll('[data-field="extra"]:checked')).map(function(x){return x.value;});
+     if(extras.some(function(x){return x.indexOf('Hitno')===0}))hasUrgent=true;
+     var side=get('side'),kuh=null;
+     if(get('type')==='Kuhinja'){var mul=unit==='cm'?10:1,ob=get('k_oblik')||'Ravna',nw=ob==='U'?3:ob==='L'?2:1;kuh={oblik:ob,zidovi_mm:['k_a','k_b','k_c'].slice(0,nw).map(function(k){return Math.round(num(k)*mul)}).filter(function(v){return v>0}),aparati:Array.from(panel.querySelectorAll('[data-field="k_ap"]:checked')).map(function(x){return x.value})}}
+     var bits=['ELEMENT '+(i+1)+': '+title,'Tip: '+get('type'),'Dimenzije: '+dims,'Kako stoji: '+get('position'),'Visina sokle / nogica: '+(get('sokla')?get('sokla')+' mm':'nije navedeno'),'Debljina ploče: '+get('board'),'Šta treba da sadrži: '+(features.join(', ')||'nije navedeno')+(num('n_police')>0&&features.indexOf('Police')>-1?' | polica: '+Math.round(num('n_police')):'')+(num('n_fioke')>0&&features.indexOf('Fioke')>-1?' | fioka: '+Math.round(num('n_fioke')):'')+(num('n_vrata')>0&&features.indexOf('Vrata na šarke')>-1?' | vrata/krila: '+Math.round(num('n_vrata')):''),'Dodatno: '+(extras.join(', ')||'nije navedeno'),'Opis i želje: '+(description||'nije navedeno'),'Komentar / napomena: '+(comment||'nije navedeno')];
+     output.push(bits.join('\n'));
+     var cnt=function(feat,k){return features.indexOf(feat)>-1&&num(k)>0?Math.round(num(k)):null};
+     var rowObj={redni_broj:i+1,naziv:title,tip:get('type'),dimenzije:{sirina:w||null,visina:h||null,dubina:d||null,jedinica:unit},kako_stoji:get('position'),visina_sokle_mm:get('sokla')?num('sokla'):null,debljina_ploce:get('board'),sadrzi:features,dodatno:extras,opis:description,komentar:comment,broj_polica:cnt('Police','n_police'),broj_fioka:cnt('Fioke','n_fioke'),broj_vrata:cnt('Vrata na šarke','n_vrata'),strana_sarki:features.indexOf('Vrata na šarke')>-1?side:'',kuhinja:kuh};
+     data.push(rowObj);
+   });
+   return {text:output.join('\n\n--------------------\n\n'),data:data,problems:problems,urgent:hasUrgent,count:output.length};
+ };
+})();
+
+var f=document.getElementById('f');
+var TO='zavrnisam@gmail.com', PHONE=''; // za WhatsApp / Viber upišite broj bez + i razmaka, npr. '381601234567'
+function qs(i){return document.getElementById(i)}
+var fileName='',fileJson='',mailBody='',mailSub='';
+function makeFile(){
+  var types=['application/json','text/plain'];
+  for(var i=0;i<types.length;i++){try{var f=new File([fileJson],fileName,{type:types[i]});if(!navigator.canShare||navigator.canShare({files:[f]}))return f}catch(e){}}
+  return null;
+}
+function canShareFile(f){try{return !!(f&&navigator.share&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){return false}}
+function downloadFile(){
+  var u=URL.createObjectURL(new Blob([fileJson],{type:'application/json'})),a=document.createElement('a');
+  a.href=u;a.download=fileName;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);
+}
+/* ===== Supabase: upit se upisuje u bazu, fajl ide u privatni bucket 'upiti' (klijent / narudžbina) ===== */
+var SB_URL='https://mlamsgpxlrubhvfnglkm.supabase.co',SB_KEY='sb_publishable_KmlPMqAgl9x_h7R7Rx9c7A_8aZdAH3_';
+function sb(path,opts){
+  opts=opts||{};opts.headers=Object.assign({'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY},opts.headers||{});
+  var c=window.AbortController?new AbortController():null,t=c?setTimeout(function(){c.abort()},25000):0;if(c)opts.signal=c.signal;
+  return fetch(SB_URL+path,opts).then(function(r){clearTimeout(t);return r},function(e){clearTimeout(t);throw e});
+}
+function rpc(fn,args){
+  return sb('/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(args)}).then(function(r){
+    return r.json().then(function(j){if(!r.ok)throw new Error((j&&j.message)||('HTTP '+r.status));return j});
+  });
+}
+function uploadFile(path,json){
+  var enc=path.split('/').map(encodeURIComponent).join('/');
+  return sb('/storage/v1/object/upiti/'+enc,{method:'POST',headers:{'Content-Type':'application/json','x-upsert':'false'},body:new Blob([json],{type:'application/json'})}).then(function(r){
+    if(!r.ok)throw new Error('upload '+r.status);
+  });
+}
+function resetSend(){
+  var b=f.querySelector('button[type=submit]');b.disabled=false;b.textContent='Pošaljite upit';
+}
+function showOk(title,help,mailOptions,uid){
+  var ok=qs('ok'),sh=qs('s-share');
+  ok.querySelector('strong').textContent=title;qs('s-help').textContent=help;
+  qs('s-mail').hidden=qs('s-gm').hidden=!mailOptions;qs('s-dl').hidden=!mailOptions;
+  sh.hidden=!mailOptions||!canShareFile(makeFile());
+  qs('s-idbox').hidden=!uid;if(uid){qs('s-id').textContent=uid;qs('s-copy').textContent='Kopiraj broj'}
+  ok.classList.add('show');ok.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function dupFail(dups,postojeci){
+  var norm=function(s){return String(s||'').trim().replace(/\s+/g,' ').toLowerCase()},first=null;
+  var want=dups.map(norm);
+  document.querySelectorAll('.item-panel').forEach(function(p){
+    var inp=p.querySelector('[data-field="name"]'),hit=inp&&want.indexOf(norm(inp.value))>-1;
+    inp.closest('label').classList.toggle('bad',!!hit);
+    if(hit&&!first){first=p;}
+  });
+  var list=dups.map(function(d){return '„'+d+'“'}).join(', ');
+  qs('err').textContent=(postojeci
+    ?'Po email adresi vidimo da ste već naš klijent, a '+(dups.length>1?'elementi ':'element ')+list+' već '+(dups.length>1?'postoje':'postoji')+' u vašim ranijim upitima.'
+    :'U upitu imate elemente sa istim nazivom: '+list+'.')
+    +' Preimenujte ga (npr. dodajte „2“ ili sobu) pa pošaljite ponovo.';
+  if(first){if(window.zsActivate)window.zsActivate(+first.dataset.item);var el=first.querySelector('[data-field="name"]');el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){try{el.focus({preventScroll:true})}catch(x){}},250)}
+}
+/* ===== Slike: izbor, smanjivanje u pregledaču, slanje u bucket 'upiti-slike' (posle uspešnog upisa upita) ===== */
+var SLIKE=[],SL_MAX=10,SL_PDF=5*1048576;
+function fmtKB(n){return n>1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB'}
+function slSlug(n){return String(n).replace(/\.[^.]*$/,'').replace(/đ/gi,'dj').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'slika'}
+function compressImg(file){return new Promise(function(res,rej){
+  var u=URL.createObjectURL(file),im=new Image();
+  im.onload=function(){URL.revokeObjectURL(u);
+    var w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,1600/Math.max(w,h)),W=Math.round(w*k),H=Math.round(h*k),c=document.createElement('canvas');
+    c.width=W;c.height=H;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(im,0,0,W,H);
+    c.toBlob(function(b){b?res(b):rej(new Error('kompresija'))},'image/jpeg',.8)};
+  im.onerror=function(){URL.revokeObjectURL(u);rej(new Error('format'))};im.src=u})}
+function slRender(){
+  var box=qs('slike-list');box.innerHTML='';
+  SLIKE.forEach(function(s,i){
+    var d=document.createElement('div');d.style.cssText='display:flex;align-items:center;gap:10px;padding:4px 0';
+    var t=document.createElement('span');t.style.flex='1';t.textContent=s.name+' ('+fmtKB(s.size)+')';
+    var b=document.createElement('button');b.type='button';b.className='btn btn-o';b.style.cssText='width:auto;padding:4px 10px';b.textContent='Ukloni';
+    b.onclick=function(){SLIKE.splice(i,1);slRender()};
+    d.appendChild(t);d.appendChild(b);box.appendChild(d)})}
+qs('slike').addEventListener('change',async function(){
+  var inp=this,er=qs('slike-err'),msgs=[];er.hidden=true;
+  for(var f of Array.from(inp.files)){
+    if(SLIKE.length>=SL_MAX){msgs.push('Najviše '+SL_MAX+' fajlova.');break}
+    try{
+      if(f.type==='application/pdf'){
+        if(f.size>SL_PDF){msgs.push(f.name+': PDF je veći od 5 MB.');continue}
+        SLIKE.push({name:f.name,blob:f,type:'application/pdf',size:f.size,safe:slSlug(f.name)+'.pdf'});
+      }else if(/^image\//.test(f.type)){
+        var b=await compressImg(f);
+        SLIKE.push({name:f.name,blob:b,type:'image/jpeg',size:b.size,safe:slSlug(f.name)+'.jpg'});
+      }else msgs.push(f.name+': format nije podržan (slika ili PDF).');
+    }catch(e){msgs.push(f.name+': ne mogu da pročitam fajl (probajte JPG ili PNG).')}
+  }
+  inp.value='';slRender();
+  if(msgs.length){er.textContent=msgs.join(' ');er.hidden=false}
+});
+qs('s-copy').addEventListener('click',function(){
+  var id=qs('s-id').textContent,b=this,done=function(){b.textContent='Kopirano'};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(id).then(done,function(){prompt('Kopirajte broj upita:',id)});
+  else prompt('Kopirajte broj upita:',id)});
+function uploadSlike(uid){
+  var fail=[],p=Promise.resolve(),n=SLIKE.length,btn=f.querySelector('button[type=submit]');
+  SLIKE.forEach(function(s,i){p=p.then(function(){
+    btn.textContent='Šaljem slike '+(i+1)+'/'+n+'…';
+    return sb('/storage/v1/object/upiti-slike/'+uid+'/'+encodeURIComponent((i+1)+'-'+s.safe),{method:'POST',headers:{'Content-Type':s.type,'x-upsert':'false'},body:s.blob}).then(function(r){if(!r.ok)throw new Error('slika '+r.status)})
+  }).catch(function(){fail.push(s.name)})});
+  return p.then(function(){return fail})}
+function sendOnline(payload){
+  var b=f.querySelector('button[type=submit]'),stage='proveri',names=payload.elementi.map(function(e){return e.naziv});
+  b.disabled=true;b.textContent='Šaljem…';qs('ok').classList.remove('show');
+  rpc('upit_proveri',{p_email:payload.klijent.email,p_nazivi:names}).then(function(c){
+    if(c.duplikati&&c.duplikati.length){dupFail(c.duplikati,c.postojeci);return null}
+    stage='upis';
+    return rpc('posalji_upit',{p:payload}).then(function(r){
+      if(!r.ok){
+        if(r.greska==='duplikat'){dupFail(r.duplikati,r.postojeci);return null}
+        if(r.greska==='limit'){qs('err').textContent=r.poruka||'Previše upita. Pokušajte kasnije ili pišite na zavrnisam@gmail.com.';return null}
+        throw new Error(r.greska||'greska')}
+      stage='fajl';
+      /* lokacija u oblaku ide u sam fajl: lokalni folder u studiju dobija isti broj narudžbine */
+      payload.lokacija={klijent_folder:r.klijent_folder,folder:r.folder,redni_broj:r.redni_broj,putanja:r.putanja};
+      fileJson=JSON.stringify(payload,null,2);
+      return uploadFile(r.putanja,fileJson).then(function(){return rpc('upit_fajl_potvrdi',{p_upit_uid:payload.id})}).then(function(){return SLIKE.length?uploadSlike(payload.id).then(function(fl){r.slikeFail=fl;return r}):r});
+    });
+  }).then(function(r){
+    resetSend();if(!r)return;
+    var sf=r.slikeFail||[];
+    showOk('Upit je poslat.',(sf.length?'Ove slike nisu stigle: '+sf.join(', ')+'. Pošaljite ih mejlom na zavrnisam@gmail.com i navedite broj upita. ':'')+'Javljamo se uz ponudu i rok, bez obaveze. Ništa više ne morate da šaljete, samo zapamtite broj upita.',false,payload.id);
+  }).catch(function(e){
+    resetSend();if(window.console)console.warn('Slanje nije uspelo ('+stage+')',e);
+    showOk(stage==='fajl'?'Upit je upisan, ali fajl nije stigao. Pošaljite ga mejlom:':'Slanje direktno nije uspelo. Pošaljite upit ovim putem:',
+      'Fajl se preuzima na vaš uređaj. U mejl ga dodajte kao prilog (attachment)'+(SLIKE.length?', zajedno sa slikama koje ste izabrali,':'')+' i pošaljite na zavrnisam@gmail.com. Odgovaramo uz ponudu i rok, bez obaveze.',true,payload.id);
+  });
+}
+f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=new FormData(f),err=qs('err');
+  var ime=String(d.get('ime')||'').trim().replace(/\s+/g,' ');
+  var prezime=String(d.get('prezime')||'').trim().replace(/\s+/g,' ');
+  var telefonUnet=String(d.get('telefon')||'').trim().replace(/\s+/g,' ');
+  var email=String(d.get('email')||'').trim();
+  var adresa=String(d.get('adresa')||'').trim().replace(/\s+/g,' '),rok=String(d.get('rok')||''),kontakt=String(d.get('kontakt')||'');
+  var bad=window.zsValidateAll?window.zsValidateAll(true):null;
+  if(bad){err.textContent='Još '+bad.count+' '+(bad.count===1?'polje nije ispravno':'polja nisu ispravna')+'. Označena su crvenom bojom.';bad.first();return;}
+  var telefon='+381 '+telefonUnet;
+  var items=window.zsCollectItems();
+  if(items.problems.length){err.textContent=items.problems.join(' ');return;}
+  err.textContent='';
+  var enc=encodeURIComponent;
+  var names=Array.from(document.querySelectorAll('.item-panel')).map(function(p){var x=p.querySelector('[data-field="name"]');return x&&x.value.trim()}).filter(Boolean);
+  var sub=(items.urgent?'HITNO: ':'')+'Upit za '+items.count+' '+(items.count===1?'element':'elementa')+': '+names.slice(0,3).join(', ');
+  var now=new Date(),pad=function(n){return(n<10?'0':'')+n};
+  var slug=(ime+'-'+prezime).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'dj').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'klijent';
+  fileName='upit-'+slug+'-'+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+'-'+pad(now.getHours())+pad(now.getMinutes())+'.json';
+  var uid='ZS-'+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+'-'+pad(now.getHours())+pad(now.getMinutes())+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  var payload={format:'zavrnisam-upit',verzija:3,id:uid,rok:rok,kontakt:kontakt,poslato:now.toISOString(),hitno:items.urgent,klijent:{ime:ime,prezime:prezime,telefon:telefon,email:email,adresa:adresa},elementi:items.data};
+  fileJson=JSON.stringify(payload,null,2);
+  mailBody='Poštovanje,\n\nu prilogu je fajl sa mojim upitom ('+fileName+').\n\n'+ime+' '+prezime+'\nTelefon: '+telefon+'\nEmail: '+email+(adresa?'\nGrad / adresa: '+adresa:'')+(rok?'\nRok: '+rok:'')+(kontakt?'\nKontakt: '+kontakt:'')+'\nID upita: '+uid+'\n';
+  mailSub=sub;
+  qs('s-mail').href='mailto:'+TO+'?subject='+enc(sub)+'&body='+enc(mailBody);
+  qs('s-gm').href='https://mail.google.com/mail/?view=cm&fs=1&to='+TO+'&su='+enc(sub)+'&body='+enc(mailBody);
+  sendOnline(payload);
+});
+qs('s-dl').addEventListener('click',downloadFile);
+qs('s-mail').addEventListener('click',downloadFile);
+qs('s-gm').addEventListener('click',downloadFile);
+qs('s-share').addEventListener('click',function(){
+  var fl=makeFile();
+  if(!canShareFile(fl)){downloadFile();return}
+  navigator.share({files:[fl],title:mailSub,text:mailBody}).catch(function(e){if(e&&e.name!=='AbortError')downloadFile()});
+});
+
+</script>
+<script>
+/* ===== Provera polja u toku kucanja ===== */
+(function(){
+  var f=document.getElementById('f'),need=document.getElementById('need'),panelsEl=document.getElementById('item-panels'),tabsEl=document.getElementById('item-tabs');
+  if(!f||!need||!panelsEl||!tabsEl)return;
+  var attempted=false,clean=function(v){return String(v||'').trim().replace(/\s+/g,' ')};
+  var NAME=function(w){return function(v){v=clean(v);
+    if(!v)return{m:'Unesite '+w,soft:1};
+    if(!/^[\p{L}][\p{L} '.\-]*$/u.test(v))return{m:'Dozvoljena su samo slova'};
+    if(v.length<2)return{m:'Prekratko',soft:1};return null}};
+  var RULES={
+    ime:NAME('ime'),prezime:NAME('prezime'),
+    telefon:function(v){v=clean(v);
+      if(!v)return{m:'Unesite broj telefona',soft:1};
+      if(!/^[0-9 ()-]+$/.test(v))return{m:'Samo cifre, razmaci i crtice'};
+      var c=v.replace(/\D/g,'');
+      if(c.charAt(0)==='0')return{m:'Bez početne nule, prefiks +381 je već dodat'};
+      if(c.length>9)return{m:'Previše cifara, dozvoljeno je 8 ili 9'};
+      if(c.length<8)return{m:'Fali još cifara (8 ili 9 posle +381, sada '+c.length+')',soft:1};return null},
+    email:function(v){v=clean(v);
+      if(!v)return{m:'Unesite email adresu',soft:1};
+      if(/\s/.test(v))return{m:'Email ne sme da sadrži razmake'};
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return{m:'Proverite email adresu (npr. ime@primer.com)',soft:1};return null}
+  };
+  var LBL={ime:'Ime',prezime:'Prezime',telefon:'Telefon',email:'Email'},KEYS=['ime','prezime','telefon','email'];
+  var fld=function(k){return f.querySelector('[name="'+k+'"]')};
+  function showField(k,force){
+    var inp=fld(k),lab=inp.closest('label'),fe=lab.querySelector('.fe'),r=RULES[k](inp.value);
+    var show=!!r&&(force||attempted||inp.dataset.t||!r.soft);
+    lab.classList.toggle('bad',show);lab.classList.toggle('good',!r&&clean(inp.value)!=='');
+    fe.textContent=show?r.m:'';inp.setAttribute('aria-invalid',show?'true':'false');return r}
+  var DK=['width','height','depth'],DL={width:'Širina',height:'Visina',depth:'Dubina'};
+  function dimRule(panel,k){
+    var inp=panel.querySelector('[data-field="'+k+'"]'),unit=panel.querySelector('[data-field="unit"]').value||'cm',raw=String(inp.value||'').trim().replace(',','.'),v=parseFloat(raw);
+    var max=unit==='cm'?500:5000,min=unit==='mm'?10:0.5;
+    if(raw===''||isNaN(v))return{m:'Obavezno polje',soft:1};
+    if(v<=0)return{m:'Unesite broj veći od 0'};
+    if(v>max)return{m:'Najviše '+max+' '+unit+'. Proverite jedinicu'};
+    if(v<min)return{m:'Najmanje '+min+' '+unit+'. Proverite jedinicu',soft:1};return null}
+  function showDim(panel,k,force){
+    var inp=panel.querySelector('[data-field="'+k+'"]'),lab=inp.closest('label'),fe=lab.querySelector('.fe'),r=dimRule(panel,k);
+    var show=!!r&&(force||attempted||inp.dataset.t||!r.soft);
+    lab.classList.toggle('bad',show);lab.classList.toggle('good',!r);
+    if(fe)fe.textContent=show?r.m:'';inp.setAttribute('aria-invalid',show?'true':'false');return r}
+  function checkItem(panel,force){
+    var n=0,first=null;
+    DK.forEach(function(k){var r=showDim(panel,k,force);if(r){n++;if(!first)first=panel.querySelector('[data-field="'+k+'"]')}});
+    var tab=tabsEl.querySelector('[data-item="'+panel.dataset.item+'"]');
+    if(tab)tab.classList.toggle('bad',!!panel.querySelector('label.bad'));
+    return{n:n,first:first,panel:panel}}
+  function itemTitle(panel,i){var x=panel.querySelector('[data-field="name"]'),t=x&&x.value.trim();return t||'Element '+(i+1)}
+  function updateNeed(){
+    var h='<b>Obavezno za slanje:</b>';
+    KEYS.forEach(function(k){var ok=!RULES[k](fld(k).value);h+='<span data-k="'+k+'" class="'+(ok?'y':'')+'">'+(ok?'✓ ':'○ ')+LBL[k]+'</span>'});
+    Array.prototype.forEach.call(panelsEl.querySelectorAll('.item-panel'),function(p,i){
+      var ok=DK.every(function(k){return !dimRule(p,k)});
+      var t=itemTitle(p,i);if(t.length>18)t=t.slice(0,16)+'…';
+      h+='<span data-p="'+p.dataset.item+'" class="'+(ok?'y':'')+'">'+(ok?'✓ ':'○ ')+t+': mere</span>'});
+    need.innerHTML=h}
+  window.zsRefresh=function(){Array.prototype.forEach.call(panelsEl.querySelectorAll('.item-panel'),function(p){checkItem(p,false)});updateNeed()};
+  window.zsValidateAll=function(force){
+    if(force)attempted=true;
+    var count=0,first=null;
+    KEYS.forEach(function(k){var r=showField(k,!!force);if(r){count++;if(!first)first={el:fld(k)}}});
+    Array.prototype.forEach.call(panelsEl.querySelectorAll('.item-panel'),function(p){var e=checkItem(p,!!force);if(e.n){count+=e.n;if(!first)first={el:e.first,panel:p}}});
+    updateNeed();
+    if(!count)return null;
+    return{count:count,first:function(){
+      if(first.panel&&window.zsActivate)window.zsActivate(+first.panel.dataset.item);
+      first.el.scrollIntoView({behavior:'smooth',block:'center'});
+      setTimeout(function(){try{first.el.focus({preventScroll:true})}catch(e){}},250)}}};
+  f.addEventListener('input',function(e){
+    var t=e.target,k=t.name;
+    if(RULES[k]){showField(k,false)}
+    else if(t.closest&&t.closest('.item-panel')){var p=t.closest('.item-panel'),fl=t.getAttribute('data-field');
+      if(DK.indexOf(fl)>-1||fl==='unit')checkItem(p,false)}
+    updateNeed()});
+  f.addEventListener('change',function(e){var p=e.target.closest&&e.target.closest('.item-panel');if(p&&e.target.getAttribute('data-field')==='unit')checkItem(p,false);updateNeed()});
+  f.addEventListener('focusout',function(e){
+    var t=e.target,k=t.name;
+    if(RULES[k]){t.dataset.t=1;showField(k,false)}
+    else if(t.closest&&t.closest('.item-panel')&&DK.indexOf(t.getAttribute('data-field'))>-1){t.dataset.t=1;checkItem(t.closest('.item-panel'),false)}
+    updateNeed()});
+  need.addEventListener('click',function(e){
+    var s=e.target.closest('span[data-k],span[data-p]');if(!s)return;
+    var el;if(s.dataset.k)el=fld(s.dataset.k);else{var p=panelsEl.querySelector('.item-panel[data-item="'+s.dataset.p+'"]');if(window.zsActivate)window.zsActivate(+s.dataset.p);el=p.querySelector('[data-field="width"]')}
+    el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){try{el.focus({preventScroll:true})}catch(x){}},250)});
+  updateNeed();
+})();
+</script>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  document.getElementById('y').textContent=new Date().getFullYear();
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1}):null;
+  document.querySelectorAll('.contact>*').forEach(function(el){el.classList.add('rv');if(io)io.observe(el);else el.classList.add('in')});
+})();
+</script>
+<script>
+(function(){
+var h=document.querySelector('header'),b=document.getElementById('burger'),m=document.getElementById('menu');
+if(!h||!b||!m)return;
+function set(o){h.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o?'true':'false')}
+b.addEventListener('click',function(e){e.stopPropagation();set(!h.classList.contains('menu-open'))});
+m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('click',function(e){if(!h.contains(e.target))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('menu-open')){set(false);b.focus()}});
+window.matchMedia('(min-width:1021px)').addEventListener('change',function(q){if(q.matches)set(false)});
+})();
+</script>
+</body>
+</html>
