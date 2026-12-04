@@ -39,9 +39,7 @@ section{padding:84px 0}
 .head{margin-bottom:44px}
 .btn{display:inline-block;padding:14px 26px;border-radius:10px;font:600 1rem var(--sans);text-decoration:none;border:1.5px solid var(--accent);cursor:pointer;transition:.15s}
 .btn-p{background:var(--accent);color:var(--on-accent)}
-.btn-p:hover{background:var(--accent-d);border-color:var(--accent-d)}
 .btn-o{background:transparent;color:var(--text);border-color:var(--text)}
-.btn-o:hover{background:var(--text);color:var(--bg)}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:3px solid var(--yellow)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:1.3rem;text-decoration:none}
@@ -54,6 +52,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:co
 .lang:hover{border-color:var(--accent)}
 .nav .btn{padding:9px 18px;font-size:.92rem;color:var(--on-accent)}
 .nav nav a.btn:hover{color:var(--on-accent)}
+@media (hover:hover){.btn-p:hover{background:var(--accent-d);border-color:var(--accent-d)}.btn-o:hover{background:var(--text);color:var(--bg)}.chips label:hover,.v3m:hover{border-color:var(--accent)}}
 .hero{padding-top:88px;padding-bottom:96px;display:grid;gap:56px;grid-template-columns:1.25fr .75fr;align-items:center}
 .hero p.lead{margin:24px 0 34px}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
@@ -136,6 +135,7 @@ legend{font-weight:600;font-size:.9rem;padding:0;margin-bottom:8px}
 .chips label:has(input:checked){border-color:var(--accent);background:var(--soft)}
 .fs legend{margin-bottom:10px}
 .dims{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rdy{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.85rem;margin-top:4px}.rdy b{margin-right:4px}.rdy span{padding:3px 10px;border-radius:999px;border:1.5px solid var(--line);color:var(--muted,#666)}.rdy span.y{border-color:#3a9d5d;background:#e8f6ed;color:#1c6b36}.sub-box{border:1.5px dashed var(--line);border-radius:12px;padding:12px}
 .dims.three{grid-template-columns:repeat(3,1fr)}
 .chips.radios{margin-top:12px}
 input[type=radio]{appearance:none;-webkit-appearance:none;width:20px;height:20px;min-width:20px;padding:0;margin:0;border:1.5px solid #9a9a9a;border-radius:50%;background:var(--bg);display:inline-block;cursor:pointer;transition:border-color .12s,box-shadow .12s}
@@ -150,8 +150,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .plan{position:relative;background:var(--accent);border-color:var(--accent)}
 .plan figcaption{color:rgba(255,255,255,.88)}
 .badge{position:absolute;top:-13px;right:18px;background:var(--yellow);color:#1b1a19;font:700 .78rem var(--sans);padding:6px 12px;border-radius:999px}
-.card,.steps li,.price{transition:transform .2s,box-shadow .2s}
-.card:hover,.steps li:hover,.price:hover{transform:translateY(-3px);box-shadow:0 14px 26px -18px rgba(0,0,0,.4)}
 .disc{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:20px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .err{color:#d64545;font-size:.9rem}.err:empty{display:none}
@@ -179,7 +177,6 @@ input[type=checkbox]::after{content:'';width:11px;height:11px;background:#fff;cl
 input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
 input[type=checkbox]:checked::after{transform:scale(1)}
 .chips label{padding:9px 16px 9px 12px;gap:10px;transition:border-color .15s,background .15s}
-.chips label:hover{border-color:var(--accent)}
 .views{display:grid;grid-template-columns:repeat(2,1fr);gap:24px 20px;align-items:end}
 .views figure{margin:0;text-align:center}
 .views figcaption{font-size:.88rem;font-weight:600;color:var(--muted);margin-top:8px}
@@ -214,7 +211,6 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
 .v3top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
 .v3g{display:inline-flex;flex-wrap:wrap;gap:6px}
 .v3m{font:600 .84rem var(--sans);padding:7px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer;transition:border-color .15s,background .15s}
-.v3m:hover{border-color:var(--accent)}
 .v3m.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .v3stage{position:relative;height:clamp(440px,68vh,660px);border-radius:14px;overflow:hidden;background:#f5f5f5;border:1px solid var(--line)}
 .v3c{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
@@ -303,7 +299,7 @@ header{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
 #cenovnik .disc .price{padding:12px 14px}
 #cenovnik .note{margin-top:12px}
 #cenovnik .price-head{display:flex;align-items:center;justify-content:space-between;gap:24px}
-#cenovnik .price-head-copy{flex:1 1 560px;min-width:0}
+#cenovnik .price-head-copy{flex:1 1 0;min-width:0}
 #cenovnik .sale-wrap{flex:0 0 auto;max-width:100%;text-align:right}
 #cenovnik .sale-sticker{display:inline-flex;align-items:center;gap:11px;padding:12px 16px;background:var(--yellow);color:#111;border:2px solid #111;border-radius:11px;box-shadow:4px 4px 0 #111;transform:rotate(2deg);line-height:1.08;text-align:left}
 #cenovnik .sale-value{font-size:2.05rem;font-weight:800;letter-spacing:-.06em;white-space:nowrap}
@@ -317,7 +313,8 @@ header{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
   #cenovnik .disc{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:700px){
-  #cenovnik .price-head{align-items:flex-start;flex-direction:column;gap:18px}
+  #cenovnik .price-head{align-items:flex-start;flex-direction:column;gap:16px}
+  #cenovnik .price-head-copy{flex:0 0 auto;width:100%}
   #cenovnik .sale-wrap{text-align:left}
   #cenovnik .sale-sticker{transform:rotate(1deg)}
 }
@@ -330,6 +327,38 @@ header{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
   #cenovnik .price p{font-size:.78rem}
   #cenovnik .extras h3{font-size:.9rem}
   #cenovnik .prices .price[style*="grid-column"]{grid-column:span 2!important}
+}
+
+/* ===== Mobile / spacing cleanup ===== */
+#cenovnik .price-note{margin-top:14px;color:var(--muted);font-size:.82rem;line-height:1.4}
+#cenovnik .extras{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){
+  #cenovnik .extras{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .head{margin-bottom:28px}
+  .hero{padding-top:36px;padding-bottom:44px;gap:28px}
+  .trust{padding-bottom:44px}
+}
+@media(max-width:560px){
+  section{padding:40px 0}
+  #cenovnik{padding-top:36px;padding-bottom:36px}
+  .head{margin-bottom:22px}
+  .hero{padding-top:24px;padding-bottom:32px;gap:24px}
+  .hero p.lead{margin:16px 0 22px}
+  .lead{font-size:1.02rem}
+  .trust{gap:14px;padding-bottom:32px}
+  .steps,.cards,.who{gap:12px}
+  .steps li,.card{padding:18px 16px}
+  .num{font-size:2rem;margin-bottom:10px}
+  .ico{margin-bottom:12px}
+  .who>div{padding:20px 18px}
+  .views{gap:16px}
+  .note{margin-top:14px}
+  footer{padding:28px 0}
+  .foot{gap:16px}
+  #cenovnik .extras{grid-template-columns:minmax(0,1fr)}
+  #cenovnik .head{margin-bottom:18px}
+  #cenovnik .price-head{gap:14px}
+  #cenovnik .sale-note{margin-top:8px}
 }
 
 </style>
@@ -512,7 +541,6 @@ header{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
     <div class="extras">
       <div class="price"><span class="tag">U ceni</span><h3 style="margin-top:8px">Jedna runda izmena</h3><p style="margin-top:6px">Posle 3D pregleda ispravljamo sve što treba. Dodatne izmene po dogovoru.</p></div>
       <div class="price"><span class="tag">Dodatno</span><h3 style="margin-top:8px">Priprema za CNC bušenje</h3><p style="margin-top:6px"><strong id="cenik-cnc">+30%</strong> na cenu projekta. Nekoliko rupa možete izbušiti i sami, a ako baš želite, možemo pripremiti i CNC bušenje.</p></div>
-      <div class="price"><span class="tag">Napomena</span><h3 style="margin-top:8px">Cene su okvirne</h3><p style="margin-top:6px">Tačnu ponudu dobijate pre početka rada, bez obaveze.</p></div>
     </div>
   <div class='disc' id='cenik-disc'>
       <div class='price'><span class='tag'>Popust na količinu</span><div class='amt'>−10% <small>za 2 elementa</small></div><p>Pravite komodu i TV policu? Drugi element je jeftiniji.</p></div>
@@ -520,6 +548,7 @@ header{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
       <div class='price'><span class='tag'>Popust na količinu</span><div class='amt'>−20% <small>za 5 i više elemenata</small></div><p>Opremate stan? Ovo je vaša kategorija. Kuhinje: −10% od 5 metara.</p></div>
       <div class='price hl'><span class='tag'>Popust za prijatelje</span><div class='amt'>50% – 75% <small>manje</small></div><p>Tačan procenat zavisi od staža prijateljstva i broja kafa koje ste nam platili.</p></div>
     </div>
+    <p class="price-note">Cene su okvirne. Tačnu ponudu dobijate pre početka rada, bez obaveze.</p>
   </div>
 </section>
 
@@ -582,6 +611,13 @@ header{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
         <label>Broj telefona<div class="phone-field"><span class="phone-prefix" aria-hidden="true">+381</span><input name="telefon" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" pattern="[0-9 ()-]{8,13}" title="Posle fiksnog prefiksa +381 unesite ostatak broja (8 ili 9 cifara)." required placeholder="64 123 4567" aria-label="Ostatak broja telefona posle +381"></div></label>
         <label>Email<input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required placeholder="ime@primer.com"></label>
       </div>
+      <div class='row2'>
+        <label>Do kada vam treba (neobavezno)<input name="rok" type="date"></label>
+        <label>Kako da vas kontaktiramo<select name="kontakt"><option value="">Bilo kako</option><option>Viber</option><option>WhatsApp</option><option>Poziv</option><option>Email</option></select></label>
+      </div>
+      <div class='row2'>
+        <label>Grad / adresa (neobavezno)<input name="adresa" type="text" autocomplete="street-address" maxlength="120" placeholder="npr. Novi Sad, Bulevar oslobođenja 1"></label>
+      </div>
       <section class='extra-items' style='padding:8px 0 0'>
         <div style='display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px'>
           <h3>Elementi u upitu</h3>
@@ -594,15 +630,14 @@ header{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
       <div class="err" id="err" role="alert"></div>
       <button class="btn btn-p" type="submit">Pošaljite upit</button>
       <div class='ok' id='ok' role='status'>
-        <strong>Upit je spreman. Izaberite kako da ga pošaljete:</strong>
+        <strong>Upit je spreman kao fajl. Izaberite kako da ga pošaljete:</strong>
         <div class='send'>
+          <button class='btn btn-p' type='button' id='s-share' hidden>Pošalji fajl upita</button>
           <a class='btn btn-p' id='s-mail' href='#'>Email program</a>
           <a class='btn btn-o' id='s-gm' href='#' target='_blank' rel='noopener'>Gmail u browseru</a>
-          <a class='btn btn-o' id='s-wa' href='#' target='_blank' rel='noopener' hidden>WhatsApp</a>
-          <a class='btn btn-o' id='s-vb' href='#' hidden>Viber</a>
-          <button class='btn btn-o' type='button' id='s-cp'>Kopirajte upit</button>
+          <button class='btn btn-o' type='button' id='s-dl'>Preuzmi fajl (.json)</button>
         </div>
-        <p class='note' style='margin:0'>Upit stiže na zavrnisam@gmail.com. Odgovaramo uz ponudu i rok, bez obaveze.</p>
+        <p class='note' style='margin:0' id='s-help'>Fajl se preuzima na vaš uređaj. U mejl ga dodajte kao prilog (attachment) i pošaljite na zavrnisam@gmail.com. Odgovaramo uz ponudu i rok, bez obaveze.</p>
       </div>
     </form>
   </div>
@@ -619,6 +654,7 @@ header{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
   </div>
 </footer>
 
+<datalist id="dekori"><option value="BELA TEKSTURA 103 ME3  280"><option value="BELA TEKSTURA 103 ME3/25"><option value="BELA KORA 103 MS"><option value="BELA GLAT 103 SM"><option value="BELA 105 GLAT FS01"><option value="BELA 105 KORA FS02"><option value="BELA TEKSTURA 105 FS22"><option value="LEDENO BELA 107 FS 15"><option value="BELA  80 GRAMA 116"><option value="BELA 116/16"><option value="HLADNO BELA 121 KORA FS 15"><option value="HLADNO BELA 121 GLAT SM"><option value="CRNA TEKSTURA 200ME3"><option value="CRNA KORA 200MS"><option value="CRNA KORA 200MS/25MM"><option value="BENETON CRVENA 210"><option value="BENETON PLAVA 213"><option value="BENETON ORANŽ 215"><option value="BENETON BORDO 216"><option value="BENETON PISTACIA 219"><option value="ROZA 240 FS08"><option value="SENF 241 FS 08"><option value="ZUTA 242 FS15"><option value="PETROL 244 FALCO"><option value="PACIFIK 245 FS08"><option value="SIENA 247 FS08"><option value="ANTRACIT  271 FS 02"><option value="ANTRACIT MAT 271 FS 08"><option value="ANTRACIT TEXTURA 271 FS 22"><option value="ANTRACIT 271/25 FS02"><option value="UNIMETALIC BRAON 300 FS 15"><option value="KAPUCINO 301"><option value="ALUMINIJ 304"><option value="ALUMINIJ 304/ 16"><option value="ALUMINIJUM 304/25"><option value="ŽUTA PASTEL 307"><option value="SIVA  314"><option value="SIVA 314/25"><option value="GOBI ŠARGAŠ 329"><option value="GOBI 344"><option value="345 SIVA FS 02"><option value="KREM BELA 348    280"><option value="BUKVA SAVARIA 401  280"><option value="BUKVA SAVARIA 401/25MM 280"><option value="TREŠNJA KALIFOR.403/28"><option value="TREŠNJA SVETLA 404"><option value="HRAST MODERNI 408"><option value="BOR TAMNI 410   280"><option value="HRAST KANADSKI 415 280"><option value="VENGE 417  280"><option value="JASEN VANKUVER 418/28MM"><option value="BOR SVETLI 419"><option value="LESNIK 422"><option value="MAHAGONI CRVENI 428/28"><option value="BUKVA SVETLA 438"><option value="BUKVA SVETLA 438/28MM 280"><option value="JASEN SREBRNI 439"><option value="SNEŽNI JASEN 440/28MM"><option value="HRAST LUŽANI 441"><option value="TREŠNJA  442"><option value="ORAH EXTRA 459"><option value="BUKVA PARENA 462"><option value="JAVOR EVROPSKI 463 280"><option value="JAVOR EVROPSKI 463/25"><option value="JABUKA SVETLA 467"><option value="JABUKA ITALIJANO 468"><option value="KALVADOS 489"><option value="ORAH ANTIK 512 MS4"><option value="ARDEN BOR 515 PR"><option value="ARDEN PESAK 516 PR"><option value="ARDEN TAMNI 518 PR"><option value="HRAST TOSKANA 520"><option value="HRAST STARI 524"><option value="ARDEN PINE MOKA 535  280"><option value="ANTIK BOR 539 FS-22"><option value="ORAH WINCHESTER 542"><option value="SLJIVA TAMNA 551"><option value="PRUGNA ROSALES 553 FS15"><option value="JASEN ZLATNI 570"><option value="JASEN BAVARIJA 571"><option value="KOIMBRA 572"><option value="HRAST SONOMA SVETLI 577"><option value="HRAST SONOMA BRAON 578"><option value="HRAST RECNI 582"><option value="HRAST SPANJOLSKI 583"><option value="HRAST YORK 584"><option value="HRAST CANYON 588 FS22"><option value="BREST LUNA 611 FS22"><option value="HRAST TERMO 612 ST22"><option value="BUKVA NATUR 618"><option value="TOBACCO BUKVA 619"><option value="HRAST MONAKO BELI 623"><option value="HRAST MONAKO KREM 624"><option value="PRIRODNI ARV.HRAST 629"><option value="ARCTIC BOR 663 FS22"><option value="AGP BELI 1001 V SJAJ"><option value="AKRIL 522 SAHARA SJAJ"><option value="AKRIL 6299 COBALT GREJ"><option value="8685 AKRIL BELI"><option value="BLAZULJKA 250*125 9MM"><option value="BLAZUJKA 9 MM"><option value="BLAZULJKA 21MM"><option value="BYSPAN HRAST SANTANA 322 SWN"><option value="CLEAF PENELOPE FA44"><option value="CLEAF SMART SIVA FA 45"><option value="CLEAF SHERWOOD MALOJA 02"><option value="CLEAF-FB 07"><option value="CLEAF IDEA FB82"><option value="CLEAF IDEA FB84"><option value="CLEAF IDEA FB85"><option value="CLEAF ALPACA FC 43"><option value="CLEAF SMART ZELENA UA 71"><option value="EG. BETON CH. SV. SIVI"><option value="EG.BETON 275"><option value="EGGER F-302 FERRO BRONZE"><option value="EG.CERAMIC ANTRACIT F311"><option value="EG.PLATNO BEZ F-416 ST10"><option value="EG.PLATNO BEZ F 425"><option value="EG.KOZA BEZ F-427"><option value="EG. PLATNO ANTRACIT F 433"><option value="EG.QUARZ INDIGO F 438"><option value="EG.TITAN F 501"><option value="EG.GRAFIT METALIK F 503"><option value="EG.ALUMINIJ F 509"><option value="EG.ALUMINIJ F 509/10"><option value="EG.ALUMINIJ F 509/16"><option value="EG.CIMET FINO F 584"><option value="EG.CIMET FINO F 584/25"><option value="SIVO BRAON METALLO F 633"><option value="EG.MIROLINE CELIK F-784 ST2"><option value="EG.MICROLINE ZLATNI F 785"><option value="FUNDERMAX UGALJ"><option value="FUN LIBERO 0039"><option value="FUN. MARINO 0042"><option value="FUN PINERO 0419 GA"><option value="FUN.ORCA 0599 SG/SF"><option value="FUN.INDIAN ARCTIC BELA 0606"><option value="FUN.INDIAN CRVENA"><option value="FUR.IV BUK/BUK 2800*2050"><option value="FUR.IV BUK/BUK 2800*2070"><option value="FUR.IV ORAH/ORAH 2800*2070"><option value="FUR.IV HRA/HRA 2800*2070"><option value="FUR.IV JAS/JAS 2800*2070"><option value="FUR.IV JAS/JAS 2750*2070"><option value="FUR.MED.BUK/BUK 2800*2070"><option value="FUR.MED.HRA/HRA 2800*2070"><option value="FUR.MED.JAS/JAS 2800*2070"><option value="EG.MAKASSAR MOKA H-1101"><option value="EG.ORAH RIBERA H 1114 ST9"><option value="EG.BAMENDA SIVO BEZ"><option value="EG.BAMEDA VENGE H 1116"><option value="EG. BELO DRVO H 1122"><option value="EG. GRAPHITEWOOD H 1123"><option value="EG.HRAST FERARA H 1137"><option value="EGER HRAST FERARA H 1137/10"><option value="EG.HRAST FERARA H 1137/25MM"><option value="EG.HRAST BARTOLINO H 1145"><option value="EG.AUTENTIK HRAST SIVI H1150"><option value="EG.AUTENTIK HRAST H-1151"><option value="HRAST HALIFAX NATUR H1180"><option value="EG. BREST TOSSINI H1212"><option value="EG.JASEN CASSINO H-1215"><option value="EG.BAGREM BRANSON NATUR H 1251"><option value="JASEN MOLINA H-1267"><option value="EG.BAGREM SVETLI H 1277"><option value="EG.BAGREM SVETLI H 1277/10"><option value="EG.BAGREM SVETLI H 1277/25"><option value="EG.HRAST FERARA SVETLI H1334"><option value="EG.HRAST FERARA SVET.1334/25"><option value="EG.HR. SHERMAN ANTRAC.H 1346"><option value="EG.HRAST ARGON NATUR H-1372"><option value="EG.HRAST ORLEANS BRAON H1379"><option value="EG.HRAST CREMONA H 1394"><option value="EG.HRAST CREMONA H 1394/25MM"><option value="EG.CASCINA BOR H1401 ST22"><option value="EG.WOODLINE KREM H 1424"><option value="EG.WOODOLINE KREME H 1424/10"><option value="EG.WOODLINE KREME H 1424/25"><option value="EG.WOODLINE MOKA H 1428"><option value="EG.WOODLINE MOKA H1428/10"><option value="EG.WOODLINE MOKA H1428/25"><option value="EG.AVOLA BELA H-1474"><option value="EG.BOR SAMPANJ AVIOLA H-1476"><option value="EG.AVOLA BRAON SIVA H 1484"><option value="EG.JAKSON BOR H1486 ST36"><option value="EG.BRAMBERG BOR H-1487"><option value="EG.MAHAGONI  SAPELI H-1509"><option value="EG.BUKVA BAVARSKA H-1511"><option value="EG.BUKVA BAVARSKA H 1511/10"><option value="EG.JAVOR MED H 1521"><option value="VENGE H 1555"><option value="EG.BUKVA SVETLA H 1582"><option value="EG.BUKVA SVETLA H 1582/25"><option value="EG.ČOKO BUKVA H 1599"><option value="EG.TRESNJA ROMANA H 1615"><option value="EG.TRESNJA LOMBARD H 1698"><option value="EGTRESNJA LOMBARD H-1698/25MM"><option value="EG.PRIRODNA TRESNJA H 1704"><option value="EG.TRESNJA H 1706"><option value="EG.ORAH FRANCUSKI H 1709"><option value="EG.KANADSKI JAVOR BELI H 1867"><option value="EG.BUKVA TIROL H 1932"><option value="EG.BUKVA TIROL H-1932/25"><option value="EG.KALVADOS H 1951"><option value="EG.ZEBRANO SIVO-BEŽ H3005"><option value="EG.ZEBRANO SVETLI H 3006"><option value="EG.MAKASSAR H 3025"><option value="EG.BORNEO ANTIK SMEDJI H 3048"><option value="EG.BELO NORD.DRVO H-3060 ST24"><option value="EG.NATURAL URBANO H 3070"><option value="EG. BELA HACIJENDA H3078"><option value="EG.CRNA HACIJENDA H 3081"><option value="EG. DRIFTWOOD H-3090"><option value="EG.DRIFTWOOD SIVO-BRAON H3092"><option value="EG.MERANO NATUR H 3128"><option value="EG.NATUR DAVOS H3131"><option value="EG.TARTUF DAV. BRAON H3133"><option value="EG.VICENZA HRAST H 3157"><option value="EG.HRAST KENDAL NATUR H 3170"><option value="EG.HRAST SIVI ŠATO H3304"><option value="EG.ANTRACIT ŠATO H3306"><option value="EG.HRAST GLADSTONE H3325 ST28"><option value="EG.HRAST GLADSTONE SIVO-BEZ H3326"><option value="EG.HRAST NEBRASKA H3331"><option value="EG HR NEBRASCA H 3331/25"><option value="EG.HRAST NEBRASKA SIVI H3332"><option value="EG.HRAST CORTINA SIVI H3353"><option value="EG.HRAST MURLAND BRAON H-3370"><option value="EG.HRAST CIMET H-3375"><option value="EG.HRAST NATUR H-3386"><option value="HRAST NATUR SV. H 3389"><option value="EG.COGNAC KENDAL OAK"><option value="EG.ALAND BOR BELI H3430"><option value="EG.LAVA GREY FLEETWOOD H3453"><option value="EG.ORAH AIDA H 3704"><option value="EG.ORAH CARINI H 3711"><option value="EG.NATURAL HICKORY H3730"><option value="EG.ORAH DIZON H 3734"><option value="EG.ORAH AVINJON SIVO H3738"><option value="EG.ARIS SWISS BELI H 3755"><option value="EG.ORAH CARINI BELJENI"><option value="EG HR NEBRASCA H3331/25"><option value="HRAST  ZAN. BELI 001PW"><option value="HRAST ZAN.SIVI 002 PW"><option value="HRAST ZAN.ZLATNI 003"><option value="HRAST ZAN.TOBACO 004"><option value="KAFA UR.HRAST 007 PW"><option value="ORAH SVETLI SELECT 008 PW"><option value="LOFT KREM BOR 011 SN"><option value="BREST IZBELJENI 017"><option value="SIROVI HRAST 105 PW"><option value="SVETLA RIVERS.TRESNJA 077"><option value="OBALSKI HRAST BELI 080PW"><option value="KRONO 082 PW BURBON HRAST"><option value="SVETLI ARTWOOD 083"><option value="TAMNI ARTWOOD 084SN"><option value="NATUR ROCKFORD HICKORY 086"><option value="TAMNI ROCKFORD HICKORY 087"><option value="BRONZANI HRAST 090 PW"><option value="KRO-100 CIKLAMA"><option value="KRO BELA 101 GLAT 280/25"><option value="KRO KORPUS BELA  101/10"><option value="KRO BELA 101 GLAT 280"><option value="KRO BELA KORA 101 PE"><option value="ELEGANTNI HRAST 107 PW"><option value="KRONO 108 SU PELTRO"><option value="KRO KORPUS BELA 110  280"><option value="KRONO 111 BELA"><option value="KRONO SIVA 112 PE"><option value="BELA OPAK 114-SM"><option value="PASTEL PLAVA 121"><option value="CINK ZUTA 134"><option value="GRAFIT SIVA 162 SU"><option value="SIVA 1700 PE"><option value="KRO BREZA 1715"><option value="KRUSKA DIVLJA 1764"><option value="CRNA KORA 190 PE"><option value="CRNA KORA 190/25MM"><option value="HRAST FUMARE 3167"><option value="TRESNJA 344"><option value="TRESNJA 344/25"><option value="HRAST GOLD HARBOR K 361"><option value="JAVOR EVROPSKI 375"><option value="BUKVA BAVARIA 381"><option value="BUKVA BAVARIJA 381/25"><option value="ATELJE SVETLI 4298 SU"><option value="OPERA ORAH 481"><option value="KRONO BELA 500 GLAT"><option value="PESAK 515"><option value="OXID VINTAGE 5194"><option value="BEZ 522 PE"><option value="HRAST VANILA SIVI 5502"><option value="HRAST VINTAGE SIVI 5507"><option value="NARANDZASTA SVETLA 551"><option value="MARMARA PLAVA 5515"><option value="LIMETA 5519 BS"><option value="OREGON 5529"><option value="DIVLJA VATRA 5530"><option value="BADEM 564 PE"><option value="COBALT SIVA 6299"><option value="FINELINE BRONCA 6396"><option value="KRONO 7031 KREM"><option value="CILI CRVENA 7113 BS"><option value="VIOLA 7167"><option value="PLAMEN NAR. 7176 BS"><option value="KRO LJUBICASTO PLAVA 7186"><option value="ZELENA MAMBA 7190 BS"><option value="EVER GREEN 7191"><option value="HRAST PLANINSKI 740"><option value="RUZINO DRVO 775 PR"><option value="MAHAGONI 776"><option value="TRESNJA HAVANA 7935"><option value="KRO BISERNO BELA 8100 SM"><option value="HRAST VINTAGE PLATINA 8197"><option value="PLATAN MONAKO SVET.8203"><option value="HRAST IMABARI 8304"><option value="HRAST ZLATNI 8305"><option value="MODENA MASLINA 8308"><option value="RIGOLETO BRONZA 8312"><option value="RIGOLETO SREBRNI 8313"><option value="LIFE COKOLADA 8315"><option value="SAMPANJ METALIK 8349"><option value="CROSSLINE LATTE 8361"><option value="CROSSLINE KARAMEL 8362"><option value="SURF BELA 8402"><option value="SURF CRNA 8404"><option value="ORFEO TAMNI 8409"><option value="ORFEO SVETLI 8410"><option value="IMENEO SVETLI 8413"><option value="IMENEO TAMNI 8414"><option value="TOSKA 8415"><option value="RIGOLETO BAKAR 8417"><option value="TWIST SVETLI 8435"><option value="TWIST TAMNI 8436"><option value="MAKASAR MEAPI SIVI 8439"><option value="MAKASAR BRAON 8440"><option value="ORAH AIDA 8478"><option value="JASEN TAORMINA 8503"><option value="IZBELJENO BELO DRVO 8508"><option value="IZBELJENO CRNO DRVO 8509"><option value="SAKURA CRNA 8510"><option value="SAKURA BELA 8511"><option value="GRAFFIATO 8514"><option value="DIVLJA VATRA 8530"><option value="MAKIJATO 8533"><option value="ROZE 8534"><option value="PINK 8535"><option value="LILA 8536"><option value="SVETLO PLAVA 8538"><option value="VENGE 854"><option value="FINELINE BELA 8547"><option value="FINELINE BRAON 8548"><option value="PLATINA 859"><option value="8622 PR MLECNI HRAST"><option value="ZEBRANO TAMNI 8656"><option value="ZEBRANO SVETLI 8657"><option value="POLU-SJAJ GL/GL 8681"><option value="BUKVA SVETLA 876"><option value="BUKVA SVETLA 876/25"><option value="BOR LAREDO SVETLI 8915"><option value="HRAST FERARA SVETLI 8921 280"><option value="HR. FERARA SVETLI 8921/25MM"><option value="LISSA HRAST 8925"><option value="KOKO BOLO 8995"><option value="OKEAN 8996"><option value="AUTENTICNI VENGE 9016 BS"><option value="TRESNJA AMERICKA 9345"><option value="ORAH GUARINIERI 9455 PR"><option value="OXID CRVENA 9551 BS"><option value="OXID ZELENA 9561"><option value="PASTEL HRAST KRO"><option value="WENGE LUIZIJANA 9763"><option value="ZEBRANOCLASIC 9775 BS"><option value="BAGREM LORKA 9944"><option value="LES.BELI MDF 2800*2070"><option value="LES.BOR SVETLI"><option value="LES.BUKVA  280*207"><option value="LES.CRNI 280*207"><option value="LES.GOBI  280*207"><option value="LES.HRAST FERARA 280*207"><option value="LES.HRAST KREMONA 280*207"><option value="LES.HRAST VANILA 280*207"><option value="LES.HRAST SVETLI 207"><option value="LES.HRAST TAMNI 280*207"><option value="LES.JAVOR EVROPSKI  280*207"><option value="LES.KALVADOS 207*280"><option value="LES.KREMONA 280*207"><option value="LES.MAHAGONI 280*207"><option value="LES.ORAH ANJA 280*207"><option value="LES.SIROVI MDF 207*280"><option value="LES.SIVI 280*207"><option value="LES.SREBRNI 280*207"><option value="LES.TRESNJA MARBELA"><option value="LES.TREŠNJA  280*207"><option value="LES.VARONA  MDF 282*207"><option value="LES.WENGE 280*207"><option value="LES.WODLINE KREM 280*207"><option value="LES.ZEBRANO SVETLI  280*207"><option value="LES.HRAST SONOMA"><option value="LES.BIJELI 280*207"><option value="MEDIJAPAN  4 MM"><option value="MEDIJAPAN   6 MM 280*207"><option value="MEDIJAPAN 8MM 280*207"><option value="MEDIJAPAN 10 MM 280*207"><option value="MEDIJAPAN 16 MM 280*207"><option value="MEDIJAPAN 18 MM 280*207"><option value="MEDIJAPAN 19 MM 280*207"><option value="MEDIJAPAN 28 MM 280*207"><option value="MEDIJAPAN 40 MM"><option value="MEDIJAPAN BELO/BELO 19 MM"><option value="MEDIJAPAN BELO 16 MM"><option value="MEDIJAPAN BELO 19 MM"><option value="MED SJAJ BELI 2800*2050"><option value="OSB 09 MM"><option value="OSB 10 MM"><option value="OSB 15MM"><option value="OSB 18MM"><option value="RADNA PLOCA"><option value="SIROVA IVERICA 10 MM"><option value="SIROVA IVERICA 12 MM"><option value="SIROVA IVERICA 16 MM"><option value="SIROVA IVERICA 18 MM"><option value="MOOD BEZ SAMOA"><option value="MOOD CRNA 308"><option value="PORTLAND BELI  A 10"><option value="PORTLAND SIVI A11"><option value="LAGUNA MS A 61"><option value="HRAST PECAN DS6"><option value="ATLAS BELI OSS"><option value="ORAH SVETLI VANGUARD P23"><option value="SJAJ BELA SNEG M 105"><option value="SJAJ BELA M 107"><option value="SJAJ CRNA M-200"><option value="SJAJ CHILI CRVENA M 207"><option value="SJAJ MARMARA PLAVA M 208"><option value="SJAJ NARANDZASTA M 215"><option value="SJAJ BORDO M 216"><option value="SJAJ LIMETA ZELENA M 219"><option value="SJAJ MAKIATO M 223"><option value="SJAJ VIOLA M 235"><option value="SJAJ ANTRACIT M 271"><option value="SJAJ IVORY M 348"><option value="SJAJ SATEN M 351"><option value="SJAJ TAMNA MASLINA M-549"><option value="SJAJ SVETLA NIT M 724"><option value="SJAJ TAMNA NIT 725"><option value="SKIN FRASSINO DALI 6588"><option value="6754 RN/ST"><option value="SPER PLOCA 6 MM B/B 244*125"><option value="SPER PLOCA 10 MM B/B 244*125"><option value="SPER PLOCA 15 MM B/B 244*125"><option value="SPER PLOCA 18 MM B/B 244*125"><option value="SPER TOPOLA 4MM 2520  X 1870"><option value="EG. DZINDZER U 093"><option value="EG.PASTEL ZUTA U 107"><option value="EG.PERL BELA U 113"><option value="EGE. ZUTA U114"><option value="EG.JASMIN U 116"><option value="EG.SUNČANO ŽUTA U 129"><option value="EG. CITRUS ZUTA U 131"><option value="EG.DINJA U 147 ST 15"><option value="EG.BEŽ PESAK U 156"><option value="EG.SLJUNAK SIVA U 201 ST9"><option value="EG.CAMEL U 204"><option value="EG.MALAGA U-206"><option value="EG.KREM U 212"><option value="EG.TAMNO CRVENA U 306"><option value="EG.BURGUND U 311"><option value="EG.ROZE U 315"><option value="EG.KINA CRVENA U-321"><option value="EG.MANDARINA U 329"><option value="EG.PATLIDŽAN U 330"><option value="EG.POMORANDZA U 332"><option value="EG.ORHIDEJA U 336"><option value="EG.FUKSIJA U 337"><option value="EG.VIOLET U 400"><option value="EG.TYROLEAN PLAVA"><option value="EG.LEDENO PLAVA U 510"><option value="EG.BALTIČKO PLAVA 514"><option value="EG.HORIZON U 522"><option value="EG.LAPIS PLAVA U523"><option value="EG.LAGUNA U 524"><option value="EG.MARIN PLAVA U 525"><option value="EG.PETROL U 532"><option value="EG.CELICNO PLAVA U539"><option value="EG.SUMSKO ZELENA U 606"><option value="EG.VODENO ZELENA U 610"><option value="EG.PAPRAT ZELENA U 612"><option value="EG WASABI U-617"><option value="EG.JABUKA ZELENA U 625"><option value="EG.KIVI U 626"><option value="EG.ZELENA U 628"><option value="EG.LIMUN ZELENA U 630"><option value="EG. MASLINA 631"><option value="EG.TRAVA ZELENA U 632"><option value="EG.MAHOVINA U 635"><option value="EG.KASMIR U 702 ST9"><option value="EG.SVETLO SIVA U 708"><option value="EG.KAMENO SIVA U727"><option value="EG.PRASNJAVO SIVA U732"><option value="EG.LAVA U 741"><option value="EG.TARTUF BRAON U 748"><option value="EG.SIVA U 750 ST9"><option value="EG.PERL SIVA U-763 ST 9"><option value="EG.BELO SIVA U 775"><option value="EG.MONUMENT SIVA U 780"><option value="EG.TAMNO BRAON U 818"><option value="EG.SOFT CRNA U899 ST9"><option value="EG.ONIX SIVI U960"><option value="EG.GRAFIT U 961 ST2"><option value="EG.DIJAMANT SIVA U963"><option value="EG.KARBON SIVA U968 ST9"><option value="EG.CRNA KORA U 999"><option value="EG. CRNA TEXT. U999 ST38"><option value="ULTRAPLAST TREŠNJA"><option value="EG. BELA KORA W 1000 ST9"><option value="EG. BELA KORA W 1000 25MM"><option value="EGE PREM BELA SJAJ W 1000"><option value="EG.PORCELAN W1200 ST9"><option value="EGE.BELA W-908 SM"><option value="EG. BELA KORA W908 ST2"><option value="EG.BELA KORPUS W 911 KORA"><option value="EG.BELA GLAT 980 SM"><option value="WOD U 1560 LIMUN ZELENA"></datalist>
 <script src="cene-racun.js"></script>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
@@ -676,14 +712,18 @@ document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click'
     '<div class="item-head wide"><strong>Detalji elementa '+n+'</strong><button class="btn btn-o remove-item" type="button" data-remove="'+n+'">Ukloni element</button></div>'+
     '<label>Naziv elementa<input data-field="name" name="item_'+n+'_name" value="Element '+n+'" placeholder="npr. TV komoda"></label>'+
     '<label>Tip elementa<select data-field="type" name="item_'+n+'_type"><option value="Komoda / cipelarnik">Komoda / cipelarnik</option><option value="Plakar">Plakar</option><option value="Kuhinja">Kuhinja</option><option value="TV komoda / polica">TV komoda / polica</option><option value="Radni sto">Radni sto</option><option value="Regal / biblioteka">Regal / biblioteka</option><option value="Ostalo / nisam siguran">Ostalo / nisam siguran</option></select></label>'+
-    '<fieldset class="fs wide"><legend>Dimenzije elementa (Š × V × D)</legend><div class="dims"><label>Širina<input data-field="width" name="item_'+n+'_width" type="number" inputmode="decimal" step="any" min="0" placeholder="240"></label><label>Visina<input data-field="height" name="item_'+n+'_height" type="number" inputmode="decimal" step="any" min="0" placeholder="260"></label><label>Dubina<input data-field="depth" name="item_'+n+'_depth" type="number" inputmode="decimal" step="any" min="0" placeholder="60"></label><label>Jedinica<select data-field="unit" name="item_'+n+'_unit"><option>cm</option><option>mm</option></select></label></div></fieldset>'+
-    '<fieldset class="chips radios wide"><legend>Tačnost mera</legend><label><input type="radio" data-field="accuracy" name="item_'+n+'_accuracy" value="Mere su izmerene" checked> Izmereno</label><label><input type="radio" data-field="accuracy" name="item_'+n+'_accuracy" value="Mere su okvirne, treba ih proveriti"> Okvirno</label><label><input type="radio" data-field="accuracy" name="item_'+n+'_accuracy" value="Još nemam mere"> Još nemam mere</label></fieldset>'+
+    '<fieldset class="fs wide"><legend>Dimenzije elementa (Š × V × D), obavezno</legend><div class="dims"><label>Širina<input data-field="width" name="item_'+n+'_width" type="number" inputmode="decimal" step="any" min="0" placeholder="240"></label><label>Visina<input data-field="height" name="item_'+n+'_height" type="number" inputmode="decimal" step="any" min="0" placeholder="260"></label><label>Dubina<input data-field="depth" name="item_'+n+'_depth" type="number" inputmode="decimal" step="any" min="0" placeholder="60"></label><label>Jedinica<select data-field="unit" name="item_'+n+'_unit"><option>cm</option><option>mm</option></select></label></div></fieldset>'+
     '<label>Kako stoji<select data-field="position" name="item_'+n+'_position"><option value="Nisam siguran/na, predložite">Nisam siguran/na, predložite</option><option value="Na podu, sa soklom">Na podu, sa soklom</option><option value="Na nogicama">Na nogicama</option><option value="Viseći na zid">Viseći na zid</option><option value="Ugradni u nišu">Ugradni u nišu</option></select></label>'+
     '<label>Debljina ploče<select data-field="board" name="item_'+n+'_board"><option>18 mm (standard)</option><option>16 mm</option><option>25 mm</option><option>Ne znam, predložite</option></select></label>'+
     '<label data-soklaf hidden>Visina sokle / nogica (mm)<input data-field="sokla" name="item_'+n+'_sokla" type="number" min="0" step="any" placeholder="50"></label>'+
     '<fieldset class="chips wide"><legend>Šta treba da sadrži?</legend><label><input type="checkbox" data-field="feature" name="item_'+n+'_feature" value="Police"> Police</label><label><input type="checkbox" data-field="feature" name="item_'+n+'_feature" value="Fioke"> Fioke</label><label><input type="checkbox" data-field="feature" name="item_'+n+'_feature" value="Vrata na šarke"> Vrata na šarke</label><label><input type="checkbox" data-field="feature" name="item_'+n+'_feature" value="Klizna vrata"> Klizna vrata</label><label><input type="checkbox" data-field="feature" name="item_'+n+'_feature" value="Ogledalo na vratima"> Ogledalo na vratima</label><label><input type="checkbox" data-field="feature" name="item_'+n+'_feature" value="Šipka za garderobu"> Šipka za garderobu</label><label><input type="checkbox" data-field="feature" name="item_'+n+'_feature" value="Bez ručica (push)"> Bez ručica (push)</label></fieldset>'+
+    '<div class="dims three wide" data-counts hidden><label data-cnt="Police" hidden>Broj polica (neobavezno)<input data-field="n_police" name="item_'+n+'_n_police" type="number" inputmode="numeric" min="0" max="30" step="1" placeholder="npr. 4"></label><label data-cnt="Fioke" hidden>Broj fioka (neobavezno)<input data-field="n_fioke" name="item_'+n+'_n_fioke" type="number" inputmode="numeric" min="0" max="20" step="1" placeholder="npr. 3"></label><label data-cnt="Vrata na šarke" hidden>Broj vrata / krila (neobavezno)<input data-field="n_vrata" name="item_'+n+'_n_vrata" type="number" inputmode="numeric" min="0" max="12" step="1" placeholder="npr. 2"></label></div>'+
+    '<label data-sidef hidden>Šarke na strani<select data-field="side" name="item_'+n+'_side"><option value="">Nije bitno / ne znam</option><option>Levo</option><option>Desno</option></select></label>'+
+    '<div class="sub-box wide" data-kuh hidden><strong>Kuhinja – kako izgleda prostor</strong><div class="dims" style="margin-top:10px"><label>Oblik<select data-field="k_oblik" name="item_'+n+'_k_oblik"><option value="Ravna">Ravna (jedan zid)</option><option value="L">L (dva zida)</option><option value="U">U (tri zida)</option></select></label><label>Zid A<input data-field="k_a" name="item_'+n+'_k_a" type="number" inputmode="decimal" min="0" step="any" placeholder="dužina"></label><label data-kb hidden>Zid B<input data-field="k_b" name="item_'+n+'_k_b" type="number" inputmode="decimal" min="0" step="any" placeholder="dužina"></label><label data-kc hidden>Zid C<input data-field="k_c" name="item_'+n+'_k_c" type="number" inputmode="decimal" min="0" step="any" placeholder="dužina"></label></div><p class="note" style="margin:6px 0 10px">Dužine zidova upišite u istoj jedinici kao dimenzije iznad (cm ili mm). U polja Š × V × D iznad upišite najdužu stranu, visinu i dubinu elemenata.</p><fieldset class="chips" style="border:0;padding:0;margin:0"><legend>Aparati koji treba da uđu</legend><label><input type="checkbox" data-field="k_ap" name="item_'+n+'_k_ap" value="Sudopera"> Sudopera</label><label><input type="checkbox" data-field="k_ap" name="item_'+n+'_k_ap" value="Šporet / ploča za kuvanje"> Šporet / ploča</label><label><input type="checkbox" data-field="k_ap" name="item_'+n+'_k_ap" value="Sudomašina"> Sudomašina</label><label><input type="checkbox" data-field="k_ap" name="item_'+n+'_k_ap" value="Frižider"> Frižider</label><label><input type="checkbox" data-field="k_ap" name="item_'+n+'_k_ap" value="Visoki element"> Visoki element</label></fieldset></div>'+
     '<fieldset class="chips wide"><legend>Dodatno za ovaj element</legend><label><input type="checkbox" data-field="extra" name="item_'+n+'_extra" value="Imam fotografiju / skicu"> Imam fotografiju / skicu</label><label><input type="checkbox" data-field="extra" name="item_'+n+'_extra" value="Dekor je izabran"> Dekor je izabran</label><label><input type="checkbox" data-field="extra" name="item_'+n+'_extra" value="Nemam ideju, predložite mi rešenje"> Predložite mi rešenje</label><label><input type="checkbox" data-field="extra" name="item_'+n+'_extra" value="Priprema za CNC bušenje"> Priprema za CNC bušenje</label><label><input type="checkbox" data-field="extra" name="item_'+n+'_extra" value="Hitno: treba mi danas za sutra"> Hitno</label></fieldset>'+
-    '<label>Odabrani dekor (ako znate)<input data-field="decor" name="item_'+n+'_decor" placeholder="npr. bela glat, hrast..."></label>'+
+    '<label>Odabrani dekor (ako znate) <small>počnite da kucate, nudi se lista naših ploča</small><input data-field="decor" list="dekori" name="item_'+n+'_decor" placeholder="npr. bela glat, hrast..." autocomplete="off"></label>'+
+    '<fieldset class="chips wide"><legend>Pre slanja – označite šta ste proverili</legend><label><input type="checkbox" data-field="check" name="item_'+n+'_check" value="Mere izmerene dva puta"> Mere izmerene dva puta</label><label><input type="checkbox" data-field="check" name="item_'+n+'_check" value="Cevi, utičnice i radijatori u zoni elementa proverene"> Cevi, utičnice, radijatori proverene</label><label><input type="checkbox" data-field="check" name="item_'+n+'_check" value="Zid i pod su ravni (ili se zna odstupanje)"> Zid i pod ravni</label><label><input type="checkbox" data-field="check" name="item_'+n+'_check" value="Visina plafona i lajsni proverena"> Visina plafona / lajsne</label><label><input type="checkbox" data-field="check" name="item_'+n+'_check" value="Prolaz (vrata, lift, stepenice) je dovoljan za unos"> Prolaz za unos je dovoljan</label></fieldset>'+
+    '<div class="rdy wide" data-ready></div>'+
     '<label class="wide">Opis i želje<textarea data-field="description" name="item_'+n+'_description" placeholder="Opišite raspored, police, fioke, vrata, način otvaranja i sve što vam je važno..."></textarea></label>'+
     '<label class="wide">Komentar / napomena<textarea data-field="comment" name="item_'+n+'_comment" placeholder="Dodatne napomene za ovaj element..."></textarea></label>'+
     '';
@@ -691,36 +731,64 @@ document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click'
    var name=panel.querySelector('[data-field="name"]');
    name.addEventListener('input',function(){var label=name.value.trim()||'Element '+n;tab.textContent=label.length>22?label.slice(0,20)+'…':label;panel.querySelector('.item-head strong').textContent='Detalji: '+label});
    panel.querySelector('[data-field="position"]').addEventListener('change',function(){var pos=this.value;panel.querySelector('[data-soklaf]').hidden=!(pos==='Na podu, sa soklom'||pos==='Na nogicama')});
+   var chipsF=panel.querySelector('[data-field="feature"]').closest('fieldset'),cnts=panel.querySelector('[data-counts]');
+   function syncCounts(){var on=Array.from(chipsF.querySelectorAll('[data-field="feature"]:checked')).map(function(x){return x.value});var any=false;cnts.querySelectorAll('[data-cnt]').forEach(function(l){var show=on.indexOf(l.dataset.cnt)>-1;l.hidden=!show;if(show)any=true});cnts.hidden=!any}
+   chipsF.addEventListener('change',syncCounts);syncCounts();
+   var sideL=panel.querySelector('[data-sidef]'),kuhB=panel.querySelector('[data-kuh]'),RD=panel.querySelector('[data-ready]');
+   function syncOpt(){var on=Array.from(chipsF.querySelectorAll('[data-field="feature"]:checked')).map(function(x){return x.value});sideL.hidden=on.indexOf('Vrata na šarke')<0;
+     kuhB.hidden=panel.querySelector('[data-field="type"]').value!=='Kuhinja';var ob=panel.querySelector('[data-field="k_oblik"]').value;panel.querySelector('[data-kb]').hidden=ob==='Ravna';panel.querySelector('[data-kc]').hidden=ob!=='U'}
+   function ready(){var g=function(k){var x=panel.querySelector('[data-field="'+k+'"]');return x?String(x.value||'').trim():''};
+     var feats=panel.querySelectorAll('[data-field="feature"]:checked').length,chk=panel.querySelectorAll('[data-field="check"]').length,chkOn=panel.querySelectorAll('[data-field="check"]:checked').length;
+     var ex=Array.from(panel.querySelectorAll('[data-field="extra"]:checked')).map(function(x){return x.value});
+     var L=[['Mere',parseFloat(g('width'))>0&&parseFloat(g('height'))>0&&parseFloat(g('depth'))>0],['Kako stoji',g('position').indexOf('Nisam')!==0],['Sadržaj',feats>0],['Dekor',!!g('decor')||ex.some(function(x){return x.indexOf('Predložite')===0})],['Provera',chkOn===chk]];
+     var d=L.filter(function(x){return x[1]}).length;RD.innerHTML='<b>Spremnost upita '+d+'/'+L.length+':</b>'+L.map(function(x){return '<span class="'+(x[1]?'y':'')+'">'+(x[1]?'✓ ':'○ ')+x[0]+'</span>'}).join('')}
+   panel.addEventListener('input',function(){syncOpt();ready()});panel.addEventListener('change',function(){syncOpt();ready()});syncOpt();ready();
    panel.querySelector('[data-remove]').addEventListener('click',function(){if(panels.querySelectorAll('.item-panel').length<=1)return;var wasActive=panel.classList.contains('on');var prev=tab.previousElementSibling;var next=tab.nextElementSibling;tab.remove();panel.remove();if(wasActive)activate(+(prev||next).dataset.item);});
    activate(n);
  }
  add.addEventListener('click',create);
  create();
  window.zsCollectItems=function(){
-   var output=[],hasUrgent=false,problems=[];
+   var output=[],data=[],hasUrgent=false,problems=[];
    panels.querySelectorAll('.item-panel').forEach(function(panel,i){
      var get=function(k){var x=panel.querySelector('[data-field="'+k+'"]');return x?String(x.value||'').trim():''};
      var num=function(k){var v=parseFloat(get(k).replace(',','.'));return isNaN(v)?0:v};
      var title=get('name')||'Element '+(i+1),unit=get('unit')||'cm',w=num('width'),h=num('height'),d=num('depth');
-     var anyDims=w>0||h>0||d>0,description=get('description'),comment=get('comment');
-     if(!anyDims&&!description){problems.push(title+': unesite dimenzije ili kratak opis.');return;}
+     var description=get('description'),comment=get('comment');
+     if(!(w>0&&h>0&&d>0)){problems.push(title+': unesite širinu, visinu i dubinu.');return;}
      var max=unit==='cm'?500:5000,min=unit==='mm'?10:0.5;
      if([w,h,d].some(function(v){return v>max||(v>0&&v<min)})){problems.push(title+': proverite dimenzije i jedinicu ('+unit+').');return;}
-     var dims=[w&&('Širina '+w),h&&('Visina '+h),d&&('Dubina '+d)].filter(Boolean).join(', ')+(anyDims?' '+unit:'nije navedeno');
+     var dims='Širina '+w+', Visina '+h+', Dubina '+d+' '+unit;
      var features=Array.from(panel.querySelectorAll('[data-field="feature"]:checked')).map(function(x){return x.value;});
      var extras=Array.from(panel.querySelectorAll('[data-field="extra"]:checked')).map(function(x){return x.value;});
      if(extras.some(function(x){return x.indexOf('Hitno')===0}))hasUrgent=true;
-     var bits=['ELEMENT '+(i+1)+': '+title,'Tip: '+get('type'),'Dimenzije: '+dims,'Tačnost mera: '+(panel.querySelector('[data-field="accuracy"]:checked')||{}).value,'Kako stoji: '+get('position'),'Visina sokle / nogica: '+(get('sokla')?get('sokla')+' mm':'nije navedeno'),'Debljina ploče: '+get('board'),'Šta treba da sadrži: '+(features.join(', ')||'nije navedeno'),'Dodatno: '+(extras.join(', ')||'nije navedeno'),'Dekor: '+(get('decor')||'nije navedeno'),'Opis i želje: '+(description||'nije navedeno'),'Komentar / napomena: '+(comment||'nije navedeno')];
+     var side=get('side'),kuh=null;
+     if(get('type')==='Kuhinja'){var mul=unit==='cm'?10:1,ob=get('k_oblik')||'Ravna',nw=ob==='U'?3:ob==='L'?2:1;kuh={oblik:ob,zidovi_mm:['k_a','k_b','k_c'].slice(0,nw).map(function(k){return Math.round(num(k)*mul)}).filter(function(v){return v>0}),aparati:Array.from(panel.querySelectorAll('[data-field="k_ap"]:checked')).map(function(x){return x.value})}}
+     var chkAll=Array.from(panel.querySelectorAll('[data-field="check"]')),prov={potvrdjeno:chkAll.filter(function(x){return x.checked}).map(function(x){return x.value}),nepotvrdjeno:chkAll.filter(function(x){return !x.checked}).map(function(x){return x.value})};
+     var bits=['ELEMENT '+(i+1)+': '+title,'Tip: '+get('type'),'Dimenzije: '+dims,'Kako stoji: '+get('position'),'Visina sokle / nogica: '+(get('sokla')?get('sokla')+' mm':'nije navedeno'),'Debljina ploče: '+get('board'),'Šta treba da sadrži: '+(features.join(', ')||'nije navedeno')+(num('n_police')>0&&features.indexOf('Police')>-1?' | polica: '+Math.round(num('n_police')):'')+(num('n_fioke')>0&&features.indexOf('Fioke')>-1?' | fioka: '+Math.round(num('n_fioke')):'')+(num('n_vrata')>0&&features.indexOf('Vrata na šarke')>-1?' | vrata/krila: '+Math.round(num('n_vrata')):''),'Dodatno: '+(extras.join(', ')||'nije navedeno'),'Dekor: '+(get('decor')||'nije navedeno'),'Nije provereno: '+(prov.nepotvrdjeno.join('; ')||'ništa'),'Opis i želje: '+(description||'nije navedeno'),'Komentar / napomena: '+(comment||'nije navedeno')];
      output.push(bits.join('\n'));
+     var cnt=function(feat,k){return features.indexOf(feat)>-1&&num(k)>0?Math.round(num(k)):null};
+     var rowObj={redni_broj:i+1,naziv:title,tip:get('type'),dimenzije:{sirina:w||null,visina:h||null,dubina:d||null,jedinica:unit},kako_stoji:get('position'),visina_sokle_mm:get('sokla')?num('sokla'):null,debljina_ploce:get('board'),sadrzi:features,dodatno:extras,dekor:get('decor'),opis:description,komentar:comment,broj_polica:cnt('Police','n_police'),broj_fioka:cnt('Fioke','n_fioke'),broj_vrata:cnt('Vrata na šarke','n_vrata'),strana_sarki:features.indexOf('Vrata na šarke')>-1?side:'',kuhinja:kuh,provera:prov};
+     data.push(rowObj);
    });
-   return {text:output.join('\n\n--------------------\n\n'),problems:problems,urgent:hasUrgent,count:output.length};
+   return {text:output.join('\n\n--------------------\n\n'),data:data,problems:problems,urgent:hasUrgent,count:output.length};
  };
 })();
 
 var f=document.getElementById('f');
 var TO='zavrnisam@gmail.com', PHONE=''; // za WhatsApp / Viber upišite broj bez + i razmaka, npr. '381601234567'
 function qs(i){return document.getElementById(i)}
-var lastText='';
+var fileName='',fileJson='',mailBody='',mailSub='';
+function makeFile(){
+  var types=['application/json','text/plain'];
+  for(var i=0;i<types.length;i++){try{var f=new File([fileJson],fileName,{type:types[i]});if(!navigator.canShare||navigator.canShare({files:[f]}))return f}catch(e){}}
+  return null;
+}
+function canShareFile(f){try{return !!(f&&navigator.share&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){return false}}
+function downloadFile(){
+  var u=URL.createObjectURL(new Blob([fileJson],{type:'application/json'})),a=document.createElement('a');
+  a.href=u;a.download=fileName;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);
+}
 f.addEventListener('submit',function(e){
   e.preventDefault();
   var d=new FormData(f),err=qs('err');
@@ -728,6 +796,7 @@ f.addEventListener('submit',function(e){
   var prezime=String(d.get('prezime')||'').trim().replace(/\s+/g,' ');
   var telefonUnet=String(d.get('telefon')||'').trim().replace(/\s+/g,' ');
   var email=String(d.get('email')||'').trim();
+  var adresa=String(d.get('adresa')||'').trim().replace(/\s+/g,' '),rok=String(d.get('rok')||''),kontakt=String(d.get('kontakt')||'');
   if(!ime||!prezime||!telefonUnet||!email){
     err.textContent='Popunite ime, prezime, broj telefona i email adresu.';return;
   }
@@ -739,21 +808,30 @@ f.addEventListener('submit',function(e){
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Proverite email adresu.';return;}
   var items=window.zsCollectItems?window.zsCollectItems():{text:'',problems:['Dodajte bar jedan element.'],urgent:false,count:0};
   if(items.problems.length){err.textContent=items.problems.join(' ');return;}
-  if(!items.count){err.textContent='Dodajte bar jedan element i unesite njegove dimenzije ili opis.';return;}
+  if(!items.count){err.textContent='Dodajte bar jedan element i unesite njegove dimenzije.';return;}
   err.textContent='';
-  var T=window.zsT||function(x){return x},enc=encodeURIComponent;
-  lastText='Ime i prezime: '+ime+' '+prezime+'\nTelefon: '+telefon+'\nEmail: '+email+'\n\n'+items.text;
+  var enc=encodeURIComponent;
   var names=Array.from(document.querySelectorAll('.item-panel')).map(function(p){var x=p.querySelector('[data-field="name"]');return x&&x.value.trim()}).filter(Boolean);
   var sub=(items.urgent?'HITNO: ':'')+'Upit za '+items.count+' '+(items.count===1?'element':'elementa')+': '+names.slice(0,3).join(', ');
-  qs('s-mail').href='mailto:'+TO+'?subject='+enc(sub)+'&body='+enc(lastText);
-  qs('s-gm').href='https://mail.google.com/mail/?view=cm&fs=1&to='+TO+'&su='+enc(sub)+'&body='+enc(lastText);
-  if(PHONE){qs('s-wa').href='https://wa.me/'+PHONE+'?text='+enc(sub+'\n\n'+lastText);qs('s-wa').hidden=false;qs('s-vb').href='viber://chat?number=%2B'+PHONE;qs('s-vb').hidden=false}
+  var now=new Date(),pad=function(n){return(n<10?'0':'')+n};
+  var slug=(ime+'-'+prezime).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'dj').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'klijent';
+  fileName='upit-'+slug+'-'+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+'-'+pad(now.getHours())+pad(now.getMinutes())+'.json';
+  var uid='ZS-'+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+'-'+pad(now.getHours())+pad(now.getMinutes())+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  fileJson=JSON.stringify({format:'zavrnisam-upit',verzija:3,id:uid,rok:rok,kontakt:kontakt,poslato:now.toISOString(),hitno:items.urgent,klijent:{ime:ime,prezime:prezime,telefon:telefon,email:email,adresa:adresa},elementi:items.data},null,2);
+  mailBody='Poštovanje,\n\nu prilogu je fajl sa mojim upitom ('+fileName+').\n\n'+ime+' '+prezime+'\nTelefon: '+telefon+'\nEmail: '+email+(adresa?'\nGrad / adresa: '+adresa:'')+(rok?'\nRok: '+rok:'')+(kontakt?'\nKontakt: '+kontakt:'')+'\nID upita: '+uid+'\n';
+  mailSub=sub;
+  qs('s-mail').href='mailto:'+TO+'?subject='+enc(sub)+'&body='+enc(mailBody);
+  qs('s-gm').href='https://mail.google.com/mail/?view=cm&fs=1&to='+TO+'&su='+enc(sub)+'&body='+enc(mailBody);
+  var sh=qs('s-share'),fl=makeFile();sh.hidden=!canShareFile(fl);
   var ok=qs('ok');ok.classList.add('show');ok.scrollIntoView({behavior:'smooth',block:'nearest'});
 });
-qs('s-cp').addEventListener('click',function(){
-  var b=this;function done(){b.textContent='Kopirano';setTimeout(function(){b.textContent='Kopirajte upit'},2000)}
-  function fb(){var t=document.createElement('textarea');t.value=lastText;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,fb)}else{fb()}
+qs('s-dl').addEventListener('click',downloadFile);
+qs('s-mail').addEventListener('click',downloadFile);
+qs('s-gm').addEventListener('click',downloadFile);
+qs('s-share').addEventListener('click',function(){
+  var fl=makeFile();
+  if(!canShareFile(fl)){downloadFile();return}
+  navigator.share({files:[fl],title:mailSub,text:mailBody}).catch(function(e){if(e&&e.name!=='AbortError')downloadFile()});
 });
 (function(){
   document.documentElement.classList.add('js');
