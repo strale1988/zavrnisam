@@ -71,7 +71,11 @@
         <div id='item-panels'></div>
       </section>
       <fieldset class="fs wide" id="slike-box" style="margin:14px 0"><legend>Slike, skice, fotografije prostora (neobavezno)</legend>
-        <input type="file" id="slike" accept="image/*,application/pdf" multiple>
+        <input type="file" id="slike" accept="image/*,application/pdf" multiple style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)" aria-label="Izaberite slike ili PDF fajlove">
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px">
+          <label for="slike" class="btn btn-o" id="slike-btn" style="width:auto;padding:9px 16px;font-size:.95rem">Izaberi slike ili PDF</label>
+          <span class="note" id="slike-status" style="margin:0" aria-live="polite">Nijedan fajl nije izabran</span>
+        </div>
         <p class="note" style="margin:8px 0 0">Do 10 fajlova. Slike se pre slanja automatski smanjuju, a PDF može do 5 MB.</p>
         <p class="note" id="slike-err" style="margin:6px 0 0;color:#c0392b" hidden></p>
         <div id="slike-list"></div>
@@ -273,6 +277,7 @@ function compressImg(file){return new Promise(function(res,rej){
   im.onerror=function(){URL.revokeObjectURL(u);rej(new Error('format'))};im.src=u})}
 function slRender(){
   var box=qs('slike-list');box.innerHTML='';
+  var st=qs('slike-status');if(st){var n=SLIKE.length;st.textContent=n?('Izabrano: '+n+' od '+SL_MAX):'Nijedan fajl nije izabran'}
   SLIKE.forEach(function(s,i){
     var d=document.createElement('div');d.style.cssText='display:flex;align-items:center;gap:10px;padding:4px 0';
     var t=document.createElement('span');t.style.flex='1';t.textContent=s.name+' ('+fmtKB(s.size)+')';

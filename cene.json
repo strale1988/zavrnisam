@@ -19,6 +19,20 @@
       "opis": "Minimum 2.000 RSD. Pogodno kada je projekat velik, a materijal skup."
     },
     "dodaci": { "cnc_procenat": 30 },
+    "pravila": {
+      "naziv": "Konačna cena crteža po složenosti",
+      "opis": "Studio računa jednu cenu iz onoga što je stvarno nacrtano. Početak je 'od' cena kategorije, pa se za svaku stavku dodaje 'iznos' po jedinici preko uračunatog broja ('uracunato'). Za kuhinju se uračunati broj množi dužnim metrima. Zatim idu CNC dodatak, popust na količinu i akcija, isto kao na sajtu.",
+      "ne_prelazi_raspon": true,
+      "ne_prelazi_raspon_napomena": "true: cena ne izlazi iz raspona kategorije sa sajta (klijent je video taj raspon). false: pravila mogu da pređu 'do'.",
+      "stavke": [
+        { "id": "polja",    "naziv": "Dodatna polja (vertikalne pregrade)", "mera": "polja",        "jedinica": "polje", "uracunato": 1,  "iznos": 300 },
+        { "id": "fioke",    "naziv": "Fioke",                                "mera": "fioke",        "jedinica": "fioka", "uracunato": 0,  "iznos": 250 },
+        { "id": "vrata",    "naziv": "Vrata na šarkama (krila)",             "mera": "vrata",        "jedinica": "krilo", "uracunato": 2,  "iznos": 150 },
+        { "id": "klizna",   "naziv": "Klizna vrata (krila)",                 "mera": "klizna_vrata", "jedinica": "krilo", "uracunato": 0,  "iznos": 400 },
+        { "id": "ogledalo", "naziv": "Ogledalo na vratima",                  "mera": "ogledala",     "jedinica": "kom",   "uracunato": 0,  "iznos": 200 },
+        { "id": "delovi",   "naziv": "Delovi u krojnoj listi preko 25",      "mera": "delova",       "jedinica": "deo",   "uracunato": 25, "iznos": 30 }
+      ]
+    },
     "akcija": { "aktivna": true, "naziv": "Praznične cene", "procenat": 50, "do": "2027-01-14", "sabira_sa_popustom": true,
       "napomena": "Važi do navedenog datuma (uključujući). sabira_sa_popustom=true: akcija se računa posle popusta na količinu; false: važi veći od dva popusta." },
     "popusti_kolicina": [
@@ -37,6 +51,12 @@
       "Kuhinja":             { "kuhinja": true },
       "Ostalo":              { "kategorija": "srednji" }
     }
+  },
+
+  "ponuda": {
+    "vazi_dana": 7,
+    "potpis": "ZavrniSam",
+    "napomena": "Cena važi za crtež onakav kakav je opisan u upitu. Ako se mere ili sadržaj elementa promene posle slanja ponude, cena se može promeniti."
   },
 
   "materijali": {

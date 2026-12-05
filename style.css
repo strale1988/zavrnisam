@@ -436,3 +436,5 @@ label.good input:not([type=checkbox]),label.good .phone-field{border-color:#3a9d
 #v3camshot div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 #v3camshot button{font:600 15px var(--sans);color:#1b1a19;background:rgba(255,255,255,.94);border:0;border-radius:10px;padding:12px 18px;cursor:pointer}
 #v3camflash{position:absolute;inset:0;z-index:4;background:#fff;opacity:.8;pointer-events:none;transition:opacity .25s}#v3campan label{display:grid;gap:4px;font-size:14px}#v3campan input{width:100%}#v3campan p{margin:0;font-size:12.5px;line-height:1.45;color:#555}
+
+#slike:focus-visible+div #slike-btn{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}

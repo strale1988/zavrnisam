@@ -151,6 +151,62 @@
     return out;
   }
 
+  /* ---------- 4) Konačna cena crteža po pravilima (Studio) ----------
+     e = { naziv, tip, sirina_mm, visina_mm, komada, cnc(bool),
+           fioke, vrata, klizna_vrata, ogledala, polja, delova }   (brojevi iz stvarnog crteža)
+     Početak je 'od' cene kategorije, pa se dodaje po stavkama iz cene.json -> crtanje.pravila.
+     cenaCrteza vraća cenu JEDNOG komada pre popusta: { cena, osnova, linije[], po_pravilima, raspon_od, raspon_do,
+                                                        iznad_raspona, kategorija, kuhPopust } ili null. */
+  function cenaCrteza(cene, e) {
+    var c = cene && cene.crtanje; if (!c) return null;
+    var b = osnova(c, { tip: e.tip, sirina_mm: e.sirina_mm, visina_mm: e.visina_mm, fioke: e.fioke, klizna: num(e.klizna_vrata) > 0 });
+    if (!b) return null;
+    var pr = c.pravila || {}, kuh = b.kategorija === 'kuhinja', m = kuh ? num(e.sirina_mm) / 1000 : 1;
+    var linije = [], extra = 0;
+    (pr.stavke || []).forEach(function (s) {
+      var q = num(e[s.mera]), n = Math.floor(q - num(s.uracunato) * m + 1e-9);
+      if (n <= 0 || !num(s.iznos)) return;
+      var iz = n * num(s.iznos); extra += iz;
+      linije.push({ id: s.id, naziv: s.naziv, kolicina: n, jedinica: s.jedinica || '', iznos: r10(iz) });
+    });
+    var zbir = b.od + extra, cena = zbir, iznad = false;
+    if (pr.ne_prelazi_raspon !== false) { iznad = zbir > b['do'] + 0.5; cena = Math.min(Math.max(zbir, b.od), b['do']); }
+    return { cena: r10(cena), osnova: r10(b.od), linije: linije, po_pravilima: r10(zbir), raspon_od: r10(b.od), raspon_do: r10(b['do']),
+      iznad_raspona: iznad, kategorija: b.kategorija, kuhPopust: b.kuhPopust };
+  }
+
+  /* ---------- 5) Konačna ponuda za ceo projekat ----------
+     elementi = niz kao za cenaCrteza (svaki RAZLIČIT komad, 'komada' = koliko ih ima).
+     Popust na količinu zavisi od ukupnog broja komada, akcija se računa kao na sajtu (cene.json -> akcija).
+     Vraća { stavke:[{naziv,tip,kategorija,komada,osnova,linije,po_pravilima,iznad_raspona,raspon_od,raspon_do,popust,cnc,
+                      redovno,cena,akcija_cena,nema}], komada, popust, akcija:{naziv,procenat,do}|null,
+             ukupno:{redovno,sa_popustom,akcija,za_uplatu} }
+     redovno = jedna cena bez popusta (sa CNC), cena = sa popustom na količinu, akcija_cena = sa akcijom (ili null). */
+  function cenaPonude(cene, elementi, danas) {
+    var c = cene && cene.crtanje; if (!c) return null;
+    var N = 0; (elementi || []).forEach(function (e) { N += Math.max(1, Math.floor(num(e.komada)) || 1); });
+    N = Math.max(1, N);
+    var qp = 0; (c.popusti_kolicina || []).forEach(function (p) { if (N >= p.od && (p['do'] == null || N <= p['do'])) qp = Math.max(qp, p.procenat); });
+    var ak = akcijaAktivna(c, danas);
+    var out = { stavke: [], komada: N, popust: qp, akcija: ak ? { naziv: ak.naziv, procenat: ak.procenat, 'do': ak['do'] } : null,
+      ukupno: { redovno: 0, sa_popustom: 0, akcija: 0, za_uplatu: 0 } };
+    (elementi || []).forEach(function (e, i) {
+      var q = Math.max(1, Math.floor(num(e.komada)) || 1), naziv = e.naziv || ('Element ' + (i + 1)), r = cenaCrteza(cene, e);
+      if (!r) { out.stavke.push({ naziv: naziv, tip: e.tip || '', komada: q, nema: true }); return; }
+      var pop = Math.max(qp, r.kuhPopust), cnc = e.cnc ? c.dodaci.cnc_procenat : 0;
+      var redovno = r10(r.cena * (1 + cnc / 100)), jed = r10(r.cena * (1 - pop / 100) * (1 + cnc / 100)), jedAk = null;
+      if (ak) {
+        if (ak.sabira_sa_popustom === false) jedAk = r10(r.cena * (1 - Math.max(pop, ak.procenat) / 100) * (1 + cnc / 100));
+        else jedAk = r10(jed * (1 - ak.procenat / 100));
+      }
+      out.stavke.push({ naziv: naziv, tip: e.tip || '', kategorija: r.kategorija, komada: q, osnova: r.osnova, linije: r.linije, po_pravilima: r.po_pravilima,
+        iznad_raspona: r.iznad_raspona, raspon_od: r.raspon_od, raspon_do: r.raspon_do, popust: pop, cnc: cnc, redovno: redovno, cena: jed, akcija_cena: jedAk });
+      out.ukupno.redovno += redovno * q; out.ukupno.sa_popustom += jed * q; out.ukupno.akcija += (jedAk == null ? jed : jedAk) * q;
+    });
+    out.ukupno.za_uplatu = ak ? out.ukupno.akcija : out.ukupno.sa_popustom;
+    return out;
+  }
+
   function ucitaj(url) {
     return fetch(url || 'cene.json', { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('cene.json ' + r.status); return r.json();
@@ -158,5 +214,5 @@
   }
   function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 
-  return { cenaCrtanja: cenaCrtanja, cenaNamestaja: cenaNamestaja, cenaUpita: cenaUpita, akcijaAktivna: akcijaAktivna, elementUlaz: elementUlaz, ucitaj: ucitaj, fmt: fmt };
+  return { cenaCrtanja: cenaCrtanja, cenaNamestaja: cenaNamestaja, cenaUpita: cenaUpita, cenaCrteza: cenaCrteza, cenaPonude: cenaPonude, akcijaAktivna: akcijaAktivna, elementUlaz: elementUlaz, ucitaj: ucitaj, fmt: fmt };
 });
