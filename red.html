@@ -113,6 +113,7 @@
 </footer>
 
 <script src="back-guard.js"></script>
+<script src="red-lista.js"></script>
 <script>
 (function(){
 'use strict';
@@ -163,30 +164,27 @@ function render(d){
   var inQ=d.poz!=null;
   box.appendChild(el('div','rd-big',inQ?(d.moze_nivo?'Procena: mesto ':'Mesto ')+d.poz+' od '+d.red_ukupno:'Status: '+FAZE[idx][1]));
   if(inQ&&d.datum)box.appendChild(el('p','note','Predviđeno predavanje crteža: do '+dat(d.datum)+(d.moze_nivo?' (računa se kada uplatite avans)':'')+'.'));
-  if(d.moze_nivo&&d.nivoi&&d.nivoi.length){
-    box.appendChild(el('h3',null,'Izaberite brzinu'));
-    var g=el('div','rd-tiers');g.setAttribute('role','radiogroup');
-    d.nivoi.forEach(function(n){
-      var l=el('label','rd-tier'+(n.kljuc===pick?' sel':'')),r=document.createElement('input');
-      r.type='radio';r.name='nivo';r.value=n.kljuc;r.checked=n.kljuc===pick;
-      l.appendChild(r);l.appendChild(el('b',null,n.naziv));l.appendChild(el('small',null,n.opis));
-      l.appendChild(el('div','pr',n.cena!=null?fmt(n.cena):pct(n.faktor)));
-      if(n.cena!=null)l.appendChild(el('small',null,pct(n.faktor)+' · avans '+fmt(n.cena/2)));
-      l.appendChild(el('small',null,'mesto '+n.poz+(n.datum?' · do '+dat(n.datum):'')));
-      r.addEventListener('change',function(){pick=n.kljuc;g.querySelectorAll('.rd-tier').forEach(function(x){x.classList.toggle('sel',x===l)});renderList(d,pick);btn.disabled=pick===d.nivo;btn.textContent=pick===d.nivo?'Ovaj nivo je izabran':'Potvrdi nivo'});
-      g.appendChild(l)});
-    box.appendChild(g);
+  var tuđe=(d.red||[]).filter(function(x){return !x.moj}).map(function(x){return{tip:x.naziv,nivo:nivoNaziv(d,x.nivo),uid:x.uid||'',placeno:x.placeno}});
+  if(d.faza==='predato'&&d.predato_at)box.appendChild(el('p','note','Završeno i predato '+dat(d.predato_at)+'.'));
+  if(inQ&&d.moze_nivo&&d.nivoi&&d.nivoi.length){
+    box.appendChild(el('h3',null,'Red čekanja i brzina'));
+    var host=el('div'),btn=el('button','btn btn-p','Ovaj nivo je izabran');btn.type='button';btn.disabled=true;
+    box.appendChild(host);
+    ZSRed.mount(host,{base:tuđe,nivoi:d.nivoi,current:d.nivo,myUid:d.uid,osnova:null,onChange:function(k){
+      pick=k;btn.disabled=pick===d.nivo;btn.textContent=pick===d.nivo?'Ovaj nivo je izabran':'Potvrdi novo mesto'}});
     if(d.cena==null)box.appendChild(el('p','note','Tačnu cenu šaljemo uz ponudu. Procenat se primenjuje na osnovnu cenu.'));
-    var btn=el('button','btn btn-p','Ovaj nivo je izabran');btn.type='button';btn.disabled=true;
     btn.addEventListener('click',function(){
       btn.disabled=true;btn.textContent='Čuvam…';
       rpc('upit_nivo_promeni',{p_uid:d.uid,p_email:cred.email,p_nivo:pick}).then(function(r){
-        if(r&&r.ok)render(r);else{btn.disabled=false;btn.textContent='Potvrdi nivo';$('rd-err').textContent=r&&r.greska==='zakljucano'?'Avans je uplaćen, nivo se više ne menja.':'Promena nije uspela. Pokušajte ponovo.'}
-      }).catch(function(){btn.disabled=false;btn.textContent='Potvrdi nivo';$('rd-err').textContent='Nema veze sa serverom. Pokušajte ponovo.'})});
+        if(r&&r.ok)render(r);else{btn.disabled=false;btn.textContent='Potvrdi novo mesto';$('rd-err').textContent=r&&r.greska==='zakljucano'?'Avans je uplaćen, nivo se više ne menja.':'Promena nije uspela. Pokušajte ponovo.'}
+      }).catch(function(){btn.disabled=false;btn.textContent='Potvrdi novo mesto';$('rd-err').textContent='Nema veze sa serverom. Pokušajte ponovo.'})});
     box.appendChild(btn);
-  }else if(d.faza==='crtez'){box.appendChild(el('p','note','Avans je uplaćen, vaše mesto i nivo su zaključani.'))}
-  if(inQ&&d.red&&d.red.length){box.appendChild(el('h3',null,'Red čekanja'));var ul=el('ul','rd-list');ul.id='rd-ul';box.appendChild(ul)}
-  out.appendChild(box);if(inQ&&d.red&&d.red.length)renderList(d,null);
+  }else if(inQ&&d.red&&d.red.length){
+    box.appendChild(el('h3',null,'Red čekanja'));
+    var h2=el('div');box.appendChild(h2);
+    ZSRed.mount(h2,{base:tuđe,nivoi:[{kljuc:d.nivo,naziv:nivoNaziv(d,d.nivo),faktor:null,poz:d.poz,datum:d.datum,cena:d.cena}],current:d.nivo,myUid:d.uid,locked:true});
+    if(d.faza==='crtez')box.appendChild(el('p','note','Avans je uplaćen, vaše mesto i nivo su zaključani.'))}
+  out.appendChild(box);
   out.scrollIntoView({behavior:'smooth',block:'nearest'})}
 
 $('rd-form').addEventListener('submit',function(e){

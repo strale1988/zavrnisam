@@ -81,6 +81,11 @@
         <p class="note" id="slike-err" style="margin:6px 0 0;color:#c0392b" hidden></p>
         <div id="slike-list"></div>
       </fieldset>
+      <fieldset class="fs wide" id="red-box" style="margin:14px 0" hidden>
+        <legend>Mesto u redu i brzina</legend>
+        <div class="note" style="margin:0 0 10px">Vaš broj upita je već određen: <b id="red-uid" style="letter-spacing:.03em"></b>. Pomerite upit gore ili dole u redu čekanja. Bliže početku znači kraći rok i višu cenu, a dalje od početka nižu cenu. Birate sada, a do uplate avansa možete da promenite na stranici <a href="red.html">Red čekanja</a>.</div>
+        <div id="red-host"></div>
+      </fieldset>
       <div class="rdy" id="need" aria-live="polite"></div>
       <div class="err" id="err" role="alert"></div>
       <p class="note" style="margin:0 0 10px">Posle slanja dobijate <b>broj upita</b>. Zapišite ga ili ga zapamtite, da bismo vas lakše pronašli.</p>
@@ -112,6 +117,7 @@
 
 <script src="back-guard.js"></script>
 <script src="cene-racun.js"></script>
+<script src="red-lista.js"></script>
 <script>if(window.ZSCene)ZSCene.ucitaj("cene.json").then(function(c){window.ZS_CENE=c}).catch(function(){})</script>
 <script>
 /* Svaki element ima svoj kompletan upit i zaseban tab. */
@@ -332,6 +338,7 @@ function sendOnline(payload){
     });
   }).then(function(r){
     resetSend();if(!r)return;
+    redPosle(payload);
     var sf=r.slikeFail||[];
     showOk('Upit je poslat.',(sf.length?'Ove slike nisu stigle: '+sf.join(', ')+'. Pošaljite ih mejlom na zavrnisam@gmail.com i navedite broj upita. ':'')+'Javljamo se uz ponudu i rok, bez obaveze. Ništa više ne morate da šaljete, samo zapamtite broj upita.',false,payload.id);
   }).catch(function(e){
@@ -340,6 +347,42 @@ function sendOnline(payload){
       'Fajl se preuzima na vaš uređaj. U mejl ga dodajte kao prilog (attachment)'+(SLIKE.length?', zajedno sa slikama koje ste izabrali,':'')+' i pošaljite na zavrnisam@gmail.com. Odgovaramo uz ponudu i rok, bez obaveze.',true,payload.id);
   });
 }
+/* ===== Red čekanja pre slanja: broj upita je unapred određen, a mesto u redu (nivo brzine) bira klijent ===== */
+var RED={uid:'',pick:'standard',touched:false,c:null,n:0,t:0};
+function redNoviUid(){var d=new Date(),p=function(n){return(n<10?'0':'')+n};
+  RED.uid='ZS-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  var u=qs('red-uid');if(u)u.textContent=RED.uid;if(RED.c)RED.c.update({myUid:RED.uid})}
+function redOsnova(){
+  try{var it=window.zsCollectItems();
+    if(window.ZSCene&&window.ZS_CENE&&it.data.length){var p=ZSCene.cenaUpita(window.ZS_CENE,it.data);
+      if(p&&p.ukupno){var t=p.ukupno,a=p.akcija?t.akcija_od:t.od,b=p.akcija?t.akcija_do:t['do'];if(b>0)return{od:a,'do':b,hitno:!!it.urgent}}}}catch(e){}
+  return null}
+function redUcitaj(){
+  var n=Math.max(1,Math.min(10,document.querySelectorAll('.item-panel').length));if(RED.c&&n===RED.n)return;RED.n=n;
+  rpc('red_pregled',{p_elem:n}).then(function(r){
+    if(!r||!r.ok||!r.nivoi||!r.nivoi.length)return;
+    var o=redOsnova(),opt={base:r.red||[],nivoi:r.nivoi,osnova:o,myUid:RED.uid};
+    if(!RED.c){var cur=RED.pick;
+      if(!r.nivoi.some(function(x){return x.kljuc===cur}))cur=r.nivoi[0].kljuc;
+      opt.current=cur;opt.onChange=function(k,user){RED.pick=k;if(user)RED.touched=true};
+      RED.c=ZSRed.mount(qs('red-host'),opt);qs('red-box').hidden=false}
+    else RED.c.update(opt)
+  }).catch(function(){})}
+function redOsvezi(){
+  clearTimeout(RED.t);RED.t=setTimeout(function(){
+    if(!RED.c){redUcitaj();return}
+    redUcitaj();
+    var o=redOsnova();RED.c.update({osnova:o});
+    if(!RED.touched&&o&&o.hitno)RED.c.set('hitno')},500)}
+/* posle uspešnog slanja: upisujemo izabrani nivo (baza ga ne prima u samom upitu) i pripremamo novi broj */
+function redPosle(payload){
+  var k=payload.nivo;
+  if(k&&(k!=='standard'||payload.hitno))rpc('upit_nivo_promeni',{p_uid:payload.id,p_email:String(payload.klijent.email||'').toLowerCase(),p_nivo:k}).catch(function(){});
+  RED.touched=false;RED.pick='standard';redNoviUid();if(RED.c)RED.c.set('standard');RED.n=0}
+redNoviUid();
+if(window.ZSRed){redUcitaj();
+  f.addEventListener('input',redOsvezi);f.addEventListener('change',redOsvezi);
+  var pe=qs('item-panels');if(pe&&window.MutationObserver)new MutationObserver(redOsvezi).observe(pe,{childList:true})}
 f.addEventListener('submit',function(e){
   e.preventDefault();
   var d=new FormData(f),err=qs('err');
@@ -360,8 +403,8 @@ f.addEventListener('submit',function(e){
   var now=new Date(),pad=function(n){return(n<10?'0':'')+n};
   var slug=(ime+'-'+prezime).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'dj').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'klijent';
   fileName='upit-'+slug+'-'+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+'-'+pad(now.getHours())+pad(now.getMinutes())+'.json';
-  var uid='ZS-'+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+'-'+pad(now.getHours())+pad(now.getMinutes())+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
-  var payload={format:'zavrnisam-upit',verzija:3,id:uid,rok:rok,kontakt:kontakt,poslato:now.toISOString(),hitno:items.urgent,klijent:{ime:ime,prezime:prezime,telefon:telefon,email:email,adresa:adresa},elementi:items.data};
+  var uid=RED.uid;
+  var payload={format:'zavrnisam-upit',verzija:3,id:uid,nivo:RED.pick,rok:rok,kontakt:kontakt,poslato:now.toISOString(),hitno:items.urgent,klijent:{ime:ime,prezime:prezime,telefon:telefon,email:email,adresa:adresa},elementi:items.data};
   try{if(window.ZSCene&&window.ZS_CENE){payload.procena=ZSCene.cenaUpita(window.ZS_CENE,items.data);payload.procena.valuta=window.ZS_CENE.valuta;payload.procena.cene_od=window.ZS_CENE.azurirano}}catch(e){}
   window.ZS_PROCENA=payload.procena||null;
   fileJson=JSON.stringify(payload,null,2);
