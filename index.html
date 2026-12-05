@@ -390,15 +390,15 @@ function paint(){V.pick.forEach(function(x){var u=x.userData;if(u.hk)x.material=
 function fit(v){var m=V.m;if(!m)return;var r=Math.hypot(m.W,m.V,m.D)*.0005,tg=new T.Vector3(0,(m.V/2+m.hang)*.001,0),dir={iso:[.75,.5,1.25],front:[0,0,1],top:[0,1,.0001],side:[1,0,0]}[v||'iso']||[.75,.5,1.25],
  dist=(v==='front'||v==='top'||v==='side'?r*1.25:r*1.35)/Math.sin(V.cam.fov*Math.PI/360),n=new T.Vector3(dir[0],dir[1],dir[2]).normalize();
  V.cam.position.copy(tg).addScaledVector(n,Math.max(dist,.8));V.ctl.target.copy(tg);V.cam.updateProjectionMatrix();V.ctl.update();V.dirty=1}
-function size(){if(!V.ready||AR.on)return;var w=st.clientWidth,h=st.clientHeight;if(w<10||h<10)return;V.R.setSize(w,h,false);V.cam.aspect=w/h;V.cam.updateProjectionMatrix();V.dirty=1;start()}
+function size(){if(!V.ready||AR.on||AR.starting)return;var w=st.clientWidth,h=st.clientHeight;if(w<10||h<10)return;V.R.setSize(w,h,false);V.cam.aspect=w/h;V.cam.updateProjectionMatrix();V.dirty=1;start()}
 function render(){V.R.render(V.sc,V.cam);var w=st.clientWidth,h=st.clientHeight,v=new T.Vector3();
  V.lab.forEach(function(l){v.copy(l.p).project(V.cam);l.el.style.display=v.z<1?'block':'none';l.el.style.left=((v.x+1)/2*w)+'px';l.el.style.top=((1-v.y)/2*h)+'px'})}
 function animate(){var busy=0;[V.doors,V.drws].forEach(function(a){a.forEach(function(o){var tg=V.open[o.key]?1:0,df=tg-o.cur;if(Math.abs(df)>.003){o.cur+=df*.2;o.apply(o.cur);busy=1}else if(o.cur!==tg){o.cur=tg;o.apply(tg);busy=1}V.cur[o.key]=o.cur});});return busy}
-function loop(){V.raf=0;if(!V.ready||AR.on)return;var busy=0;
+function loop(){V.raf=0;if(!V.ready||AR.on||AR.starting)return;var busy=0;
  if(st.clientWidth>10){busy=animate();
   if(V.dirty||busy){V.dirty=0;render()}}
  V.raf=requestAnimationFrame(loop)}
-function start(){if(!V.raf&&V.ready&&!AR.on)V.raf=requestAnimationFrame(loop)}
+function start(){if(!V.raf&&V.ready&&!AR.on&&!AR.starting)V.raf=requestAnimationFrame(loop)}
 
 /* ---------- interakcija ---------- */
 function ray(e){var r=V.R.domElement.getBoundingClientRect();V.ndc=V.ndc||new T.Vector2();V.rc=V.rc||new T.Raycaster();
@@ -413,11 +413,11 @@ function setModel(k){if(V.model===k&&V.m)return;V.model=k;V.open={};V.cur={};V.e
 
 function init(){
  if(V.ready||V.fail)return;T=window.THREE;
- var R;try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){V.fail=1;msg('3D prikaz nije dostupan u ovom pregledaču. Pogledajte karticu „Crteži“.');return}
+ var R;try{R=new T.WebGLRenderer({antialias:true,alpha:true,stencil:false,powerPreference:'high-performance'})}catch(e){V.fail=1;msg('3D prikaz nije dostupan u ovom pregledaču. Pogledajte karticu „Crteži“.');return}
  R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setClearColor(new T.Color(BG),1);
  V.R=R;R.domElement.className='v3c';R.domElement.setAttribute('role','img');R.domElement.setAttribute('aria-label','Interaktivni 3D prikaz primera: klik na vrata ili fioku ih otvara');st.insertBefore(R.domElement,st.firstChild);
  var sc=V.sc=new T.Scene(),cam=V.cam=new T.PerspectiveCamera(32,1,.02,60);
- sc.add(new T.HemisphereLight(0xffffff,0x8a8f9c,.85));var dl=new T.DirectionalLight(0xffffff,.75);dl.position.set(1.6,3.4,2.6);dl.castShadow=true;dl.shadow.mapSize.set(2048,2048);
+ sc.add(new T.HemisphereLight(0xffffff,0x8a8f9c,.85));var dl=new T.DirectionalLight(0xffffff,.75);dl.position.set(1.6,3.4,2.6);dl.castShadow=true;var sm=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)?1024:2048;dl.shadow.mapSize.set(sm,sm);
  Object.assign(dl.shadow.camera,{left:-3,right:3,top:3,bottom:-3,near:.5,far:10});dl.shadow.bias=-.0004;sc.add(dl);
  var fl=new T.Mesh(new T.PlaneGeometry(14,14),new T.ShadowMaterial({opacity:.22}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;sc.add(fl);V.floorSh=fl;
  var f2=new T.Mesh(new T.PlaneGeometry(14,14),new T.MeshStandardMaterial({color:'#c3b196',roughness:.55}));f2.rotation.x=-Math.PI/2;f2.position.y=-.0008;f2.receiveShadow=true;f2.visible=false;sc.add(f2);V.floorLit=f2;
@@ -462,7 +462,15 @@ zsTouchGuard(cv,ct,cam,T,st,{});
    Android (Chrome/Samsung Internet + ARCore): WebXR, postavljanje na pod ili zid, vrata se otvaraju dodirom.
    iPhone/iPad (Safari): Quick Look, USDZ se pravi u pregledaču iz istog modela. Oba traže https. */
 function arEl(id){return document.getElementById(id)}
-function arNote(t){var n=arEl('v3arnote');if(n)n.textContent=t}
+function arNote(t,err){var n=arEl('v3arnote');if(!n)return;n.textContent=t;n.classList.toggle('err',!!err);
+ if(err&&n.scrollIntoView){try{n.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){n.scrollIntoView()}}}
+function arWhy(e){var n=(e&&e.name)||'',m=(e&&e.message)||'',d=[n,m].filter(Boolean).join(': ');
+ if(n==='NotAllowedError'||n==='SecurityError')return 'Pregledač nije dozvolio AR. Proverite da je kamera dozvoljena za ovaj sajt (ikonica levo od adrese, pa Dozvole) i otvorite stranicu direktno u Chrome-u, ne unutar Viber-a, Instagrama ili Facebook-a.';
+ if(n==='NotSupportedError')return 'Ovaj telefon ne može da pokrene AR u pregledaču. Potrebni su ažuran Chrome i aplikacija „Google Play usluge za AR“ (ARCore) iz Play prodavnice.';
+ return 'AR nije mogao da se pokrene'+(d?' ('+d+')':'')+'. Zatvorite druge aplikacije i kartice pa pokušajte ponovo.'}
+function arFail(e,s){AR.failed=1;AR.starting=0;AR.ui.style.display='none';
+ try{if(s&&!AR.on&&s.end)s.end()}catch(x){}
+ arNote(arWhy(e),1);V.dirty=1;start()}
 function arPhase(){var tip=arEl('v3artip');if(tip)tip.textContent=AR.placed?'Dodirnite vrata da ih otvorite. Hodajte oko elementa da ga vidite iz svih uglova.':'Usmerite kameru ka podu ili zidu i polako pomerajte telefon. Kad se pojavi plavi krug, dodirnite ekran.';
  [].forEach.call(document.querySelectorAll('#v3arbar [data-p]'),function(b){b.hidden=!AR.placed})}
 function arInit(){
@@ -470,15 +478,16 @@ function arInit(){
  var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),ql=false;
  try{ql=document.createElement('a').relList.supports('ar')}catch(e){}
  AR.ret=new T.Mesh(new T.RingGeometry(.1,.14,40).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:0x0058a3}));AR.ret.matrixAutoUpdate=false;AR.ret.visible=false;V.sc.add(AR.ret);
- V.R.xr.enabled=true;AR.ctrl=V.R.xr.getController(0);V.sc.add(AR.ctrl);AR.ctrl.addEventListener('select',arSelect);
+ AR.ctrl=V.R.xr.getController(0);V.sc.add(AR.ctrl);AR.ctrl.addEventListener('select',arSelect);
  var p=(navigator.xr&&navigator.xr.isSessionSupported&&window.isSecureContext)?navigator.xr.isSessionSupported('immersive-ar').then(function(ok){return ok?'xr':''},function(){return ''}):Promise.resolve('');
  AR.mode=p.then(function(m){if(m||!ios||!ql||!window.isSecureContext)return m;
   return ld(CDN+'examples/js/libs/fflate.min.js').then(function(){return ld(CDN+'examples/js/exporters/USDZExporter.js')}).then(function(){return 'usdz'},function(){return ''})});
- AR.mode.then(function(m){if(m)btn.parentNode.hidden=false});
- btn.addEventListener('click',function(){AR.mode.then(function(m){
-  if(m==='xr')arStart();else if(m==='usdz')arQuickLook();
-  else arNote(!window.isSecureContext?'AR radi samo preko https adrese.':'AR radi na telefonu: na Androidu u Chrome-u, na iPhone-u u Safari-ju. Otvorite ovu stranicu na telefonu.')})});
- arEl('v3arclose').onclick=function(){if(AR.xr)AR.xr.end()};
+ AR.mode.then(function(m){AR.m=m;if(m)btn.parentNode.hidden=false});
+ btn.addEventListener('click',function(){
+  var no=function(){arNote(!window.isSecureContext?'AR radi samo preko https adrese.':'AR radi na telefonu: na Androidu u Chrome-u, na iPhone-u u Safari-ju. Otvorite ovu stranicu na telefonu.',1)};
+  if(AR.m==='xr')return arStart();if(AR.m==='usdz')return arQuickLook();
+  AR.mode.then(function(m){if(m==='xr')arStart();else if(m==='usdz')arQuickLook();else no()})});
+ arEl('v3arclose').onclick=function(){AR.closed=1;if(AR.xr)try{AR.xr.end()}catch(e){}};
  arEl('v3armove').onclick=function(){AR.placed=0;V.anchor.visible=false;V.floorSh.visible=false;arPhase()};
  arEl('v3arL').onclick=function(){V.anchor.rotation.y+=Math.PI/12};arEl('v3arR').onclick=function(){V.anchor.rotation.y-=Math.PI/12};
  AR.ui.addEventListener('beforexrselect',function(e){e.preventDefault()})}
@@ -489,24 +498,32 @@ function arQuickLook(){
    setTimeout(function(){URL.revokeObjectURL(a.href.split('#')[0])},60000)}).catch(function(){arNote('AR nije mogao da se pripremi na ovom uređaju.')})}
  catch(e){arNote('AR nije mogao da se pripremi na ovom uređaju.')}}
 function arStart(){
- var R=V.R,m=V.m;if(AR.on||!m)return;arNote('');AR.ui.style.display='block';arEl('v3artip').textContent='Pokrećem kameru…';arEl('v3arbar').hidden=false;
- navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test'],optionalFeatures:['dom-overlay'],domOverlay:{root:AR.ui}}).then(function(s){
-  R.xr.setReferenceSpaceType('local');
+ var R=V.R,m=V.m;if(AR.on||AR.starting||!m)return;
+ AR.starting=1;AR.failed=0;AR.closed=0;AR.t0=Date.now();arNote('');
+ if(V.raf){cancelAnimationFrame(V.raf);V.raf=0}
+ AR.ui.style.display='block';arEl('v3artip').textContent='Pokrećem kameru…';
+ var req;try{req=navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test'],optionalFeatures:['dom-overlay'],domOverlay:{root:AR.ui}})}catch(e){arFail(e);return}
+ req.then(function(s){
+  AR.xr=s;s.addEventListener('end',function(){setTimeout(arEnd,0)});
+  R.xr.enabled=true;R.xr.setReferenceSpaceType('local');
   return R.xr.setSession(s).then(function(){return s.requestReferenceSpace('viewer')}).then(function(vs){return s.requestHitTestSource({space:vs})}).then(function(hs){
-   AR.xr=s;AR.hit=hs;AR.on=1;AR.placed=0;s.addEventListener('end',arEnd);
-   if(V.raf){cancelAnimationFrame(V.raf);V.raf=0}
+   if(!AR.xr)return;
+   AR.hit=hs;AR.on=1;AR.starting=0;AR.placed=0;
    AR.vis=[V.floorLit,V.floorSh,V.grid,V.wall,V.man,V.kg].filter(Boolean).map(function(o){return[o,o.visible]});AR.vis.forEach(function(x){x[0].visible=false});
    AR.rf=[];V.root.traverse(function(o){if(o.type==='Reflector'&&o.visible){o.visible=false;AR.rf.push(o)}});
    R.setClearColor(0x000000,0);V.ctl.enabled=false;V.anchor.position.set(0,0,0);V.anchor.rotation.set(0,0,0);V.anchor.visible=false;
-   arEl('v3ardim').textContent=m.W+' × '+m.V+' × '+m.D+' mm';arPhase();R.setAnimationLoop(arTick)})
- }).catch(function(e){AR.ui.style.display='none';arNote('AR nije mogao da se pokrene'+(e&&e.message?': '+e.message:'.'))})}
-function arEnd(){var R=V.R,m=V.m;
- R.setAnimationLoop(null);if(AR.hit&&AR.hit.cancel)AR.hit.cancel();AR.hit=null;AR.xr=null;AR.on=0;AR.placed=0;AR.ui.style.display='none';AR.ret.visible=false;
- R.setClearColor(new T.Color(BG),1);(AR.vis||[]).forEach(function(x){x[0].visible=x[1]});(AR.rf||[]).forEach(function(o){o.visible=true});
+   arEl('v3ardim').textContent=m.W+' × '+m.V+' × '+m.D+' mm';arPhase();R.setAnimationLoop(arTick)
+  }).catch(function(e){arFail(e,s)})
+ },function(e){arFail(e)})}
+function arEnd(){var R=V.R,m=V.m;if(!(AR.on||AR.xr||AR.starting))return;
+ var quick=AR.on&&!AR.placed&&!AR.closed&&!AR.failed&&Date.now()-AR.t0<4000;
+ R.setAnimationLoop(null);if(AR.hit&&AR.hit.cancel)try{AR.hit.cancel()}catch(e){}AR.hit=null;AR.xr=null;AR.on=0;AR.starting=0;AR.placed=0;AR.ui.style.display='none';AR.ret.visible=false;
+ R.xr.enabled=false;R.setClearColor(new T.Color(BG),1);(AR.vis||[]).forEach(function(x){x[0].visible=x[1]});(AR.rf||[]).forEach(function(o){o.visible=true});
  V.floorSh.position.set(0,0,0);V.ctl.enabled=true;V.anchor.position.set(0,0,0);V.anchor.rotation.set(0,0,0);V.anchor.visible=true;
  if(m)V.root.position.set(-m.W/2*.001,m.hang*.001,-m.D/2*.001);
- size();V.dirty=1;start()}
-function arTick(ts,xf){animate();
+ size();V.dirty=1;start();
+ if(quick)arNote('AR se zatvorio odmah posle pokretanja. Zatvorite druge aplikacije i kartice, proverite da je kamera dozvoljena za ovaj sajt i da je Chrome ažuran, pa pokušajte ponovo.',1)}
+function arTick(ts,xf){try{animate()}catch(e){}
  if(xf&&AR.hit&&!AR.placed){var hits=xf.getHitTestResults(AR.hit),ref=V.R.xr.getReferenceSpace(),p=hits.length&&hits[0].getPose(ref);
   if(p){AR.ret.visible=true;AR.ret.matrix.fromArray(p.transform.matrix)}else AR.ret.visible=false}
  V.R.render(V.sc,V.cam)}
