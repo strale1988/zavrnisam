@@ -105,6 +105,7 @@
   </div>
 </footer>
 
+<script src="back-guard.js"></script>
 <script src="cene-racun.js"></script>
 <script>if(window.ZSCene)ZSCene.ucitaj("cene.json").then(function(c){window.ZS_CENE=c}).catch(function(){})</script>
 <script>
@@ -483,6 +484,25 @@ document.addEventListener('click',function(e){if(!h.contains(e.target))set(false
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('menu-open')){set(false);b.focus()}});
 window.matchMedia('(min-width:1021px)').addEventListener('change',function(q){if(q.matches)set(false)});
 })();
+</script>
+<script>
+/* Zaštita od slučajnog gubitka unosa: Nazad, zatvaranje i osvežavanje taba */
+(function(){var f=document.getElementById('f'),ok=document.getElementById('ok'),touched=0;
+if(!f||!window.ZSBack)return;
+ZSBack.guard(function(){return touched&&!(ok&&ok.classList.contains('show'))},'Upit još nije poslat. Ako izađete, uneti podaci će biti izgubljeni. Želite li da izađete?');
+function t(){touched=1;ZSBack.arm()}
+f.addEventListener('input',t);f.addEventListener('change',t)})();
+</script>
+<script>
+/* Slika iz AR prikaza (index.html) stiže preko sessionStorage */
+(function(){var k='zs_ar_slika',d;try{d=sessionStorage.getItem(k);if(d)sessionStorage.removeItem(k)}catch(e){}
+if(!d||typeof SLIKE==='undefined'||typeof slRender!=='function')return;
+fetch(d).then(function(r){return r.blob()}).then(function(b){
+ if(SLIKE.length>=SL_MAX)return;
+ SLIKE.push({name:'Slika iz AR prikaza.jpg',blob:b,type:'image/jpeg',size:b.size,safe:'ar-slika-prostora.jpg'});slRender();
+ var n=document.createElement('p');n.className='note';n.style.margin='6px 0 0';n.textContent='Dodata je slika koju ste napravili u AR prikazu. Možete je ukloniti dugmetom „Ukloni“.';
+ var l=document.getElementById('slike-list');l.parentNode.insertBefore(n,l);
+ var bx=document.getElementById('slike-box');if(bx&&bx.scrollIntoView)bx.scrollIntoView({block:'center'})}).catch(function(){})})();
 </script>
 </body>
 </html>
