@@ -418,7 +418,7 @@ function init(){
  V.R=R;R.domElement.className='v3c';R.domElement.setAttribute('role','img');R.domElement.setAttribute('aria-label','Interaktivni 3D prikaz primera: klik na vrata ili fioku ih otvara');st.insertBefore(R.domElement,st.firstChild);
  var sc=V.sc=new T.Scene(),cam=V.cam=new T.PerspectiveCamera(32,1,.02,60);
  sc.add(new T.HemisphereLight(0xffffff,0x8a8f9c,.85));var dl=new T.DirectionalLight(0xffffff,.75);dl.position.set(1.6,3.4,2.6);dl.castShadow=true;var sm=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)?1024:2048;dl.shadow.mapSize.set(sm,sm);
- Object.assign(dl.shadow.camera,{left:-3,right:3,top:3,bottom:-3,near:.5,far:10});dl.shadow.bias=-.0004;sc.add(dl);
+ Object.assign(dl.shadow.camera,{left:-3,right:3,top:3,bottom:-3,near:.5,far:10});dl.shadow.bias=-.0004;sc.add(dl);sc.add(dl.target);V.dl=dl;
  var fl=new T.Mesh(new T.PlaneGeometry(14,14),new T.ShadowMaterial({opacity:.22}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;sc.add(fl);V.floorSh=fl;
  var f2=new T.Mesh(new T.PlaneGeometry(14,14),new T.MeshStandardMaterial({color:'#c3b196',roughness:.55}));f2.rotation.x=-Math.PI/2;f2.position.y=-.0008;f2.receiveShadow=true;f2.visible=false;sc.add(f2);V.floorLit=f2;
  var wl=new T.Mesh(new T.PlaneGeometry(14,5),new T.MeshStandardMaterial({color:'#e8e5de',roughness:.9}));wl.position.set(0,2.5,-.3);wl.receiveShadow=true;wl.visible=false;sc.add(wl);V.wall=wl;
@@ -470,6 +470,8 @@ function arWhy(e){var n=(e&&e.name)||'',m=(e&&e.message)||'',d=[n,m].filter(Bool
  return 'AR nije mogao da se pokrene'+(d?' ('+d+')':'')+'. Zatvorite druge aplikacije i kartice pa pokušajte ponovo.'}
 function arFail(e,s){AR.failed=1;AR.starting=0;AR.ui.style.display='none';
  try{if(s&&!AR.on&&s.end)s.end()}catch(x){}
+ if(AR.camOk&&!AR.cam&&!(e&&(e.name==='NotAllowedError'||e.name==='SecurityError'))){AR.xr=null;try{V.R.xr.enabled=false}catch(x){}
+  arNote('AR sa praćenjem prostora nije dostupan na ovom telefonu. Prelazim na AR preko kamere i senzora pokreta.');arCamStart();return}
  arNote(arWhy(e),1);V.dirty=1;start()}
 function arPhase(){var tip=arEl('v3artip');if(tip)tip.textContent=AR.placed?'Dodirnite vrata da ih otvorite. Hodajte oko elementa da ga vidite iz svih uglova.':'Usmerite kameru ka podu ili zidu i polako pomerajte telefon. Kad se pojavi plavi krug, dodirnite ekran.';
  [].forEach.call(document.querySelectorAll('#v3arbar [data-p]'),function(b){b.hidden=!AR.placed})}
@@ -481,12 +483,12 @@ function arInit(){
  AR.ctrl=V.R.xr.getController(0);V.sc.add(AR.ctrl);AR.ctrl.addEventListener('select',arSelect);
  var p=(navigator.xr&&navigator.xr.isSessionSupported&&window.isSecureContext)?navigator.xr.isSessionSupported('immersive-ar').then(function(ok){return ok?'xr':''},function(){return ''}):Promise.resolve('');
  AR.mode=p.then(function(m){if(m||!ios||!ql||!window.isSecureContext)return m;
-  return ld(CDN+'examples/js/libs/fflate.min.js').then(function(){return ld(CDN+'examples/js/exporters/USDZExporter.js')}).then(function(){return 'usdz'},function(){return ''})});
- AR.mode.then(function(m){AR.m=m;if(m)btn.parentNode.hidden=false});
+  return ld(CDN+'examples/js/libs/fflate.min.js').then(function(){return ld(CDN+'examples/js/exporters/USDZExporter.js')}).then(function(){return 'usdz'},function(){return ''})}).then(function(m){return m||(camOk()?'cam':'')});
+ AR.camOk=camOk();AR.mode.then(function(m){AR.m=m;if(m)btn.parentNode.hidden=false});
  btn.addEventListener('click',function(){
   var no=function(){arNote(!window.isSecureContext?'AR radi samo preko https adrese.':'AR radi na telefonu: na Androidu u Chrome-u, na iPhone-u u Safari-ju. Otvorite ovu stranicu na telefonu.',1)};
-  if(AR.m==='xr')return arStart();if(AR.m==='usdz')return arQuickLook();
-  AR.mode.then(function(m){if(m==='xr')arStart();else if(m==='usdz')arQuickLook();else no()})});
+  if(AR.m==='xr')return arStart();if(AR.m==='usdz')return arQuickLook();if(AR.m==='cam')return arCamStart();
+  AR.mode.then(function(m){if(m==='xr')arStart();else if(m==='usdz')arQuickLook();else if(m==='cam')arCamStart();else no()})});
  arEl('v3arclose').onclick=function(){AR.closed=1;if(AR.xr)try{AR.xr.end()}catch(e){}};
  arEl('v3armove').onclick=function(){AR.placed=0;V.anchor.visible=false;V.floorSh.visible=false;arPhase()};
  arEl('v3arL').onclick=function(){V.anchor.rotation.y+=Math.PI/12};arEl('v3arR').onclick=function(){V.anchor.rotation.y-=Math.PI/12};
@@ -515,7 +517,7 @@ function arStart(){
    arEl('v3ardim').textContent=m.W+' × '+m.V+' × '+m.D+' mm';arPhase();R.setAnimationLoop(arTick)
   }).catch(function(e){arFail(e,s)})
  },function(e){arFail(e)})}
-function arEnd(){var R=V.R,m=V.m;if(!(AR.on||AR.xr||AR.starting))return;
+function arEnd(){var R=V.R,m=V.m;if(AR.cam||!(AR.on||AR.xr||AR.starting))return;
  var quick=AR.on&&!AR.placed&&!AR.closed&&!AR.failed&&Date.now()-AR.t0<4000;
  R.setAnimationLoop(null);if(AR.hit&&AR.hit.cancel)try{AR.hit.cancel()}catch(e){}AR.hit=null;AR.xr=null;AR.on=0;AR.starting=0;AR.placed=0;AR.ui.style.display='none';AR.ret.visible=false;
  R.xr.enabled=false;R.setClearColor(new T.Color(BG),1);(AR.vis||[]).forEach(function(x){x[0].visible=x[1]});(AR.rf||[]).forEach(function(o){o.visible=true});
@@ -523,6 +525,83 @@ function arEnd(){var R=V.R,m=V.m;if(!(AR.on||AR.xr||AR.starting))return;
  if(m)V.root.position.set(-m.W/2*.001,m.hang*.001,-m.D/2*.001);
  size();V.dirty=1;start();
  if(quick)arNote('AR se zatvorio odmah posle pokretanja. Zatvorite druge aplikacije i kartice, proverite da je kamera dozvoljena za ovaj sajt i da je Chrome ažuran, pa pokušajte ponovo.',1)}
+/* ---------- AR bez ARCore-a: kamera kao pozadina + senzori pokreta ----------
+   Telefon okreće virtuelnu kameru (žiroskop), vidno polje se računa iz uobičajene kamere telefona,
+   a element stoji na podu na visini telefona koju korisnik podesi. Ne prati hodanje, samo okretanje. */
+function camOk(){return !!(window.isSecureContext&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&'DeviceOrientationEvent' in window&&window.matchMedia&&matchMedia('(pointer:coarse)').matches)}
+var CM={ch:1.4,k:1,on:0,got:0,o:null};
+function camQuat(q,a,b,g,o){var E=CM.E||(CM.E=new T.Euler()),Q1=CM.Q1||(CM.Q1=new T.Quaternion(-Math.sqrt(.5),0,0,Math.sqrt(.5))),Q0=CM.Q0||(CM.Q0=new T.Quaternion()),Z=CM.Z||(CM.Z=new T.Vector3(0,0,1));
+ E.set(b,a,-g,'YXZ');q.setFromEuler(E);q.multiply(Q1);q.multiply(Q0.setFromAxisAngle(Z,-o))}
+function camFov(w,h){var L=.69,S=.52,por=h>=w,vw=por?S:L,vh=por?L:S,sa=w/h,t=sa<=vw/vh?vh:vw/sa;return 2*Math.atan(t*CM.k)*180/Math.PI}
+function camOri(e){if(e.alpha==null&&e.beta==null)return;CM.o=e;CM.got=1}
+function camLight(){var m=V.m,A=V.anchor,x=A.position.x,z=A.position.z;V.dl.position.set(x+1.6,3.4,z+2.6);V.dl.target.position.set(x,0,z);V.floorSh.position.set(x,.001,z)}
+function camPlace(){var m=V.m,A=V.anchor,f=new T.Vector3(0,0,-1).applyQuaternion(CM.pc.quaternion);f.y=0;if(f.length()<.15)f.set(0,0,-1);f.normalize();
+ var d=2.8+m.D/2000;A.position.set(f.x*d,0,f.z*d);A.rotation.set(0,Math.atan2(-A.position.x,-A.position.z),0);A.visible=true;
+ V.root.position.set(-m.W/2*.001,m.hang*.001,-m.D/2*.001);V.floorSh.visible=true;camLight();
+ arEl('v3camtip').textContent='Prevucite element prstom na željeno mesto na podu. Dodirnite vrata da ih otvorite.'}
+function camFloor(cx,cy,out){var r=CM.cv.getBoundingClientRect();CM.nd.set((cx-r.left)/r.width*2-1,-((cy-r.top)/r.height)*2+1);CM.rc.setFromCamera(CM.nd,CM.pc);
+ var o=CM.rc.ray.origin,d=CM.rc.ray.direction;if(d.y>-.03)return false;var t=-o.y/d.y;if(t<0||t>40)return false;out.set(o.x+d.x*t,0,o.z+d.z*t);return true}
+function camLoop(){if(!CM.on)return;CM.raf=requestAnimationFrame(camLoop);
+ var R=V.R,w=window.innerWidth,h=window.innerHeight,pc=CM.pc;
+ if(CM.w!==w||CM.hh!==h){R.setSize(w,h,false);CM.w=w;CM.hh=h}
+ var e=CM.o;if(e){var ang=(screen.orientation&&screen.orientation.angle)||window.orientation||0,D=Math.PI/180;
+  camQuat(CM.tq,(e.alpha||0)*D,(e.beta||0)*D,(e.gamma||0)*D,ang*D);
+  if(!CM.q0){pc.quaternion.copy(CM.tq);CM.q0=1;camPlace()}else pc.quaternion.slerp(CM.tq,.5)}
+ pc.fov=camFov(w,h);pc.aspect=w/h;pc.position.set(0,CM.ch,0);pc.updateProjectionMatrix();pc.updateMatrixWorld(true);
+ try{animate()}catch(x){}R.render(V.sc,pc)}
+function camFail(e){AR.starting=0;AR.cam=0;var n=(e&&e.name)||'';
+ arNote(n==='NotAllowedError'||n==='SecurityError'?'Kamera ili senzori pokreta nisu dozvoljeni. Dozvolite kameru za ovaj sajt (ikonica levo od adrese, pa Dozvole) i pokušajte ponovo.':n==='NotFoundError'||n==='OverconstrainedError'?'Kamera nije pronađena na ovom uređaju.':'Kamera nije mogla da se pokrene'+(n?' ('+n+')':'')+'. Zatvorite druge aplikacije koje koriste kameru pa pokušajte ponovo.',1);V.dirty=1;start()}
+function arCamStart(){
+ if(AR.on||AR.starting||!V.m)return;AR.starting=1;AR.cam=1;
+ var perm=(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')?DeviceOrientationEvent.requestPermission().catch(function(){return 'denied'}):Promise.resolve('granted');
+ perm.then(function(){
+  return navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false})})
+ .then(function(stream){
+  var R=V.R,cv=R.domElement,d=document.createElement('div');d.id='v3cam';
+  d.innerHTML="<video playsinline muted autoplay></video><div id='v3camtip'>Usmerite telefon ka podu…</div><div id='v3camdim'></div>"+
+   "<div id='v3campan' hidden><label>Visina telefona od poda: <b id='v3camhv'></b><input type='range' id='v3camh' min='80' max='200' step='5'></label>"+
+   "<label>Vidno polje kamere<input type='range' id='v3camk' min='70' max='140' step='1'></label>"+
+   "<p>Veličina je tačna kad je visina telefona podešena kako ga držite. Ako se orman čini širi ili uži nego soba, pomerite vidno polje. Okrećite telefon, hodanje se ne prati.</p></div>"+
+   "<div id='v3cambar'><button type='button' id='v3camL' aria-label='Zarotiraj ulevo'>⟲</button><button type='button' id='v3camR' aria-label='Zarotiraj udesno'>⟳</button><button type='button' id='v3camset'>Podesi</button><button type='button' id='v3camx'>Zatvori AR</button></div>";
+  document.body.appendChild(d);CM.box=d;CM.stream=stream;CM.cv=cv;CM.par=cv.parentNode;CM.cvStyle=cv.style.cssText;
+  var vd=d.querySelector('video');vd.srcObject=stream;vd.muted=true;var pl=vd.play();if(pl&&pl.catch)pl.catch(function(){});
+  d.insertBefore(cv,d.children[1]);cv.style.cursor='default';cv.style.touchAction='none';
+  document.documentElement.style.overflow='hidden';
+  CM.pc=new T.PerspectiveCamera(60,1,.02,60);CM.tq=new T.Quaternion();CM.nd=new T.Vector2();CM.rc=new T.Raycaster();CM.q0=0;CM.got=0;CM.o=null;CM.w=0;CM.hh=0;
+  AR.vis=[V.floorLit,V.floorSh,V.grid,V.wall,V.man,V.kg].filter(Boolean).map(function(o){return[o,o.visible]});AR.vis.forEach(function(x){x[0].visible=false});
+  AR.rf=[];V.root.traverse(function(o){if(o.type==='Reflector'&&o.visible){o.visible=false;AR.rf.push(o)}});
+  R.setClearColor(0x000000,0);V.ctl.enabled=false;V.anchor.visible=false;
+  arEl('v3camdim').textContent=V.m.W+' × '+V.m.V+' × '+V.m.D+' mm';
+  var hs=arEl('v3camh'),ks=arEl('v3camk');hs.value=Math.round(CM.ch*100);ks.value=Math.round(CM.k*100);arEl('v3camhv').textContent=CM.ch.toFixed(2).replace('.',',')+' m';
+  hs.oninput=function(){CM.ch=hs.value/100;arEl('v3camhv').textContent=CM.ch.toFixed(2).replace('.',',')+' m'};ks.oninput=function(){CM.k=ks.value/100};
+  arEl('v3camset').onclick=function(){var p=arEl('v3campan');p.hidden=!p.hidden};
+  arEl('v3camL').onclick=function(){V.anchor.rotation.y+=Math.PI/12};arEl('v3camR').onclick=function(){V.anchor.rotation.y-=Math.PI/12};
+  arEl('v3camx').onclick=camStop;
+  /* prevlačenje po podu i dodir vrata */
+  var dn=null,pt=new T.Vector3(),off=new T.Vector3();
+  cv.onpointerdown=function(e){if(dn)return;dn={id:e.pointerId,x:e.clientX,y:e.clientY,mv:0,on:0};
+   var r=cv.getBoundingClientRect();CM.nd.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);CM.rc.setFromCamera(CM.nd,CM.pc);
+   if(CM.rc.intersectObject(V.root,true).length&&camFloor(e.clientX,e.clientY,pt)){dn.on=1;off.set(V.anchor.position.x-pt.x,0,V.anchor.position.z-pt.z)}
+   try{cv.setPointerCapture(e.pointerId)}catch(x){}};
+  cv.onpointermove=function(e){if(!dn||e.pointerId!==dn.id)return;if(!dn.mv&&Math.abs(e.clientX-dn.x)+Math.abs(e.clientY-dn.y)>8)dn.mv=1;if(!dn.mv)return;
+   if(!camFloor(e.clientX,e.clientY,pt))return;var x=pt.x+(dn.on?off.x:0),z=pt.z+(dn.on?off.z:0),r=Math.hypot(x,z),k=r<.5?.5/(r||1):r>9?9/r:1;
+   V.anchor.position.set(x*k,0,z*k);camLight()};
+  cv.onpointerup=cv.onpointercancel=function(e){if(!dn||e.pointerId!==dn.id)return;var was=dn;dn=null;if(was.mv||e.type==='pointercancel')return;
+   var r=cv.getBoundingClientRect();CM.nd.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);CM.rc.setFromCamera(CM.nd,CM.pc);
+   var h=CM.rc.intersectObjects(V.pick,false)[0],u=h&&h.object.userData;if(u&&(u.door||u.drw))V.open[u.key]=V.open[u.key]?0:1};
+  window.addEventListener('deviceorientation',camOri,true);
+  AR.on=1;AR.starting=0;CM.on=1;camLoop();
+  setTimeout(function(){if(CM.on&&!CM.got){camStop();arNote('Senzori pokreta ne šalju podatke (nisu dostupni ili nisu dozvoljeni), pa AR preko kamere ne može da radi.',1)}},2500)
+ }).catch(camFail)}
+function camStop(){if(!CM.on)return;CM.on=0;cancelAnimationFrame(CM.raf);window.removeEventListener('deviceorientation',camOri,true);
+ try{CM.stream.getTracks().forEach(function(t){t.stop()})}catch(e){}
+ var R=V.R,cv=CM.cv,m=V.m;cv.onpointerdown=cv.onpointermove=cv.onpointerup=cv.onpointercancel=null;cv.style.cssText=CM.cvStyle;
+ CM.par.insertBefore(cv,CM.par.firstChild);if(CM.box&&CM.box.parentNode)CM.box.parentNode.removeChild(CM.box);CM.box=null;
+ document.documentElement.style.overflow='';
+ R.setClearColor(new T.Color(BG),1);(AR.vis||[]).forEach(function(x){x[0].visible=x[1]});(AR.rf||[]).forEach(function(o){o.visible=true});
+ V.floorSh.position.set(0,0,0);V.dl.position.set(1.6,3.4,2.6);V.dl.target.position.set(0,0,0);V.ctl.enabled=true;V.anchor.position.set(0,0,0);V.anchor.rotation.set(0,0,0);V.anchor.visible=true;
+ if(m)V.root.position.set(-m.W/2*.001,m.hang*.001,-m.D/2*.001);
+ AR.on=0;AR.cam=0;AR.starting=0;size();V.dirty=1;start()}
 function arTick(ts,xf){try{animate()}catch(e){}
  if(xf&&AR.hit&&!AR.placed){var hits=xf.getHitTestResults(AR.hit),ref=V.R.xr.getReferenceSpace(),p=hits.length&&hits[0].getPose(ref);
   if(p){AR.ret.visible=true;AR.ret.matrix.fromArray(p.transform.matrix)}else AR.ret.visible=false}
