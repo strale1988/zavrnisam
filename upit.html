@@ -41,7 +41,7 @@
     <div>
       <div class="eyebrow">Upit</div>
       <h1 style="font-size:clamp(1.8rem,4vw,2.6rem)">Opišite šta pravite, javljamo se sa ponudom</h1>
-      <p class="lead" style="margin-top:16px">Dodajte do 10 elemenata, za svaki unesite dimenzije i želje. Nemate ideju kako da ga rešite? Predložićemo vam rešenje.</p>
+      <p class="lead" style="margin-top:16px">Dodajte do 10 elemenata, za svaki unesite dimenzije i želje. Nemate ideju kako da ga rešite? Predložićemo vam rešenje. Majstor ste? U opisu napišite kako vi radite (okov, razmaci, spajanje), pa crtamo po vašem.</p>
       <p class="note">Pre slanja pogledajte <a href="index.html#saveti" target="_blank" rel="noopener">savete šta proveriti</a> i <a href="index.html#faq" target="_blank" rel="noopener">česta pitanja</a>. Otvaraju se u novoj kartici, pa upit koji ste uneli ostaje na mestu.</p>
       <p class="note">Dekor (boju) ploče ne birate sada: njega biramo u radnji kada nosite krojnu listu, pa ga ne morate znati unapred.</p>
     </div>
@@ -82,6 +82,7 @@
       <button class="btn btn-p" type="submit">Pošaljite upit</button>
       <div class='ok' id='ok' role='status'>
         <strong>Upit je spreman kao fajl. Izaberite kako da ga pošaljete:</strong>
+        <div id='s-procena' hidden style='margin:10px 0;padding:12px 14px;border:1px solid currentColor;border-radius:10px'></div>
         <div id='s-idbox' hidden style='margin:10px 0;padding:12px 14px;border:1px dashed currentColor;border-radius:10px'><div class='note' style='margin:0 0 6px'>Vaš broj upita. Zapišite ga ili napravite screenshot, njime vas lakše pronalazimo:</div><div style='display:flex;gap:10px;align-items:center;flex-wrap:wrap'><span id='s-id' style='font-size:1.25em;font-weight:700;letter-spacing:.03em'></span><button class='btn btn-o' type='button' id='s-copy' style='width:auto;padding:6px 12px'>Kopiraj broj</button></div></div>
         <div class='send'>
           <button class='btn btn-p' type='button' id='s-share' hidden>Pošalji fajl upita</button>
@@ -104,6 +105,8 @@
   </div>
 </footer>
 
+<script src="cene-racun.js"></script>
+<script>if(window.ZSCene)ZSCene.ucitaj("cene.json").then(function(c){window.ZS_CENE=c}).catch(function(){})</script>
 <script>
 /* Svaki element ima svoj kompletan upit i zaseban tab. */
 (function(){
@@ -221,8 +224,20 @@ function uploadFile(path,json){
 function resetSend(){
   var b=f.querySelector('button[type=submit]');b.disabled=false;b.textContent='Pošaljite upit';
 }
+function procenaHtml(p){
+  if(!p||!p.stavke||!p.stavke.length)return '';
+  var F=window.ZSCene.fmt,R=p.valuta||'RSD',h='<b>Okvirna cena crtanja po elementu</b><div class="note" style="margin:4px 0 8px">Procena iz cenovnika sa sajta. Konačnu cenu potvrđujemo posle provere vašeg upita, bez obaveze.</div><table style="width:100%;border-collapse:collapse;font-size:.95em">';
+  p.stavke.forEach(function(s){
+    h+='<tr><td style="padding:3px 0">'+String(s.naziv).replace(/[&<>]/g,'')+'</td><td style="text-align:right;white-space:nowrap">'+
+      (s.nema?'<i>potrebne mere</i>':(p.akcija?'<del style="opacity:.6">'+F(s.od)+' – '+F(s['do'])+'</del> <b>'+F(s.akcija_od)+' – '+F(s.akcija_do)+'</b>':'<b>'+F(s.od)+' – '+F(s['do'])+'</b>')+' '+R)+'</td></tr>'});
+  var t=p.ukupno;
+  h+='<tr><td style="padding-top:6px;border-top:1px solid currentColor"><b>Ukupno</b>'+(p.popust?' <small>(uračunat popust '+p.popust+'% na količinu)</small>':'')+'</td><td style="text-align:right;white-space:nowrap;padding-top:6px;border-top:1px solid currentColor">'+
+    (p.akcija?'<del style="opacity:.6">'+F(t.od)+' – '+F(t['do'])+'</del><br><b>'+F(t.akcija_od)+' – '+F(t.akcija_do)+' '+R+'</b>':'<b>'+F(t.od)+' – '+F(t['do'])+' '+R+'</b>')+'</td></tr></table>';
+  if(p.akcija)h+='<div class="note" style="margin-top:6px">'+p.akcija.naziv+' −'+p.akcija.procenat+'%'+(p.akcija['do']?' važe do '+p.akcija['do'].split('-').reverse().join('.')+'.':'')+'</div>';
+  return h}
 function showOk(title,help,mailOptions,uid){
   var ok=qs('ok'),sh=qs('s-share');
+  var pe=qs('s-procena'),ph=window.ZSCene&&uid?procenaHtml(window.ZS_PROCENA):'';pe.hidden=!ph;pe.innerHTML=ph;
   ok.querySelector('strong').textContent=title;qs('s-help').textContent=help;
   qs('s-mail').hidden=qs('s-gm').hidden=!mailOptions;qs('s-dl').hidden=!mailOptions;
   sh.hidden=!mailOptions||!canShareFile(makeFile());
@@ -340,6 +355,8 @@ f.addEventListener('submit',function(e){
   fileName='upit-'+slug+'-'+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+'-'+pad(now.getHours())+pad(now.getMinutes())+'.json';
   var uid='ZS-'+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+'-'+pad(now.getHours())+pad(now.getMinutes())+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
   var payload={format:'zavrnisam-upit',verzija:3,id:uid,rok:rok,kontakt:kontakt,poslato:now.toISOString(),hitno:items.urgent,klijent:{ime:ime,prezime:prezime,telefon:telefon,email:email,adresa:adresa},elementi:items.data};
+  try{if(window.ZSCene&&window.ZS_CENE){payload.procena=ZSCene.cenaUpita(window.ZS_CENE,items.data);payload.procena.valuta=window.ZS_CENE.valuta;payload.procena.cene_od=window.ZS_CENE.azurirano}}catch(e){}
+  window.ZS_PROCENA=payload.procena||null;
   fileJson=JSON.stringify(payload,null,2);
   mailBody='Poštovanje,\n\nu prilogu je fajl sa mojim upitom ('+fileName+').\n\n'+ime+' '+prezime+'\nTelefon: '+telefon+'\nEmail: '+email+(adresa?'\nGrad / adresa: '+adresa:'')+(rok?'\nRok: '+rok:'')+(kontakt?'\nKontakt: '+kontakt:'')+'\nID upita: '+uid+'\n';
   mailSub=sub;

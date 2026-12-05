@@ -93,6 +93,64 @@
     return out;
   }
 
+  /* ---------- 3) Procena za ceo upit, po komadu ----------
+     elementi = niz iz fajla upita (tip, dimenzije{sirina,visina,jedinica}, sadrzi[], dodatno[], broj_fioka, kuhinja{zidovi_mm[]}).
+     Popust na količinu zavisi od ukupnog broja elemenata u upitu i važi na ukupan iznos (cene.json: popust_primena).
+     Vraća { stavke:[{naziv,tip,kategorija,od,do,popust,cnc,akcija_od,akcija_do,nema}], ukupno:{od,do,akcija_od,akcija_do},
+             popust, akcija:{naziv,procenat,do}|null } */
+  function akcijaAktivna(c, danas) {
+    var a = c && c.akcija; if (!a || !a.aktivna) return null;
+    var kraj = a['do'] ? Date.parse(a['do'] + 'T23:59:59') : Infinity;
+    return (danas || Date.now()) <= kraj ? a : null;
+  }
+  function osnova(c, u) {
+    var pr = (c.tip_u_kategoriju || {})[u.tip] || { kategorija: 'srednji' }, od, doo, kat, kuhPop = 0;
+    if (pr.kuhinja) {
+      var m = num(u.sirina_mm) / 1000; if (m <= 0) return null;
+      od = c.kuhinja.od * m; doo = c.kuhinja['do'] * m; kat = 'kuhinja';
+      if (m >= c.kuhinja.popust_od_metara) kuhPop = c.kuhinja.popust_procenat;
+    } else {
+      kat = pr.kategorija;
+      if (pr.ako_fioke && num(u.fioke) > 0) kat = pr.ako_fioke;
+      if (pr.ako_visina_mm && num(u.visina_mm) >= pr.ako_visina_mm[0]) kat = pr.ako_visina_mm[1];
+      if (pr.ako_klizna && u.klizna) kat = pr.ako_klizna;
+      var k = nadji(c.kategorije, kat); if (!k) return null;
+      od = k.od; doo = k['do'];
+    }
+    return { od: od, 'do': doo, kategorija: kat, kuhPopust: kuhPop };
+  }
+  function elementUlaz(e) {
+    var d = e.dimenzije || {}, k = /mm/i.test(d.jedinica || '') ? 1 : 10, s = e.sadrzi || [], x = e.dodatno || [];
+    var tip = String(e.tip || ''); if (/^Ostalo/i.test(tip)) tip = 'Ostalo';
+    var sir = num(d.sirina) * k, kuh = e.kuhinja;
+    if (kuh) { var z = kuh.zidovi_mm || kuh.zidovi || [], zs = 0; for (var i = 0; i < z.length; i++) zs += num(z[i]); if (zs > 0) sir = zs; }
+    return { tip: tip, sirina_mm: sir, visina_mm: num(d.visina) * k,
+      fioke: num(e.broj_fioka) > 0 || s.indexOf('Fioke') > -1 ? Math.max(1, num(e.broj_fioka)) : 0,
+      klizna: s.indexOf('Klizna vrata') > -1,
+      cnc: x.some(function (t) { return /CNC/i.test(t); }) };
+  }
+  function cenaUpita(cene, elementi, danas) {
+    var c = cene && cene.crtanje; if (!c) return null;
+    var N = Math.max(1, (elementi || []).length), qp = 0;
+    (c.popusti_kolicina || []).forEach(function (p) { if (N >= p.od && (p['do'] == null || N <= p['do'])) qp = Math.max(qp, p.procenat); });
+    var ak = akcijaAktivna(c, danas), out = { stavke: [], popust: qp, akcija: ak ? { naziv: ak.naziv, procenat: ak.procenat, 'do': ak['do'] } : null,
+      ukupno: { od: 0, 'do': 0, akcija_od: 0, akcija_do: 0 } };
+    (elementi || []).forEach(function (e, i) {
+      var u = elementUlaz(e), b = osnova(c, u), naziv = e.naziv || ('Element ' + (i + 1));
+      if (!b) { out.stavke.push({ naziv: naziv, tip: e.tip || '', nema: true }); return; }
+      var pop = Math.max(qp, b.kuhPopust), cnc = u.cnc ? c.dodaci.cnc_procenat : 0, f = (1 - pop / 100) * (1 + cnc / 100);
+      var od = r10(b.od * f), doo = r10(b['do'] * f), aod = od, ado = doo;
+      if (ak) {
+        var g = 1 - ak.procenat / 100;
+        if (ak.sabira_sa_popustom === false) { var pm = Math.max(pop, ak.procenat); var f2 = (1 - pm / 100) * (1 + cnc / 100); aod = r10(b.od * f2); ado = r10(b['do'] * f2); }
+        else { aod = r10(od * g); ado = r10(doo * g); }
+      }
+      out.stavke.push({ naziv: naziv, tip: e.tip || '', kategorija: b.kategorija, od: od, 'do': doo, popust: pop, cnc: cnc, akcija_od: aod, akcija_do: ado });
+      out.ukupno.od += od; out.ukupno['do'] += doo; out.ukupno.akcija_od += aod; out.ukupno.akcija_do += ado;
+    });
+    return out;
+  }
+
   function ucitaj(url) {
     return fetch(url || 'cene.json', { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('cene.json ' + r.status); return r.json();
@@ -100,5 +158,5 @@
   }
   function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 
-  return { cenaCrtanja: cenaCrtanja, cenaNamestaja: cenaNamestaja, ucitaj: ucitaj, fmt: fmt };
+  return { cenaCrtanja: cenaCrtanja, cenaNamestaja: cenaNamestaja, cenaUpita: cenaUpita, akcijaAktivna: akcijaAktivna, elementUlaz: elementUlaz, ucitaj: ucitaj, fmt: fmt };
 });

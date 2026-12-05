@@ -19,6 +19,8 @@
       "opis": "Minimum 2.000 RSD. Pogodno kada je projekat velik, a materijal skup."
     },
     "dodaci": { "cnc_procenat": 30 },
+    "akcija": { "aktivna": true, "naziv": "Praznične cene", "procenat": 50, "do": "2027-01-14", "sabira_sa_popustom": true,
+      "napomena": "Važi do navedenog datuma (uključujući). sabira_sa_popustom=true: akcija se računa posle popusta na količinu; false: važi veći od dva popusta." },
     "popusti_kolicina": [
       { "od": 2, "do": 2,    "procenat": 10, "naslov": "za 2 elementa",       "opis": "Pravite komodu i TV policu? Drugi element je jeftiniji." },
       { "od": 3, "do": 4,    "procenat": 15, "naslov": "za 3 do 4 elementa",  "opis": "Cela dnevna soba ili hodnik u jednom projektu." },

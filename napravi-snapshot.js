@@ -1,0 +1,1 @@
+const fs=require('fs');fs.writeFileSync(__dirname+'/Studio/cene-snapshot.js','/* Kopija ../cene.json za rad bez servera. */\nwindow.ZS_CENE_SNAPSHOT='+JSON.stringify(JSON.parse(fs.readFileSync(__dirname+'/cene.json','utf8')))+';\n');console.log('Studio/cene-snapshot.js osvezen');
