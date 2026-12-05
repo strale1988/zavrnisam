@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Red čekanja | ZavrniSam</title>
+<meta name="description" content="Pratite status narudžbine i mesto u redu čekanja. Izaberite brzinu i odmah vidite rok i cenu.">
+<meta name="theme-color" content="#0058a3">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icons/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.rd-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}
+.rd-stat{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.rd-stat b{display:block;font-size:1.9rem;line-height:1.1;color:var(--accent)}
+.rd-stat span{font-size:.88rem;color:var(--muted)}
+.rd-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:20px}
+.rd-row{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+.rd-row label{display:block;font-size:.88rem;font-weight:600}
+.rd-row input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:var(--text)}
+.rd-row input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.rd-steps{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.rd-step{font-size:.82rem;padding:5px 11px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.rd-step.done{background:var(--soft);color:var(--text)}
+.rd-step.now{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.rd-big{font-size:1.5rem;font-weight:800;margin:6px 0}
+.rd-tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}
+.rd-tier{display:block;border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;position:relative}
+.rd-tier input{position:absolute;opacity:0}
+.rd-tier.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.rd-tier:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.rd-tier b{display:block}.rd-tier small{display:block;color:var(--muted);line-height:1.4;margin-top:2px}
+.rd-tier .pr{font-weight:700;margin-top:8px}
+.rd-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.rd-item{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:transform .25s,background .25s}
+.rd-item .n{font-weight:800;min-width:2ch;color:var(--muted)}
+.rd-item .t{flex:1}
+.rd-item .tag{font-size:.78rem;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.rd-item.moj{border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+.rd-item.moj .n{color:var(--accent)}
+.rd-item.ghost{opacity:.55}
+.rd-fair{margin:0;padding-left:20px;color:var(--muted);font-size:.95rem}.rd-fair li{margin:6px 0}
+@media(max-width:700px){.rd-stats{grid-template-columns:repeat(2,1fr)}.rd-row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rd-item{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html" aria-label="ZavrniSam"><svg viewBox='0 0 32 32' width='34' height='34' aria-hidden='true'><rect width='32' height='32' rx='8' style='fill:var(--accent)'/><circle cx='16' cy='16' r='9.5' style='fill:var(--yellow)'/><g style='stroke:var(--accent)' stroke-width='2.6' stroke-linecap='round'><line x1='10.5' y1='16' x2='21.5' y2='16'/><line x1='16' y1='10.5' x2='16' y2='21.5'/></g></svg><span class="wm"><b>Zavrni</b><span>Sam</span></span></a>
+    <nav id="menu" aria-label="Glavni meni">
+      <a href="index.html#kako">Kako funkcioniše</a>
+      <a href="index.html#primer">Primer projekta</a>
+      <a href="index.html#cenovnik">Cenovnik</a>
+      <a href="red.html">Red čekanja</a>
+      <a href="index.html#utisci">Utisci</a>
+      <a href="index.html#faq">Pitanja</a>
+      <a class="btn btn-p nav-inline-cta" href="index.html#saveti">Saveti pre slanja</a>
+    </nav>
+    <a class="btn btn-p nav-cta" href="index.html#saveti">Saveti</a>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Meni"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+<section style="padding-top:48px">
+  <div class="wrap">
+    <div class="eyebrow">Red čekanja</div>
+    <h1 style="font-size:clamp(1.8rem,4vw,2.6rem)">Gde je vaša narudžbina</h1>
+    <p class="lead" style="margin-top:16px">Pogledajte koliko je narudžbina u radu i na kom ste mestu. Dok avans nije uplaćen, možete da birate nivo brzine i odmah vidite novo mesto, rok i cenu.</p>
+    <div class="rd-stats" id="stats" aria-live="polite"></div>
+
+    <form id="rd-form" class="rd-box" novalidate>
+      <h2 style="font-size:1.25rem;margin:0 0 4px">Pronađite svoju narudžbinu</h2>
+      <p class="note" style="margin:0 0 12px">Unesite broj upita koji ste dobili pri slanju i email sa kog ste ga poslali.</p>
+      <div class="rd-row">
+        <label>Broj upita<input name="uid" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="30" placeholder="ZS-20261204-1044-ABCD" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="ime@primer.com" required></label>
+        <button class="btn btn-p" type="submit" id="rd-go">Prikaži</button>
+      </div>
+      <div class="err" id="rd-err" role="alert" style="margin-top:10px"></div>
+    </form>
+
+    <div id="rd-out" hidden></div>
+
+    <div class="rd-box" style="margin-top:28px">
+      <h2 style="font-size:1.25rem;margin:0 0 8px">Kako je red napravljen da bude fer</h2>
+      <ul class="rd-fair">
+        <li>Na red dolazite kada uplatite avans. Do tada je mesto samo procena.</li>
+        <li>Nivo brzine birate pre uplate avansa. Posle uplate se ne menja, da niko ne bude oštećen.</li>
+        <li>Brži nivoi idu ispred sporijih, ali niko ne čeka beskonačno: narudžbina koja čeka duže od 5 dana od uplate avansa ide na prvo mesto.</li>
+        <li>Rok se računa iz stvarnog posla ispred vas (broj elemenata i složenost), uz 6 radnih sati dnevno.</li>
+        <li>Tuđe narudžbine su anonimne. Vidi se samo mesto i nivo.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong>ZavrniSam</strong><br>Nameštaj po meri na papiru, ostalo je šrafilica</div>
+    <div>Tel / Viber / WhatsApp: [BROJ TELEFONA]<br>Email: <a href='mailto:zavrnisam@gmail.com'>zavrnisam@gmail.com</a><br>Tekući račun: [BROJ RAČUNA]<br>Poslujemo online, širom Srbije</div>
+    <div>© <span id="y"></span> ZavrniSam</div>
+  </div>
+</footer>
+
+<script src="back-guard.js"></script>
+<script>
+(function(){
+'use strict';
+var SB_URL='https://mlamsgpxlrubhvfnglkm.supabase.co',SB_KEY='sb_publishable_KmlPMqAgl9x_h7R7Rx9c7A_8aZdAH3_';
+var FAZE=[['upit','Primljen'],['ponuda','Ponuda'],['crtez','Crtež'],['pregled','3D pregled'],['ostatak','Ostatak'],['paket','Paket'],['predato','Predato']];
+var $=function(i){return document.getElementById(i)};
+var cur=null,pick=null,cred=null;
+function rpc(fn,args){
+  var c=window.AbortController?new AbortController():null,t=c?setTimeout(function(){c.abort()},20000):0;
+  return fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',signal:c?c.signal:undefined,headers:{'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY},body:JSON.stringify(args||{})})
+   .then(function(r){clearTimeout(t);return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.message||'HTTP '+r.status);return j})},function(e){clearTimeout(t);throw e})}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function fmt(n){return n==null?null:String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' RSD'}
+function dat(s){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?(+m[3])+'.'+(+m[2])+'.'+m[1]+'.':''}
+function pct(f){var p=Math.round(f*100);return p===0?'osnovna cena':(p>0?'+':'−')+Math.abs(p)+'%'}
+
+/* ===== brojači ===== */
+rpc('red_javni').then(function(s){
+  var box=$('stats');box.textContent='';
+  [['ukupno','Ukupno narudžbina'],['u_toku','U toku'],['u_redu','U redu za crtanje'],['zavrseno_mesec','Završeno ovog meseca']].forEach(function(p){
+    var d=el('div','rd-stat'),b=el('b',null,String(s[p[0]]==null?'–':s[p[0]]));d.appendChild(b);d.appendChild(el('span',null,p[1]));box.appendChild(d)})
+}).catch(function(){$('stats').textContent=''});
+
+/* ===== prikaz narudžbine ===== */
+function listFor(d,nivoKey){
+  var base=d.red.filter(function(x){return !x.moj}),mine=d.red.filter(function(x){return x.moj})[0],pos=d.poz;
+  if(nivoKey&&d.nivoi){var n=d.nivoi.filter(function(x){return x.kljuc===nivoKey})[0];if(n&&n.poz)pos=n.poz}
+  if(mine){mine=Object.assign({},mine,{nivo:nivoKey||mine.nivo});base.splice(Math.max(0,Math.min(pos-1,base.length)),0,mine)}
+  return base}
+function nivoNaziv(d,k){var n=(d.nivoi||[]).filter(function(x){return x.kljuc===k})[0];return n?n.naziv.split(' · ')[0]:({eko:'Ekonomično',standard:'Standard',brzo:'Brzo',hitno:'Hitno'}[k]||k)}
+function renderList(d,nivoKey){
+  var ul=$('rd-ul');ul.textContent='';
+  listFor(d,nivoKey).forEach(function(x,i){
+    var li=el('li','rd-item'+(x.moj?' moj':'')+(!x.moj&&!x.placeno?' ghost':''));
+    li.appendChild(el('span','n',String(i+1)));
+    li.appendChild(el('span','t',x.moj?'Vaša narudžbina'+(d.elementi&&d.elementi[0]?' · '+d.elementi[0]:''):'Narudžbina'));
+    li.appendChild(el('span','tag',nivoNaziv(d,x.nivo)));
+    if(x.moj&&!x.placeno)li.appendChild(el('span','tag','čeka avans'));
+    ul.appendChild(li)})}
+function render(d){
+  cur=d;pick=d.nivo;var out=$('rd-out');out.hidden=false;out.textContent='';
+  var box=el('div','rd-box');
+  box.appendChild(el('div','eyebrow','Narudžbina '+d.uid));
+  if(d.status==='otkazano'){box.appendChild(el('div','rd-big','Otkazano'));out.appendChild(box);return}
+  var idx=FAZE.map(function(f){return f[0]}).indexOf(d.faza),st=el('div','rd-steps');
+  FAZE.forEach(function(f,i){st.appendChild(el('span','rd-step'+(i<idx?' done':i===idx?' now':''),f[1]))});
+  box.appendChild(st);
+  var inQ=d.poz!=null;
+  box.appendChild(el('div','rd-big',inQ?(d.moze_nivo?'Procena: mesto ':'Mesto ')+d.poz+' od '+d.red_ukupno:'Status: '+FAZE[idx][1]));
+  if(inQ&&d.datum)box.appendChild(el('p','note','Predviđeno predavanje crteža: do '+dat(d.datum)+(d.moze_nivo?' (računa se kada uplatite avans)':'')+'.'));
+  if(d.moze_nivo&&d.nivoi&&d.nivoi.length){
+    box.appendChild(el('h3',null,'Izaberite brzinu'));
+    var g=el('div','rd-tiers');g.setAttribute('role','radiogroup');
+    d.nivoi.forEach(function(n){
+      var l=el('label','rd-tier'+(n.kljuc===pick?' sel':'')),r=document.createElement('input');
+      r.type='radio';r.name='nivo';r.value=n.kljuc;r.checked=n.kljuc===pick;
+      l.appendChild(r);l.appendChild(el('b',null,n.naziv));l.appendChild(el('small',null,n.opis));
+      l.appendChild(el('div','pr',n.cena!=null?fmt(n.cena):pct(n.faktor)));
+      if(n.cena!=null)l.appendChild(el('small',null,pct(n.faktor)+' · avans '+fmt(n.cena/2)));
+      l.appendChild(el('small',null,'mesto '+n.poz+(n.datum?' · do '+dat(n.datum):'')));
+      r.addEventListener('change',function(){pick=n.kljuc;g.querySelectorAll('.rd-tier').forEach(function(x){x.classList.toggle('sel',x===l)});renderList(d,pick);btn.disabled=pick===d.nivo;btn.textContent=pick===d.nivo?'Ovaj nivo je izabran':'Potvrdi nivo'});
+      g.appendChild(l)});
+    box.appendChild(g);
+    if(d.cena==null)box.appendChild(el('p','note','Tačnu cenu šaljemo uz ponudu. Procenat se primenjuje na osnovnu cenu.'));
+    var btn=el('button','btn btn-p','Ovaj nivo je izabran');btn.type='button';btn.disabled=true;
+    btn.addEventListener('click',function(){
+      btn.disabled=true;btn.textContent='Čuvam…';
+      rpc('upit_nivo_promeni',{p_uid:d.uid,p_email:cred.email,p_nivo:pick}).then(function(r){
+        if(r&&r.ok)render(r);else{btn.disabled=false;btn.textContent='Potvrdi nivo';$('rd-err').textContent=r&&r.greska==='zakljucano'?'Avans je uplaćen, nivo se više ne menja.':'Promena nije uspela. Pokušajte ponovo.'}
+      }).catch(function(){btn.disabled=false;btn.textContent='Potvrdi nivo';$('rd-err').textContent='Nema veze sa serverom. Pokušajte ponovo.'})});
+    box.appendChild(btn);
+  }else if(d.faza==='crtez'){box.appendChild(el('p','note','Avans je uplaćen, vaše mesto i nivo su zaključani.'))}
+  if(inQ&&d.red&&d.red.length){box.appendChild(el('h3',null,'Red čekanja'));var ul=el('ul','rd-list');ul.id='rd-ul';box.appendChild(ul)}
+  out.appendChild(box);if(inQ&&d.red&&d.red.length)renderList(d,null);
+  out.scrollIntoView({behavior:'smooth',block:'nearest'})}
+
+$('rd-form').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target,err=$('rd-err'),go=$('rd-go');
+  var uid=f.querySelector('[name=uid]').value.trim().toUpperCase(),email=f.querySelector('[name=email]').value.trim().toLowerCase();err.textContent='';
+  if(!uid||!email){err.textContent='Unesite broj upita i email.';return}
+  go.disabled=true;go.textContent='Tražim…';
+  rpc('upit_status',{p_uid:uid,p_email:email}).then(function(r){
+    go.disabled=false;go.textContent='Prikaži';
+    if(r&&r.ok){cred={uid:uid,email:email};render(r)}
+    else{$('rd-out').hidden=true;err.textContent=r&&r.greska==='limit'?'Previše pokušaja. Probajte kasnije.':'Ne nalazimo narudžbinu sa tim brojem i emailom. Proverite oba polja.'}
+  }).catch(function(){go.disabled=false;go.textContent='Prikaži';err.textContent='Nema veze sa serverom. Pokušajte ponovo.'})});
+var q=/[?&]id=([A-Za-z0-9-]+)/.exec(location.search);if(q)document.querySelector('[name=uid]').value=q[1].toUpperCase();
+document.getElementById('y').textContent=new Date().getFullYear();
+})();
+</script>
+
+<script>
+(function(){
+var h=document.querySelector('header'),b=document.getElementById('burger'),m=document.getElementById('menu');
+if(!h||!b||!m)return;
+function set(o){h.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o?'true':'false')}
+b.addEventListener('click',function(e){e.stopPropagation();set(!h.classList.contains('menu-open'))});
+m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('click',function(e){if(!h.contains(e.target))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('menu-open')){set(false);b.focus()}});
+window.matchMedia('(min-width:1021px)').addEventListener('change',function(q){if(q.matches)set(false)});
+})();
+</script>
+</body>
+</html>

@@ -25,6 +25,7 @@
       <a href="index.html#kako">Kako funkcioniše</a>
       <a href="index.html#primer">Primer projekta</a>
       <a href="index.html#cenovnik">Cenovnik</a>
+      <a href="red.html">Red čekanja</a>
       <a href="index.html#utisci">Utisci</a>
       <a href="index.html#faq">Pitanja</a>
       <button type="button" class="lang" id="lang" data-notr aria-label="Prebaci na ćirilicu">ЋИР</button>
@@ -87,7 +88,7 @@
       <div class='ok' id='ok' role='status'>
         <strong>Upit je spreman kao fajl. Izaberite kako da ga pošaljete:</strong>
         <div id='s-procena' hidden style='margin:10px 0;padding:12px 14px;border:1px solid currentColor;border-radius:10px'></div>
-        <div id='s-idbox' hidden style='margin:10px 0;padding:12px 14px;border:1px dashed currentColor;border-radius:10px'><div class='note' style='margin:0 0 6px'>Vaš broj upita. Zapišite ga ili napravite screenshot, njime vas lakše pronalazimo:</div><div style='display:flex;gap:10px;align-items:center;flex-wrap:wrap'><span id='s-id' style='font-size:1.25em;font-weight:700;letter-spacing:.03em'></span><button class='btn btn-o' type='button' id='s-copy' style='width:auto;padding:6px 12px'>Kopiraj broj</button></div></div>
+        <div id='s-idbox' hidden style='margin:10px 0;padding:12px 14px;border:1px dashed currentColor;border-radius:10px'><div class='note' style='margin:0 0 6px'>Vaš broj upita. Zapišite ga ili napravite screenshot, njime vas lakše pronalazimo:</div><div style='display:flex;gap:10px;align-items:center;flex-wrap:wrap'><span id='s-id' style='font-size:1.25em;font-weight:700;letter-spacing:.03em'></span><button class='btn btn-o' type='button' id='s-copy' style='width:auto;padding:6px 12px'>Kopiraj broj</button><a class='btn btn-o' id='s-red' href='red.html' style='width:auto;padding:6px 12px'>Pratite mesto u redu</a></div></div>
         <div class='send'>
           <button class='btn btn-p' type='button' id='s-share' hidden>Pošalji fajl upita</button>
           <a class='btn btn-p' id='s-mail' href='#'>Email program</a>
@@ -246,7 +247,7 @@ function showOk(title,help,mailOptions,uid){
   ok.querySelector('strong').textContent=title;qs('s-help').textContent=help;
   qs('s-mail').hidden=qs('s-gm').hidden=!mailOptions;qs('s-dl').hidden=!mailOptions;
   sh.hidden=!mailOptions||!canShareFile(makeFile());
-  qs('s-idbox').hidden=!uid;if(uid){qs('s-id').textContent=uid;qs('s-copy').textContent='Kopiraj broj'}
+  qs('s-idbox').hidden=!uid;if(uid){qs('s-id').textContent=uid;qs('s-copy').textContent='Kopiraj broj';var rl=qs('s-red');if(rl)rl.href='red.html?id='+encodeURIComponent(uid)}
   ok.classList.add('show');ok.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function dupFail(dups,postojeci){
