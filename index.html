@@ -15,6 +15,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+.v3hint .desktop-info{display:inline}.v3hint .mobile-info{display:none}
+@media (hover:none) and (pointer:coarse){.v3hint .desktop-info{display:none}.v3hint .mobile-info{display:inline}}
+.v3c{touch-action:none}
+</style>
 </head>
 <body>
 
@@ -90,7 +95,7 @@
   <div class='v3stage' id='v3stage'>
     <div class='v3load'>Učitavamo 3D…</div>
     <div class='v3tip' hidden></div>
-    <div class='v3hint'>Kliknite na vrata da ih otvorite · prevucite za rotaciju · Ctrl + točkić za zoom</div>
+    <div class='v3hint'>Kliknite na vrata da ih otvorite · <span class='desktop-info'>Računar: prevucite mišem za rotaciju · Ctrl + točkić za zumiranje</span><span class='mobile-info'>Mobilni: rotacija i zumiranje sa dva prsta</span></div>
   </div>
 </div>
 </div>
@@ -416,7 +421,14 @@ function init(){
   p(new T.CylinderGeometry(.09,.07,.85,12),.425);p(new T.CylinderGeometry(.19,.16,.6,14),1.15);p(new T.SphereGeometry(.11,16,12),1.64);mg.visible=false;sc.add(mg);V.man=mg}
  var gr=V.grid=new T.GridHelper(8,40,0x999999,0x999999);gr.material.transparent=true;gr.material.opacity=.3;gr.position.y=.0005;sc.add(gr);
  V.root=new T.Group();sc.add(V.root);
- var ct=V.ctl=new T.OrbitControls(cam,R.domElement);ct.enableDamping=false;ct.maxPolarAngle=Math.PI*.495;ct.minDistance=.6;ct.maxDistance=12;ct.addEventListener('change',function(){V.dirty=1;start()});
+ var ct=V.ctl=new T.OrbitControls(cam,R.domElement);ct.enableDamping=false;ct.maxPolarAngle=Math.PI*.495;ct.minDistance=.6;ct.maxDistance=12;
+ /* Mobilni: jedan prst pomera prikaz, dva prsta rotiraju; pinch dodatno zumira. */
+ if(ct.touches&&T.TOUCH){ct.touches.ONE=T.TOUCH.PAN;ct.touches.TWO=T.TOUCH.ROTATE;}
+ var pinchDistance=0;
+ cv.addEventListener('touchstart',function(e){pinchDistance=e.touches.length===2?Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY):0;},{passive:true});
+ cv.addEventListener('touchmove',function(e){if(e.touches.length!==2){pinchDistance=0;return;}var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinchDistance>0&&d>0){var factor=pinchDistance/d,offset=cam.position.clone().sub(ct.target);offset.multiplyScalar(factor);var dist=offset.length();if(dist<ct.maxDistance&&dist>ct.minDistance){cam.position.copy(ct.target).add(offset);ct.update();}}pinchDistance=d;},{passive:true});
+ cv.addEventListener('touchend',function(e){if(e.touches.length<2)pinchDistance=0;},{passive:true});
+ ct.addEventListener('change',function(){V.dirty=1;start()});
  var cv=R.domElement;
  /* točkić miša skroluje stranicu; zoom samo uz Ctrl/⌘ (ili pinch na touch uređajima) */
  st.addEventListener('wheel',function(e){if(!(e.ctrlKey||e.metaKey))e.stopPropagation()},{capture:true,passive:true});
