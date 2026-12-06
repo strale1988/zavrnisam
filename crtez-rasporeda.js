@@ -331,6 +331,13 @@
 
   /* upis izvedenih brojeva u skrivena polja forme (ista polja koja forma i cena već koriste) */
   function commit(inst, user) {
+    /* sto nema raspored polja: brojevi su fiksni (jedno polje, bez polica, fioka i vrata) */
+    if (inst.panel.getAttribute('data-kind') === 'sto') {
+      var ch = false;
+      DERIVED.forEach(function (k) { var x = inst.panel.querySelector('[data-field="' + k + '"]'), v = k === 'n_polja' ? '1' : '0'; if (x && x.value !== v) { x.value = v; ch = true; } });
+      if (ch) inst.panel.dispatchEvent(user ? new Event('input', { bubbles: true }) : new CustomEvent('zs-rsp', { bubbles: true }));
+      return;
+    }
     var V = inst.V || validate(inst, geo(inst)), ok = inst.confirmed && !V.err.length, c = V.c, panel = inst.panel, changed = false;
     var map = { n_polja: c.polja, n_police: c.police, n_fioke: c.fioke, n_vrata: c.vrata, n_klizna: c.klizna, n_ogledala: c.ogledala, n_staklena: c.staklena, n_sipke: c.sipke };
     DERIVED.forEach(function (k) {
@@ -511,8 +518,23 @@
       klizna: st.kl ? { krila: st.kl.m, ogledalo: !!st.kl.og } : null
     };
   }
+  /* gotov model: spec = { f:[[[vrsta,n,visina]..]..], d:[{od,do,m}], kl:krila } */
+  function setPreset(panel, spec) {
+    var inst = INST && INST.get(panel); if (!inst || !spec) return;
+    var f = spec.f.map(function (z) { return { z: z.map(function (q) { return sec(q[0], q[1], q[2]); }) }; }), n = f.length, i;
+    var fd = f.map(function () { return { v: 'nema', m: 1 }; }), jn = []; for (i = 0; i < n - 1; i++) jn.push(false);
+    (spec.d || []).forEach(function (d) { var e = d['do'] == null ? d.od : d['do']; fd[d.od] = { v: d.v || 'sarke', m: d.m || 1 }; for (i = d.od; i < e; i++) jn[i] = true; });
+    inst.st = { fw: f.map(function () { return 1 / n; }), f: f, fd: fd, jn: jn, kl: spec.kl ? { m: spec.kl, og: false } : null };
+    inst.sel = { f: 0, s: 0 }; inst.touched = true; inst.confirmed = true; inst.msg = ''; inst.sig = JSON.stringify(dims(inst));
+    render(inst); commit(inst, true);
+  }
+  function reset(panel) {
+    var inst = INST && INST.get(panel); if (!inst) return;
+    inst.sig = JSON.stringify(dims(inst)); inst.st = template(inst); inst.sel = { f: 0, s: 0 }; inst.touched = false; inst.confirmed = false; inst.msg = '';
+    render(inst); commit(inst, true);
+  }
   function confirmed(panel) { var inst = INST && INST.get(panel); return !!(inst && inst.confirmed && !validate(inst, geo(inst)).err.length); }
   function focusTarget(panel) { return panel.querySelector('.rsp'); }
 
-  window.ZSRaspored = { mount: mount, json: json, confirmed: confirmed, focusTarget: focusTarget, _zc: zc, _counts: counts };
+  window.ZSRaspored = { mount: mount, setPreset: setPreset, reset: reset, json: json, confirmed: confirmed, focusTarget: focusTarget, _zc: zc, _counts: counts };
 })();
