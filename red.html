@@ -79,9 +79,9 @@
 
     <form id="rd-form" class="rd-box" novalidate>
       <h2 style="font-size:1.25rem;margin:0 0 4px">Pronađite svoju narudžbinu</h2>
-      <p class="note" style="margin:0 0 12px">Unesite broj upita koji ste dobili pri slanju i email sa kog ste ga poslali.</p>
+      <p class="note" style="margin:0 0 12px">Unesite broj narudžbine koji ste dobili pri slanju i email sa kog ste ga poslali.</p>
       <div class="rd-row">
-        <label>Broj upita<input name="uid" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="30" placeholder="ZS-20261204-1044-ABCD" required></label>
+        <label>Broj narudžbine<input name="uid" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="30" placeholder="ZS-20261204-1044-ABCD" required></label>
         <label>Email<input name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="ime@primer.com" required></label>
         <button class="btn btn-p" type="submit" id="rd-go">Prikaži</button>
       </div>
@@ -118,7 +118,7 @@
 (function(){
 'use strict';
 var SB_URL='https://mlamsgpxlrubhvfnglkm.supabase.co',SB_KEY='sb_publishable_KmlPMqAgl9x_h7R7Rx9c7A_8aZdAH3_';
-var FAZE=[['upit','Primljen'],['ponuda','Ponuda'],['crtez','Crtež'],['pregled','3D pregled'],['ostatak','Ostatak'],['paket','Paket'],['predato','Predato']];
+var FAZE=[['ponuda','Narudžbina'],['crtez','Crtež'],['pregled','3D pregled'],['ostatak','Ostatak'],['paket','Paket'],['predato','Predato']];
 var $=function(i){return document.getElementById(i)};
 var cur=null,pick=null,cred=null;
 function rpc(fn,args){
@@ -158,13 +158,14 @@ function render(d){
   var box=el('div','rd-box');
   box.appendChild(el('div','eyebrow','Narudžbina '+d.uid));
   if(d.status==='otkazano'){box.appendChild(el('div','rd-big','Otkazano'));out.appendChild(box);return}
-  var idx=FAZE.map(function(f){return f[0]}).indexOf(d.faza),st=el('div','rd-steps');
+  var idx=FAZE.map(function(f){return f[0]}).indexOf(d.faza==='upit'?'ponuda':d.faza),st=el('div','rd-steps');
   FAZE.forEach(function(f,i){st.appendChild(el('span','rd-step'+(i<idx?' done':i===idx?' now':''),f[1]))});
   box.appendChild(st);
   var inQ=d.poz!=null;
   box.appendChild(el('div','rd-big',inQ?(d.moze_nivo?'Procena: mesto ':'Mesto ')+d.poz+' od '+d.red_ukupno:'Status: '+FAZE[idx][1]));
   if(inQ&&d.datum)box.appendChild(el('p','note','Predviđeno predavanje crteža: do '+dat(d.datum)+(d.moze_nivo?' (računa se kada uplatite avans)':'')+'.'));
   var tuđe=(d.red||[]).filter(function(x){return !x.moj}).map(function(x){return{tip:x.naziv,nivo:nivoNaziv(d,x.nivo),uid:x.uid||'',placeno:x.placeno}});
+  if(inQ&&d.moze_nivo&&d.zadrzano_do){box.appendChild(el('p','note',d.zadrzano?'Vaše mesto držimo do '+dat(d.zadrzano_do)+'. Ako avans stigne do tada, zadržavate ovo mesto.':'Rok za zadržavanje mesta je istekao. Mesto se svakog dana pomera nazad dok ne uplatite avans.'+(d.istice?' Mesto se gubi '+dat(d.istice)+'.':'')))}
   if(d.faza==='predato'&&d.predato_at)box.appendChild(el('p','note','Završeno i predato '+dat(d.predato_at)+'.'));
   if(inQ&&d.moze_nivo&&d.nivoi&&d.nivoi.length){
     box.appendChild(el('h3',null,'Red čekanja i brzina'));
@@ -172,7 +173,7 @@ function render(d){
     box.appendChild(host);
     ZSRed.mount(host,{base:tuđe,nivoi:d.nivoi,current:d.nivo,myUid:d.uid,osnova:null,onChange:function(k){
       pick=k;btn.disabled=pick===d.nivo;btn.textContent=pick===d.nivo?'Ovaj nivo je izabran':'Potvrdi novo mesto'}});
-    if(d.cena==null)box.appendChild(el('p','note','Tačnu cenu šaljemo uz ponudu. Procenat se primenjuje na osnovnu cenu.'));
+    if(d.cena==null)box.appendChild(el('p','note','Procenat se primenjuje na osnovnu cenu.'));
     btn.addEventListener('click',function(){
       btn.disabled=true;btn.textContent='Čuvam…';
       rpc('upit_nivo_promeni',{p_uid:d.uid,p_email:cred.email,p_nivo:pick}).then(function(r){
@@ -190,7 +191,7 @@ function render(d){
 $('rd-form').addEventListener('submit',function(e){
   e.preventDefault();var f=e.target,err=$('rd-err'),go=$('rd-go');
   var uid=f.querySelector('[name=uid]').value.trim().toUpperCase(),email=f.querySelector('[name=email]').value.trim().toLowerCase();err.textContent='';
-  if(!uid||!email){err.textContent='Unesite broj upita i email.';return}
+  if(!uid||!email){err.textContent='Unesite broj narudžbine i email.';return}
   go.disabled=true;go.textContent='Tražim…';
   rpc('upit_status',{p_uid:uid,p_email:email}).then(function(r){
     go.disabled=false;go.textContent='Prikaži';

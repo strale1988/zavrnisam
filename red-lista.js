@@ -1,38 +1,40 @@
-/* ZavrniSam: lista reda čekanja u kojoj klijent pomera svoje mesto gore/dole.
-   Koristi se u upit.html (pre slanja) i u red.html (dok avans nije uplaćen).
-   Mesto u redu = nivo brzine: svako dozvoljeno mesto odgovara jednom nivou (eko, standard, brzo, hitno),
-   pa se pomeranjem menja nivo, a time i cena. Za isto mesto uvek se bira najjeftiniji nivo.
+/* ZavrniSam: red čekanja u kojem klijent pomera svoje mesto (narudzbina.html pre slanja, red.html pre uplate avansa).
+   Mesto u redu = nivo brzine (eko, standard, brzo, hitno), pa pomeranje menja nivo i cenu. Za isto mesto važi najjeftiniji nivo.
+   Za telefon: nema unutrašnjeg skrolovanja i nema prevlačenja. Lista je prozor od 5 redova oko vašeg mesta,
+   a upravljanje (strelice i klizač) je van liste, pa se ne gubi i ne skače pri pomeranju.
 
    ZSRed.mount(host,{
-     base:   [{tip,nivo,uid,moj,placeno}]   tuđe narudžbine, po redu (bez vaše)
+     base:   [{tip,nivo,uid,placeno}]   tuđe narudžbine po redu (bez vaše)
      nivoi:  [{kljuc,naziv,opis,faktor,poz,datum,cena}]   po rangu, od najsporijeg
-     current:'standard', myUid:'ZS-…', osnova:{od,do}|null, locked:false,
-     onChange:function(kljuc){}
-   }) -> {set(kljuc),get(),update(opts)} */
+     current:'standard', myUid:'ZS-…', osnova:{od,do,konacna}|null, locked:false,
+     onChange:function(kljuc,odKlijenta){}
+   }) -> {get(), set(k), update(opts)} */
 (function(){
 'use strict';
-var CSS='.zr{--zr-l:var(--line,#dfdfdf);--zr-a:var(--accent,#0058a3);--zr-m:var(--muted,#5e5e5e)}'
-+'.zr-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 12px}'
-+'.zr-box{border:1px solid var(--zr-l);border-radius:12px;padding:10px 14px;background:var(--soft,#f5f5f5)}'
-+'.zr-box small{display:block;color:var(--zr-m);font-size:.8rem}.zr-box b{display:block;font-size:1.15rem;line-height:1.3}'
-+'.zr-hint{font-size:.88rem;color:var(--zr-m);margin:0 0 10px}'
-+'.zr-list{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:380px;overflow-y:auto;overscroll-behavior:contain}'
-+'.zr-it{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--zr-l);border-radius:10px;background:var(--surface,#fff);font-size:.92rem}'
-+'.zr-it .n{font-weight:800;min-width:2.2ch;color:var(--zr-m)}.zr-it .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
-+'.zr-it .t i{font-style:normal;color:var(--zr-m);font:600 .78rem ui-monospace,Menlo,Consolas,monospace;margin-left:6px}'
-+'.zr-it .tag{font-size:.75rem;padding:2px 9px;border-radius:99px;background:var(--soft,#f5f5f5);color:var(--zr-m);white-space:nowrap}'
-+'.zr-it.ghost{opacity:.55}'
-+'.zr-me{border:2px solid var(--zr-a);background:color-mix(in srgb,var(--zr-a) 9%,var(--surface,#fff));padding:10px 12px}'
-+'.zr-me .n{color:var(--zr-a)}.zr-me .t{font-weight:700}'
-+'.zr-ctl{display:flex;gap:4px;align-items:center}'
-+'.zr-b{width:36px;height:36px;border-radius:9px;border:1.5px solid var(--zr-a);background:var(--surface,#fff);color:var(--zr-a);font:700 16px/1 inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}'
+var WIN=5;
+var CSS='.zr{--zr-l:var(--line,#dfdfdf);--zr-a:var(--accent,#0058a3);--zr-m:var(--muted,#5e5e5e);min-width:0;overflow-anchor:none}'
++'.zr *{min-width:0}'
++'.zr-sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}'
++'.zr-box{border:1px solid var(--zr-l);border-radius:12px;padding:8px 12px;background:var(--soft,#f5f5f5);min-height:64px}'
++'.zr-box.wide{grid-column:1/-1}'
++'.zr-box small{display:block;color:var(--zr-m);font-size:.78rem;line-height:1.3}.zr-box b{display:block;font-size:1.1rem;line-height:1.3}'
++'.zr-box.wide b{font-size:1.3rem}.zr-box:not(.wide) b{font-size:1rem;white-space:nowrap}'
++'.zr-ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}'
++'.zr-b{min-height:46px;border-radius:10px;border:1.5px solid var(--zr-a);background:var(--surface,#fff);color:var(--zr-a);font:700 .95rem/1.2 inherit;cursor:pointer;padding:6px 10px;touch-action:manipulation}'
 +'.zr-b:disabled{opacity:.35;cursor:default}.zr-b:focus-visible{outline:2px solid var(--zr-a);outline-offset:2px}'
-+'.zr-grip{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.zr-drag .zr-grip{cursor:grabbing}'
-+'.zr-me.lock{border-color:var(--zr-l);background:var(--soft,#f5f5f5)}.zr-me.lock .n{color:var(--zr-m)}'
-+'.zr-foot{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}'
-+'.zr-chip{font-size:.8rem;padding:4px 10px;border-radius:99px;border:1px solid var(--zr-l);background:var(--surface,#fff);color:var(--zr-m)}'
-+'.zr-chip.on{background:var(--zr-a);border-color:var(--zr-a);color:var(--on-accent,#fff);font-weight:700}'
-+'@media(prefers-reduced-motion:no-preference){.zr-it{transition:background .2s,border-color .2s}}';
++'.zr-sl{display:block;width:100%;margin:6px 0 2px;accent-color:var(--zr-a);touch-action:pan-y;height:32px}'
++'.zr-ends{display:flex;justify-content:space-between;gap:8px;font-size:.76rem;color:var(--zr-m);margin:0 0 10px}'
++'.zr-list{list-style:none;margin:0;padding:0;display:grid;gap:5px}'
++'.zr-it{display:flex;align-items:center;gap:8px;padding:0 10px;height:44px;border:1px solid var(--zr-l);border-radius:10px;background:var(--surface,#fff);font-size:.88rem}'
++'.zr-it .n{font-weight:800;min-width:2.2ch;color:var(--zr-m)}.zr-it .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
++'.zr-it .t i{font-style:normal;color:var(--zr-m);font:600 .72rem ui-monospace,Menlo,Consolas,monospace;margin-left:6px}'
++'.zr-it .tag{flex:none;font-size:.7rem;padding:2px 8px;border-radius:99px;background:var(--soft,#f5f5f5);color:var(--zr-m);white-space:nowrap}'
++'.zr-it.ghost{opacity:.6}'
++'.zr-me{border:2px solid var(--zr-a);background:color-mix(in srgb,var(--zr-a) 9%,var(--surface,#fff))}'
++'.zr-me .n{color:var(--zr-a)}.zr-me .t{font-weight:700}.zr-me.lock{border-color:var(--zr-l);background:var(--soft,#f5f5f5)}'
++'.zr-gap{height:24px;display:flex;align-items:center;justify-content:center;font-size:.78rem;color:var(--zr-m)}'
++'.zr-hint{font-size:.85rem;color:var(--zr-m);margin:0 0 10px;min-height:4.2em}@media(min-width:560px){.zr-hint{min-height:2.8em}}'
++'@media(min-width:560px){.zr-sum{grid-template-columns:1fr 1fr 1.4fr}.zr-box.wide{grid-column:auto}}';
 function css(){if(document.getElementById('zr-css'))return;var s=document.createElement('style');s.id='zr-css';s.textContent=CSS;document.head.appendChild(s)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
@@ -42,90 +44,73 @@ function pct(f){if(f==null)return '';var p=Math.round(f*100);return p===0?'osnov
 
 function mount(host,opts){
   css();
-  var O=opts||{},drag=false,root=el('div','zr'),sum=el('div','zr-sum'),hint=el('p','zr-hint'),ul=el('ul','zr-list'),foot=el('div','zr-foot');
-  root.appendChild(sum);root.appendChild(hint);root.appendChild(ul);root.appendChild(foot);
+  var O=opts||{},root=el('div','zr'),sum=el('div','zr-sum'),
+      ctl=el('div','zr-ctl'),up=el('button','zr-b','▲ Ispred (brže)'),dn=el('button','zr-b','▼ Iza (jeftinije)'),
+      sl=document.createElement('input'),ends=el('div','zr-ends'),hint=el('p','zr-hint'),ul=el('ul','zr-list');
+  up.type=dn.type='button';sl.type='range';sl.className='zr-sl';sl.step='1';sl.min='0';
+  sl.setAttribute('aria-label','Mesto u redu: levo je brže i skuplje, desno je sporije i jeftinije');
+  ctl.appendChild(up);ctl.appendChild(dn);
+  ends.appendChild(el('span',null,'Brže, skuplje'));ends.appendChild(el('span',null,'Sporije, jeftinije'));
+  var b1=el('div','zr-box'),b2=el('div','zr-box'),b3=el('div','zr-box wide');
+  [b1,b2,b3].forEach(function(b){b.appendChild(el('small'));b.appendChild(el('b'));sum.appendChild(b)});
+  root.appendChild(sum);root.appendChild(ctl);root.appendChild(sl);root.appendChild(ends);root.appendChild(hint);root.appendChild(ul);
   host.textContent='';host.appendChild(root);
 
   function nivoi(){return O.nivoi||[]}
   function byKey(k){return nivoi().filter(function(n){return n.kljuc===k})[0]}
-  /* dozvoljena mesta: po jedno za svaku različitu poziciju, najjeftiniji nivo; od prvog mesta ka poslednjem */
+  /* dozvoljena mesta: po jedno za svaku različitu poziciju (najjeftiniji nivo), od prvog mesta ka poslednjem */
   function stops(){
     var best={};nivoi().forEach(function(n,i){if(n.poz==null)return;var o=best[n.poz];if(!o||i<o.i)best[n.poz]={n:n,i:i}});
     return Object.keys(best).map(function(k){return best[k].n}).sort(function(a,b){return a.poz-b.poz})}
   function idx(){var s=stops(),c=byKey(O.current);if(!c)return -1;for(var i=0;i<s.length;i++)if(s[i].poz===c.poz)return i;return -1}
   function price(n){
-    if(!n)return '';
+    if(!n)return '—';
     if(n.cena!=null)return fmt(n.cena)+' RSD';
     if(n.faktor==null)return '—';
-    var o=O.osnova;if(!o)return pct(n.faktor);
-    var a=r10(o.od*(1+n.faktor)),b=r10(o['do']*(1+n.faktor));
-    return a===b?'oko '+fmt(a)+' RSD':fmt(a)+' – '+fmt(b)+' RSD'}
-
-  function pick(k,fromUser){
+    var o=O.osnova;if(!o||!o.konacna)return pct(n.faktor);
+    return fmt(r10(o.od*(1+n.faktor)))+' RSD'}
+  function pick(k,user){
     if(O.locked||!byKey(k)||k===O.current)return;
-    O.current=k;render(false);if(O.onChange)O.onChange(k,!!fromUser)}
-  function move(d){
-    var s=stops(),i=idx();if(i<0)return;var j=Math.max(0,Math.min(s.length-1,i+d));if(j===i)return;
-    pick(s[j].kljuc,true)}
+    O.current=k;render();if(O.onChange)O.onChange(k,!!user)}
+  function go(d){var s=stops(),i=idx();if(i<0)return;var j=Math.max(0,Math.min(s.length-1,i+d));if(j!==i)pick(s[j].kljuc,true)}
+  up.addEventListener('click',function(){go(-1)});dn.addEventListener('click',function(){go(1)});
+  sl.addEventListener('input',function(){var s=stops(),j=+sl.value;if(s[j])pick(s[j].kljuc,true)});
 
-  function render(scroll){
+  function row(x,k,lock,cur){
+    var li=el('li','zr-it'+(x.moj?' zr-me'+(lock?' lock':''):(x.placeno===false?' ghost':'')));
+    li.appendChild(el('span','n',String(k)));
+    var t=el('span','t');
+    if(x.moj){t.appendChild(document.createTextNode('Vaša narudžbina'));if(O.myUid)t.appendChild(el('i',null,O.myUid))}
+    else{t.appendChild(document.createTextNode(x.tip||'Narudžbina'));if(x.uid)t.appendChild(el('i',null,x.uid))}
+    li.appendChild(t);
+    var tg=x.moj?(cur?cur.naziv.split(' · ')[0]:''):x.nivo;if(tg)li.appendChild(el('span','tag',tg));
+    return li}
+
+  function render(){
     var s=stops(),i=idx(),cur=byKey(O.current),base=O.base||[],lock=!!O.locked;
     var poz=cur&&cur.poz!=null?cur.poz:base.length+1,total=base.length+1,pos=Math.max(0,Math.min(base.length,poz-1));
-    /* sažetak */
-    sum.textContent='';
-    var b1=el('div','zr-box'),b2=el('div','zr-box'),b3=el('div','zr-box');
-    b1.appendChild(el('small',null,lock?'Vaše mesto':'Mesto u redu'));b1.appendChild(el('b',null,poz+' od '+total));
-    b2.appendChild(el('small',null,'Rok za crtež'));b2.appendChild(el('b',null,cur&&cur.datum?'do '+dat(cur.datum):'—'));
-    b3.appendChild(el('small',null,cur?cur.naziv.split(' · ')[0]+(cur.faktor==null?'':' ('+pct(cur.faktor)+')'):'Cena'));b3.appendChild(el('b',null,price(cur)||'—'));
-    sum.appendChild(b1);sum.appendChild(b2);sum.appendChild(b3);
-    hint.textContent=lock?'Avans je uplaćen, mesto i nivo su zaključani.':(s.length>1?'Pomerite svoj upit strelicama ili prevlačenjem. Što je bliže početku reda, to je rok kraći, a cena veća.':'Trenutno nema razlike između nivoa brzine.');
-    /* lista */
-    var keep=ul.scrollTop;ul.textContent='';
+    b1.firstChild.textContent=lock?'Vaše mesto':'Mesto u redu';b1.lastChild.textContent=poz+' od '+total;
+    b2.firstChild.textContent='Rok za crtež';b2.lastChild.textContent=cur&&cur.datum?'do '+dat(cur.datum):'—';
+    b3.firstChild.textContent=cur?'Cena · '+cur.naziv.split(' · ')[0]+(cur.faktor==null||!cur.faktor?'':' ('+pct(cur.faktor)+')'):'Cena';
+    b3.lastChild.textContent=price(cur);
+    var many=s.length>1&&!lock;
+    ctl.style.display=sl.style.display=ends.style.display=many?'':'none';
+    up.disabled=i<=0;dn.disabled=i>=s.length-1;
+    if(many){sl.max=String(s.length-1);sl.value=String(Math.max(0,i))}
+    hint.textContent=lock?'Avans je uplaćen, mesto i nivo su zaključani.':(many?'Što je bliže početku reda, to je rok kraći, a cena veća. Cena se menja odmah.':'Trenutno nema razlike između nivoa brzine.');
+    /* prozor od WIN redova oko vašeg mesta */
     var list=base.slice();list.splice(pos,0,{moj:true});
-    list.forEach(function(x,k){
-      var li=el('li','zr-it'+(x.moj?' zr-me'+(lock?' lock':''):(x.placeno===false?' ghost':'')));
-      li.appendChild(el('span','n',String(k+1)));
-      var t=el('span','t');
-      if(x.moj){t.appendChild(document.createTextNode('Vaš upit'));if(O.myUid){t.appendChild(el('i',null,O.myUid))}}
-      else{t.appendChild(document.createTextNode(x.tip||'Narudžbina'));if(x.uid)t.appendChild(el('i',null,x.uid))}
-      li.appendChild(t);
-      if(x.moj){
-        li.appendChild(el('span','tag',cur?cur.naziv.split(' · ')[0]:''));
-        if(!lock&&s.length>1){
-          var c=el('span','zr-ctl'),up=el('button','zr-b','▲'),dn=el('button','zr-b','▼'),gr=el('span','zr-b zr-grip','⠿');
-          up.type=dn.type='button';up.setAttribute('aria-label','Pomeri upit ispred sledeće narudžbine (brže, skuplje)');dn.setAttribute('aria-label','Pomeri upit iza prethodne narudžbine (sporije, jeftinije)');gr.setAttribute('aria-hidden','true');gr.title='Prevucite';
-          up.disabled=i<=0;dn.disabled=i>=s.length-1;
-          up.addEventListener('click',function(){move(-1)});dn.addEventListener('click',function(){move(1)});
-          c.appendChild(up);c.appendChild(dn);c.appendChild(gr);li.appendChild(c);
-          gr.addEventListener('pointerdown',startDrag)}
-      }else if(x.nivo)li.appendChild(el('span','tag',x.nivo));
-      ul.appendChild(li)});
-    ul.scrollTop=keep;
-    var me=ul.querySelector('.zr-me');   /* vaš upit uvek ostaje u vidnom polju liste */
-    if(me&&ul.scrollHeight>ul.clientHeight&&(scroll||me.offsetTop<ul.scrollTop||me.offsetTop+me.offsetHeight>ul.scrollTop+ul.clientHeight))ul.scrollTop=Math.max(0,me.offsetTop-ul.clientHeight/2)
-    /* čipovi nivoa */
-    foot.textContent='';
-    if(!lock)s.forEach(function(n){var c=el('button','zr-chip'+(n.kljuc===O.current||(cur&&n.poz===cur.poz)?' on':''),n.naziv.split(' · ')[0]+' · mesto '+n.poz);c.type='button';c.addEventListener('click',function(){pick(n.kljuc,true)});foot.appendChild(c)})}
+    var n=list.length,st=Math.max(0,Math.min(pos-Math.floor(WIN/2),n-WIN)),en=Math.min(n,st+WIN);if(n<=WIN){st=0;en=n}
+    ul.textContent='';
+    ul.appendChild(el('li','zr-gap',st>0?'… još '+st+' ispred':'\u00a0'));
+    for(var k=st;k<en;k++)ul.appendChild(row(list[k],k+1,lock,cur));
+    ul.appendChild(el('li','zr-gap',en<n?'… još '+(n-en)+' iza':'\u00a0'))}
 
-  /* prevlačenje: pointer capture na listi, mesto se računa iz položaja miša/prsta među tuđim stavkama */
-  function startDrag(e){
-    if(O.locked||e.button>0)return;e.preventDefault();drag=true;root.classList.add('zr-drag');
-    try{ul.setPointerCapture(e.pointerId)}catch(x){}
-    ul.addEventListener('pointermove',onMove);ul.addEventListener('pointerup',endDrag);ul.addEventListener('pointercancel',endDrag)}
-  function onMove(e){
-    if(!drag)return;var rows=ul.querySelectorAll('.zr-it:not(.zr-me)'),k=0;
-    for(var r=0;r<rows.length;r++){var b=rows[r].getBoundingClientRect();if(e.clientY>b.top+b.height/2)k=r+1}
-    var want=k+1,s=stops(),best=null,bd=1e9;
-    s.forEach(function(n){var d=Math.abs(n.poz-want);if(d<bd||(d===bd&&best&&n.poz>best.poz)){bd=d;best=n}});
-    if(best)pick(best.kljuc,true);
-    var b2=ul.getBoundingClientRect();if(e.clientY<b2.top+24)ul.scrollTop-=10;else if(e.clientY>b2.bottom-24)ul.scrollTop+=10}
-  function endDrag(e){drag=false;root.classList.remove('zr-drag');ul.removeEventListener('pointermove',onMove);ul.removeEventListener('pointerup',endDrag);ul.removeEventListener('pointercancel',endDrag);try{ul.releasePointerCapture(e.pointerId)}catch(x){}}
-
-  render(true);
+  render();
   return{
     get:function(){return O.current},
     set:function(k){pick(k,false)},
-    update:function(o){for(var k in o)O[k]=o[k];if(!byKey(O.current)&&nivoi().length){var d=byKey('standard')||nivoi()[0];O.current=d.kljuc}render(false)}}
+    update:function(o){for(var k in o)O[k]=o[k];if(!byKey(O.current)&&nivoi().length){var d=byKey('standard')||nivoi()[0];O.current=d.kljuc}render()}}
 }
 window.ZSRed={mount:mount};
 })();

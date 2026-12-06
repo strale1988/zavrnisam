@@ -1,6 +1,7 @@
 /* ZavrniSam: zajednički obračun cena.
    Koristi ga i sajt (okvirna cena crtanja) i aplikacija za crtanje (cena finalnog nameštaja).
-   Sve cene dolaze iz cene.json. Kod ne sadrži nijednu cenu.
+   Sve cene dolaze iz Supabase (cene_ucitaj), rezerva je cene.json. Kod ne sadrži nijednu cenu.
+   Cene materijala, kanta, sečenja i okova se ne vode: radimo samo crteže.
    Browser: <script src="cene-racun.js"></script>  ->  window.ZSCene
    Node:    const ZS = require('./cene-racun.js'); */
 (function (root, factory) {
@@ -43,57 +44,7 @@
     return { od: r10(od * f), 'do': r10(doo * f), kategorija: kat, popust: popust, cnc: cnc };
   }
 
-  /* ---------- 2) Cena finalnog nameštaja (materijal + kant + sečenje + okov) ----------
-     d = {
-       delovi: [ { duzina_mm, sirina_mm, kom, ploca:'lmdp18', kant_mm:{ abs_04:0, abs_2:0 } }, ... ],
-       okov:   { sarka:8, konfirmat:12, ... },        // id iz cene.json -> okovi
-       ogledalo_m2: 0
-     }
-     vraća { ploce:[{id,naziv,m2,iznos}], kant, secenje, okov:[...], ogledalo, ukupno } */
-  function cenaNamestaja(cene, d) {
-    var mat = cene.materijali, out = { ploce: [], okov: [] }, ukupno = 0;
-    var m2 = {}, kantM = {}, obimMm = 0;
-
-    (d.delovi || []).forEach(function (p) {
-      var kom = Math.max(1, num(p.kom) || 1), a = num(p.duzina_mm), b = num(p.sirina_mm);
-      var id = p.ploca || 'lmdp18';
-      m2[id] = (m2[id] || 0) + a * b * kom / 1e6;
-      obimMm += 2 * (a + b) * kom;
-      var km = p.kant_mm || {};
-      Object.keys(km).forEach(function (t) { kantM[t] = (kantM[t] || 0) + num(km[t]) * kom / 1000; });
-    });
-
-    Object.keys(m2).forEach(function (id) {
-      var pl = nadji(mat.ploce, id); if (!pl) return;
-      var kv = m2[id] * (1 + mat.otpad_procenat / 100), iznos = kv * pl.cena_m2;
-      out.ploce.push({ id: id, naziv: pl.naziv, m2: Math.round(kv * 100) / 100, iznos: r10(iznos) });
-      ukupno += iznos;
-    });
-
-    out.kant = Object.keys(kantM).map(function (t) {
-      var k = cene.kantovanje[t]; if (!k) return null;
-      var iznos = kantM[t] * k.cena_m; ukupno += iznos;
-      return { id: t, naziv: k.naziv, m: Math.round(kantM[t] * 10) / 10, iznos: r10(iznos) };
-    }).filter(Boolean);
-
-    var sm = obimMm / 2 / 1000, siz = Math.max(sm * cene.secenje.cena_m, (d.delovi || []).length ? cene.secenje.minimum : 0);
-    out.secenje = { m: Math.round(sm * 10) / 10, iznos: r10(siz) }; ukupno += siz;
-
-    Object.keys(d.okov || {}).forEach(function (id) {
-      var o = nadji(cene.okovi, id), q = num(d.okov[id]); if (!o || q <= 0) return;
-      var iznos = q * o.cena; ukupno += iznos;
-      out.okov.push({ id: id, naziv: o.naziv, kom: q, iznos: r10(iznos) });
-    });
-
-    var og = num(d.ogledalo_m2);
-    out.ogledalo = og > 0 ? { m2: og, iznos: r10(og * mat.ogledalo.cena_m2) } : null;
-    if (out.ogledalo) ukupno += og * mat.ogledalo.cena_m2;
-
-    out.ukupno = r10(ukupno);
-    return out;
-  }
-
-  /* ---------- 3) Procena za ceo upit, po komadu ----------
+  /* ---------- 2) Procena za ceo upit, po komadu ----------
      elementi = niz iz fajla upita (tip, dimenzije{sirina,visina,jedinica}, sadrzi[], dodatno[], broj_fioka, kuhinja{zidovi_mm[]}).
      Popust na količinu zavisi od ukupnog broja elemenata u upitu i važi na ukupan iznos (cene.json: popust_primena).
      Vraća { stavke:[{naziv,tip,kategorija,od,do,popust,cnc,akcija_od,akcija_do,nema}], ukupno:{od,do,akcija_od,akcija_do},
@@ -151,7 +102,7 @@
     return out;
   }
 
-  /* ---------- 4) Konačna cena crteža po pravilima (Studio) ----------
+  /* ---------- 3) Konačna cena crteža po pravilima (Studio) ----------
      e = { naziv, tip, sirina_mm, visina_mm, komada, cnc(bool),
            fioke, vrata, klizna_vrata, ogledala, polja, delova }   (brojevi iz stvarnog crteža)
      Početak je 'od' cene kategorije, pa se dodaje po stavkama iz cene.json -> crtanje.pravila.
@@ -175,7 +126,7 @@
       iznad_raspona: iznad, kategorija: b.kategorija, kuhPopust: b.kuhPopust };
   }
 
-  /* ---------- 5) Konačna ponuda za ceo projekat ----------
+  /* ---------- 4) Konačna ponuda za ceo projekat ----------
      elementi = niz kao za cenaCrteza (svaki RAZLIČIT komad, 'komada' = koliko ih ima).
      Popust na količinu zavisi od ukupnog broja komada, akcija se računa kao na sajtu (cene.json -> akcija).
      Vraća { stavke:[{naziv,tip,kategorija,komada,osnova,linije,po_pravilima,iznad_raspona,raspon_od,raspon_do,popust,cnc,
@@ -207,12 +158,62 @@
     return out;
   }
 
+  /* ---------- 5) Cena sa sajta (upit = narudžbina) ----------
+     Isti cenovnik i ista pravila kao u Studiju. Ulaz su elementi upita (kako ih šalje forma).
+     Cena je KONAČNA samo kad su popunjena sva polja koja je određuju; inače vraća šta još treba da se upiše.
+     Vraća { konacna, nedostaje:[{i,naziv,polja[]}], ulaz[], ponuda (cenaPonude), ukupno, popust, akcija, raspon (cenaUpita) } */
+  function ulazSajta(cene, e, i) {
+    var S = (cene && cene.sajt) || {}, D = S.delovi || {}, d = e.dimenzije || {}, k = /mm/i.test(d.jedinica || '') ? 1 : 10,
+        s = e.sadrzi || [], x = e.dodatno || [], miss = [], has = function (t) { return s.indexOf(t) > -1; },
+        sir = num(d.sirina) * k, vis = num(d.visina) * k, tip = String(e.tip || '');
+    var nr = !!e.raspored_nepotvrdjen, nrIma = false, IZVEDENO = ['broj_polja', 'broj_polica', 'broj_fioka', 'broj_vrata', 'broj_klizna', 'broj_ogledala', 'broj_staklena', 'broj_sipki'];
+    function broj(key, ime, min) {
+      /* raspored sa crteža još nije potvrđen: umesto spiska brojeva traži se jedna stvar */
+      if (nr && IZVEDENO.indexOf(key) > -1) { if (!nrIma) { nrIma = true; miss.push('potvrdite raspored na crtežu'); } return 0; }
+      var raw = e[key]; if (raw == null || raw === '' || isNaN(+raw) || +raw < (min || 0)) { miss.push(ime); return 0; } return Math.floor(+raw); }
+    if (/^Ostalo/i.test(tip)) { miss.push('tip elementa (izaberite najbliži)'); tip = 'Ostalo'; }
+    var polja = broj('broj_polja', 'vertikalna polja', 1), police = broj('broj_polica', 'broj polica'), fioke = broj('broj_fioka', 'broj fioka'),
+        vrata = broj('broj_vrata', 'broj vrata'), klizna = broj('broj_klizna', 'broj kliznih krila'), ogl = broj('broj_ogledala', 'broj ogledala'),
+        stakl = broj('broj_staklena', 'broj staklenih krila'), izv = broj('broj_izvlacni', 'broj izvlačnih elemenata'),
+        sipke = broj('broj_sipki', 'broj šipki'), led = broj('broj_led', 'LED osvetljenje');
+    var krila = vrata + klizna + stakl, push = (e.otvaranje === 'Bez ručica (push)' || has('Bez ručica (push)')) ? Math.max(1, krila + fioke) : 0;
+    var delova = (D.osnova || 0) + polja * (D.po_polju || 0) + police * (D.po_polici || 0) + fioke * (D.po_fioci || 0) + krila * (D.po_krilu || 0);
+    return { miss: miss, ulaz: { naziv: e.naziv || ('Element ' + (i + 1)), tip: tip, sirina_mm: sir, visina_mm: vis, komada: 1,
+      cnc: x.some(function (t) { return /CNC/i.test(t); }), fioke: fioke, vrata: vrata, klizna_vrata: klizna, ogledala: ogl, polja: polja, delova: delova,
+      sipke: sipke, push_krila: push, led: led, izvlacni: izv, staklena: stakl, police: police } };
+  }
+  function cenaSajta(cene, elementi, danas) {
+    if (!cene || !cene.crtanje) return null;
+    var out = { konacna: true, nedostaje: [], ulaz: [] }, em = (elementi || []).filter(function (e) { return !e.kuhinja; });
+    em.forEach(function (e, i) { var u = ulazSajta(cene, e, i); out.ulaz.push(u.ulaz); if (u.miss.length) out.nedostaje.push({ i: i, naziv: u.ulaz.naziv, polja: u.miss }); });
+    var p = cenaPonude(cene, out.ulaz, danas); if (!p) return null;
+    out.ponuda = p; out.ukupno = p.ukupno; out.popust = p.popust; out.akcija = p.akcija;
+    out.raspon = cenaUpita(cene, em, danas);
+    if (out.nedostaje.length || p.stavke.some(function (t) { return t.nema; }) || !(p.ukupno.za_uplatu > 0)) out.konacna = false;
+    return out;
+  }
+
+  var SB = { url: 'https://mlamsgpxlrubhvfnglkm.supabase.co', key: 'sb_publishable_KmlPMqAgl9x_h7R7Rx9c7A_8aZdAH3_' };
+  /* glavni izvor: Supabase funkcija cene_ucitaj (tabela cene_podesavanja) */
+  function izBaze() {
+    return fetch(SB.url + '/rest/v1/rpc/cene_ucitaj', {
+      method: 'POST', cache: 'no-store',
+      headers: { apikey: SB.key, Authorization: 'Bearer ' + SB.key, 'Content-Type': 'application/json' }, body: '{}'
+    }).then(function (r) {
+      if (!r.ok) throw new Error('cene_ucitaj ' + r.status); return r.json();
+    }).then(function (c) {
+      if (!c || !c.crtanje) throw new Error('cene_ucitaj: prazan odgovor'); return c;
+    });
+  }
+  /* Supabase, a ako ne odgovori, cene.json (rezerva) */
   function ucitaj(url) {
-    return fetch(url || 'cene.json', { cache: 'no-cache' }).then(function (r) {
-      if (!r.ok) throw new Error('cene.json ' + r.status); return r.json();
+    return izBaze().catch(function () {
+      return fetch(url || 'cene.json', { cache: 'no-cache' }).then(function (r) {
+        if (!r.ok) throw new Error('cene.json ' + r.status); return r.json();
+      });
     });
   }
   function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 
-  return { cenaCrtanja: cenaCrtanja, cenaNamestaja: cenaNamestaja, cenaUpita: cenaUpita, cenaCrteza: cenaCrteza, cenaPonude: cenaPonude, akcijaAktivna: akcijaAktivna, elementUlaz: elementUlaz, ucitaj: ucitaj, fmt: fmt };
+  return { cenaCrtanja: cenaCrtanja, cenaUpita: cenaUpita, cenaCrteza: cenaCrteza, cenaPonude: cenaPonude, cenaSajta: cenaSajta, akcijaAktivna: akcijaAktivna, elementUlaz: elementUlaz, ucitaj: ucitaj, izBaze: izBaze, fmt: fmt };
 });
