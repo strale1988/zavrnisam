@@ -31,13 +31,13 @@
     var p = inst.panel, mm = val(p, 'unit') === 'mm' ? 1 : 10;
     var num = function (k) { var v = parseFloat(val(p, k).replace(',', '.')); return isNaN(v) ? 0 : v * mm; };
     var W = num('width'), H = num('height'), D = num('depth'), ok = W > 0 && H > 0 && D > 0;
-    var pos = val(p, 'position'), foot = /podu|nogic/.test(pos) || pos.indexOf('Nisam') === 0;
+    var pos = val(p, 'position'), tipv = val(p, 'type'), nis = pos.indexOf('Nisam') === 0, foot = /podu|nogic/.test(pos) || nis, kind = /zid/.test(pos) ? 'zid' : /ni[šs]u/.test(pos) ? 'nisa' : 'pod';
     var skOn = /sokl|nogic/.test(pos), sk = skOn ? parseFloat(val(p, 'sokla').replace(',', '.')) * mm : NaN, soc = foot ? (sk > 0 ? sk : 100) : 0; /* sokla je u izabranoj jedinici (cm ili mm), crtež računa u mm */
     var t = parseInt(val(p, 'board'), 10); if (!(t > 0)) t = 18;
     if (!ok) { W = 1000; H = 800; D = 450; }
     soc = Math.min(soc, H * 0.4);
     var ih = Math.max(1, H - soc - 2 * t);
-    return { ok: ok, W: W, H: H, D: D, t: t, soc: soc, ih: ih, legs: /nogic/.test(pos), push: val(p, 'push').indexOf('Bez') === 0,
+    return { ok: ok, W: W, H: H, D: D, t: t, soc: soc, ih: ih, legs: /nogic/.test(pos) || (nis && /TV/.test(tipv)), kind: kind, push: val(p, 'push').indexOf('Bez') === 0,
       side: val(p, 'side') === 'Desno' ? 'D' : 'L', mm: mm, tip: val(p, 'type') };
   }
   function geo(inst) {
@@ -165,84 +165,140 @@
   function fmtN(mm, g) { return g.mm === 1 ? String(Math.round(mm)) : String(Math.round(mm) / 10).replace('.', ','); }
   function fmtI(mm, g) { return g.mm === 1 ? String(Math.round(mm)) : String(Math.round(mm) / 10); }
 
-  /* ---------- crtež ---------- */
+  /* ---------- crtež (isti pravila i izgled kao u Studiju, samo šematski) ----------
+     Studio: bokovi idu do poda (sokla je ploča između njih, ispod donje ploče, uvučena 40 mm od prednje ivice);
+     kod nogica bokovi počinju iznad nogica; fronte (vrata / fioke) su preko korpusa i počinju iznad sokle;
+     međupolice i police su prave debljine; pregrade su između polja. Desno je bočni pogled (dubina, uvučena sokla). */
   function drawSvg(inst, g, V) {
-    var st = inst.st, W = g.W, H = g.H, t = g.t, soc = g.soc, n = st.f.length, bodyB = H - soc, ihb = bodyB - 2 * t, fs = Math.max(W, H) / 34, o = [], j, i, k;
-    var sel = inst.sel, P = 'class="p"';
-    /* shema: ploče su tanke linije (debljina iverice se ne crta); središnja linija ostaje tamo gde je prava ploča */
-    var tv = Math.max(Math.max(W, H) / 220, 2.5), cc = (t - tv) / 2;
-    var R = function (x, y, w, h, extra) { return '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(0, w).toFixed(1) + '" height="' + Math.max(0, h).toFixed(1) + '" ' + (extra || '') + '/>'; };
-    var T = function (x, y, s, extra) { return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" font-size="' + fs.toFixed(1) + '" ' + (extra || '') + '>' + esc(s) + '</text>'; };
-    var Lf = function (x1, y1, x2, y2, extra) { return '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" ' + (extra || '') + '/>'; };
-    /* sokla / nogice */
-    if (soc > 0) {
-      if (g.legs) { o.push(R(t, bodyB, Math.min(60, W / 10), soc, 'class="leg"'), R(W - t - Math.min(60, W / 10), bodyB, Math.min(60, W / 10), soc, 'class="leg"')); }
-      else o.push(R(t * 1.5, bodyB, W - 3 * t, soc, 'class="sok"'), T(W / 2, bodyB + soc / 2 + fs * 0.35, 'sokla', 'text-anchor="middle" class="mut"'));
-    }
-    /* polja */
+    var st = inst.st, W = g.W, H = g.H, D = g.D, t = g.t, soc = g.soc, n = st.f.length, bodyB = H - soc, ihb = bodyB - 2 * t;
+    var M = Math.max(W + D, H), fs = M / 32, o = [], j, i, k, GP = 3, BT = 3, sel = inst.sel, P = 'class="pp"';
+    var tv = Math.max(t, M / 260), cc = (t - tv) / 2;
+    var f1 = function (v) { return v.toFixed(1); };
+    var R = function (x, y, w, h, extra) { return '<rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(Math.max(0, w)) + '" height="' + f1(Math.max(0, h)) + '" ' + (extra || '') + '/>'; };
+    var T = function (x, y, s, extra) { return '<text x="' + f1(x) + '" y="' + f1(y) + '" font-size="' + f1(fs * .95) + '" ' + (extra || '') + '>' + esc(s) + '</text>'; };
+    var Lf = function (x1, y1, x2, y2, extra) { return '<line x1="' + f1(x1) + '" y1="' + f1(y1) + '" x2="' + f1(x2) + '" y2="' + f1(y2) + '" ' + (extra || '') + '/>'; };
+    var PH = function (x, y, w) { return R(x, y + cc, w, tv, P); };            /* vodoravna ploča (gornji rub y) */
+    var PV = function (x, y, h) { return R(x + cc, y, tv, h, P); };            /* uspravna ploča (levi rub x) */
+    var dimH = function (x1, x2, y, s, cls) {
+      var w = Math.max(s.length * fs * .62 + fs * .9, fs * 1.8), m = (x1 + x2) / 2, e = fs * .3;
+      return '<g class="kg">' + Lf(x1, y, x2, y) + Lf(x1, y - e, x1, y + e) + Lf(x2, y - e, x2, y + e) + '</g><g class="kd">' + R(m - w / 2, y - fs * .66, w, fs * 1.32, 'rx="' + f1(fs * .25) + '"') + T(m, y + fs * .34, s, 'text-anchor="middle" class="' + (cls || 'dl') + '"') + '</g>';
+    };
+    var dimV = function (y1, y2, x, s, cls) {
+      var w = Math.max(s.length * fs * .62 + fs * .9, fs * 1.8), m = (y1 + y2) / 2, e = fs * .3;
+      return '<g class="kg">' + Lf(x, y1, x, y2) + Lf(x - e, y1, x + e, y1) + Lf(x - e, y2, x + e, y2) + '</g><g class="kd" transform="rotate(-90 ' + f1(x) + ' ' + f1(m) + ')">' + R(x - w / 2, m - fs * .66, w, fs * 1.32, 'rx="' + f1(fs * .25) + '"') + T(x, m + fs * .34, s, 'text-anchor="middle" class="' + (cls || 'dl') + '"') + '</g>';
+    };
+    var zrs = st.f.map(function (f) { return zc(f.z, g.ih, g.t).out; });
+    var hasDr = false;
+
+    /* polja i sekcije (klik), sadržaj sekcija: police, šipka, otvoren prostor */
     for (j = 0; j < n; j++) o.push(R(g.fx[j], t, g.cw[j], ihb, 'class="fld' + (j === sel.f ? ' on' : '') + '" data-f="' + j + '"'));
-    /* sekcije */
     st.f.forEach(function (f, j) {
-      var zr = zc(f.z, g.ih, g.t).out, x0 = g.fx[j], w = g.cw[j];
+      var zr = zrs[j], x0 = g.fx[j], w = g.cw[j];
       f.z.forEach(function (q, i) {
         var h = zr[i].h, yb = bodyB - t - zr[i].y, yt = yb - h;
         o.push(R(x0, yt, w, h, 'class="sec' + (j === sel.f && i === sel.s ? ' on' : '') + '" data-f="' + j + '" data-s="' + i + '"'));
-        if (q.k === 'police') for (k = 1; k <= q.n; k++) o.push(R(x0, yb - h * k / (q.n + 1) - tv / 2, w, tv, P));
-        else if (q.k === 'fioke' && q.n > 0) {
-          var oh = h / q.n, gp = Math.min(6, oh / 10);
-          for (k = 0; k < q.n; k++) {
-            o.push(R(x0 + gp, yt + k * oh + gp, w - 2 * gp, oh - 2 * gp, 'class="dr"'));
-            if (!g.push) o.push(Lf(x0 + w / 2 - Math.min(40, w / 6), yt + k * oh + oh * 0.32, x0 + w / 2 + Math.min(40, w / 6), yt + k * oh + oh * 0.32, 'class="hd"'));
-          }
-        } else if (q.k === 'sipka') {
-          var ry = yt + Math.min(70, h * 0.3), hx;
-          o.push(Lf(x0 + 14, ry, x0 + w - 14, ry, 'class="rod"'));
-          for (hx = x0 + 60; hx < x0 + w - 40; hx += Math.max(90, w / 6)) o.push('<path class="hg" d="M' + hx.toFixed(1) + ' ' + (ry + 4).toFixed(1) + 'l-24 ' + Math.min(70, h * 0.35).toFixed(1) + 'h48z"/>');
-        } else if (q.k === 'prazno') o.push(T(x0 + w / 2, yt + h / 2 + fs * 0.3, 'otvoreno', 'text-anchor="middle" class="mut"'));
-        if (j === sel.f) o.push(T(x0 + w - fs * 0.4, yt + fs * 1.1, fmtN(h, g), 'text-anchor="end" class="mut"'));
+        if (q.k === 'police') for (k = 1; k <= q.n; k++) o.push(PH(x0, yb - h * k / (q.n + 1) - t / 2, w));
+        else if (q.k === 'sipka') {
+          var ry = yt + Math.min(60, h * .5), hx;                               /* Studio: šipka 60 mm ispod gornje ploče sekcije */
+          o.push(Lf(x0 + 15, ry, x0 + w - 15, ry, 'class="rod"'));
+          for (hx = x0 + 60; hx < x0 + w - 40; hx += Math.max(120, w / 5)) o.push('<path class="hg" d="M' + f1(hx) + ' ' + f1(ry + 4) + 'l-22 ' + f1(Math.min(120, h * .5)) + 'h44z"/>');
+        } else if (q.k === 'prazno') o.push(T(x0 + w / 2, yt + h / 2 + fs * .3, 'otvoreno', 'text-anchor="middle" class="mut"'));
+        if (j === sel.f) o.push(T(x0 + w - fs * .4, yt + fs * 1.1, fmtN(h, g), 'text-anchor="end" class="mut"'));
       });
     });
-    /* plafoni, bokovi, dno */
-    o.push(R(cc, 0, tv, bodyB, P), R(W - t + cc, 0, tv, bodyB, P), R(0, cc, W, tv, P), R(0, bodyB - t + cc, W, tv, P));
-    for (j = 0; j < n - 1; j++) o.push(R(g.fx[j] + g.cw[j] + cc, t, tv, ihb, P));
-    /* međupolice (ploče između sekcija) i njihovi uhvatnici */
+
+    /* fronte fioka: preko korpusa, kao u Studiju (donja počinje od sokle, gornja do vrha, srednje do sredine ploče) */
+    var drY = [];
     st.f.forEach(function (f, j) {
-      var zr = zc(f.z, g.ih, g.t).out;
+      var zr = zrs[j], xa = (j ? g.fx[j] - t / 2 : 0) + GP / 2, xb = (j < n - 1 ? g.fx[j] + g.cw[j] + t / 2 : W) - GP / 2;
+      f.z.forEach(function (q, i) {
+        if (q.k !== 'fioke' || !(q.n > 0)) return;
+        hasDr = true;
+        var yb = bodyB - t - zr[i].y, yt = yb - zr[i].h, ya = zr[i].y <= .5 ? bodyB : yb + t / 2, yu = i === 0 ? 0 : yt - t / 2;
+        var fh = (ya - yu - q.n * GP) / q.n;
+        for (k = 0; k < q.n; k++) {
+          var y0 = yu + GP / 2 + k * (fh + GP), cx = (xa + xb) / 2;
+          o.push(R(xa, y0, xb - xa, fh, 'class="pp fr"'));
+          if (!g.push) o.push(Lf(cx - 30, y0 + Math.min(28, fh * .3), cx + 30, y0 + Math.min(28, fh * .3), 'class="hd"'));
+          drY.push([y0, y0 + fh]);
+        }
+      });
+    });
+
+    /* bokovi, plafon, dno, pregrade, međupolice (prave debljine) */
+    var sideB = g.legs ? bodyB : H;
+    o.push(PV(0, 0, sideB), PV(W - t, 0, sideB), PH(t, 0, W - 2 * t), PH(t, bodyB - t, W - 2 * t));
+    for (j = 0; j < n - 1; j++) o.push(PV(g.fx[j] + g.cw[j], t, ihb));
+    st.f.forEach(function (f, j) {
       for (var i = 0; i < f.z.length - 1; i++) {
-        var yp = bodyB - t - zr[i].y;
-        o.push(R(g.fx[j], yp + cc, g.cw[j], tv, P), R(g.fx[j], yp - fs * 0.45, g.cw[j], t + fs * 0.9, 'class="hit ns" data-sb="' + j + ':' + i + '"'));
+        var yp = bodyB - t - zrs[j][i].y;
+        o.push(PH(g.fx[j], yp, g.cw[j]), R(g.fx[j], yp - fs * .45, g.cw[j], t + fs * .9, 'class="hit ns" data-sb="' + j + ':' + i + '"'));
       }
     });
-    for (j = 0; j < n - 1; j++) o.push(R(g.fx[j] + g.cw[j] - fs * 0.5, t, t + fs, ihb, 'class="hit ew" data-div="' + j + '"'));
+    for (j = 0; j < n - 1; j++) o.push(R(g.fx[j] + g.cw[j] - fs * .5, t, t + fs, ihb, 'class="hit ew" data-div="' + j + '"'));
+
+    /* sokla (ploča između bokova, ispod donje ploče) ili nogice (okrugle, Ø40, kao u Studiju) */
+    if (soc > 0) {
+      if (g.legs) {
+        var nl = W > 1800 ? 8 : W > 1100 ? 6 : 4, cols = Math.ceil(nl / 2), ins = Math.max(20, Math.min(60, W / 2 - 10)), dm = 40;
+        for (i = 0; i < cols; i++) { var lx = cols > 1 ? ins + (W - 2 * ins) * i / (cols - 1) : W / 2; o.push(R(lx - dm / 2, bodyB, dm, soc, 'class="ft" rx="' + f1(dm / 3) + '"')); }
+      } else {
+        o.push(R(t, bodyB, W - 2 * t, soc, P));
+        if (soc >= fs * 1.3) o.push(T(W / 2, bodyB + soc / 2 + fs * .33, 'sokla', 'text-anchor="middle" class="mut"'));
+      }
+    }
     if (sel.f >= 0) o.push(R(g.fx[sel.f], t, g.cw[sel.f], ihb, 'class="selb"'));
-    /* vrata */
+
+    /* vrata (isprekidano preko korpusa, kao u Studiju) */
+    var hasDoor = false;
     if (inst.showDoors) {
       var leaf = function (x, y, w, h, v, hingeL) {
-        var s = R(x + 2, y + 2, w - 4, h - 4, 'class="door ' + v + '"');
+        var s = R(x, y, w, h, 'class="door ' + v + '"');
         var hxp = hingeL ? x + 4 : x + w - 4, fx2 = hingeL ? x + w - 4 : x + 4;
-        s += '<path class="opn" d="M' + fx2.toFixed(1) + ' ' + (y + 4).toFixed(1) + 'L' + hxp.toFixed(1) + ' ' + (y + h / 2).toFixed(1) + 'L' + fx2.toFixed(1) + ' ' + (y + h - 4).toFixed(1) + '"/>';
-        if (!g.push) s += '<circle class="kn" cx="' + (hingeL ? x + w - 22 : x + 22).toFixed(1) + '" cy="' + (y + h / 2).toFixed(1) + '" r="' + (fs * 0.28).toFixed(1) + '"/>';
+        s += '<path class="opn" d="M' + f1(fx2) + ' ' + f1(y + 4) + 'L' + f1(hxp) + ' ' + f1(y + h / 2) + 'L' + f1(fx2) + ' ' + f1(y + h - 4) + '"/>';
+        if (!g.push) { var kx = hingeL ? x + w - 36 : x + 36, kl = Math.min(120, h * .2); s += Lf(kx, y + h / 2 - kl / 2, kx, y + h / 2 + kl / 2, 'class="kn"'); }
         return s;
       };
       if (st.kl) {
+        hasDoor = false;
         var m = st.kl.m, ov = 30, lw = (W - 2 * t + ov * (m - 1)) / m;
-        for (k = 0; k < m; k++) o.push('<g opacity="' + (k % 2 ? 0.95 : 0.8) + '">' + R(t + k * (lw - ov), k % 2 ? t + 4 : t + 14, lw, ihb - 14, 'class="door ' + (st.kl.og ? 'ogledalo' : 'sarke') + ' kl"') + '</g>');
+        o.push(Lf(t, 14, W - t, 14, 'class="rail"'), Lf(t, bodyB - 14, W - t, bodyB - 14, 'class="rail"'));
+        for (k = 0; k < m; k++) o.push('<g opacity="' + (k % 2 ? .95 : .8) + '">' + R(t + k * (lw - ov), k % 2 ? t + 4 : t + 14, lw, ihb - 14, 'class="door ' + (st.kl.og ? 'ogledalo' : 'sarke') + ' kl"') + '</g>');
         o.push(T(W / 2, t + ihb / 2, '⇄ klizna vrata', 'text-anchor="middle" class="mut"'));
       } else groups(st).forEach(function (q) {
+        hasDoor = true;
         var e = groupExt(inst, q, g), top = e.ok ? e.top : 0, bot = e.ok ? e.bot : bodyB;
-        var xL = q.od === 0 ? 0 : g.fx[q.od] - t / 2, xR = q.do === n - 1 ? W : g.fx[q.do] + g.cw[q.do] + t / 2, w = (xR - xL) / q.m;
-        for (var k = 0; k < q.m; k++) {
-          var left = q.m === 1 ? inst.dm.side !== 'D' : k < q.m / 2;
-          o.push(leaf(xL + k * w, top, w, bot - top, q.v, left));
+        var xL = q.od === 0 ? 0 : g.fx[q.od] - t / 2, xR = q.do === n - 1 ? W : g.fx[q.do] + g.cw[q.do] + t / 2, dw = (xR - xL - GP - (q.m - 1) * GP) / q.m;
+        for (var k2 = 0; k2 < q.m; k2++) {
+          var left = q.m === 1 ? inst.dm.side !== 'D' : k2 < q.m / 2;
+          o.push(leaf(xL + GP / 2 + k2 * (dw + GP), top + GP / 2, dw, bot - top - GP, q.v, left));
         }
       });
     }
-    /* mere */
-    o.push(Lf(0, -fs * 1.0, W, -fs * 1.0, 'class="dim"'), T(W / 2, -fs * 1.4, fmtL(W, g), 'text-anchor="middle" class="dl"'));
-    o.push(Lf(-fs * 1.0, 0, -fs * 1.0, H, 'class="dim"'), '<text transform="translate(' + (-fs * 1.4).toFixed(1) + ' ' + (H / 2).toFixed(1) + ') rotate(-90)" font-size="' + fs.toFixed(1) + '" text-anchor="middle" class="dl">' + esc(fmtL(H, g)) + '</text>');
+
+    /* kote (kao u Studiju: linija sa crticama i belom pločicom) */
+    o.push(dimH(0, W, -fs * 1.0, fmtL(W, g)), dimV(0, H, -fs * 1.0, fmtL(H, g)));
+    if (soc > 0) o.push(dimV(bodyB, H, W + fs * 1.4, fmtL(soc, g), 'dl sm'));
     if (n > 1) st.f.forEach(function (f, j) { o.push(T(g.fx[j] + g.cw[j] / 2, H + fs * 1.5, fmtN(g.cw[j], g), 'text-anchor="middle" class="' + (j === sel.f ? 'dl' : 'mut') + '"')); });
-    var ml = fs * 3.4, mt = fs * 2.4, mr = fs * 1, mb = n > 1 ? fs * 2.4 : fs * 0.8;
-    return { vb: [-ml, -mt, ml + W + mr, mt + H + mb], html: o.join('') };
+    o.push(Lf(-fs * .6, H, W + fs * .6, H, g.kind === 'zid' ? 'class="kf zid"' : 'class="kf"'));
+
+    /* bočni pogled: front + korpus + leđa, sokla uvučena od prednje ivice */
+    var sx = W + fs * 7, hasF = hasDr || hasDoor, dth = hasF ? t : 0, ip = Math.max(60, D - dth - BT), si = Math.min(40, ip / 3);
+    o.push(T(sx, -fs * .55, 'bočni pogled', 'class="hd"'));
+    o.push(R(sx + dth, 0, ip, sideB, 'class="ks"'));
+    o.push(R(sx + dth + ip, 0, BT, bodyB, 'class="kb"'));
+    if (soc > 0 && !g.legs) o.push(R(sx + dth + si, bodyB, t, soc, 'class="ksk"'));
+    if (soc > 0 && g.legs) [60, ip - 60].forEach(function (lx) { o.push(R(sx + dth + lx - 20, bodyB, 40, soc, 'class="ft" rx="13"')); });
+    if (hasDoor) o.push(R(sx, GP / 2, dth, bodyB - GP, 'class="kdr"'));
+    drY.forEach(function (r) { o.push(R(sx, r[0], dth, r[1] - r[0], 'class="kdr"')); });
+    if (st.kl) o.push(R(sx + dth + 30, t + 4, Math.max(t, 6), ihb - 8, 'class="kdr"'), R(sx + dth + 30 + Math.max(t, 6) + 8, t + 14, Math.max(t, 6), ihb - 18, 'class="kdr"'));
+    if (g.kind === 'zid') o.push(Lf(sx + D + fs * .5, -fs * .5, sx + D + fs * .5, H + fs * .5, 'class="wall"'), T(sx + D + fs * .9, H / 2, 'zid', 'class="mut" transform="rotate(-90 ' + f1(sx + D + fs * .9) + ' ' + f1(H / 2) + ')"'));
+    else o.push(Lf(sx - fs * .6, H, sx + D + fs * .6, H, 'class="kf"'));
+    if (soc > 0 && !g.legs) o.push(dimH(sx + dth, sx + dth + si, H + fs * 1.2, fmtL(si, g), 'dl sm'));
+    o.push(dimH(sx, sx + D, H + fs * 3.2, fmtL(D, g)));
+
+    var ml = fs * 3.6, mt = fs * 2.6, mr = fs * 1.8, mb = fs * 4.6;
+    return { vb: [-ml, -mt, ml + sx + D + mr, mt + H + mb], html: o.join('') };
   }
 
   /* ---------- upravljanje (desna strana) ---------- */
