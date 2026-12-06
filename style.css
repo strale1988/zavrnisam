@@ -553,3 +553,12 @@ label.good input:not([type=checkbox]),label.good .phone-field{border-color:#3a9d
 .sto-svg .st-floor{stroke:currentColor;opacity:.35;stroke-width:1.2}
 .chk{display:flex;align-items:center;gap:8px;margin-top:10px}.chk input{width:auto;margin:0}
 @media(max-width:700px){.sto-wrap{grid-template-columns:1fr}}
+
+/* slike gotovih modela */
+.tipcards,.pcards{grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:8px}
+.tipcard,.pcard{padding:8px}
+.tipcard .pimg,.pcard .pimg{display:flex;align-items:flex-end;justify-content:center;width:100%;height:92px;margin-bottom:6px;padding:4px;box-sizing:border-box;background:var(--soft);border-radius:8px}
+.pcard .pimg{height:120px}
+.tipcard .pimg svg,.pcard .pimg svg{max-height:100%;width:auto}
+.tipcard:disabled .pimg{opacity:.55}
+.tipcard.on .pimg,.pcard.on .pimg{background:color-mix(in srgb,var(--accent) 12%,var(--surface,#fff))}

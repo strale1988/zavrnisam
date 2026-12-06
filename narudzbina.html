@@ -99,7 +99,7 @@
       </fieldset>
       <fieldset class="fs wide" id="red-box" style="margin:14px 0" hidden>
         <legend>Mesto u redu i brzina</legend>
-        <div class="note" style="margin:0 0 10px">Vaš broj narudžbine je već određen: <b id="red-uid" style="letter-spacing:.03em"></b>. Pomerite narudžbinu gore ili dole u redu. Bliže početku je kraći rok i viša cena. Do uplate avansa mesto možete da promenite na stranici <a href="red.html">Red čekanja</a>.</div>
+        <div class="note" style="margin:0 0 10px">Vaš broj narudžbine je već određen: <b id="red-uid" style="letter-spacing:.03em"></b>. Pogledajte celu listu i prevucite svoju narudžbinu (ručka ⋮⋮) gde želite. Bliže početku je kraći rok i viša cena. Posle slanja narudžbine mesto se više ne menja, a rok vidite uvek.</div>
         <div id="red-host"></div>
       </fieldset>
       <div class="rdy" id="need" aria-live="polite"></div>
@@ -109,6 +109,8 @@
       <div class='ok' id='ok' role='status'>
         <strong>Narudžbina je spremna kao fajl. Izaberite kako da je pošaljete:</strong>
         <div id='s-procena' hidden style='margin:10px 0;padding:12px 14px;border:1px solid currentColor;border-radius:10px'></div>
+        <div id='s-uplata' hidden></div>
+        <p class='note' id='s-koraci' hidden style='margin:10px 0'></p>
         <div id='s-idbox' hidden style='margin:10px 0;padding:12px 14px;border:1px dashed currentColor;border-radius:10px'><div class='note' style='margin:0 0 6px'>Vaš broj narudžbine. Zapišite ga ili napravite screenshot, njime vas lakše pronalazimo:</div><div style='display:flex;gap:10px;align-items:center;flex-wrap:wrap'><span id='s-id' style='font-size:1.25em;font-weight:700;letter-spacing:.03em'></span><button class='btn btn-o' type='button' id='s-copy' style='width:auto;padding:6px 12px'>Kopiraj broj</button><a class='btn btn-o' id='s-red' href='red.html' style='width:auto;padding:6px 12px'>Pratite mesto u redu</a></div></div>
         <div class='send'>
           <button class='btn btn-p' type='button' id='s-share' hidden>Pošalji fajl narudžbine</button>
@@ -134,6 +136,9 @@
 
 <script src="back-guard.js"></script>
 <script src="cene-racun.js"></script>
+<script src="slike.js"></script>
+<script src="qr.js"></script>
+<script src="uplata.js"></script>
 <script src="red-lista.js"></script>
 <script src="crtez-rasporeda.js"></script>
 <script src="crtez-stola.js"></script>
@@ -181,7 +186,7 @@
    {n:'Trpezarijski sto, veći',s:'bočne ploče',w:1800,h:750,d:900,sto:{kon:'ploce',pojas:0}}]};
  window.ZS_PRESETI=PRE;
  function esc2(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
- function tipCards(){return TIPS.map(function(t){return '<button type="button" class="tipcard" role="radio" aria-checked="false" data-tip="'+esc2(t.v)+'"><strong>'+t.t+'</strong><span>'+t.s+'</span></button>'}).join('')+'<button type="button" class="tipcard" disabled><strong>Kuhinja</strong><span>Uskoro</span></button>'}
+ function tipCards(){return TIPS.map(function(t){return '<button type="button" class="tipcard" role="radio" aria-checked="false" data-tip="'+esc2(t.v)+'"><span class="pimg">'+(window.ZSSlike?ZSSlike.tip(t.v):'')+'</span><strong>'+t.t+'</strong></button>'}).join('')+'<button type="button" class="tipcard" disabled><span class="pimg">'+(window.ZSSlike?ZSSlike.kuhinja():'')+'</span><strong>Kuhinja</strong><span>Uskoro</span></button>'}
  function setupPanel(panel,name){
    var q=function(k){return panel.querySelector('[data-field="'+k+'"]')},sel=q('type'),rest=panel.querySelector('[data-rest]'),pbox=panel.querySelector('[data-presets]'),pc=panel.querySelector('[data-pcards]'),
        tb=panel.querySelector('[data-tipbox]'),nm=panel.querySelector('[data-nm]'),sto=panel.querySelector('[data-sto]'),poj=panel.querySelector('[data-sto-pojas]');
@@ -193,7 +198,8 @@
      var v=base,i=2;while(taken.indexOf(v.toLowerCase())>-1)v=base+' '+(i++);name.value=v;ev(name,'input')}
    name.addEventListener('input',function(e){if(e.isTrusted)panel.dataset.auto='0';nm.textContent=name.value.trim()||'—'});
    function renderPresets(){var L=PRE[panel.dataset.tip]||[],cur=panel.dataset.pi||'';
-     pc.innerHTML=L.map(function(p,i){return '<button type="button" class="pcard'+(String(i)===cur?' on':'')+'" data-pi="'+i+'"><strong>'+esc2(p.n)+'</strong><span>'+conv(p.w)+' × '+conv(p.h)+' × '+conv(p.d)+' '+unit()+' · '+esc2(p.s)+'</span></button>'}).join('')+'<button type="button" class="pcard own'+(cur==='-1'?' on':'')+'" data-pi="-1"><strong>Po sopstvenoj meri</strong><span>sami upisujete mere i raspored</span></button>';
+     var sc=window.ZSSlike?ZSSlike.fit(L,104,108):0;
+     pc.innerHTML=L.map(function(p,i){return '<button type="button" class="pcard'+(String(i)===cur?' on':'')+'" data-pi="'+i+'" title="'+esc2(p.s)+'"><span class="pimg">'+(sc?ZSSlike.preset(p,sc):'')+'</span><strong>'+esc2(p.n)+'</strong><span>'+conv(p.w)+' × '+conv(p.h)+' × '+conv(p.d)+' '+unit()+'</span></button>'}).join('')+'<button type="button" class="pcard own'+(cur==='-1'?' on':'')+'" data-pi="-1"><span class="pimg">'+(window.ZSSlike?ZSSlike.own():'')+'</span><strong>Po sopstvenoj meri</strong><span>sami upisujete mere</span></button>';
      pbox.hidden=!L.length}
    function applyType(tip){
      var isSto=tip==='Radni sto',t=TIPS.filter(function(x){return x.v===tip})[0];
@@ -232,7 +238,7 @@
     '<div class="item-head wide"><strong>Detalji elementa '+n+'</strong><button class="btn remove-item" type="button" data-remove="'+n+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>Obriši element</button></div>'+
     '<div class="tipbox wide" data-tipbox><span class="lt">Šta pravite?<i class="rq">*</i></span><div class="tipcards" role="radiogroup" aria-label="Tip elementa">'+tipCards()+'</div><span class="fe"></span></div>'+
     '<select data-field="type" name="item_'+n+'_type" hidden aria-hidden="true" tabindex="-1"><option value="">—</option><option value="Plakar">Plakar</option><option value="Komoda / cipelarnik">Komoda / cipelarnik</option><option value="Kuhinja" disabled>Kuhinja (uskoro)</option><option value="TV komoda / polica">TV komoda / polica</option><option value="Radni sto">Radni sto</option><option value="Regal / biblioteka">Regal / biblioteka</option></select>'+
-    '<div class="presets wide" data-presets hidden><span class="lt">Gotov model: izaberite najbliži, pa sve možete da promenite</span><div class="pcards" data-pcards></div></div>'+
+    '<div class="presets wide" data-presets hidden><span class="lt">Izaberite najbliži gotov model, pa sve možete da promenite</span><div class="pcards" data-pcards></div></div>'+
     '<div class="item-rest" data-rest hidden>'+
     '<details class="wide namebox" data-namebox><summary>Naziv elementa: <b data-nm>Element '+n+'</b> <span>(promeni)</span></summary><label>Naziv elementa<input data-field="name" maxlength="100" name="item_'+n+'_name" value="Element '+n+'" placeholder="npr. TV komoda u dnevnoj sobi"></label></details>'+
     '<fieldset class="fs wide"><legend>Dimenzije elementa (Š × V × D), obavezno</legend><div class="dims"><label><span class="lt">Širina<i class="rq">*</i></span><input data-field="width" name="item_'+n+'_width" type="number" inputmode="decimal" step="any" min="0" placeholder="240"><span class="fe"></span></label><label><span class="lt">Visina<i class="rq">*</i></span><input data-field="height" name="item_'+n+'_height" type="number" inputmode="decimal" step="any" min="0" placeholder="260"><span class="fe"></span></label><label><span class="lt">Dubina<i class="rq">*</i></span><input data-field="depth" name="item_'+n+'_depth" type="number" inputmode="decimal" step="any" min="0" placeholder="60"><span class="fe"></span></label><label>Jedinica<select data-field="unit" name="item_'+n+'_unit"><option>cm</option><option>mm</option></select></label></div></fieldset>'+
@@ -361,10 +367,16 @@ function procenaHtml(p){
     (p.akcija?'<del style="opacity:.6">'+F(t.od)+' – '+F(t['do'])+'</del><br><b>'+F(t.akcija_od)+' – '+F(t.akcija_do)+' '+R+'</b>':'<b>'+F(t.od)+' – '+F(t['do'])+' '+R+'</b>')+'</td></tr></table>';
   if(p.akcija)h+='<div class="note" style="margin-top:6px">'+p.akcija.naziv+' −'+p.akcija.procenat+'%'+(p.akcija['do']?' važe do '+p.akcija['do'].split('-').reverse().join('.')+'.':'')+'</div>';
   return h}
-function showOk(title,help,mailOptions,uid){
+function showOk(title,help,mailOptions,uid,pay){
   var ok=qs('ok'),sh=qs('s-share');
   var pe=qs('s-procena'),ph=window.ZSCene&&uid?(window.ZS_FINAL||''):'';pe.hidden=!ph;pe.innerHTML=ph;
   ok.querySelector('strong').textContent=title;qs('s-help').textContent=help;
+  var up=qs('s-uplata'),ks=qs('s-koraci'),U=pay&&window.ZS_UPL&&window.ZSUplata?window.ZS_UPL:null;
+  up.hidden=ks.hidden=!U;
+  if(U){ZSUplata.render(up,{uid:U.uid,iznos:U.avans,naslov:'Uplatite avans (50%)'});
+    var dd=U.datum?String(U.datum).split('-').reverse().join('.')+'.':'';
+    ks.textContent='Čim uplata bude evidentirana, krećemo sa crtanjem i vaša narudžbina ulazi u red čekanja. Uplate evidentiramo radnim danima, a vikendom ne radimo, pa uplata iz vikenda važi od ponedeljka.'+(dd?' Ako avans stigne do '+U.zadrzi+', rok za crtež je do '+dd:'')+' Rok se računa u radnim danima.'}
+  ok.querySelector('.send').hidden=!mailOptions;
   qs('s-mail').hidden=qs('s-gm').hidden=!mailOptions;qs('s-dl').hidden=!mailOptions;
   sh.hidden=!mailOptions||!canShareFile(makeFile());
   qs('s-idbox').hidden=!uid;if(uid){qs('s-id').textContent=uid;qs('s-copy').textContent='Kopiraj broj';var rl=qs('s-red');if(rl)rl.href='red.html?id='+encodeURIComponent(uid)}
@@ -454,7 +466,7 @@ function sendOnline(payload){
     resetSend();if(!r)return;
     redPosle(payload);
     var sf=r.slikeFail||[];
-    showOk('Narudžbina je poslata.',(sf.length?'Ove slike nisu stigle: '+sf.join(', ')+'. Pošaljite ih mejlom na zavrnisam@gmail.com i navedite broj narudžbine. ':'')+'Javljamo se sa podacima za uplatu avansa. Ništa više ne morate da šaljete, samo zapamtite broj narudžbine.',false,payload.id);
+    showOk('Hvala na narudžbini!',(sf.length?'Ove slike nisu stigle: '+sf.join(', ')+'. Pošaljite ih mejlom na zavrnisam@gmail.com i navedite broj narudžbine. ':'')+'Ništa više ne morate da šaljete, samo zapamtite broj narudžbine. Mesto u redu i rok uvek vidite na stranici Red čekanja.',false,payload.id,true);
   }).catch(function(e){
     resetSend();if(window.console)console.warn('Slanje nije uspelo ('+stage+')',e);
     showOk(stage==='fajl'?'Narudžbina je upisana, ali fajl nije stigao. Pošaljite ga mejlom:':'Slanje direktno nije uspelo. Pošaljite narudžbinu ovim putem:',
@@ -510,6 +522,11 @@ function finalHtml(payload){
   var cena=Math.round(c.osnova*(1+fk)/10)*10,S=(window.ZS_CENE&&window.ZS_CENE.sajt)||{},dn=S.zadrzi_dana||3,d=new Date(Date.now()+dn*864e5);
   var ds=d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear()+'.';
   return '<b>Konačna cena: '+F(cena)+' '+R+'</b>'+(nz?' <small>(nivo: '+nz+')</small>':'')+'<div class="note" style="margin:6px 0 0">Avans 50%: <b>'+F(cena/2)+' '+R+'</b>. Vaše mesto u redu držimo do <b>'+ds+'</b> Ako avans stigne do tada, zadržavate mesto. Posle toga se mesto svakog dana pomera nazad dok ne uplatite. Posle '+(S.istice_dana||14)+' dana bez uplate mesto se gubi.</div>'}
+function uplData(payload){
+  var c=payload.cena;if(!c||!c.konacna)return null;
+  var n=(RED.nivoi||[]).filter(function(x){return x.kljuc===payload.nivo})[0],fk=n?(n.faktor||0):0,
+      cena=Math.round(c.osnova*(1+fk)/10)*10,S=(window.ZS_CENE&&window.ZS_CENE.sajt)||{},dn=S.zadrzi_dana||3,d=new Date(Date.now()+dn*864e5);
+  return{uid:payload.id,cena:cena,avans:Math.round(cena/2),zadrzi:d.getDate()+'.'+(d.getMonth()+1)+'.',datum:n&&n.datum||null}}
 function redPayloadCena(){
   var c=redCena();if(!c)return null;var r=c.r;
   return{konacna:r.konacna,osnova:r.konacna?r.ukupno.za_uplatu:null,ukupno:r.ukupno,popust:r.popust,akcija:r.akcija,nedostaje:r.nedostaje,ulaz:r.ulaz,
@@ -568,7 +585,7 @@ f.addEventListener('submit',function(e){
   var uid=RED.uid;
   var payload={format:'zavrnisam-upit',verzija:3,id:uid,nivo:RED.pick,rok:rok,kontakt:kontakt,poslato:now.toISOString(),hitno:items.urgent,klijent:{ime:ime,prezime:prezime,telefon:telefon,email:email,adresa:adresa},elementi:items.data};
   try{if(window.ZSCene&&window.ZS_CENE){payload.procena=ZSCene.cenaUpita(window.ZS_CENE,items.data);payload.procena.valuta=window.ZS_CENE.valuta;payload.procena.cene_od=window.ZS_CENE.azurirano}}catch(e){}
-  payload.cena=redPayloadCena();window.ZS_PROCENA=payload.procena||null;window.ZS_FINAL=finalHtml(payload);
+  payload.cena=redPayloadCena();window.ZS_PROCENA=payload.procena||null;window.ZS_FINAL=finalHtml(payload);window.ZS_UPL=uplData(payload);
   fileJson=JSON.stringify(payload,null,2);
   mailBody='Poštovanje,\n\nu prilogu je fajl sa mojom narudžbinom ('+fileName+').\n\n'+ime+' '+prezime+'\nTelefon: '+telefon+'\nEmail: '+email+(adresa?'\nGrad / adresa: '+adresa:'')+(rok?'\nRok: '+rok:'')+(kontakt?'\nKontakt: '+kontakt:'')+'\nBroj narudžbine: '+uid+'\n';
   mailSub=sub;

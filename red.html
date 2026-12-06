@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Red čekanja | ZavrniSam</title>
-<meta name="description" content="Pratite status narudžbine i mesto u redu čekanja. Izaberite brzinu i odmah vidite rok i cenu.">
+<meta name="description" content="Svi vide sve narudžbine u redu čekanja. Pronađite svoju, vidite mesto, rok za crtež i kako da uplatite avans.">
 <meta name="theme-color" content="#0058a3">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -74,7 +74,7 @@
   <div class="wrap">
     <div class="eyebrow">Red čekanja</div>
     <h1 style="font-size:clamp(1.8rem,4vw,2.6rem)">Gde je vaša narudžbina</h1>
-    <p class="lead" style="margin-top:16px">Pogledajte koliko je narudžbina u radu i na kom ste mestu. Dok avans nije uplaćen, možete da birate nivo brzine i odmah vidite novo mesto, rok i cenu.</p>
+    <p class="lead" style="margin-top:16px">Ovde su sve narudžbine u redu, redom kojim se crtaju. Unesite broj narudžbine i email, pa vidite gde je vaša, do kog datuma je crtež i kako da uplatite avans.</p>
     <div class="rd-stats" id="stats" aria-live="polite"></div>
 
     <form id="rd-form" class="rd-box" novalidate>
@@ -90,14 +90,20 @@
 
     <div id="rd-out" hidden></div>
 
+    <div class="rd-box" id="rd-listbox" style="margin-top:20px">
+      <h2 style="font-size:1.25rem;margin:0 0 4px">Sve narudžbine u redu <span id="rd-cnt" class="note" style="font-weight:400"></span></h2>
+      <p class="note" style="margin:0 0 12px">Prva je na redu za crtanje. Vidi se broj narudžbine, vrsta elementa, nivo brzine i rok. Imena i podaci klijenata se ne prikazuju.</p>
+      <div id="rd-list" aria-live="polite"><p class="note">Učitavam…</p></div>
+    </div>
+
     <div class="rd-box" style="margin-top:28px">
       <h2 style="font-size:1.25rem;margin:0 0 8px">Kako je red napravljen da bude fer</h2>
       <ul class="rd-fair">
-        <li>Na red dolazite kada uplatite avans. Do tada je mesto samo procena.</li>
-        <li>Nivo brzine birate pre uplate avansa. Posle uplate se ne menja, da niko ne bude oštećen.</li>
+        <li>Na red dolazite kada uplatite avans. Čim uplata bude evidentirana, krećemo sa crtanjem.</li>
+        <li>Nivo brzine birate pri naručivanju, prevlačenjem svoje narudžbine kroz listu. Posle slanja se ne menja, da niko ne bude oštećen.</li>
         <li>Brži nivoi idu ispred sporijih, ali niko ne čeka beskonačno: narudžbina koja čeka duže od 5 dana od uplate avansa ide na prvo mesto.</li>
-        <li>Rok se računa iz stvarnog posla ispred vas (broj elemenata i složenost), uz 6 radnih sati dnevno.</li>
-        <li>Tuđe narudžbine su anonimne. Vidi se samo mesto i nivo.</li>
+        <li>Rok se računa iz stvarnog posla ispred vas (broj elemenata i složenost), uz 6 radnih sati dnevno. Vikendom ne radimo, a uplate evidentiramo radnim danima.</li>
+        <li>Rok za crtež uvek imate ispisan uz svoju narudžbinu.</li>
       </ul>
     </div>
   </div>
@@ -113,14 +119,17 @@
 </footer>
 
 <script src="back-guard.js"></script>
+<script src="qr.js"></script>
+<script src="uplata.js"></script>
 <script src="red-lista.js"></script>
 <script>
 (function(){
 'use strict';
 var SB_URL='https://mlamsgpxlrubhvfnglkm.supabase.co',SB_KEY='sb_publishable_KmlPMqAgl9x_h7R7Rx9c7A_8aZdAH3_';
 var FAZE=[['ponuda','Narudžbina'],['crtez','Crtež'],['pregled','3D pregled'],['ostatak','Ostatak'],['paket','Paket'],['predato','Predato']];
+var NIVO={eko:'Ekonomično',standard:'Standard',brzo:'Brzo',hitno:'Hitno'};
 var $=function(i){return document.getElementById(i)};
-var cur=null,pick=null,cred=null;
+var pub=null,cur=null;
 function rpc(fn,args){
   var c=window.AbortController?new AbortController():null,t=c?setTimeout(function(){c.abort()},20000):0;
   return fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',signal:c?c.signal:undefined,headers:{'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY},body:JSON.stringify(args||{})})
@@ -128,7 +137,6 @@ function rpc(fn,args){
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function fmt(n){return n==null?null:String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' RSD'}
 function dat(s){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?(+m[3])+'.'+(+m[2])+'.'+m[1]+'.':''}
-function pct(f){var p=Math.round(f*100);return p===0?'osnovna cena':(p>0?'+':'−')+Math.abs(p)+'%'}
 
 /* ===== brojači ===== */
 rpc('red_javni').then(function(s){
@@ -137,55 +145,47 @@ rpc('red_javni').then(function(s){
     var d=el('div','rd-stat'),b=el('b',null,String(s[p[0]]==null?'–':s[p[0]]));d.appendChild(b);d.appendChild(el('span',null,p[1]));box.appendChild(d)})
 }).catch(function(){$('stats').textContent=''});
 
-/* ===== prikaz narudžbine ===== */
-function listFor(d,nivoKey){
-  var base=d.red.filter(function(x){return !x.moj}),mine=d.red.filter(function(x){return x.moj})[0],pos=d.poz;
-  if(nivoKey&&d.nivoi){var n=d.nivoi.filter(function(x){return x.kljuc===nivoKey})[0];if(n&&n.poz)pos=n.poz}
-  if(mine){mine=Object.assign({},mine,{nivo:nivoKey||mine.nivo});base.splice(Math.max(0,Math.min(pos-1,base.length)),0,mine)}
-  return base}
-function nivoNaziv(d,k){var n=(d.nivoi||[]).filter(function(x){return x.kljuc===k})[0];return n?n.naziv.split(' · ')[0]:({eko:'Ekonomično',standard:'Standard',brzo:'Brzo',hitno:'Hitno'}[k]||k)}
-function renderList(d,nivoKey){
-  var ul=$('rd-ul');ul.textContent='';
-  listFor(d,nivoKey).forEach(function(x,i){
-    var li=el('li','rd-item'+(x.moj?' moj':'')+(!x.moj&&!x.placeno?' ghost':''));
-    li.appendChild(el('span','n',String(i+1)));
-    li.appendChild(el('span','t',x.moj?'Vaša narudžbina'+(d.elementi&&d.elementi[0]?' · '+d.elementi[0]:''):'Narudžbina'));
-    li.appendChild(el('span','tag',nivoNaziv(d,x.nivo)));
-    if(x.moj&&!x.placeno)li.appendChild(el('span','tag','čeka avans'));
-    ul.appendChild(li)})}
+/* ===== cela lista: svi vide sve narudžbine ===== */
+function loadPublic(){
+  return rpc('red_lista').then(function(a){if(!Array.isArray(a))throw new Error('format');return a})
+    .catch(function(){return rpc('red_pregled',{p_elem:1}).then(function(r){return (r.red||[]).map(function(x,i){return{poz:i+1,uid:x.uid,tip:x.tip,nivo:x.nivo}})})})
+    .then(function(rows){pub=rows;paintList(null)})
+    .catch(function(){$('rd-list').textContent='Lista trenutno nije dostupna. Pokušajte kasnije.'})}
+function paintList(d){
+  var rows=pub||[];
+  if(d&&d.red&&d.red.length){
+    var by={};rows.forEach(function(x){by[x.uid]=x});
+    rows=d.red.map(function(x){var o=by[x.uid]||{};
+      return{uid:x.uid,tip:x.moj?(d.elementi&&d.elementi[0]):x.naziv,nivo:x.nivo,placeno:x.placeno,datum:x.moj?d.datum:o.datum,moj:!!x.moj}})}
+  $('rd-cnt').textContent=rows.length?'('+rows.length+')':'';
+  ZSRed.list($('rd-list'),{rows:rows,myUid:d?d.uid:null})}
+loadPublic();
+
+/* ===== moja narudžbina: mesto, rok, uplata (nivo se ne menja) ===== */
 function render(d){
-  cur=d;pick=d.nivo;var out=$('rd-out');out.hidden=false;out.textContent='';
+  cur=d;var out=$('rd-out');out.hidden=false;out.textContent='';
   var box=el('div','rd-box');
-  box.appendChild(el('div','eyebrow','Narudžbina '+d.uid));
-  if(d.status==='otkazano'){box.appendChild(el('div','rd-big','Otkazano'));out.appendChild(box);return}
+  var ey=el('div','eyebrow','Narudžbina ');var u=el('span',null,d.uid);u.setAttribute('data-notr','');ey.appendChild(u);box.appendChild(ey);
+  if(d.status==='otkazano'){box.appendChild(el('div','rd-big','Otkazano'));out.appendChild(box);paintList(null);return}
   var idx=FAZE.map(function(f){return f[0]}).indexOf(d.faza==='upit'?'ponuda':d.faza),st=el('div','rd-steps');
   FAZE.forEach(function(f,i){st.appendChild(el('span','rd-step'+(i<idx?' done':i===idx?' now':''),f[1]))});
   box.appendChild(st);
-  var inQ=d.poz!=null;
-  box.appendChild(el('div','rd-big',inQ?(d.moze_nivo?'Procena: mesto ':'Mesto ')+d.poz+' od '+d.red_ukupno:'Status: '+FAZE[idx][1]));
-  if(inQ&&d.datum)box.appendChild(el('p','note','Predviđeno predavanje crteža: do '+dat(d.datum)+(d.moze_nivo?' (računa se kada uplatite avans)':'')+'.'));
-  var tuđe=(d.red||[]).filter(function(x){return !x.moj}).map(function(x){return{tip:x.naziv,nivo:nivoNaziv(d,x.nivo),uid:x.uid||'',placeno:x.placeno}});
-  if(inQ&&d.moze_nivo&&d.zadrzano_do){box.appendChild(el('p','note',d.zadrzano?'Vaše mesto držimo do '+dat(d.zadrzano_do)+'. Ako avans stigne do tada, zadržavate ovo mesto.':'Rok za zadržavanje mesta je istekao. Mesto se svakog dana pomera nazad dok ne uplatite avans.'+(d.istice?' Mesto se gubi '+dat(d.istice)+'.':'')))}
+  var inQ=d.poz!=null,placeno=d.faza!=='upit'&&d.faza!=='ponuda';
+  box.appendChild(el('div','rd-big',inQ?'Mesto '+d.poz+' od '+d.red_ukupno:'Status: '+FAZE[idx][1]));
+  var info=[];
+  if(d.nivo)info.push('Nivo brzine: '+(NIVO[d.nivo]||d.nivo));
+  if(d.cena!=null)info.push('Cena: '+fmt(d.cena)+(d.avans!=null?' (avans 50%: '+fmt(d.avans)+')':''));
+  if(info.length)box.appendChild(el('p','note',info.join(' · ')));
+  if(inQ&&d.datum)box.appendChild(el('p','note','Rok za crtež: do '+dat(d.datum)+(placeno?'':' (ako avans stigne na vreme)')));
+  if(!placeno&&d.zadrzano_do)box.appendChild(el('p','note',d.zadrzano?'Vaše mesto držimo do '+dat(d.zadrzano_do)+' Ako avans stigne do tada, zadržavate ovo mesto.':'Rok za zadržavanje mesta je istekao. Mesto se svakog dana pomera nazad dok ne uplatite avans.'+(d.istice?' Mesto se gubi '+dat(d.istice):'')));
+  if(placeno&&d.faza==='crtez')box.appendChild(el('p','note','Avans je uplaćen, krećemo sa crtanjem. Mesto i nivo se ne menjaju.'));
   if(d.faza==='predato'&&d.predato_at)box.appendChild(el('p','note','Završeno i predato '+dat(d.predato_at)+'.'));
-  if(inQ&&d.moze_nivo&&d.nivoi&&d.nivoi.length){
-    box.appendChild(el('h3',null,'Red čekanja i brzina'));
-    var host=el('div'),btn=el('button','btn btn-p','Ovaj nivo je izabran');btn.type='button';btn.disabled=true;
-    box.appendChild(host);
-    ZSRed.mount(host,{base:tuđe,nivoi:d.nivoi,current:d.nivo,myUid:d.uid,osnova:null,onChange:function(k){
-      pick=k;btn.disabled=pick===d.nivo;btn.textContent=pick===d.nivo?'Ovaj nivo je izabran':'Potvrdi novo mesto'}});
-    if(d.cena==null)box.appendChild(el('p','note','Procenat se primenjuje na osnovnu cenu.'));
-    btn.addEventListener('click',function(){
-      btn.disabled=true;btn.textContent='Čuvam…';
-      rpc('upit_nivo_promeni',{p_uid:d.uid,p_email:cred.email,p_nivo:pick}).then(function(r){
-        if(r&&r.ok)render(r);else{btn.disabled=false;btn.textContent='Potvrdi novo mesto';$('rd-err').textContent=r&&r.greska==='zakljucano'?'Avans je uplaćen, nivo se više ne menja.':'Promena nije uspela. Pokušajte ponovo.'}
-      }).catch(function(){btn.disabled=false;btn.textContent='Potvrdi novo mesto';$('rd-err').textContent='Nema veze sa serverom. Pokušajte ponovo.'})});
-    box.appendChild(btn);
-  }else if(inQ&&d.red&&d.red.length){
-    box.appendChild(el('h3',null,'Red čekanja'));
-    var h2=el('div');box.appendChild(h2);
-    ZSRed.mount(h2,{base:tuđe,nivoi:[{kljuc:d.nivo,naziv:nivoNaziv(d,d.nivo),faktor:null,poz:d.poz,datum:d.datum,cena:d.cena}],current:d.nivo,myUid:d.uid,locked:true});
-    if(d.faza==='crtez')box.appendChild(el('p','note','Avans je uplaćen, vaše mesto i nivo su zaključani.'))}
-  out.appendChild(box);
+  if(!placeno&&d.avans!=null&&window.ZSUplata){
+    var ph=el('div');box.appendChild(ph);ZSUplata.render(ph,{uid:d.uid,iznos:d.avans,naslov:'Uplatite avans (50%)'});
+    box.appendChild(el('p','note','Čim uplata bude evidentirana, krećemo sa crtanjem. Uplate evidentiramo radnim danima, vikendom ne radimo.'))}
+  if(inQ){var b=el('button','btn btn-o','Pokaži moju narudžbinu u listi');b.type='button';b.style.cssText='width:auto;margin-top:10px';
+    b.addEventListener('click',function(){var m=document.querySelector('#rd-list .zr-me');if(m)m.scrollIntoView({behavior:'smooth',block:'center'})});box.appendChild(b)}
+  out.appendChild(box);paintList(d);
   out.scrollIntoView({behavior:'smooth',block:'nearest'})}
 
 $('rd-form').addEventListener('submit',function(e){
@@ -195,8 +195,8 @@ $('rd-form').addEventListener('submit',function(e){
   go.disabled=true;go.textContent='Tražim…';
   rpc('upit_status',{p_uid:uid,p_email:email}).then(function(r){
     go.disabled=false;go.textContent='Prikaži';
-    if(r&&r.ok){cred={uid:uid,email:email};render(r)}
-    else{$('rd-out').hidden=true;err.textContent=r&&r.greska==='limit'?'Previše pokušaja. Probajte kasnije.':'Ne nalazimo narudžbinu sa tim brojem i emailom. Proverite oba polja.'}
+    if(r&&r.ok)render(r);
+    else{$('rd-out').hidden=true;paintList(null);err.textContent=r&&r.greska==='limit'?'Previše pokušaja. Probajte kasnije.':'Ne nalazimo narudžbinu sa tim brojem i emailom. Proverite oba polja.'}
   }).catch(function(){go.disabled=false;go.textContent='Prikaži';err.textContent='Nema veze sa serverom. Pokušajte ponovo.'})});
 var q=/[?&]id=([A-Za-z0-9-]+)/.exec(location.search);if(q)document.querySelector('[name=uid]').value=q[1].toUpperCase();
 document.getElementById('y').textContent=new Date().getFullYear();
