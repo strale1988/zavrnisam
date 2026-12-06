@@ -491,22 +491,22 @@ label.good input:not([type=checkbox]),label.good .phone-field{border-color:#3a9d
 .rsp-ok{color:#1b6b34}
 
 /* ===== Narudžbina u koracima ===== */
-.steps{display:flex;gap:8px;list-style:none;margin:0 0 22px;padding:0;scroll-margin-top:90px}
-.steps li{flex:1;min-width:0}
-.steps button{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:transparent;color:var(--muted,#666);font:600 .92rem var(--sans);cursor:pointer;text-align:left}
-.steps .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--text);font-size:.85rem}
-.steps .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.steps li.on button{border-color:var(--accent);color:var(--text)}
-.steps li.on .n{background:var(--accent);color:var(--on-accent)}
-.steps li.done .n{background:#3a9d5d;color:#fff}
-.steps li.done .n::before{content:"✓"}.steps li.done .n{font-size:0}.steps li.done .n::before{font-size:.85rem}
+.wsteps{display:flex;gap:8px;list-style:none;margin:0 0 22px;padding:0;scroll-margin-top:90px}
+.wsteps li{flex:1;min-width:0}
+.wsteps button{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:transparent;color:var(--muted,#666);font:600 .92rem var(--sans);cursor:pointer;text-align:left}
+.wsteps .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--text);font-size:.85rem}
+.wsteps .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wsteps li.on button{border-color:var(--accent);color:var(--text)}
+.wsteps li.on .n{background:var(--accent);color:var(--on-accent)}
+.wsteps li.done .n{background:#3a9d5d;color:#fff}
+.wsteps li.done .n::before{content:"✓"}.wsteps li.done .n{font-size:0}.wsteps li.done .n::before{font-size:.85rem}
 .step{display:none}.step.on{display:block}
 .step-nav{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:18px}
 .step-nav .btn{width:auto}
 .step-err{color:#c62f2f;font-size:.9rem;font-weight:600;margin-top:12px}.step-err:empty{display:none}
 .contact.wide-step{grid-template-columns:1fr}
 .contact.wide-step>div:first-child{display:none}
-@media(max-width:560px){.steps .t{display:none}.steps li.on .t{display:block}.steps li.on{flex:2.4}.step-nav .btn{flex:1}}
+@media(max-width:560px){.wsteps .t{display:none}.wsteps li.on .t{display:block}.wsteps li.on{flex:2.4}.step-nav .btn{flex:1}}
 /* pregled u koraku 3 */
 .pv-title{margin:0 0 4px;font-size:1.25rem}
 .pv-card{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
@@ -516,8 +516,8 @@ label.good input:not([type=checkbox]),label.good .phone-field{border-color:#3a9d
 .pv-row:first-of-type{border-top:0}
 .pv-k{color:var(--muted,#666)}.pv-v{overflow-wrap:anywhere;white-space:pre-wrap}
 @media(max-width:560px){.pv-row{grid-template-columns:1fr;gap:0}}
-.steps li{border:0;padding:0;margin:0;background:none;box-shadow:none;border-radius:0}
-.steps li::before,.steps li::after{content:none}
+.wsteps li{border:0;padding:0;margin:0;background:none;box-shadow:none;border-radius:0}
+.wsteps li::before,.wsteps li::after{content:none}
 .pv-h strong{flex:1;min-width:0}
 .pv-h .pv-edit{flex:none;width:auto!important;display:inline-flex;padding:5px 14px}
 
@@ -550,3 +550,37 @@ label.good input:not([type=checkbox]),label.good .phone-field{border-color:#3a9d
 .tipcard .pimg svg,.pcard .pimg svg{max-height:100%;width:auto}
 .tipcard:disabled .pimg{opacity:.55}
 .tipcard.on .pimg,.pcard.on .pimg{background:color-mix(in srgb,var(--accent) 12%,var(--surface,#fff))}
+
+/* ===== Početna: šest koraka, kompaktno ===== */
+.steps li>div:last-child{min-width:0}
+.steps li h3{overflow-wrap:break-word;hyphens:auto}
+@media(max-width:560px){
+  .steps{grid-template-columns:minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+  .steps li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:0;border:0;border-top:1px solid var(--line);background:none}
+  .steps li:first-child{border-top:0}
+  .steps li .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--on-accent,#fff);display:grid;place-items:center;font:700 1rem var(--sans);margin:0}
+  .steps li h3{font-size:1.02rem;margin:0}
+  .steps li p{font-size:.9rem;margin-top:3px;line-height:1.4}
+}
+
+/* ===== Narudžbina na telefonu: manje okvira, više prostora ===== */
+@media(max-width:560px){
+  .contact.wrap{padding-left:12px;padding-right:12px}
+  .contact form{padding:12px 4px;border:0;background:none;border-radius:0;gap:14px}
+  .contact form .item-panel{padding:0;border:0;border-radius:0;gap:12px}
+  .contact form .item-rest{gap:12px}
+  .contact form .rsp{padding:0;border:0;border-radius:0;background:none;gap:10px}
+  .contact form .rsp.bad,.contact form .rsp.conf{border:0;box-shadow:none;outline:2px solid currentColor}
+  .contact form .rsp.bad{outline-color:#c0392b}.contact form .rsp.conf{outline-color:#2e8b57}
+  .contact form .rsp-body{grid-template-columns:minmax(0,1fr);gap:10px}
+  .contact form .rsp-draw{position:static;padding:2px;border-radius:6px}
+  .contact form .rsp-draw svg{max-height:60vh}
+  .contact form .pv-card{padding:10px 0;border:0;border-top:1.5px solid var(--line);border-radius:0;margin:6px 0}
+  .contact form .namebox{padding:6px 0;border:0;border-top:1px dashed var(--line);border-radius:0}
+  .wsteps{margin-bottom:12px;gap:6px}
+  .contact .tipcards,.contact .pcards{gap:8px}
+}
+@media(max-width:560px){
+  .contact>div:first-child .lead,.contact>div:first-child .note:nth-of-type(2){display:none}
+  .contact>div:first-child h1{font-size:1.5rem}
+}
