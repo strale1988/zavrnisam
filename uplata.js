@@ -7,7 +7,7 @@
    Koristi: ZSUplata.render(host,{uid,iznos,naslov}) */
 (function(){
 'use strict';
-var CFG={racun:'',primalac:'',mesto:'',sifra:'289'};
+var CFG={racun:'265-0000007111238-85',primalac:'Strahinja Dražić',mesto:'Novi Sad',sifra:'289'};
 
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
@@ -17,7 +17,11 @@ function acc18(r){
   var s=String(r||'').trim(),p=s.split(/[-\s]+/).filter(Boolean),d;
   if(p.length===3&&/^\d+$/.test(p.join('')))d=p[0]+('0000000000000'+p[1]).slice(-13)+p[2];
   else d=s.replace(/\D/g,'');
-  return /^\d{18}$/.test(d)?d:''}
+  if(!/^\d{18}$/.test(d))return '';
+  /* kontrolni broj (mod 97): ako je račun pogrešno prepisan, QR bi banka odbila, pa ga ne prikazujemo */
+  var m=0,n=d.slice(0,16)+'00';for(var i=0;i<n.length;i++)m=(m*10+(+n[i]))%97;
+  if(98-m!==+d.slice(16)){if(window.console)console.error('ZSUplata: kontrolni broj žiro računa nije ispravan, proverite broj u uplata.js');return ''}
+  return d}
 function accShow(d){return d.slice(0,3)+'-'+d.slice(3,16)+'-'+d.slice(16)}
 function ready(){return !!(acc18(CFG.racun)&&CFG.primalac)}
 /* NBS IPS QR (K:PR, verzija 01, UTF-8) */
@@ -74,6 +78,10 @@ function render(host,o){
   r.appendChild(row('Svrha uplate (obavezno)',svrha,svrha));
   if(CFG.sifra)r.appendChild(row('Šifra plaćanja',CFG.sifra,null));
   g.appendChild(r);box.appendChild(g);host.appendChild(box);return box}
+
+function foot(){var a=acc18(CFG.racun),t=a?accShow(a)+' ('+CFG.primalac+')':'[BROJ RAČUNA]';
+  [].forEach.call(document.querySelectorAll('[data-zs-racun]'),function(e){e.textContent=t})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',foot);else foot();
 
 window.ZSUplata={render:render,ready:ready,ipsString:ipsString,_cfg:CFG};
 })();

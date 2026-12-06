@@ -89,7 +89,7 @@
     while (j < n) {
       var e = j; while (e < n - 1 && st.jn[e]) e++;
       var s = st.fd[j];
-      if (s.v !== 'nema') out.push({ od: j, do: e, v: s.v, m: s.m });
+      if (s.v !== 'nema') out.push({ od: j, do: e, v: s.v, m: s.m, pf: !!s.pf });
       j = e + 1;
     }
     return out;
@@ -105,31 +105,33 @@
     });
     return c;
   }
-  /* visina vrata u polju: ceo front, ili iznad / ispod fioka (fioke imaju svoju frontu) */
+  /* visina vrata u polju. Fioke koje su pri vrhu ili pri dnu polja (uz police) imaju svoju frontu preko korpusa, pa vrata idu iznad / ispod njih.
+     Ako vrata treba da idu preko fioka (polje samo sa fiokama, fioke u sredini, ili klijent tako izabere), vrata pokrivaju ceo front,
+     a fioke imaju frontu UNUTAR korpusa (bez ručice), kao u Studiju. */
   function fieldExt(inst, j, g) {
     var z = inst.st.f[j].z, nz = z.length, out = zc(z, g.ih, g.t).out, idx = [];
     z.forEach(function (q, i) { if (q.k === 'fioke') idx.push(i); });
-    var e = { top: 0, bot: g.H - g.soc, ok: true };
+    var e = { top: 0, bot: g.H - g.soc, drw: idx.length > 0, part: false };
     if (!idx.length) return e;
     var k = idx.length, consec = idx[k - 1] - idx[0] === k - 1, atBot = idx[0] === nz - k, atTop = idx[0] === 0;
-    if (k === nz) { e.ok = 'all'; return e; }
-    if (!consec || (!atBot && !atTop)) { e.ok = false; return e; }
+    if (k === nz || !consec || (!atBot && !atTop)) return e;
+    e.part = true;
     if (atBot) e.bot = g.H - g.soc - out[nz - k - 1].y;
     else e.top = g.H - g.soc - g.t - out[k - 1].y;
     return e;
   }
   function groupExt(inst, q, g) {
-    var top = 0, bot = g.H - g.soc, first = null, bad = '';
+    var top = 0, bot = g.H - g.soc, first = null, over = !!q.pf, drw = false;
     for (var j = q.od; j <= q.do; j++) {
       var e = fieldExt(inst, j, g);
-      if (e.ok === 'all') return { ok: false, why: 'Polje ' + (j + 1) + ' ima samo fioke, vrata ne mogu preko njega. Isključite vrata na tom polju ili dodajte police iznad fioka.' };
-      if (!e.ok) return { ok: false, why: 'Polje ' + (j + 1) + ': fioke moraju biti na samom dnu ili na samom vrhu polja da bi vrata mogla da se postave iznad ili ispod njih.' };
-      if (first && (Math.abs(e.top - first.top) > 2 || Math.abs(e.bot - first.bot) > 2)) bad = 'Polja ' + (q.od + 1) + '–' + (q.do + 1) + ' imaju fioke na različitoj visini, pa im ne mogu biti zajednička vrata. Razdvojite vrata po poljima.';
+      if (e.drw) { drw = true; if (!e.part) over = true; }
+      if (first && (Math.abs(e.top - first.top) > 2 || Math.abs(e.bot - first.bot) > 2)) over = true;
       if (!first) first = e;
       top = Math.max(top, e.top); bot = Math.min(bot, e.bot);
     }
-    if (bad) return { ok: false, why: bad };
-    return { ok: true, top: top, bot: bot };
+    var cov = over && drw;
+    if (over) { top = 0; bot = g.H - g.soc; }
+    return { ok: true, top: top, bot: bot, cov: cov };
   }
   function validate(inst, g) {
     var st = inst.st, err = [], warn = [], c = counts(st), j;
@@ -168,11 +170,11 @@
   /* ---------- crtež (isti pravila i izgled kao u Studiju, samo šematski) ----------
      Studio: bokovi idu do poda (sokla je ploča između njih, ispod donje ploče, uvučena 40 mm od prednje ivice);
      kod nogica bokovi počinju iznad nogica; fronte (vrata / fioke) su preko korpusa i počinju iznad sokle;
-     međupolice i police su prave debljine; pregrade su između polja. Desno je bočni pogled (dubina, uvučena sokla). */
+     međupolice i police su tanke linije (šema); pregrade su između polja. Bočnog pogleda nema (šema). */
   function drawSvg(inst, g, V) {
     var st = inst.st, W = g.W, H = g.H, D = g.D, t = g.t, soc = g.soc, n = st.f.length, bodyB = H - soc, ihb = bodyB - 2 * t;
     var M = Math.max(W + D, H), fs = M / 32, o = [], j, i, k, GP = 3, BT = 3, sel = inst.sel, P = 'class="pp"';
-    var tv = Math.max(t, M / 260), cc = (t - tv) / 2;
+    var tv = M / 260, cc = (t - tv) / 2;   /* šema: uvek ista tanka linija, prava debljina ploče se ne vidi */
     var f1 = function (v) { return v.toFixed(1); };
     var R = function (x, y, w, h, extra) { return '<rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(Math.max(0, w)) + '" height="' + f1(Math.max(0, h)) + '" ' + (extra || '') + '/>'; };
     var T = function (x, y, s, extra) { return '<text x="' + f1(x) + '" y="' + f1(y) + '" font-size="' + f1(fs * .95) + '" ' + (extra || '') + '>' + esc(s) + '</text>'; };
@@ -203,12 +205,12 @@
           o.push(Lf(x0 + 15, ry, x0 + w - 15, ry, 'class="rod"'));
           for (hx = x0 + 60; hx < x0 + w - 40; hx += Math.max(120, w / 5)) o.push('<path class="hg" d="M' + f1(hx) + ' ' + f1(ry + 4) + 'l-22 ' + f1(Math.min(120, h * .5)) + 'h44z"/>');
         } else if (q.k === 'prazno') o.push(T(x0 + w / 2, yt + h / 2 + fs * .3, 'otvoreno', 'text-anchor="middle" class="mut"'));
-        if (j === sel.f) o.push(T(x0 + w - fs * .4, yt + fs * 1.1, fmtN(h, g), 'text-anchor="end" class="mut"'));
       });
     });
 
     /* fronte fioka: preko korpusa, kao u Studiju (donja počinje od sokle, gornja do vrha, srednje do sredine ploče) */
-    var drY = [];
+    var drY = [], cov = [];
+    if (!st.kl) groups(st).forEach(function (q) { if (groupExt(inst, q, g).cov) for (var jc = q.od; jc <= q.do; jc++) cov[jc] = true; });
     st.f.forEach(function (f, j) {
       var zr = zrs[j], xa = (j ? g.fx[j] - t / 2 : 0) + GP / 2, xb = (j < n - 1 ? g.fx[j] + g.cw[j] + t / 2 : W) - GP / 2;
       f.z.forEach(function (q, i) {
@@ -216,6 +218,11 @@
         hasDr = true;
         var yb = bodyB - t - zr[i].y, yt = yb - zr[i].h, ya = zr[i].y <= .5 ? bodyB : yb + t / 2, yu = i === 0 ? 0 : yt - t / 2;
         var fh = (ya - yu - q.n * GP) / q.n;
+        if (cov[j]) {   /* vrata idu preko: fronta fioke je unutar korpusa, bez ručice */
+          var fi = (zr[i].h - q.n * GP) / q.n;
+          for (k = 0; k < q.n; k++) o.push(R(g.fx[j] + GP / 2, yt + GP / 2 + k * (fi + GP), g.cw[j] - GP, fi, 'class="pp fr in"'));
+          return;
+        }
         for (k = 0; k < q.n; k++) {
           var y0 = yu + GP / 2 + k * (fh + GP), cx = (xa + xb) / 2;
           o.push(R(xa, y0, xb - xa, fh, 'class="pp fr"'));
@@ -276,29 +283,16 @@
       });
     }
 
-    /* kote (kao u Studiju: linija sa crticama i belom pločicom) */
+    /* kote: samo ukupne mere koje je klijent sam upisao (i sokla). Mere polja, sekcija i vrata se ne ispisuju, da se iz crteža ne može sastaviti krojna lista. */
     o.push(dimH(0, W, -fs * 1.0, fmtL(W, g)), dimV(0, H, -fs * 1.0, fmtL(H, g)));
     if (soc > 0) o.push(dimV(bodyB, H, W + fs * 1.4, fmtL(soc, g), 'dl sm'));
-    if (n > 1) st.f.forEach(function (f, j) { o.push(T(g.fx[j] + g.cw[j] / 2, H + fs * 1.5, fmtN(g.cw[j], g), 'text-anchor="middle" class="' + (j === sel.f ? 'dl' : 'mut') + '"')); });
     o.push(Lf(-fs * .6, H, W + fs * .6, H, g.kind === 'zid' ? 'class="kf zid"' : 'class="kf"'));
 
-    /* bočni pogled: front + korpus + leđa, sokla uvučena od prednje ivice */
-    var sx = W + fs * 7, hasF = hasDr || hasDoor, dth = hasF ? t : 0, ip = Math.max(60, D - dth - BT), si = Math.min(40, ip / 3);
-    o.push(T(sx, -fs * .55, 'bočni pogled', 'class="hd"'));
-    o.push(R(sx + dth, 0, ip, sideB, 'class="ks"'));
-    o.push(R(sx + dth + ip, 0, BT, bodyB, 'class="kb"'));
-    if (soc > 0 && !g.legs) o.push(R(sx + dth + si, bodyB, t, soc, 'class="ksk"'));
-    if (soc > 0 && g.legs) [60, ip - 60].forEach(function (lx) { o.push(R(sx + dth + lx - 20, bodyB, 40, soc, 'class="ft" rx="13"')); });
-    if (hasDoor) o.push(R(sx, GP / 2, dth, bodyB - GP, 'class="kdr"'));
-    drY.forEach(function (r) { o.push(R(sx, r[0], dth, r[1] - r[0], 'class="kdr"')); });
-    if (st.kl) o.push(R(sx + dth + 30, t + 4, Math.max(t, 6), ihb - 8, 'class="kdr"'), R(sx + dth + 30 + Math.max(t, 6) + 8, t + 14, Math.max(t, 6), ihb - 18, 'class="kdr"'));
-    if (g.kind === 'zid') o.push(Lf(sx + D + fs * .5, -fs * .5, sx + D + fs * .5, H + fs * .5, 'class="wall"'), T(sx + D + fs * .9, H / 2, 'zid', 'class="mut" transform="rotate(-90 ' + f1(sx + D + fs * .9) + ' ' + f1(H / 2) + ')"'));
-    else o.push(Lf(sx - fs * .6, H, sx + D + fs * .6, H, 'class="kf"'));
-    if (soc > 0 && !g.legs) o.push(dimH(sx + dth, sx + dth + si, H + fs * 1.2, fmtL(si, g), 'dl sm'));
-    o.push(dimH(sx, sx + D, H + fs * 3.2, fmtL(D, g)));
+    /* šema: nema bočnog pogleda, a ploče su prikazane tankom linijom (ne i pravom debljinom), da se iz crteža ne vidi kako se sklapa */
+    var hasF = hasDr || hasDoor;
 
     var ml = fs * 3.6, mt = fs * 2.6, mr = fs * 1.8, mb = fs * 4.6;
-    return { vb: [-ml, -mt, ml + sx + D + mr, mt + H + mb], html: o.join('') };
+    return { vb: [-ml, -mt, ml + W + fs * 3.2 + mr, mt + H + mb], html: o.join('') };
   }
 
   /* ---------- upravljanje (desna strana) ---------- */
@@ -306,24 +300,24 @@
   function controls(inst, g, V) {
     var st = inst.st, j = inst.sel.f, f = st.f[j], n = st.f.length, zr = zc(f.z, g.ih, g.t).out, h = [];
     var unit = g.mm === 1 ? 'mm' : 'cm';
-    h.push('<div class="rsp-box"><div class="rsp-h"><b>Polje ' + (j + 1) + ' od ' + n + '</b><label class="rsp-in">širina <input data-a="wf" type="number" step="any" min="0" value="' + fmtI(g.cw[j], g) + '"' + (n < 2 ? ' disabled' : '') + '> ' + unit + '</label></div>');
+    h.push('<div class="rsp-box"><div class="rsp-h"><b>Polje ' + (j + 1) + ' od ' + n + '</b><label class="rsp-in">željena širina <input data-a="wf" type="number" step="any" min="0" placeholder="auto" value="' + (st.fu && st.fu[j] > 0 && Math.abs(st.fu[j] - g.cw[j]) < 1.5 ? fmtI(st.fu[j], g) : '') + '"' + (n < 2 ? ' disabled' : '') + '> ' + unit + '</label></div>');
     h.push('<div class="rsp-row"><button type="button" data-a="split">+ Dodaj pregradu (podeli polje)</button>' +
       '<button type="button" data-a="mergeL"' + (j === 0 ? ' disabled' : '') + '>Spoji sa levim</button>' +
       '<button type="button" data-a="mergeR"' + (j === n - 1 ? ' disabled' : '') + '>Spoji sa desnim</button></div>');
     h.push('<div class="rsp-q"><span>Brzo popuni polje:</span>' + [['police', 'Police'], ['fioke', 'Fioke'], ['fp', 'Fioke + police'], ['sp', 'Šipka + police'], ['prazno', 'Prazno']].map(function (q) { return '<button type="button" data-a="quick" data-q="' + q[0] + '">' + q[1] + '</button>'; }).join('') + '</div>');
     h.push('<div class="rsp-s"><div class="rsp-st">Šta ide u polje, odozgo nadole</div><ol>');
     f.z.forEach(function (q, i) {
-      var hv = q.h > 0 ? fmtI(q.h, g) : '', ph = fmtI(zr[i].h, g), cnt = q.k === 'police' || q.k === 'fioke';
+      var hv = q.hu && q.h > 0 ? fmtI(q.h, g) : '', ph = 'auto', cnt = q.k === 'police' || q.k === 'fioke';
       h.push('<li class="' + (i === inst.sel.s ? 'on' : '') + '" data-i="' + i + '">' +
         '<select data-a="sk" data-i="' + i + '" aria-label="Vrsta sekcije">' + selOpts(q.k, KIND, ['police', 'fioke', 'sipka', 'prazno']) + '</select>' +
         (cnt ? '<span class="stp"><button type="button" data-a="dn" data-i="' + i + '" aria-label="Manje">−</button><b>' + q.n + '</b><button type="button" data-a="up" data-i="' + i + '" aria-label="Više">+</button></span>' : '<span class="stp"></span>') +
-        '<label class="rsp-in">visina <input data-a="sh" data-i="' + i + '" type="number" step="any" min="0" placeholder="' + ph + '" value="' + hv + '"> ' + unit + '</label>' +
+        '<label class="rsp-in">željena visina <input data-a="sh" data-i="' + i + '" type="number" step="any" min="0" placeholder="' + ph + '" value="' + hv + '"> ' + unit + '</label>' +
         '<span class="mv"><button type="button" data-a="mvu" data-i="' + i + '"' + (i === 0 ? ' disabled' : '') + ' aria-label="Pomeri gore">↑</button><button type="button" data-a="mvd" data-i="' + i + '"' + (i === f.z.length - 1 ? ' disabled' : '') + ' aria-label="Pomeri dole">↓</button>' +
         '<button type="button" data-a="del" data-i="' + i + '"' + (f.z.length < 2 ? ' disabled' : '') + ' aria-label="Ukloni">×</button></span></li>');
     });
     h.push('</ol><div class="rsp-row"><span class="rsp-st">Dodaj:</span>' + ['police', 'fioke', 'sipka', 'prazno'].map(function (k) { return '<button type="button" data-a="addsec" data-k="' + k + '">+ ' + KIND[k] + '</button>'; }).join('') +
       '<button type="button" data-a="autoh">Visine automatski</button></div>' +
-      '<p class="rsp-hint">Prazno polje visine znači „ravnomerno“. Visine možete i da povučete mišem ili prstom na crtežu (vodoravne ploče između sekcija).</p></div></div>');
+      '<p class="rsp-hint">Ostavite „željenu visinu“ ili širinu praznu (auto) da se rasporede ravnomerno, ili upišite željenu meru. Pregrade i ploče možete i da povučete mišem ili prstom na crtežu.</p></div></div>');
 
     /* vrata */
     var mode = st.kl ? 'kl' : (groups(st).length ? 'sarke' : 'nema');
@@ -338,12 +332,14 @@
       var jj = 0;
       while (jj < n) {
         var e = jj; while (e < n - 1 && st.jn[e]) e++;
-        var s = st.fd[jj], wd = 0; for (var q = jj; q <= e; q++) wd += g.cw[q] + (q < e ? g.t : 0);
-        h.push('<div class="rsp-dr"><span>' + (e > jj ? 'Polja ' + (jj + 1) + '–' + (e + 1) : 'Polje ' + (jj + 1)) + ' <i>(' + fmtL(wd, g) + ')</i></span>' +
+        var s = st.fd[jj], hasDrG = false, forced = false;
+        for (var q = jj; q <= e; q++) { var fx2 = fieldExt(inst, q, g); if (fx2.drw) { hasDrG = true; if (!fx2.part) forced = true; } }
+        h.push('<div class="rsp-dr"><span>' + (e > jj ? 'Polja ' + (jj + 1) + '–' + (e + 1) : 'Polje ' + (jj + 1)) + '</span>' +
           '<select data-a="dv" data-j="' + jj + '" aria-label="Vrsta vrata">' + selOpts(s.v, DOOR, ['sarke', 'staklena', 'ogledalo', 'nema']) + '</select>' +
           (s.v !== 'nema' ? '<label class="rsp-in">krila <select data-a="dk" data-j="' + jj + '">' + [1, 2, 3, 4].map(function (m) { return '<option' + (s.m === m ? ' selected' : '') + '>' + m + '</option>'; }).join('') + '</select></label>' : '') +
           (e < n - 1 ? '<button type="button" data-a="dj" data-j="' + e + '" class="lnk">spoji sa poljem ' + (e + 2) + '</button>' : '') +
-          (e > jj ? '<button type="button" data-a="du" data-j="' + (e - 1) + '" class="lnk">razdvoji</button>' : '') + '</div>');
+          (e > jj ? '<button type="button" data-a="du" data-j="' + (e - 1) + '" class="lnk">razdvoji</button>' : '') +
+          (s.v !== 'nema' && hasDrG ? '<label class="rsp-ck" style="flex-basis:100%"><input type="checkbox" data-a="dpf" data-j="' + jj + '"' + (forced || s.pf ? ' checked' : '') + (forced ? ' disabled' : '') + '> Vrata idu preko fioka (fioke ostaju unutar korpusa, bez ručice na frontu)</label>' : '') + '</div>');
         jj = e + 1;
       }
       h.push('</div>');
@@ -436,7 +432,7 @@
         if (!(v > 0) || nb < 0) break;
         var tot = g.cw[j] + g.cw[nb]; v = clamp(v, MINF, tot - MINF);
         var cwn = g.cw.slice(); cwn[j] = v; cwn[nb] = tot - v; var s = 0; cwn.forEach(function (x) { s += x; });
-        st.fw = cwn.map(function (x) { return x / s; }); touch(inst); break;
+        st.fw = cwn.map(function (x) { return x / s; }); st.fu = st.fu || {}; st.fu[j] = v; touch(inst); break;
       case 'quick':
         var ih = g.ih, kq = el.getAttribute('data-q');
         f.z = kq === 'police' ? [sec('police', clamp(Math.round(ih / 330) - 1, 1, 9))] :
@@ -451,12 +447,12 @@
       case 'up': case 'dn':
         var zz = f.z[i]; zz.n = clamp(zz.n + (a === 'up' ? 1 : -1), 1, zz.k === 'fioke' ? 8 : 10); inst.sel.s = i; touch(inst); break;
       case 'sh':
-        var hv = parseFloat(String(el.value).replace(',', '.')); f.z[i].h = hv > 0 ? Math.round(hv * g.mm) : 0; inst.sel.s = i; touch(inst); break;
+        var hv = parseFloat(String(el.value).replace(',', '.')); f.z[i].h = hv > 0 ? Math.round(hv * g.mm) : 0; f.z[i].hu = hv > 0 ? 1 : 0; inst.sel.s = i; touch(inst); break;
       case 'mvu': case 'mvd':
         var i2 = a === 'mvu' ? i - 1 : i + 1; if (i2 < 0 || i2 >= f.z.length) break;
         var tmp = f.z[i]; f.z[i] = f.z[i2]; f.z[i2] = tmp; inst.sel.s = i2; touch(inst); break;
       case 'del': if (f.z.length > 1) { f.z.splice(i, 1); inst.sel.s = clamp(inst.sel.s, 0, f.z.length - 1); touch(inst); } break;
-      case 'autoh': f.z.forEach(function (x) { x.h = 0; }); touch(inst); break;
+      case 'autoh': f.z.forEach(function (x) { x.h = 0; x.hu = 0; }); touch(inst); break;
       case 'dm':
         var mv = el.value;
         if (mv === 'nema') { st.kl = null; st.fd.forEach(function (d) { d.v = 'nema'; }); st.jn = st.jn.map(function () { return false; }); }
@@ -473,6 +469,10 @@
         if (st.fd[s0].v === 'nema') st.fd[s0].v = 'sarke';
         st.fd[s0].m = clamp(Math.ceil(spanW(g, s0, e1) / 600), 1, 4); for (var u3 = s0; u3 <= e1; u3++) st.fd[u3].m = st.fd[s0].m; touch(inst); break;
       case 'du': st.jn[dj] = false; touch(inst); break;
+      case 'dpf':
+        var e2 = dj; while (e2 < st.f.length - 1 && st.jn[e2]) e2++;
+        for (var u4 = dj; u4 <= e2; u4++) st.fd[u4].pf = el.checked ? 1 : 0;
+        touch(inst); break;
       case 'kn': st.kl.m = +el.value; touch(inst); break;
       case 'kog': st.kl.og = el.checked; touch(inst); break;
     }
@@ -494,7 +494,6 @@
       if (d) { drag = { t: 'div', q: +d.getAttribute('data-div') }; }
       else if (sb) {
         var pr = sb.getAttribute('data-sb').split(':'), jx = +pr[0], ix = +pr[1], zr = zc(st.f[jx].z, g.ih, g.t).out;
-        st.f[jx].z[ix].h = Math.round(zr[ix].h); st.f[jx].z[ix + 1].h = Math.round(zr[ix + 1].h);
         drag = { t: 'sb', j: jx, i: ix };
         inst.sel.f = jx; inst.sel.s = ix;
       } else return;
@@ -510,9 +509,9 @@
         st.fw = cwn.map(function (x) { return x / s; });
       } else {
         var f = st.f[drag.j], z = f.z, i = drag.i, zr = zc(z, g.ih, g.t).out, yt = g.H - g.soc - g.t - zr[i].y - zr[i].h;
-        var lo = Math.max(MINS, z[i].k === 'fioke' ? MINDR * z[i].n : MINS), lo2 = Math.max(MINS, z[i + 1].k === 'fioke' ? MINDR * z[i + 1].n : MINS), sum = z[i].h + z[i + 1].h;
+        var lo = Math.max(MINS, z[i].k === 'fioke' ? MINDR * z[i].n : MINS), lo2 = Math.max(MINS, z[i + 1].k === 'fioke' ? MINDR * z[i + 1].n : MINS), sum = zr[i].h + zr[i + 1].h;
         var nh = clamp(r10(p.y - g.t / 2 - yt), lo, Math.max(lo, sum - lo2));
-        z[i].h = nh; z[i + 1].h = sum - nh;
+        z[i].h = nh; z[i + 1].h = sum - nh; z[i].hu = 0; z[i + 1].hu = 0;
       }
       drag.moved = true; render(inst, 'svg');
     });
@@ -572,7 +571,7 @@
     return {
       verzija: 1,
       polja: st.f.map(function (f, j) { return { sirina_mm: Math.round(g.cw[j]), delovi: f.z.map(function (q) { return { tip: q.k, n: q.k === 'police' || q.k === 'fioke' ? q.n : 0, visina_mm: q.h > 0 ? Math.round(q.h) : null }; }) }; }),
-      vrata: st.kl ? [] : groups(st).map(function (q) { return { od: q.od, 'do': q.do, vrsta: q.v, krila: q.m }; }),
+      vrata: st.kl ? [] : groups(st).map(function (q) { return { od: q.od, 'do': q.do, vrsta: q.v, krila: q.m, preko_fioka: !!groupExt(inst, q, g).cov }; }),
       klizna: st.kl ? { krila: st.kl.m, ogledalo: !!st.kl.og } : null
     };
   }

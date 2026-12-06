@@ -129,7 +129,7 @@
 <footer>
   <div class="wrap foot">
     <div><strong>ZavrniSam</strong><br>Nameštaj po meri na papiru, ostalo je šrafilica</div>
-    <div>Tel / Viber / WhatsApp: [BROJ TELEFONA]<br>Email: <a href='mailto:zavrnisam@gmail.com'>zavrnisam@gmail.com</a><br>Tekući račun: [BROJ RAČUNA]<br>Poslujemo online, širom Srbije</div>
+    <div>Email: <a href='mailto:zavrnisam@gmail.com'>zavrnisam@gmail.com</a><br>Poslujemo online, širom Srbije</div>
     <div>© <span id="y"></span> ZavrniSam</div>
   </div>
 </footer>
@@ -840,17 +840,6 @@ if(!f||!window.ZSBack)return;
 ZSBack.guard(function(){return touched&&!(ok&&ok.classList.contains('show'))},'Narudžbina još nije poslata. Ako izađete, uneti podaci će biti izgubljeni. Želite li da izađete?');
 function t(){touched=1;ZSBack.arm()}
 f.addEventListener('input',t);f.addEventListener('change',t)})();
-</script>
-<script>
-/* Slika iz AR prikaza (index.html) stiže preko sessionStorage */
-(function(){var k='zs_ar_slika',d;try{d=sessionStorage.getItem(k);if(d)sessionStorage.removeItem(k)}catch(e){}
-if(!d||typeof SLIKE==='undefined'||typeof slRender!=='function')return;
-fetch(d).then(function(r){return r.blob()}).then(function(b){
- if(SLIKE.length>=SL_MAX)return;
- SLIKE.push({name:'Slika iz AR prikaza.jpg',blob:b,type:'image/jpeg',size:b.size,safe:'ar-slika-prostora.jpg'});slRender();
- var n=document.createElement('p');n.className='note';n.style.margin='6px 0 0';n.textContent='Dodata je slika koju ste napravili u AR prikazu. Možete je ukloniti dugmetom „Ukloni“.';
- var l=document.getElementById('slike-list');l.parentNode.insertBefore(n,l);
- var bx=document.getElementById('slike-box');if(bx&&bx.scrollIntoView)bx.scrollIntoView({block:'center'})}).catch(function(){})})();
 </script>
 </body>
 </html>
