@@ -12,7 +12,7 @@
     var unit = fv(panel, 'unit') || 'cm', mm = unit === 'cm' ? 10 : 1, rw = num(panel, 'width'), rh = num(panel, 'height'), rd = num(panel, 'depth');
     var W = rw * mm, H = rh * mm, D = rd * mm, ok = W > 0 && H > 0 && D > 0;
     if (!ok) { W = 1400; H = 750; D = 700; }
-    var t = parseInt(fv(panel, 'board'), 10); if (!(t > 0)) t = 18;
+    var t = 18; /* shema: debljina ploče se ne prikazuje, fiksna tanka linija */
     var kon = fv(panel, 'sto_kon') || 'noge', cb = panel.querySelector('[data-field="sto_pojas"]'), poj = !cb || cb.checked;
     var s = Math.min(300 / W, 150 / H, 110 / D), fw = W * s, fh = H * s, dh = D * s, ts = Math.max(4, t * s), x0 = 46, y0 = 26, yT = y0 + fh + 46, o = [];
     /* pogled spreda */

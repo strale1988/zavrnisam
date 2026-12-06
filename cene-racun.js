@@ -12,6 +12,8 @@
 
   function r10(n) { return Math.round(n / 10) * 10; }
   function num(v) { v = parseFloat(v); return isNaN(v) ? 0 : v; }
+  /* sto se crta brzo: uvek jedna fiksna cena (najniža kategorija), ne zavisi od veličine, fioka ni ostalih dodataka */
+  function jeSto(tip, pr) { return /^Radni sto/i.test(String(tip || '')) || !!(pr && pr.fiksno); }
   function nadji(arr, id) { for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i]; return null; }
 
   /* ---------- 1) Cena crtanja (usluga), za sajt i za ponudu ----------
@@ -21,6 +23,7 @@
     var c = cene && cene.crtanje; if (!c) return null;
     var n = Math.max(1, Math.floor(num(u.komada)) || 1);
     var pr = (c.tip_u_kategoriju || {})[u.tip] || { kategorija: 'srednji' };
+    if (jeSto(u.tip, pr)) pr = { kategorija: pr.kategorija || 'mali' };
     var od, doo, kat, popust = 0;
 
     if (pr.kuhinja) {
@@ -56,6 +59,7 @@
   }
   function osnova(c, u) {
     var pr = (c.tip_u_kategoriju || {})[u.tip] || { kategorija: 'srednji' }, od, doo, kat, kuhPop = 0;
+    if (jeSto(u.tip, pr)) pr = { kategorija: pr.kategorija || 'mali' }; /* sto: fiksna cena, bez dodataka za fioke i visinu */
     if (pr.kuhinja) {
       var m = num(u.sirina_mm) / 1000; if (m <= 0) return null;
       od = c.kuhinja.od * m; doo = c.kuhinja['do'] * m; kat = 'kuhinja';
@@ -114,7 +118,7 @@
     if (!b) return null;
     var pr = c.pravila || {}, kuh = b.kategorija === 'kuhinja', m = kuh ? num(e.sirina_mm) / 1000 : 1;
     var linije = [], extra = 0;
-    (pr.stavke || []).forEach(function (s) {
+    (jeSto(e.tip, (cene.crtanje.tip_u_kategoriju || {})[e.tip]) ? [] : (pr.stavke || [])).forEach(function (s) {
       var q = num(e[s.mera]), n = Math.floor(q - num(s.uracunato) * m + 1e-9);
       if (n <= 0 || !num(s.iznos)) return;
       var iz = n * num(s.iznos); extra += iz;

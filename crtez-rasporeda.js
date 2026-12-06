@@ -169,6 +169,8 @@
   function drawSvg(inst, g, V) {
     var st = inst.st, W = g.W, H = g.H, t = g.t, soc = g.soc, n = st.f.length, bodyB = H - soc, ihb = bodyB - 2 * t, fs = Math.max(W, H) / 34, o = [], j, i, k;
     var sel = inst.sel, P = 'class="p"';
+    /* shema: ploče su tanke linije (debljina iverice se ne crta); središnja linija ostaje tamo gde je prava ploča */
+    var tv = Math.max(Math.max(W, H) / 220, 2.5), cc = (t - tv) / 2;
     var R = function (x, y, w, h, extra) { return '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(0, w).toFixed(1) + '" height="' + Math.max(0, h).toFixed(1) + '" ' + (extra || '') + '/>'; };
     var T = function (x, y, s, extra) { return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" font-size="' + fs.toFixed(1) + '" ' + (extra || '') + '>' + esc(s) + '</text>'; };
     var Lf = function (x1, y1, x2, y2, extra) { return '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" ' + (extra || '') + '/>'; };
@@ -185,7 +187,7 @@
       f.z.forEach(function (q, i) {
         var h = zr[i].h, yb = bodyB - t - zr[i].y, yt = yb - h;
         o.push(R(x0, yt, w, h, 'class="sec' + (j === sel.f && i === sel.s ? ' on' : '') + '" data-f="' + j + '" data-s="' + i + '"'));
-        if (q.k === 'police') for (k = 1; k <= q.n; k++) o.push(R(x0, yb - h * k / (q.n + 1) - t / 2, w, t, P));
+        if (q.k === 'police') for (k = 1; k <= q.n; k++) o.push(R(x0, yb - h * k / (q.n + 1) - tv / 2, w, tv, P));
         else if (q.k === 'fioke' && q.n > 0) {
           var oh = h / q.n, gp = Math.min(6, oh / 10);
           for (k = 0; k < q.n; k++) {
@@ -201,14 +203,14 @@
       });
     });
     /* plafoni, bokovi, dno */
-    o.push(R(0, 0, t, bodyB, P), R(W - t, 0, t, bodyB, P), R(0, 0, W, t, P), R(0, bodyB - t, W, t, P));
-    for (j = 0; j < n - 1; j++) o.push(R(g.fx[j] + g.cw[j], t, t, ihb, P));
+    o.push(R(cc, 0, tv, bodyB, P), R(W - t + cc, 0, tv, bodyB, P), R(0, cc, W, tv, P), R(0, bodyB - t + cc, W, tv, P));
+    for (j = 0; j < n - 1; j++) o.push(R(g.fx[j] + g.cw[j] + cc, t, tv, ihb, P));
     /* međupolice (ploče između sekcija) i njihovi uhvatnici */
     st.f.forEach(function (f, j) {
       var zr = zc(f.z, g.ih, g.t).out;
       for (var i = 0; i < f.z.length - 1; i++) {
         var yp = bodyB - t - zr[i].y;
-        o.push(R(g.fx[j], yp, g.cw[j], t, P), R(g.fx[j], yp - fs * 0.45, g.cw[j], t + fs * 0.9, 'class="hit ns" data-sb="' + j + ':' + i + '"'));
+        o.push(R(g.fx[j], yp + cc, g.cw[j], tv, P), R(g.fx[j], yp - fs * 0.45, g.cw[j], t + fs * 0.9, 'class="hit ns" data-sb="' + j + ':' + i + '"'));
       }
     });
     for (j = 0; j < n - 1; j++) o.push(R(g.fx[j] + g.cw[j] - fs * 0.5, t, t + fs, ihb, 'class="hit ew" data-div="' + j + '"'));
