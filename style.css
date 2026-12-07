@@ -945,3 +945,6 @@ body>footer{flex:none;margin-top:auto}
   .logo .wmw{display:flex!important;min-width:0}
   .logo .wmw small{display:block!important;white-space:normal;font-size:.62rem;line-height:1.35;letter-spacing:.06em;max-width:11em}
 }
+@media (min-width:420px) and (max-width:700px){
+  .logo .wmw small{white-space:nowrap;max-width:none}
+}
