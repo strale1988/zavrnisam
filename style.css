@@ -948,3 +948,16 @@ body>footer{flex:none;margin-top:auto}
 @media (min-width:420px) and (max-width:700px){
   .logo .wmw small{white-space:nowrap;max-width:none}
 }
+/* dve linije: tačka ispred oba reda */
+@media (max-width:419px){
+  .logo .wmw small{white-space:nowrap;max-width:none}
+  .logo .wmw small span{display:block}
+  .logo .wmw small .tg-dot{display:none}
+  .logo .wmw small span::before{content:"• "}
+}
+
+/* bez plavog/sivog kvadrata pri dodiru (mobilni) */
+html,body,*{-webkit-tap-highlight-color:rgba(0,0,0,0);-webkit-tap-highlight-color:transparent}
+a,button,summary,label,input,select,textarea,[role=button],[role=tab]{touch-action:manipulation}
+a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:focus-visible),[role=tab]:focus:not(:focus-visible){outline:none}
+.logo,.logo img{-webkit-user-select:none;user-select:none}
