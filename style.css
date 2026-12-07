@@ -7,7 +7,7 @@
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 88px)}
 body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
 h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0;letter-spacing:-.02em}
@@ -474,7 +474,7 @@ label.good input:not([type=checkbox]),label.good .phone-field{border-color:#3a9d
 .rsp-q{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0;font-size:.85rem;color:var(--muted)}
 .rsp-st{font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .rsp-s ol{list-style:none;margin:6px 0;padding:0;display:grid;gap:6px}
-.rsp-s li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px;border:1.5px solid var(--line);border-radius:10px}
+.rsp-s li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px;border:1.5px solid var(--line);border-radius:50%}
 .rsp-s li.on{border-color:var(--accent);background:rgba(0,88,163,.06)}
 .rsp-s .stp{display:inline-flex;align-items:center;gap:6px;min-width:84px}.rsp-s .stp b{min-width:20px;text-align:center}
 .rsp-s .stp button{width:30px;height:30px;padding:0;font-size:1.1rem}
@@ -843,8 +843,8 @@ footer{background:var(--accent-d)}
 .step .row2+.row2,.step .row2+label,.step label+.row2{margin-top:16px}
 
 /* ===== Novi logo (icons/logo-icon.svg): tamni zaobljeni kvadrat sa belim znakom ===== */
-.logo .logo-mark{display:block;width:44px;height:44px;flex:none;border-radius:11px}
-@media (max-width:559px){.logo .logo-mark{width:40px;height:40px;border-radius:10px}}
+.logo .logo-mark{display:block;width:44px;height:44px;flex:none;border-radius:50%}
+@media (max-width:559px){.logo .logo-mark{width:40px;height:40px;border-radius:50%}}
 
 /* ===== Početna kartica: nacrt fronta kao u primeru (zaglavlje, crtež, materijal, link) ===== */
 .plan.plan-ex{background:#fff;background-image:none;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 28px -12px rgba(15,23,42,.22);padding:20px;overflow:hidden}
@@ -913,3 +913,8 @@ footer{background:var(--accent-d)}
 .rsp-draw .rsp-key{color:var(--accent)}
 .rsp-draw .k-ns,.rsp-draw .k-ew{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 5px;margin:0 1px;border-radius:999px;background:#D96B27;color:#fff;font:700 .82rem/1 var(--sans);font-style:normal;vertical-align:1px}
 @media (prefers-reduced-motion:reduce){.rsp.hint svg .grip .gr,.rsp.hint svg .grip .gp{animation:none}.rsp svg .grip .gr{opacity:.35}}
+
+/* ===== Glavni logo u zaglavlju (icons/logo-header.webp) ===== */
+.nav{height:80px}
+.logo .logo-main{display:block;width:64px;height:64px;flex:none;border-radius:0}
+@media (max-width:559px){.nav{height:68px}.logo .logo-main{width:54px;height:54px}}
