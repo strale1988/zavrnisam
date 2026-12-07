@@ -918,3 +918,24 @@ footer{background:var(--accent-d)}
 .nav{height:80px}
 .logo .logo-main{display:block;width:64px;height:64px;flex:none;border-radius:0}
 @media (max-width:559px){.nav{height:68px}.logo .logo-main{width:54px;height:54px}}
+
+/* ===== Footer uvek na dnu ekrana, i kad je sadržaj kratak ===== */
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body>main{flex:1 0 auto}
+body>footer{flex:none;margin-top:auto}
+@media (max-width:700px){
+  body{padding-bottom:0}
+  body:has(.mcta) footer{padding-bottom:calc(28px + 78px + env(safe-area-inset-bottom,0px))}
+}
+.logo .wmw small{margin-top:0;font-size:.7rem;white-space:nowrap}
+@media (max-width:1180px) and (min-width:1021px){.logo .wmw{display:none}}
+
+/* ===== Mobilni UI popravke ===== */
+@media (max-width:900px){.disc>:last-child:nth-child(odd){grid-column:1/-1}}
+@media (max-width:560px){
+  .hero-pill{display:flex;border-radius:16px;padding:8px 12px;gap:4px 8px;font-size:.78rem;line-height:1.35;align-items:center}
+  .step-nav>span:empty{display:none}
+  .step-nav .btn{flex:1 1 100%;width:100%}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .tabs>*{text-align:center;justify-content:center}
+}
