@@ -291,6 +291,37 @@
     /* šema: nema bočnog pogleda, a ploče su prikazane tankom linijom (ne i pravom debljinom), da se iz crteža ne vidi kako se sklapa */
     var hasF = hasDr || hasDoor;
 
+    /* ručice za prevlačenje: uvek vidljive, da klijent vidi da se ploča (gore-dole) i pregrada (levo-desno) mogu pomeriti.
+       Na dodir pomeraju samo ručice, ostatak crteža ostaje slobodan za skrolovanje stranice. */
+    var act = inst.drag || null, lab = null;
+    var gsh = function (cx, cy, kind, key, on, pw, ph, hw, hh) {
+      var h = '<g class="grip ' + kind + (on ? ' act' : '') + '" data-grip="1" ' + (kind === 'ns' ? 'data-sb="' : 'data-div="') + key + '" transform="translate(' + f1(cx) + ' ' + f1(cy) + ')">' +
+        R(-hw / 2, -hh / 2, hw, hh, 'class="gh"') + R(-pw / 2, -ph / 2, pw, ph, 'class="gr" rx="' + f1(Math.min(pw, ph) / 2) + '"') +
+        R(-pw / 2, -ph / 2, pw, ph, 'class="gp" rx="' + f1(Math.min(pw, ph) / 2) + '"');
+      var a = fs * .3, b = fs * .55;
+      if (kind === 'ns') h += '<path class="ga" d="M' + f1(-a) + ' ' + f1(-b * .35) + 'L0 ' + f1(-b) + 'L' + f1(a) + ' ' + f1(-b * .35) + 'M' + f1(-a) + ' ' + f1(b * .35) + 'L0 ' + f1(b) + 'L' + f1(a) + ' ' + f1(b * .35) + '"/>' +
+        Lf(-pw * .34, 0, -a * 1.7, 0, 'class="gl2"') + Lf(a * 1.7, 0, pw * .34, 0, 'class="gl2"');
+      else h += '<path class="ga" d="M' + f1(-b * .35) + ' ' + f1(-a) + 'L' + f1(-b) + ' 0L' + f1(-b * .35) + ' ' + f1(a) + 'M' + f1(b * .35) + ' ' + f1(-a) + 'L' + f1(b) + ' 0L' + f1(b * .35) + ' ' + f1(a) + '"/>' +
+        Lf(0, -ph * .34, 0, -a * 1.7, 'class="gl2"') + Lf(0, a * 1.7, 0, ph * .34, 'class="gl2"');
+      return h + '</g>';
+    };
+    st.f.forEach(function (f, j) {
+      for (var i = 0; i < f.z.length - 1; i++) {
+        var gy = bodyB - t - zrs[j][i].y + t / 2, gx = g.fx[j] + g.cw[j] / 2, pw = Math.min(fs * 3.8, g.cw[j] * .8), on = !!(act && act.t === 'sb' && act.j === j && act.i === i);
+        o.push(gsh(gx, gy, 'ns', j + ':' + i, on, pw, fs * 1.5, Math.min(fs * 6.4, g.cw[j]), fs * 4.8));
+        if (on) lab = { x: gx, y: gy, s: 'gore ' + fmtL(zrs[j][i].h, g) + ' · dole ' + fmtL(zrs[j][i + 1].h, g) };
+      }
+    });
+    for (j = 0; j < n - 1; j++) {
+      var dx2 = g.fx[j] + g.cw[j] + t / 2, dy2 = t + ihb / 2, ph2 = Math.min(fs * 3.8, ihb * .5), on2 = !!(act && act.t === 'div' && act.q === j);
+      o.push(gsh(dx2, dy2, 'ew', String(j), on2, fs * 1.5, ph2, fs * 4.8, Math.min(fs * 6.4, ihb)));
+      if (on2) lab = { x: dx2, y: dy2, s: 'levo ' + fmtL(g.cw[j], g) + ' · desno ' + fmtL(g.cw[j + 1], g) };
+    }
+    if (lab) {
+      var lw = lab.s.length * fs * .6 + fs * 1.4, lx = clamp(lab.x, lw / 2, W - lw / 2), ly = Math.max(t + fs * 1.4, lab.y - fs * 2.4);
+      o.push('<g class="glab" pointer-events="none">' + R(lx - lw / 2, ly - fs * .8, lw, fs * 1.6, 'rx="' + f1(fs * .4) + '"') + T(lx, ly + fs * .33, lab.s, 'text-anchor="middle"') + '</g>');
+    }
+
     var ml = fs * 3.6, mt = fs * 2.6, mr = fs * 1.8, mb = fs * 4.6;
     return { vb: [-ml, -mt, ml + W + fs * 3.2 + mr, mt + H + mb], html: o.join('') };
   }
@@ -317,7 +348,7 @@
     });
     h.push('</ol><div class="rsp-row"><span class="rsp-st">Dodaj:</span>' + ['police', 'fioke', 'sipka', 'prazno'].map(function (k) { return '<button type="button" data-a="addsec" data-k="' + k + '">+ ' + KIND[k] + '</button>'; }).join('') +
       '<button type="button" data-a="autoh">Visine automatski</button></div>' +
-      '<p class="rsp-hint">Ostavite „željenu visinu“ ili širinu praznu (auto) da se rasporede ravnomerno, ili upišite željenu meru. Pregrade i ploče možete i da povučete mišem ili prstom na crtežu.</p></div></div>');
+      '<p class="rsp-hint">Ostavite „željenu visinu“ ili širinu praznu (auto) da se rasporede ravnomerno, ili upišite željenu meru. Ploče i pregrade možete i da povučete za narandžaste ručice na crtežu.</p></div></div>');
 
     /* vrata */
     var mode = st.kl ? 'kl' : (groups(st).length ? 'sarke' : 'nema');
@@ -488,20 +519,37 @@
   /* ---------- prevlačenje pregrada i ploča ---------- */
   function svgPoint(svg, e) { var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; var m = svg.getScreenCTM(); return m ? pt.matrixTransform(m.inverse()) : { x: 0, y: 0 }; }
   function bindSvg(inst) {
-    var svg = inst.host.querySelector('svg'), drag = null;
+    var svg = inst.host.querySelector('svg'), drag = null, SLOP = 6;   /* SLOP: dok prst/miš nije prešao ovoliko piksela, to je klik (izbor), a ne prevlačenje */
+    function pick(e) {
+      var t = e.target, grip = t.closest ? t.closest('[data-grip]') : null, d = t.closest ? t.closest('[data-div]') : null, sb = t.closest ? t.closest('[data-sb]') : null, g = inst.g;
+      if (e.pointerType === 'touch' && !grip) return null;          /* dodir van ručice: stranica se skroluje, ništa se ne pomera */
+      if (d) return { t: 'div', q: +d.getAttribute('data-div') };
+      if (sb) { var pr = sb.getAttribute('data-sb').split(':'); return { t: 'sb', j: +pr[0], i: +pr[1] }; }
+      return null;
+    }
     svg.addEventListener('pointerdown', function (e) {
-      var d = e.target.closest ? e.target.closest('[data-div]') : null, sb = e.target.closest ? e.target.closest('[data-sb]') : null, g = inst.g, st = inst.st;
-      if (d) { drag = { t: 'div', q: +d.getAttribute('data-div') }; }
-      else if (sb) {
-        var pr = sb.getAttribute('data-sb').split(':'), jx = +pr[0], ix = +pr[1], zr = zc(st.f[jx].z, g.ih, g.t).out;
-        drag = { t: 'sb', j: jx, i: ix };
-        inst.sel.f = jx; inst.sel.s = ix;
-      } else return;
-      e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (x) { }
-      drag.moved = false; svg.classList.add('drag');
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      var d = pick(e); if (!d) return;
+      d.id = e.pointerId; d.x0 = e.clientX; d.y0 = e.clientY; d.moved = false; d.touch = e.pointerType === 'touch';
+      if (d.t === 'sb') { inst.sel.f = d.j; inst.sel.s = d.i; }
+      drag = d;
+      if (!d.touch) e.preventDefault();
     });
+    /* ručica na dodir zaustavlja skrol samo kad je prst baš na njoj (ploča se pomera gore-dole) */
+    svg.addEventListener('touchstart', function (e) {
+      var t = e.target; if (e.touches.length === 1 && t.closest && t.closest('.grip.ns') && e.cancelable) e.preventDefault();
+    }, { passive: false });
+    svg.addEventListener('touchmove', function (e) { if (drag && drag.moved && e.cancelable) e.preventDefault(); }, { passive: false });
     svg.addEventListener('pointermove', function (e) {
-      if (!drag) return;
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!drag.moved) {
+        var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+        if (Math.sqrt(dx * dx + dy * dy) < SLOP) return;           /* još je klik */
+        if (drag.touch && drag.t === 'div' && Math.abs(dy) > Math.abs(dx) * 1.2) { drag = null; return; }  /* uspravan potez na pregradi: korisnik skroluje */
+        drag.moved = true; inst.drag = drag; inst.host.querySelector('.rsp').classList.remove('hint');
+        try { svg.setPointerCapture(e.pointerId); } catch (x) { }
+        svg.classList.add('drag');
+      }
       var g = geo(inst), st = inst.st, p = svgPoint(svg, e);
       if (drag.t === 'div') {
         var q = drag.q, tot = g.cw[q] + g.cw[q + 1], nw = clamp(r5(p.x - g.t / 2 - g.fx[q]), MINF, tot - MINF), cwn = g.cw.slice(), s = 0;
@@ -513,18 +561,24 @@
         var nh = clamp(r10(p.y - g.t / 2 - yt), lo, Math.max(lo, sum - lo2));
         z[i].h = nh; z[i + 1].h = sum - nh; z[i].hu = 0; z[i + 1].hu = 0;
       }
-      drag.moved = true; render(inst, 'svg');
+      render(inst, 'svg');
     });
     var end = function (e) {
-      if (!drag) return; var mv = drag.moved; drag = null; svg.classList.remove('drag');
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      var mv = drag.moved; drag = null; inst.drag = null; svg.classList.remove('drag');
       try { svg.releasePointerCapture(e.pointerId); } catch (x) { }
-      if (mv) { touch(inst); redraw(inst); } else render(inst);
+      if (mv) { touch(inst); redraw(inst); } else render(inst);      /* bez pomeranja: samo izbor sekcije */
     };
     svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
     svg.addEventListener('click', function (e) {
       var s = e.target.closest ? e.target.closest('[data-f]') : null; if (!s) return;
       inst.sel.f = +s.getAttribute('data-f'); var si = s.getAttribute('data-s'); inst.sel.s = si != null ? +si : 0; render(inst);
     });
+    /* kratko isticanje ručica kad crtež prvi put dođe u vidno polje */
+    var root = inst.host.querySelector('.rsp'), hinted = false;
+    function hint() { if (hinted) return; hinted = true; root.classList.add('hint'); setTimeout(function () { root.classList.remove('hint'); }, 6500); }
+    if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting && x.intersectionRatio > .4) { hint(); io.disconnect(); } }); }, { threshold: [.4] }); io.observe(svg); }
+    else hint();
   }
 
   /* ---------- montiranje ---------- */
@@ -533,7 +587,7 @@
     var host = panel.querySelector('[data-rsp-host]'); if (!host || (INST && INST.get(panel))) return;
     var inst = { id: ++SEQ, panel: panel, host: host, st: null, sel: { f: 0, s: 0 }, touched: false, confirmed: false, showDoors: true, msg: '', dm: { side: 'L' } };
     if (INST) INST.set(panel, inst);
-    host.innerHTML = '<div class="rsp" tabindex="-1"><div class="rsp-bar" aria-live="polite"></div><div class="rsp-body"><div class="rsp-draw"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crtež fronta elementa. Kliknite polje da ga izaberete, povucite pregrade i ploče da ih pomerite."></svg><p class="rsp-hint">Pogled spreda. Kliknite polje da ga izaberete. Povucite pregradu levo-desno ili ploču gore-dole da promenite razmeru.</p></div><div class="rsp-c"></div></div><div class="rsp-sum"></div></div>';
+    host.innerHTML = '<div class="rsp" tabindex="-1"><div class="rsp-bar" aria-live="polite"></div><div class="rsp-body"><div class="rsp-draw"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crtež fronta elementa. Dodirnite polje da ga izaberete. Povucite ručice na pregradama i pločama da ih pomerite."></svg><p class="rsp-hint"><b class=\"rsp-key\"><i class=\"k-ns\" aria-hidden=\"true\">⇕</i> Povucite narandžastu ručicu</b> da pomerite ploču gore-dole (npr. granicu fioka i polica) ili <i class=\"k-ew\" aria-hidden=\"true\">⇔</i> levo-desno da promenite širinu polja. Dodirnite polje da ga izaberete. Ostatak crteža možete slobodno da skrolujete.</p></div><div class="rsp-c"></div></div><div class="rsp-sum"></div></div>';
     inst.st = template(inst);
     host.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('button[data-a]') : null; if (!b || b.disabled) return;

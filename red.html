@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Red čekanja | ZavrniSam</title>
-<meta name="description" content="Svi vide sve narudžbine u redu čekanja. Pronađite svoju, vidite mesto, rok za crtež i kako da uplatite avans.">
+<meta name="description" content="Svi vide sve narudžbine u redu čekanja. Pronađite svoju, vidite mesto, rok za crtež.">
 <meta name="theme-color" content="#18314F">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -60,7 +60,7 @@ html,body{overflow-x:clip}
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="index.html" aria-label="ZavrniSam"><svg viewBox='0 0 239.3 201' width='36' height='30' aria-hidden='true'><path fill='currentColor' fill-rule='evenodd' d='M115.0 85.0L108.3 88.0L103.0 94.0L100.7 100.7L101.0 108.0L103.7 114.3L109.0 119.7L116.0 122.7L122.7 122.7L128.3 120.7L135.3 114.3L138.3 107.3L138.3 99.7L135.3 93.0L129.3 87.3L124.0 85.0ZM118.0 86.3L122.3 87.0L123.0 100.3L133.3 100.3L134.3 101.3L133.3 106.0L122.7 106.7L122.7 117.3L121.0 118.7L117.3 118.7L116.3 117.7L116.3 106.3L106.3 106.3L105.0 105.0L106.0 100.3L116.3 99.7L116.7 87.3ZM0.0 0.7L0.7 64.3L38.3 64.3L39.3 36.7L86.7 37.0L0.7 166.0L0.3 200.3L238.7 200.3L238.3 150.0L149.7 37.3L199.7 36.7L200.7 64.3L238.3 64.3L238.3 0.0L165.3 0.0L157.7 12.0L214.7 12.0L215.3 13.0L202.7 24.7L149.3 24.7L137.7 41.3L226.7 154.7L226.7 179.3L213.3 165.3L213.0 158.0L130.3 53.0L123.7 62.0L123.7 63.7L201.3 163.0L199.3 164.0L150.7 163.7L150.3 133.3L144.7 133.0L112.0 133.3L111.0 163.7L47.3 164.0L46.7 162.3L154.7 0.0ZM29.7 187.7L38.0 175.7L110.0 175.7L111.7 177.0L111.7 187.0L110.7 188.3ZM123.0 146.3L124.0 145.0L138.3 145.7L138.7 175.7L205.7 175.7L211.3 180.3L217.7 188.0L124.3 188.7L123.3 187.7ZM226.7 19.0L227.0 51.7L213.3 52.3L212.3 51.7L212.0 33.0ZM12.7 18.7L26.7 32.7L26.3 52.0L12.0 51.3ZM131.0 12.0L131.3 13.3L41.7 148.7L16.7 185.7L12.7 188.7L12.0 171.3L110.7 22.0L118.7 12.0ZM24.0 12.3L102.3 12.0L103.0 13.0L95.0 24.3L35.7 24.3Z'/></svg><span class="wmw"><span class="wm"><b>Zavrni</b><span>Sam</span></span><small>Tehnički nacrti • Krojna lista</small></span></a>
+    <a class="logo" href="index.html" aria-label="ZavrniSam"><img class="logo-mark" src="icons/logo-icon.svg" width="44" height="44" alt="" decoding="async"><span class="wmw"><span class="wm"><b>Zavrni</b><span>Sam</span></span><small>Tehnički nacrti • Krojna lista</small></span></a>
     <nav id="menu" aria-label="Glavni meni">
       <a href="index.html#kako">Kako funkcioniše</a>
       <a href="index.html#primer">Primer projekta</a>
@@ -80,15 +80,15 @@ html,body{overflow-x:clip}
   <div class="wrap">
     <div class="eyebrow">Red čekanja</div>
     <h1 style="font-size:clamp(1.8rem,4vw,2.6rem)">Gde je vaša narudžbina</h1>
-    <p class="lead" style="margin-top:16px">Ovde su sve narudžbine u redu, redom kojim se crtaju. Unesite broj narudžbine i email, pa vidite gde je vaša, do kog datuma je crtež i kako da uplatite avans.</p>
+    <p class="lead" style="margin-top:16px">Ovde su sve narudžbine, i one u toku, redom kojim se crtaju. Unesite broj narudžbine pa vidite gde je vaša i do kog datuma je crtež.</p>
     <div class="rd-stats" id="stats" aria-live="polite"></div>
 
     <form id="rd-form" class="rd-box" novalidate>
       <h2 style="font-size:1.25rem;margin:0 0 4px">Pronađite svoju narudžbinu</h2>
-      <p class="note" style="margin:0 0 12px">Unesite broj narudžbine koji ste dobili pri slanju i email sa kog ste ga poslali.</p>
+      <p class="note" style="margin:0 0 12px">Unesite broj narudžbine koji ste dobili pri slanju. Email nije potreban.</p>
       <div class="rd-row">
         <label>Broj narudžbine<input name="uid" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="30" placeholder="ZS-20261204-1044-ABCD" required></label>
-        <label>Email<input name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="ime@primer.com" required></label>
+        <div class="hp-wrap" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label>Ne popunjavajte<input name="web" type="text" tabindex="-1" autocomplete="off"></label></div>
         <button class="btn btn-p" type="submit" id="rd-go">Prikaži</button>
       </div>
       <div class="err" id="rd-err" role="alert" style="margin-top:10px"></div>
@@ -97,18 +97,17 @@ html,body{overflow-x:clip}
     <div id="rd-out" hidden></div>
 
     <div class="rd-box" id="rd-listbox" style="margin-top:20px">
-      <h2 style="font-size:1.25rem;margin:0 0 4px">Sve narudžbine u redu <span id="rd-cnt" class="note" style="font-weight:400"></span></h2>
-      <p class="note" style="margin:0 0 12px">Prva je na redu za crtanje. Vidi se broj narudžbine, vrsta elementa, nivo brzine i rok. Imena i podaci klijenata se ne prikazuju.</p>
+      <h2 style="font-size:1.25rem;margin:0 0 4px">Sve narudžbine <span id="rd-cnt" class="note" style="font-weight:400"></span></h2>
+      <p class="note" style="margin:0 0 12px">Prvo se vidi broj narudžbine, ispod njega šta je u narudžbini, nivo brzine, rok i faza. Imena, email i drugi podaci klijenata se ne prikazuju.</p>
       <div id="rd-list" aria-live="polite"><p class="note">Učitavam…</p></div>
     </div>
 
     <div class="rd-box" style="margin-top:28px">
       <h2 style="font-size:1.25rem;margin:0 0 8px">Kako je red napravljen da bude fer</h2>
       <ul class="rd-fair">
-        <li>Na red dolazite kada uplatite avans. Čim uplata bude evidentirana, krećemo sa crtanjem.</li>
         <li>Nivo brzine birate pri naručivanju, prevlačenjem svoje narudžbine kroz listu. Posle slanja se ne menja, da niko ne bude oštećen.</li>
-        <li>Brži nivoi idu ispred sporijih, ali niko ne čeka beskonačno: narudžbina koja čeka duže od 5 dana od uplate avansa ide na prvo mesto.</li>
-        <li>Rok se računa iz stvarnog posla ispred vas (broj elemenata i složenost), uz 6 radnih sati dnevno. Vikendom ne radimo, a uplate evidentiramo radnim danima.</li>
+        <li>Brži nivoi idu ispred sporijih, ali niko ne čeka beskonačno: narudžbina koja čeka duže od 5 dana ide na prvo mesto.</li>
+        <li>Rok se računa iz stvarnog posla ispred vas (broj elemenata i složenost), uz 6 radnih sati dnevno. Vikendom ne radimo.</li>
         <li>Rok za crtež uvek imate ispisan uz svoju narudžbinu.</li>
       </ul>
     </div>
@@ -125,8 +124,6 @@ html,body{overflow-x:clip}
 </footer>
 
 <script src="back-guard.js"></script>
-<script src="qr.js"></script>
-<script src="uplata.js"></script>
 <script src="red-lista.js"></script>
 <script>
 (function(){
@@ -153,8 +150,8 @@ rpc('red_javni').then(function(s){
 
 /* ===== cela lista: svi vide sve narudžbine ===== */
 function loadPublic(){
-  return rpc('red_lista').then(function(a){if(!Array.isArray(a))throw new Error('format');return a})
-    .catch(function(){return rpc('red_pregled',{p_elem:1}).then(function(r){return (r.red||[]).map(function(x,i){return{poz:i+1,uid:x.uid,tip:x.tip,nivo:x.nivo}})})})
+  return rpc('red_lista_sve').catch(function(){return rpc('red_lista')}).then(function(a){if(!Array.isArray(a))throw new Error('format');return a})
+    .catch(function(){return rpc('red_pregled',{p_elem:1}).then(function(r){return (r.red||[]).map(function(x,i){return{poz:i+1,uid:x.uid,tip:x.tip,nivo:x.nivo,faza:x.faza}})})})
     .then(function(rows){pub=rows;paintList(null)})
     .catch(function(){$('rd-list').textContent='Lista trenutno nije dostupna. Pokušajte kasnije.'})}
 function paintList(d){
@@ -162,7 +159,7 @@ function paintList(d){
   if(d&&d.red&&d.red.length){
     var by={};rows.forEach(function(x){by[x.uid]=x});
     rows=d.red.map(function(x){var o=by[x.uid]||{};
-      return{uid:x.uid,tip:x.moj?(d.elementi&&d.elementi[0]):x.naziv,nivo:x.nivo,placeno:x.placeno,datum:x.moj?d.datum:o.datum,moj:!!x.moj}})}
+      return{uid:x.uid,tip:x.moj?(d.elementi&&d.elementi[0]):x.naziv,nivo:x.nivo,faza:x.faza||o.faza,poz:o.poz,datum:x.moj?d.datum:o.datum,moj:!!x.moj}})}
   $('rd-cnt').textContent=rows.length?'('+rows.length+')':'';
   ZSRed.list($('rd-list'),{rows:rows,myUid:d?d.uid:null})}
 loadPublic();
@@ -180,29 +177,30 @@ function render(d){
   box.appendChild(el('div','rd-big',inQ?'Mesto '+d.poz+' od '+d.red_ukupno:'Status: '+FAZE[idx][1]));
   var info=[];
   if(d.nivo)info.push('Nivo brzine: '+(NIVO[d.nivo]||d.nivo));
-  if(d.cena!=null)info.push('Cena: '+fmt(d.cena)+(d.avans!=null?' (avans 50%: '+fmt(d.avans)+')':''));
+  if(d.cena!=null)info.push('Cena: '+fmt(d.cena));
   if(info.length)box.appendChild(el('p','note',info.join(' · ')));
-  if(inQ&&d.datum)box.appendChild(el('p','note','Rok za crtež: do '+dat(d.datum)+(placeno?'':' (ako avans stigne na vreme)')));
-  if(!placeno&&d.zadrzano_do)box.appendChild(el('p','note',d.zadrzano?'Vaše mesto držimo do '+dat(d.zadrzano_do)+' Ako avans stigne do tada, zadržavate ovo mesto.':'Rok za zadržavanje mesta je istekao. Mesto se svakog dana pomera nazad dok ne uplatite avans.'+(d.istice?' Mesto se gubi '+dat(d.istice):'')));
-  if(placeno&&d.faza==='crtez')box.appendChild(el('p','note','Avans je uplaćen, krećemo sa crtanjem. Mesto i nivo se ne menjaju.'));
+  if(inQ&&d.datum)box.appendChild(el('p','note','Rok za crtež: do '+dat(d.datum)+''));
   if(d.faza==='predato'&&d.predato_at)box.appendChild(el('p','note','Završeno i predato '+dat(d.predato_at)+'.'));
-  if(!placeno&&d.avans!=null&&window.ZSUplata){
-    var ph=el('div');box.appendChild(ph);ZSUplata.render(ph,{uid:d.uid,iznos:d.avans,naslov:'Uplatite avans (50%)'});
-    box.appendChild(el('p','note','Čim uplata bude evidentirana, krećemo sa crtanjem. Uplate evidentiramo radnim danima, vikendom ne radimo.'))}
   if(inQ){var b=el('button','btn btn-o','Pokaži moju narudžbinu u listi');b.type='button';b.style.cssText='width:auto;margin-top:10px';
     b.addEventListener('click',function(){var m=document.querySelector('#rd-list .zr-me');if(m)m.scrollIntoView({behavior:'smooth',block:'center'})});box.appendChild(b)}
   out.appendChild(box);paintList(d);
   out.scrollIntoView({behavior:'smooth',block:'nearest'})}
 
+var T0=Date.now(),LAST=0;
 $('rd-form').addEventListener('submit',function(e){
   e.preventDefault();var f=e.target,err=$('rd-err'),go=$('rd-go');
-  var uid=f.querySelector('[name=uid]').value.trim().toUpperCase(),email=f.querySelector('[name=email]').value.trim().toLowerCase();err.textContent='';
-  if(!uid||!email){err.textContent='Unesite broj narudžbine i email.';return}
+  var uid=f.querySelector('[name=uid]').value.trim().toUpperCase();err.textContent='';
+  if(!uid){err.textContent='Unesite broj narudžbine.';return}
+  if(!/^ZS-[A-Z0-9-]{6,26}$/.test(uid)){err.textContent='Broj narudžbine izgleda ovako: ZS-20261204-1044-ABCD.';return}
+  /* zaštita od botova: skriveno polje, najmanji razmak između pokušaja */
+  if(f.querySelector('[name=web]').value){return}
+  if(Date.now()-LAST<3000){err.textContent='Sačekajte nekoliko sekundi pa pokušajte ponovo.';return}
+  LAST=Date.now();
   go.disabled=true;go.textContent='Tražim…';
-  rpc('upit_status',{p_uid:uid,p_email:email}).then(function(r){
+  rpc('upit_status',{p_uid:uid}).then(function(r){
     go.disabled=false;go.textContent='Prikaži';
     if(r&&r.ok)render(r);
-    else{$('rd-out').hidden=true;paintList(null);err.textContent=r&&r.greska==='limit'?'Previše pokušaja. Probajte kasnije.':'Ne nalazimo narudžbinu sa tim brojem i emailom. Proverite oba polja.'}
+    else{$('rd-out').hidden=true;paintList(null);err.textContent=r&&r.greska==='limit'?'Previše pokušaja. Probajte kasnije.':'Ne nalazimo narudžbinu sa tim brojem. Proverite broj.'}
   }).catch(function(){go.disabled=false;go.textContent='Prikaži';err.textContent='Nema veze sa serverom. Pokušajte ponovo.'})});
 var q=/[?&]id=([A-Za-z0-9-]+)/.exec(location.search);if(q)document.querySelector('[name=uid]').value=q[1].toUpperCase();
 document.getElementById('y').textContent=new Date().getFullYear();
