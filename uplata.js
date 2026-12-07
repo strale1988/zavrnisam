@@ -46,7 +46,7 @@ function copy(txt,btn){
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,function(){prompt('Kopirajte:',txt)});
   else prompt('Kopirajte:',txt)}
 
-var CSS='.zu{border:1.5px solid var(--accent,#0058a3);border-radius:14px;padding:16px;margin:12px 0;background:var(--surface,#fff);color:var(--text,inherit)}'
+var CSS='.zu{border:1.5px solid var(--accent,#343c3f);border-radius:14px;padding:16px;margin:12px 0;background:var(--surface,#fff);color:var(--text,inherit)}'
 +'.zu h3{margin:0 0 4px;font-size:1.1rem}.zu .zu-amt{font-size:1.6rem;font-weight:800;margin:4px 0 12px}'
 +'.zu-g{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:start}'
 +'.zu-qr{width:200px;max-width:100%;border:1px solid var(--line,#dfdfdf);border-radius:10px;padding:6px;background:#fff}.zu-qr small{display:block;text-align:center;color:#555;font-size:.74rem;margin-top:4px}'

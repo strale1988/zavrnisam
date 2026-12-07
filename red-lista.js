@@ -12,7 +12,7 @@
    ZSRed.list(host,{rows:[{uid,tip,nivo,placeno,datum,moj}], myUid})   samo prikaz cele liste, bez pomeranja */
 (function(){
 'use strict';
-var CSS='.zr{--zr-l:var(--line,#dfdfdf);--zr-a:var(--accent,#0058a3);--zr-m:var(--muted,#5e5e5e);min-width:0;overflow-anchor:none}'
+var CSS='.zr{--zr-l:var(--line,#dfdfdf);--zr-a:var(--accent,#343c3f);--zr-m:var(--muted,#5e5e5e);min-width:0;overflow-anchor:none}'
 +'.zr *{min-width:0}'
 +'.zr-sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}'
 +'.zr-box{border:1px solid var(--zr-l);border-radius:12px;padding:8px 12px;background:var(--soft,#f5f5f5);min-height:64px}'

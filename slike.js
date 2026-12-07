@@ -4,7 +4,7 @@
    ZSSlike.tip(kljuc)  slika za izbor vrste, ZSSlike.own(), ZSSlike.kuhinja() */
 (function(){
 'use strict';
-var INK='var(--text,#222)',SOFT='var(--soft,#f1f1f1)',SUR='var(--surface,#fff)',ACC='var(--accent,#0058a3)';
+var INK='var(--text,#222)',SOFT='var(--soft,#f1f1f1)',SUR='var(--surface,#fff)',ACC='var(--accent,#343c3f)';
 function f(n){return Math.round(n*10)/10}
 function R(x,y,w,h,st){return '<rect x="'+f(x)+'" y="'+f(y)+'" width="'+f(Math.max(.5,w))+'" height="'+f(Math.max(.5,h))+'" '+(st||'')+'/>'}
 function L(x1,y1,x2,y2,st){return '<line x1="'+f(x1)+'" y1="'+f(y1)+'" x2="'+f(x2)+'" y2="'+f(y2)+'" '+(st||'')+'/>'}
