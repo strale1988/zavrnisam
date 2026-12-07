@@ -1,0 +1,416 @@
+{
+ "verzija": 1,
+ "azurirano": "2026-12-07",
+ "napomena": "Radna lista, ne tvrdnja da su navedene sve firme u Srbiji. Pre dolaska pozovite firmu i proverite adresu, da li prima fizičke kupce i koje usluge radi.",
+ "_kako_dopuniti": "Dodaj novi objekat u niz 'firme'. usluge: secenje, kantovanje, cnc. lokacije[].status: potvrdjeno ili proveriti. Ako usluge nisu potvrđene, ostavi usluge prazno i stavi usluge_proveriti:true. Sajt učitava ovaj fajl sam, ne treba menjati HTML.",
+ "firme": [
+  {
+   "id": "artinvest",
+   "naziv": "Artinvest",
+   "sajt": "https://artinvest.co.rs/",
+   "kontakt_url": "https://artinvest-b2b.com/kontakt",
+   "opis": "Pločasti materijali, okov i kant trake, uz sečenje, kantovanje i obradu.",
+   "usluge": [
+    "secenje",
+    "kantovanje"
+   ],
+   "usluge_proveriti": false,
+   "lokacije": [
+    {
+     "grad": "Stara Pazova",
+     "adresa": "Banovačka 46",
+     "tip": "centrala / prodajni centar",
+     "status": "potvrdjeno"
+    },
+    {
+     "grad": "Novi Beograd",
+     "adresa": "Jurija Gagarina 20ž, A Blok",
+     "tip": "poslovnica",
+     "status": "potvrdjeno"
+    },
+    {
+     "grad": "Beograd (Mirijevo)",
+     "adresa": "Jovanke Radaković 27",
+     "tip": "poslovnica",
+     "status": "potvrdjeno"
+    },
+    {
+     "grad": "Beograd (Borča)",
+     "adresa": "Zrenjaninski put 150",
+     "tip": "poslovnica",
+     "status": "potvrdjeno"
+    },
+    {
+     "grad": "Beograd (Rakovica)",
+     "adresa": "Miška Kranjca 26",
+     "tip": "poslovnica",
+     "status": "potvrdjeno"
+    },
+    {
+     "grad": "Beograd (Smederevski put)",
+     "adresa": "Smederevski put 24a",
+     "tip": "poslovnica",
+     "status": "potvrdjeno"
+    },
+    {
+     "grad": "Novi Sad",
+     "adresa": "Venizelosova 10",
+     "tip": "poslovnica",
+     "status": "potvrdjeno"
+    },
+    {
+     "grad": "Niš",
+     "adresa": "Bulevar 12. februar 82",
+     "tip": "poslovnica",
+     "status": "potvrdjeno"
+    },
+    {
+     "grad": "Kragujevac",
+     "adresa": "Zmaj Jovina 20",
+     "tip": "showroom",
+     "status": "potvrdjeno"
+    },
+    {
+     "grad": "Pančevo",
+     "adresa": "Stevana Šupljikca 88",
+     "tip": "poslovnica",
+     "status": "potvrdjeno"
+    }
+   ],
+   "napomena": "Nije svaka poslovnica nužno opremljena za sečenje i kantovanje, pa pozovite pre dolaska."
+  },
+  {
+   "id": "pinoles",
+   "naziv": "Pinoles",
+   "sajt": "https://www.pinoles.com/",
+   "kontakt_url": "https://www.pinoles.com/kontakt/",
+   "opis": "Pločasti materijali, okov i kant trake, sa sečenjem, kantovanjem i CNC obradom.",
+   "usluge": [
+    "secenje",
+    "kantovanje",
+    "cnc"
+   ],
+   "usluge_proveriti": false,
+   "lokacije": [
+    {
+     "grad": "Novi Beograd",
+     "adresa": "Jurija Gagarina 11b",
+     "tip": "prodajni objekat",
+     "status": "potvrdjeno"
+    },
+    {
+     "grad": "Beograd",
+     "adresa": "Južni bulevar 2",
+     "tip": "prodajni objekat i veleprodaja",
+     "status": "potvrdjeno"
+    },
+    {
+     "grad": "Niš",
+     "adresa": "Bulevar Svetog cara Konstantina 80–86",
+     "tip": "distributivni centar",
+     "status": "potvrdjeno"
+    },
+    {
+     "grad": "Nova Pazova",
+     "adresa": "Kralja Petra I Karađorđevića 158a",
+     "tip": "distributivni centar",
+     "status": "potvrdjeno"
+    },
+    {
+     "grad": "Nova Pazova",
+     "adresa": "Vojački put 12",
+     "tip": "proizvodnja",
+     "status": "potvrdjeno",
+     "napomena": "Proizvodni pogon, ne prodavnica. Pitajte pre dolaska."
+    }
+   ]
+  },
+  {
+   "id": "hobby-system",
+   "naziv": "Hobby System",
+   "sajt": "https://hobby-system.com/",
+   "kontakt_url": "https://hobby-system.com/kontakt/",
+   "opis": "Oplemenjena iverica, MDF, HDF i radne ploče; sečenje, kantovanje, krivolinijska obrada i CNC.",
+   "usluge": [
+    "secenje",
+    "kantovanje",
+    "cnc"
+   ],
+   "usluge_proveriti": false,
+   "lokacije": [
+    {
+     "grad": "Novi Sad",
+     "adresa": "Tone Hadžića 23",
+     "tip": "poslovnica",
+     "status": "potvrdjeno"
+    }
+   ]
+  },
+  {
+   "id": "drvoprom",
+   "naziv": "Drvoprom",
+   "sajt": "https://www.drvopromdoo.rs/",
+   "kontakt_url": null,
+   "opis": "Univer, MDF, radne ploče i okov; sečenje po meri, ABS kantovanje i CNC obrada.",
+   "usluge": [
+    "secenje",
+    "kantovanje",
+    "cnc"
+   ],
+   "usluge_proveriti": false,
+   "lokacije": [
+    {
+     "grad": "Novi Sad",
+     "adresa": "Save Đisalova 10",
+     "tip": "poslovnica",
+     "status": "potvrdjeno"
+    }
+   ]
+  },
+  {
+   "id": "ivox",
+   "naziv": "Ivox",
+   "sajt": "https://ivox.rs/",
+   "kontakt_url": null,
+   "opis": "Pločasti materijali i okov, veleprodaja, sečenje, kantovanje i opremanje enterijera.",
+   "usluge": [
+    "secenje",
+    "kantovanje"
+   ],
+   "usluge_proveriti": false,
+   "lokacije": [
+    {
+     "grad": "Smederevo",
+     "adresa": "Šalinačka bb",
+     "tip": "proizvodni i prodajni centar",
+     "status": "potvrdjeno"
+    }
+   ],
+   "napomena": "Isporuka širom Srbije, ali fizička lokacija je samo u Smederevu."
+  },
+  {
+   "id": "unistil",
+   "naziv": "UNISTIL",
+   "sajt": "https://unistil.rs/",
+   "kontakt_url": "https://unistil.rs/b2b/",
+   "opis": "Pločasti materijali, okov, kant trake i alati; sečenje u prodavnici.",
+   "usluge": [
+    "secenje"
+   ],
+   "usluge_proveriti": false,
+   "lokacije": [
+    {
+     "grad": "Niš",
+     "adresa": "Bulevar cara Konstantina 3",
+     "tip": "prodavnica",
+     "status": "potvrdjeno"
+    }
+   ],
+   "napomena": "Webshop postoji; za kantovanje i CNC proverite direktno."
+  },
+  {
+   "id": "drvoprofil",
+   "naziv": "Drvoprofil Fine Line",
+   "sajt": null,
+   "kontakt_url": null,
+   "opis": "Pločasti materijali (EGGER program), sečenje, kantovanje i CNC obrada.",
+   "usluge": [
+    "secenje",
+    "kantovanje",
+    "cnc"
+   ],
+   "usluge_proveriti": false,
+   "lokacije": [
+    {
+     "grad": "Novi Sad",
+     "adresa": "Jožefa Atile 14",
+     "tip": null,
+     "status": "proveriti"
+    }
+   ],
+   "napomena": "Pronađen u poslovnim imenicima. Zvanični sajt i kontakt još nisu potvrđeni."
+  },
+  {
+   "id": "grba",
+   "naziv": "Grba",
+   "sajt": null,
+   "kontakt_url": null,
+   "opis": "Pločasti materijali, sečenje, kantovanje i CNC krivolinijska obrada.",
+   "usluge": [
+    "secenje",
+    "kantovanje",
+    "cnc"
+   ],
+   "usluge_proveriti": false,
+   "lokacije": [
+    {
+     "grad": "Futog",
+     "adresa": "Železnička bb",
+     "tip": null,
+     "status": "proveriti"
+    }
+   ],
+   "napomena": "Pronađen u poslovnim imenicima. Proverite da li prima kupce i koje usluge radi."
+  },
+  {
+   "id": "prorez-cnc",
+   "naziv": "Prorez CNC",
+   "sajt": "https://prorezcnc.rs/",
+   "kontakt_url": null,
+   "opis": "Specijalizovana CNC obrada pločastih materijala i HPL-a.",
+   "usluge": [
+    "cnc"
+   ],
+   "usluge_proveriti": false,
+   "lokacije": [
+    {
+     "grad": "Beograd",
+     "adresa": "adresa se proverava",
+     "tip": "uslužni centar",
+     "status": "proveriti"
+    }
+   ],
+   "napomena": "Uslužni centar, ne prodavnica materijala. Proverite da li primaju klijente lično."
+  },
+  {
+   "id": "euro-okov",
+   "naziv": "Euro Okov",
+   "sajt": null,
+   "kontakt_url": null,
+   "opis": "Okov, kant trake, uslužno kantovanje i nameštaj po meri.",
+   "usluge": [
+    "kantovanje"
+   ],
+   "usluge_proveriti": false,
+   "lokacije": [
+    {
+     "grad": "Veternik",
+     "adresa": "Školska 54",
+     "tip": null,
+     "status": "proveriti"
+    }
+   ],
+   "napomena": "Pronađen u poslovnim imenicima. Zvanični sajt još nije potvrđen."
+  },
+  {
+   "id": "simplecom",
+   "naziv": "Simplecom",
+   "sajt": "https://www.simplecom.info/",
+   "kontakt_url": null,
+   "opis": "Primarna obrada pločastih materijala, uređenje enterijera i izrada nameštaja.",
+   "usluge": [],
+   "usluge_proveriti": true,
+   "lokacije": [
+    {
+     "grad": "Beograd",
+     "adresa": "Mokroluška 103a",
+     "tip": null,
+     "status": "proveriti"
+    }
+   ],
+   "napomena": "Pitajte tačno koje usluge obrade rade za kupce koji sami sklapaju."
+  },
+  {
+   "id": "alfa-enterijer",
+   "naziv": "Alfa Enterijer",
+   "sajt": null,
+   "kontakt_url": null,
+   "opis": "Pločasti materijali, okov, komponente za kuhinje i obrada ploča.",
+   "usluge": [],
+   "usluge_proveriti": true,
+   "lokacije": [
+    {
+     "grad": "Novi Sad",
+     "adresa": "Bulevar Slobodana Jovanovića",
+     "tip": null,
+     "status": "proveriti"
+    }
+   ],
+   "napomena": "Tačna adresa i usluge nisu potvrđeni."
+  },
+  {
+   "id": "lamex",
+   "naziv": "Lamex",
+   "sajt": "https://lamex.rs/",
+   "kontakt_url": "https://lamex.rs/kontakt/",
+   "opis": "EGGER i Fundermax pločasti materijali, MDF, HPL i rešenja za enterijer.",
+   "usluge": [],
+   "usluge_proveriti": true,
+   "lokacije": [
+    {
+     "grad": "Novi Sad",
+     "adresa": "Rumenački put 105a",
+     "tip": null,
+     "status": "potvrdjeno"
+    },
+    {
+     "grad": "Beograd (Zemun)",
+     "adresa": "Zmajeva 12V",
+     "tip": null,
+     "status": "potvrdjeno"
+    }
+   ],
+   "napomena": "Adrese su sa zvaničnog sajta, ali treba proveriti da li je to prodaja, magacin ili oba."
+  },
+  {
+   "id": "jaf",
+   "naziv": "JAF Srbija",
+   "sajt": "https://www.jaf.rs/",
+   "kontakt_url": null,
+   "opis": "Univer, šperploča, furnir, kompakt ploče i drugi drvni materijali, uz usluge obrade.",
+   "usluge": [],
+   "usluge_proveriti": true,
+   "lokacije": [
+    {
+     "grad": "Nova Pazova",
+     "adresa": "adresa se proverava",
+     "tip": "distributivni centar",
+     "status": "proveriti"
+    },
+    {
+     "grad": "Niš",
+     "adresa": "adresa se proverava",
+     "tip": "distributivni centar",
+     "status": "proveriti"
+    },
+    {
+     "grad": "Novi Beograd",
+     "adresa": "adresa se proverava",
+     "tip": "showroom",
+     "status": "proveriti"
+    }
+   ],
+   "napomena": "Tačne adrese i usluge obrade treba potvrditi na njihovom sajtu ili telefonom."
+  },
+  {
+   "id": "darex",
+   "naziv": "Darex",
+   "sajt": "https://www.darex.rs/sr/",
+   "kontakt_url": null,
+   "opis": "Univer, MDF/HDF, radne i kompakt ploče, okov i kant trake, uz obradu.",
+   "usluge": [],
+   "usluge_proveriti": true,
+   "lokacije": [
+    {
+     "grad": "Beograd",
+     "adresa": "Megarska 4",
+     "tip": "distributivni centar",
+     "status": "potvrdjeno"
+    },
+    {
+     "grad": "Niš",
+     "adresa": "Bulevar Svetog cara Konstantina 80–84",
+     "tip": "distributivni centar",
+     "status": "potvrdjeno"
+    },
+    {
+     "grad": "Ivanjica",
+     "adresa": "Bukovica bb",
+     "tip": "distributivni centar",
+     "status": "potvrdjeno"
+    }
+   ],
+   "napomena": "Webshop postoji. Proverite za svaki centar da li prodaje na licu mesta i seče."
+  }
+ ]
+}
