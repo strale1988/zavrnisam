@@ -925,7 +925,6 @@ body>main{flex:1 0 auto}
 body>footer{flex:none;margin-top:auto}
 @media (max-width:700px){
   body{padding-bottom:0}
-  body:has(.mcta) footer{padding-bottom:calc(28px + 78px + env(safe-area-inset-bottom,0px))}
 }
 .logo .wmw small{margin-top:0;font-size:.7rem;white-space:nowrap}
 @media (max-width:1180px) and (min-width:1021px){.logo .wmw{display:none}}
@@ -938,4 +937,11 @@ body>footer{flex:none;margin-top:auto}
   .step-nav .btn{flex:1 1 100%;width:100%}
   .tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}
   .tabs>*{text-align:center;justify-content:center}
+}
+
+/* tagline pored logoa i na telefonu */
+@media (max-width:700px){
+  .logo{gap:10px;min-width:0}
+  .logo .wmw{display:flex!important;min-width:0}
+  .logo .wmw small{display:block!important;white-space:normal;font-size:.62rem;line-height:1.35;letter-spacing:.06em;max-width:11em}
 }
