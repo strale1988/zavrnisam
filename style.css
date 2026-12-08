@@ -1105,3 +1105,9 @@ form.poslato #s-help{margin-top:14px!important}
 @media (max-width:1020px){.fz-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){.fz-info{grid-template-columns:1fr}}
 @media (max-width:480px){.fz-steps{grid-template-columns:1fr}.fz-box{padding:18px}}
+
+/* telefon: veći elementi za dodir (min. oko 44 px) */
+@media (pointer:coarse){
+  .tab{min-height:44px}
+  footer a[href^="mailto"],.plan-foot a,.foot a{display:inline-block;padding:12px 0}
+}
