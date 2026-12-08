@@ -20,7 +20,7 @@
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="index.html" aria-label="ZavrniSam"><img class="logo-main" src="icons/logo-header.webp" width="64" height="64" alt="ZavrniSam" decoding="async"><span class="wmw"><small><span>Tehnički nacrti</span><span class="tg-dot" aria-hidden="true"> • </span><span>Krojna lista</span></small></span></a>
+    <a class="logo" href="index.html" aria-label="ZavrniSam"><span class="logo-wrap"><img class="logo-main" src="icons/logo-base.webp" width="64" height="64" alt="ZavrniSam" decoding="async"><span class="sraf" aria-hidden="true"><img src="icons/logo-sraf.webp" width="24" height="24" alt="" decoding="async" draggable="false"></span></span><span class="wmw"><small><span>Tehnički nacrti</span><span class="tg-dot" aria-hidden="true"> • </span><span>Krojna lista</span></small></span></a>
     <nav id="menu" aria-label="Glavni meni">
       <a href="index.html#kako">Kako funkcioniše</a>
       <a href="index.html#primer">Primer projekta</a>
@@ -51,7 +51,7 @@
       <ol class="wsteps" id="steps" aria-label="Koraci narudžbine">
         <li class="on"><button type="button" data-go="1"><span class="n">1</span><span class="t">Podaci</span></button></li>
         <li><button type="button" data-go="2"><span class="n">2</span><span class="t">Elementi</span></button></li>
-        <li><button type="button" data-go="3"><span class="n">3</span><span class="t">Potvrda i narudžbina</span></button></li>
+        <li><button type="button" data-go="3"><span class="n">3</span><span class="t">Potvrda</span></button></li>
       </ol>
       <div class="step on" data-step="1">
       <div class='row2'>
@@ -112,7 +112,9 @@
         <div id='s-procena' hidden style='margin:10px 0;padding:12px 14px;border:1px solid currentColor;border-radius:10px'></div>
         <div id='s-uplata' hidden></div>
         <p class='note' id='s-koraci' hidden style='margin:10px 0'></p>
+        <p class='note' id='s-mejl' hidden style='margin:10px 0'></p>
         <div id='s-idbox' hidden style='margin:10px 0;padding:12px 14px;border:1px dashed currentColor;border-radius:10px'><div class='note' style='margin:0 0 6px'>Vaš broj narudžbine. Zapišite ga ili napravite screenshot, njime vas lakše pronalazimo:</div><div style='display:flex;gap:10px;align-items:center;flex-wrap:wrap'><span id='s-id' style='font-size:1.25em;font-weight:700;letter-spacing:.03em'></span><button class='btn btn-o' type='button' id='s-copy' style='width:auto;padding:6px 12px'>Kopiraj broj</button><a class='btn btn-o' id='s-red' href='red.html' style='width:auto;padding:6px 12px'>Pratite mesto u redu</a></div></div>
+        <div style='margin:14px 0 4px'><a class='btn btn-o' id='s-nova' href='narudzbina.html' hidden style='width:auto'>+ Nova narudžbina</a></div>
         <div class='send'>
           <button class='btn btn-p' type='button' id='s-share' hidden>Pošalji fajl narudžbine</button>
           <a class='btn btn-p' id='s-mail' href='#'>Email program</a>
@@ -381,8 +383,22 @@ function showOk(title,help,mailOptions,uid,pay){
   qs('s-mail').hidden=qs('s-gm').hidden=!mailOptions;qs('s-dl').hidden=!mailOptions;
   sh.hidden=!mailOptions||!canShareFile(makeFile());
   qs('s-idbox').hidden=!uid;if(uid){qs('s-id').textContent=uid;qs('s-copy').textContent='Kopiraj broj';var rl=qs('s-red');if(rl)rl.href='red.html?id='+encodeURIComponent(uid)}
-  ok.classList.add('show');ok.scrollIntoView({behavior:'smooth',block:'nearest'});
+  /* narudžbina je poslata: sklanjamo formu i uvod, ostaje samo potvrda sa brojem, uplatom i sledećim koracima */
+  var poslata=!!(uid&&pay);
+  document.querySelector('.contact').classList.toggle('poslato',poslata);
+  f.classList.toggle('poslato',poslata);
+  var nv=qs('s-nova');if(nv)nv.hidden=!poslata;
+  ok.classList.add('show');
+  if(poslata){window.scrollTo({top:0,behavior:'smooth'})}else ok.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
+/* mejl potvrda sa brojem narudžbine i podacima za uplatu; ako ne uspe, ništa se ne prikazuje (broj i uplata su već na ekranu) */
+function mejlPotvrda(payload){
+  var box=qs('s-mejl');if(!box)return;
+  var c=window.AbortController?new AbortController():null,t=c?setTimeout(function(){c.abort()},20000):0;
+  fetch(SB_URL+'/functions/v1/posalji-potvrdu',{method:'POST',signal:c?c.signal:undefined,headers:{'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY},body:JSON.stringify({uid:payload.id})})
+   .then(function(r){clearTimeout(t);return r.json()}).then(function(j){
+     if(j&&j.ok&&j.poslato){box.textContent='Poslali smo potvrdu sa brojem narudžbine i podacima za uplatu na '+payload.klijent.email+'. Ako je nema, proverite spam.';box.hidden=false}
+   }).catch(function(){clearTimeout(t)})}
 function dupFail(dups,postojeci){
   var norm=function(s){return String(s||'').trim().replace(/\s+/g,' ').toLowerCase()},first=null;
   var want=dups.map(norm);
@@ -468,6 +484,7 @@ function sendOnline(payload){
     redPosle(payload);
     var sf=r.slikeFail||[];
     showOk('Hvala na narudžbini!',(sf.length?'Ove slike nisu stigle: '+sf.join(', ')+'. Pošaljite ih mejlom na zavrnisam@gmail.com i navedite broj narudžbine. ':'')+'Ništa više ne morate da šaljete, samo zapamtite broj narudžbine. Mesto u redu i rok uvek vidite na stranici Red čekanja.',false,payload.id,true);
+    mejlPotvrda(payload);
   }).catch(function(e){
     resetSend();if(window.console)console.warn('Slanje nije uspelo ('+stage+')',e);
     showOk(stage==='fajl'?'Narudžbina je upisana, ali fajl nije stigao. Pošaljite ga mejlom:':'Slanje direktno nije uspelo. Pošaljite narudžbinu ovim putem:',
@@ -849,5 +866,6 @@ ZSBack.guard(function(){return touched&&!(ok&&ok.classList.contains('show'))},'N
 function t(){touched=1;ZSBack.arm()}
 f.addEventListener('input',t);f.addEventListener('change',t)})();
 </script>
+<script src="logo-sraf.js" defer></script>
 </body>
 </html>

@@ -434,9 +434,9 @@ label.good input:not([type=checkbox]),label.good .phone-field{border-color:#3a9d
 .rsp svg .p,.rsp svg .pp{fill:#eaf2fb;stroke:#1a1d21;stroke-width:1.1;vector-effect:non-scaling-stroke;pointer-events:none}
 .rsp svg .pp.fr{fill:#eaf2fb}
 .rsp svg .ft{fill:rgba(88,96,105,.55);stroke:#1a1d21;stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}
-.rsp svg .fld{fill:#fff;cursor:pointer}.rsp svg .fld.on{fill:#f1f7fd}
+.rsp svg .fld{fill:#fff;cursor:pointer}.rsp svg .fld.on{fill:#e3effb}
 .rsp svg .sec{fill:transparent;cursor:pointer}.rsp svg .sec.on{fill:rgba(11,98,184,.12)}
-.rsp svg .selb{fill:none;stroke:#3e4649;stroke-width:1.4;stroke-dasharray:4 3;vector-effect:non-scaling-stroke;pointer-events:none}
+.rsp svg .selb{fill:none;stroke:#0b62b8;stroke-width:2.4;vector-effect:non-scaling-stroke;pointer-events:none}
 .rsp svg .hit{fill:transparent}.rsp svg .hit.ns{cursor:ns-resize}.rsp svg .hit.ew{cursor:ew-resize}
 .rsp svg .hd{stroke:#3e4649;stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
 .rsp svg text.hd{stroke:none;fill:#14171c;font-weight:700}
@@ -474,7 +474,7 @@ label.good input:not([type=checkbox]),label.good .phone-field{border-color:#3a9d
 .rsp-q{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0;font-size:.85rem;color:var(--muted)}
 .rsp-st{font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .rsp-s ol{list-style:none;margin:6px 0;padding:0;display:grid;gap:6px}
-.rsp-s li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px;border:1.5px solid var(--line);border-radius:50%}
+.rsp-s li{display:grid;gap:8px;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
 .rsp-s li.on{border-color:var(--accent);background:rgba(0,88,163,.06)}
 .rsp-s .stp{display:inline-flex;align-items:center;gap:6px;min-width:84px}.rsp-s .stp b{min-width:20px;text-align:center}
 .rsp-s .stp button{width:30px;height:30px;padding:0;font-size:1.1rem}
@@ -746,8 +746,8 @@ tr:hover td{background:#F8FAFC}
 .who li{padding-left:32px}
 
 /* FAQ */
-#faq .head{text-align:center}
-.faq{max-width:860px;margin:0 auto;display:grid;gap:12px}
+#faq .head{text-align:left}
+.faq{max-width:860px;margin:0;display:grid;gap:12px}
 details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0;overflow:hidden}
 summary{padding:16px 56px 16px 22px;font:700 .98rem var(--sans);color:var(--accent)}
 summary::after{content:"+";right:22px;font:500 1.4rem var(--mono);color:var(--yellow)}
@@ -991,3 +991,46 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:
 .fz-empty{grid-column:1/-1;padding:26px;border:1.5px dashed var(--line);border-radius:16px;color:var(--muted);text-align:center}
 .fz-foot{margin:18px 0 0;font-size:.9rem;color:var(--muted)}
 @media (max-width:760px){.fz-list{grid-template-columns:1fr}.fz-sel,.fz-sel select{width:100%}}
+
+/* uređivač rasporeda: čitljiviji kontrolni deo */
+.rsp-step{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.98rem;margin-bottom:10px;color:var(--text)}
+.rsp-step small{font-weight:500;color:var(--muted)}
+.rsp-n{flex:none;display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:7px;background:var(--accent);color:var(--on-accent,#fff);font:700 .85rem var(--sans)}
+.rsp-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.rsp .rsp-tab{padding:8px 14px;font-weight:600}
+.rsp .rsp-tab.on{background:#0b62b8;border-color:#0b62b8;color:#fff}
+.rsp-s li .sr-top,.rsp-s li .sr-bot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rsp-s li .sr-bot{justify-content:space-between}
+.rsp-s .sr-num{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--line);font:700 .8rem var(--sans)}
+.rsp-s li.on .sr-num{background:var(--accent);color:var(--on-accent,#fff)}
+.rsp-s .mv{margin-left:auto}
+.rsp button.rm{border-color:#c0392b;background:#fff3f1;color:#a52a1f;font-weight:700;padding:8px 12px;min-height:36px}
+.rsp button.rm:hover:not(:disabled){background:#c0392b;border-color:#c0392b;color:#fff}
+.rsp svg .hinge{fill:#14171c;stroke:none;pointer-events:none}
+.rsp svg .ftag{cursor:pointer}
+.rsp svg .ftag rect{fill:#fff;stroke:#8f99a4;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.rsp svg .ftag text{fill:#3e4649;font-weight:700;pointer-events:none}
+.rsp svg .ftag.on rect{fill:#0b62b8;stroke:#0b62b8}.rsp svg .ftag.on text{fill:#fff}
+
+/* ===== Sraf preko logoa: povremeno se malo zavrne, na klik napravi pun krug ===== */
+.logo .logo-wrap{position:relative;display:block;width:64px;height:64px;flex:none}
+.logo .logo-wrap .logo-main{width:100%;height:100%}
+.logo .sraf{position:absolute;left:31.8%;top:32.2%;width:36.2%;height:36.2%;border-radius:50%;cursor:pointer;
+  transform:rotate(var(--sr,0deg)) scale(var(--ss,1.04));transition:transform .55s cubic-bezier(.3,1.4,.5,1),filter .2s;
+  filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.55));-webkit-tap-highlight-color:transparent}
+.logo .sraf img{display:block;width:100%;height:100%;pointer-events:none;user-select:none}
+.logo .sraf:hover{--ss:1.12;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.logo .sraf.klik{transition:transform .7s cubic-bezier(.4,0,.2,1)}
+@media (max-width:559px){.logo .logo-wrap{width:54px;height:54px}}
+@media (prefers-reduced-motion:reduce){.logo .sraf{transition:none}}
+
+.rsp button.rsp-undo{font-weight:600;padding:8px 14px}
+.rsp button.rsp-undo:disabled{opacity:.45;cursor:not-allowed}
+
+/* posle slanja narudžbine: samo potvrda, uplata i sledeći koraci */
+.contact.poslato{grid-template-columns:1fr;max-width:760px;margin-left:auto;margin-right:auto}
+.contact.poslato>div:first-child{display:none}
+form.poslato .wsteps,form.poslato .step:not([data-step="3"]),form.poslato .step[data-step="3"]>*:not(#ok){display:none!important}
+form.poslato .ok{background:transparent;padding:0;font-size:1rem}
+form.poslato .ok>strong{display:block;font-size:clamp(1.4rem,3.5vw,1.9rem);margin-bottom:14px}
+form.poslato #s-help{margin-top:14px!important}

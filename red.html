@@ -60,7 +60,7 @@ html,body{overflow-x:clip}
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="index.html" aria-label="ZavrniSam"><img class="logo-main" src="icons/logo-header.webp" width="64" height="64" alt="ZavrniSam" decoding="async"><span class="wmw"><small><span>Tehnički nacrti</span><span class="tg-dot" aria-hidden="true"> • </span><span>Krojna lista</span></small></span></a>
+    <a class="logo" href="index.html" aria-label="ZavrniSam"><span class="logo-wrap"><img class="logo-main" src="icons/logo-base.webp" width="64" height="64" alt="ZavrniSam" decoding="async"><span class="sraf" aria-hidden="true"><img src="icons/logo-sraf.webp" width="24" height="24" alt="" decoding="async" draggable="false"></span></span><span class="wmw"><small><span>Tehnički nacrti</span><span class="tg-dot" aria-hidden="true"> • </span><span>Krojna lista</span></small></span></a>
     <nav id="menu" aria-label="Glavni meni">
       <a href="index.html#kako">Kako funkcioniše</a>
       <a href="index.html#primer">Primer projekta</a>
@@ -136,7 +136,7 @@ var pub=null,cur=null;
 function rpc(fn,args){
   var c=window.AbortController?new AbortController():null,t=c?setTimeout(function(){c.abort()},20000):0;
   return fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',signal:c?c.signal:undefined,headers:{'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY},body:JSON.stringify(args||{})})
-   .then(function(r){clearTimeout(t);return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.message||'HTTP '+r.status);return j})},function(e){clearTimeout(t);throw e})}
+   .then(function(r){clearTimeout(t);return r.json().then(function(j){if(!r.ok){var er=new Error(j&&j.message||'HTTP '+r.status);er.http=true;throw er}return j})},function(e){clearTimeout(t);throw e})}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function fmt(n){return n==null?null:String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' RSD'}
 function dat(s){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?(+m[3])+'.'+(+m[2])+'.'+m[1]+'.':''}
@@ -154,14 +154,14 @@ function loadPublic(){
     .catch(function(){return rpc('red_pregled',{p_elem:1}).then(function(r){return (r.red||[]).map(function(x,i){return{poz:i+1,uid:x.uid,tip:x.tip,nivo:x.nivo,faza:x.faza}})})})
     .then(function(rows){pub=rows;paintList(null)})
     .catch(function(){$('rd-list').textContent='Lista trenutno nije dostupna. Pokušajte kasnije.'})}
-function paintList(d){
+function paintList(d,scroll,uid){
   var rows=pub||[];
   if(d&&d.red&&d.red.length){
     var by={};rows.forEach(function(x){by[x.uid]=x});
     rows=d.red.map(function(x){var o=by[x.uid]||{};
       return{uid:x.uid,tip:x.moj?(d.elementi&&d.elementi[0]):x.naziv,nivo:x.nivo,faza:x.faza||o.faza,poz:o.poz,datum:x.moj?d.datum:o.datum,moj:!!x.moj}})}
   $('rd-cnt').textContent=rows.length?'('+rows.length+')':'';
-  ZSRed.list($('rd-list'),{rows:rows,myUid:d?d.uid:null})}
+  ZSRed.list($('rd-list'),{rows:rows,myUid:d?d.uid:(uid||null),scrollToMe:!!scroll})}
 loadPublic();
 
 /* ===== moja narudžbina: mesto, rok, uplata (nivo se ne menja) ===== */
@@ -183,8 +183,18 @@ function render(d){
   if(d.faza==='predato'&&d.predato_at)box.appendChild(el('p','note','Završeno i predato '+dat(d.predato_at)+'.'));
   if(inQ){var b=el('button','btn btn-o','Pokaži moju narudžbinu u listi');b.type='button';b.style.cssText='width:auto;margin-top:10px';
     b.addEventListener('click',function(){var m=document.querySelector('#rd-list .zr-me');if(m)m.scrollIntoView({behavior:'smooth',block:'center'})});box.appendChild(b)}
-  out.appendChild(box);paintList(d);
-  out.scrollIntoView({behavior:'smooth',block:'nearest'})}
+  out.appendChild(box);paintList(d,true);}
+
+/* skraćen prikaz iz javne liste (kada detaljan upit nije dostupan) */
+function renderList(x,uid){
+  cur=null;var out=$('rd-out');out.hidden=false;out.textContent='';
+  var box=el('div','rd-box'),ey=el('div','eyebrow','Narudžbina ');var u=el('span',null,x.uid);u.setAttribute('data-notr','');ey.appendChild(u);box.appendChild(ey);
+  var f=null;FAZE.forEach(function(p){if(p[0]===(x.faza==='upit'?'ponuda':x.faza))f=p[1]});
+  box.appendChild(el('div','rd-big',x.poz!=null&&x.faza!=='predato'?'Mesto '+x.poz+' u listi':'Status: '+(f||'Narudžbina')));
+  var info=[];if(f)info.push('Faza: '+f);if(x.nivo)info.push('Nivo brzine: '+(NIVO[x.nivo]||x.nivo));if(x.datum)info.push('Rok za crtež: do '+dat(x.datum));
+  if(info.length)box.appendChild(el('p','note',info.join(' · ')));
+  box.appendChild(el('p','note','Vaša narudžbina je istaknuta u listi ispod.'));
+  out.appendChild(box);paintList(null,true,uid)}
 
 var T0=Date.now(),LAST=0;
 $('rd-form').addEventListener('submit',function(e){
@@ -197,11 +207,21 @@ $('rd-form').addEventListener('submit',function(e){
   if(Date.now()-LAST<3000){err.textContent='Sačekajte nekoliko sekundi pa pokušajte ponovo.';return}
   LAST=Date.now();
   go.disabled=true;go.textContent='Tražim…';
+  var done=function(){go.disabled=false;go.textContent='Prikaži'};
+  /* ako detaljan upit ne uspe, narudžbinu nalazimo u listi koja je već učitana: ističe se i skroluje se do nje */
+  var viaList=function(){
+    return(pub?Promise.resolve():loadPublic()).then(function(){
+      var hit=(pub||[]).filter(function(x){return x.uid===uid})[0];
+      done();
+      if(hit){renderList(hit,uid);return}
+      $('rd-out').hidden=true;
+      if(!pub){paintList(null);err.textContent='Nema veze sa serverom. Pokušajte ponovo.';return}
+      paintList(null);err.textContent='Ne nalazimo narudžbinu sa tim brojem. Proverite broj.'})};
   rpc('upit_status',{p_uid:uid}).then(function(r){
-    go.disabled=false;go.textContent='Prikaži';
-    if(r&&r.ok)render(r);
-    else{$('rd-out').hidden=true;paintList(null);err.textContent=r&&r.greska==='limit'?'Previše pokušaja. Probajte kasnije.':'Ne nalazimo narudžbinu sa tim brojem. Proverite broj.'}
-  }).catch(function(){go.disabled=false;go.textContent='Prikaži';err.textContent='Nema veze sa serverom. Pokušajte ponovo.'})});
+    if(r&&r.ok){done();render(r);return}
+    if(r&&r.greska==='limit'){done();$('rd-out').hidden=true;paintList(null);err.textContent='Previše pokušaja. Probajte kasnije.';return}
+    return viaList()
+  }).catch(function(){return viaList()})});
 var q=/[?&]id=([A-Za-z0-9-]+)/.exec(location.search);if(q)document.querySelector('[name=uid]').value=q[1].toUpperCase();
 document.getElementById('y').textContent=new Date().getFullYear();
 })();
@@ -219,5 +239,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList
 window.matchMedia('(min-width:1021px)').addEventListener('change',function(q){if(q.matches)set(false)});
 })();
 </script>
+<script src="logo-sraf.js" defer></script>
 </body>
 </html>
