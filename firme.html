@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gde seći i kantovati | ZavrniSam</title>
+<meta name="description" content="Spisak firmi po gradovima koje seku i kantuju ploče po krojnoj listi. Izaberite grad i pogledajte adrese i usluge.">
+<meta name="theme-color" content="#18314F">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icons/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=46">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html" aria-label="ZavrniSam"><span class="logo-wrap"><img class="logo-main" src="icons/logo-base.webp" width="64" height="64" alt="ZavrniSam" decoding="async"><span class="sraf" aria-hidden="true"><img class="sr-metal" src="icons/logo-sraf-metal.webp" width="24" height="24" alt="" decoding="async" draggable="false"><img class="sr-glare" src="icons/logo-sraf-glare.webp" width="24" height="24" alt="" decoding="async" draggable="false"><span class="sr-rot"><img src="icons/logo-sraf-cross.webp" width="24" height="24" alt="" decoding="async" draggable="false"></span></span></span><span class="wmw"><small><span>Tehnički nacrti</span><span class="tg-dot" aria-hidden="true"> • </span><span>Krojna lista</span></small></span></a>
+    <nav id="menu" aria-label="Glavni meni">
+      <a href="index.html#kako">Kako funkcioniše</a>
+      <a href="index.html#primer">Primer projekta</a>
+      <a href="index.html#cenovnik">Cenovnik</a>
+      <a href="firme.html" aria-current="page">Gde seći</a>
+      <a href="red.html">Red čekanja</a>
+      <a href="index.html#utisci">Utisci</a>
+      <a href="index.html#faq">Pitanja</a>
+      <a class="btn btn-p nav-inline-cta" href="index.html#saveti">Saveti pre slanja</a>
+    </nav>
+    <a class="btn btn-p nav-cta" href="index.html#saveti">Saveti</a>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Meni"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+<section id="firme" style="padding-top:48px">
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">Gde seći i kantovati</div><h1 style="font-size:clamp(1.8rem,4vw,2.6rem)">Pronađite firmu u svom gradu</h1><p class="lead" style="margin-top:12px">Sa krojnom listom idete u firmu koja vam odgovara po ceni, blizini i roku. Izaberite grad u kojem ste, ili najbliži vama, pa vidite sve firme za taj grad. Pre dolaska pozovite i proverite da li seku i kantuju ono što vam treba.</p></div>
+    <div class="fz-pick">
+      <span class="fz-lbl">Vaš grad ili najbliži grad</span>
+      <div class="fz-cities" id="fz-cities" role="group" aria-label="Grad"></div>
+      <div class="fz-geo-row"><button type="button" class="fz-near" id="fz-near">Pronađi najbliži grad</button><span class="fz-geo" id="fz-geo" aria-live="polite"></span></div>
+    </div>
+    <div class="fz-filters" id="fz-filters" hidden>
+      <div class="fz-chips" role="group" aria-label="Usluge">
+        <button type="button" class="fz-chip" data-u="secenje" aria-pressed="false">Sečenje</button>
+        <button type="button" class="fz-chip" data-u="kantovanje" aria-pressed="false">Kantovanje</button>
+        <button type="button" class="fz-chip" data-u="cnc" aria-pressed="false">CNC</button>
+      </div>
+      <label class="fz-ok"><input type="checkbox" id="fz-ok"> <span>Samo proverene adrese</span></label>
+    </div>
+    <p class="fz-count" id="fz-count" aria-live="polite"></p>
+    <div id="fz-list" class="fz-list"></div>
+    <p class="fz-foot">Znate firmu koja fali ili je neka adresa pogrešna? <a href="mailto:zavrnisam@gmail.com?subject=Spisak%20firmi%20za%20se%C4%8Denje">Javite nam</a>.</p>
+  </div>
+</section>
+
+<section class="alt" id="kako-do-ploca">
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">Vodič</div><h2>Kako do isečenih i kantovanih ploča</h2><p class="lead" style="margin-top:12px">Krojna lista je univerzalna: u njoj su mere, količine, smer šare i kantovanje, pa je može da prihvati svaka firma koja seče i kantuje. Evo kako da prođete bez gubljenja vremena i novca.</p></div>
+
+    <ol class="fz-steps">
+      <li><span class="n">1</span><div><h3>Izaberite dve ili tri firme</h3><p>Iz spiska iznad uzmite firme u vašoj blizini. Svaka radi malo drugačije, pa nije dovoljno gledati samo cenu.</p></div></li>
+      <li><span class="n">2</span><div><h3>Pošaljite im krojnu listu</h3><p>Mejlom ili porukom, pre odlaska, da vam daju ponudu i rok. Tako se razlika među firmama vidi odmah.</p></div></li>
+      <li><span class="n">3</span><div><h3>Dekor birate u radnji</h3><p>Ne morate ga znati unapred ni kupovati materijal u određenoj firmi. Dekor birate uživo, kad nosite krojnu listu.</p></div></li>
+      <li><span class="n">4</span><div><h3>Proverite pri preuzimanju</h3><p>Pre plaćanja prebrojte delove, uporedite mere sa listom, pogledajte kant i smer šare, i da nema oštećenih ivica.</p></div></li>
+    </ol>
+
+    <div class="fz-info">
+      <article class="fz-box">
+        <h3>Šta pitati firmu</h3>
+        <ul>
+          <li>Da li seku ploče koje ne kupite kod njih, ili samo svoj materijal?</li>
+          <li>Kako računaju cenu: po rezu, po metru ili po tabli, i da li kantovanje i bušenje idu posebno?</li>
+          <li>Koje debljine kanta imaju i da li im odgovara smer šare iz krojne liste?</li>
+          <li>Imaju li minimalni iznos ili broj delova, i koji je rok?</li>
+          <li>Kakav format krojne liste im je najlakši (slika, PDF ili tabela)?</li>
+        </ul>
+      </article>
+
+      <article class="fz-box">
+        <h3>Kad firma predloži drugačije</h3>
+        <p>Saslušajte ih. Rade to svaki dan i znaju svoje mašine, table i kante, pa često predlože praktičnu sitnicu: drugačiji raspored delova na tabli, deblji kant na vidljivim ivicama ili drugi način bušenja.</p>
+        <p><b>Menja samo način izrade, a ne mere?</b> Nema potrebe da nas pitate.</p>
+        <p><b>Menja mere, smer šare ili raspored elemenata?</b> Javite nam pre sečenja da uskladimo nacrt i krojnu listu, da se sve poklopi pri sklapanju. Jedna runda izmena je u ceni.</p>
+      </article>
+
+      <article class="fz-box">
+        <h3>Kako da se raspitate o firmi</h3>
+        <ul>
+          <li>Pozovite i proverite da li rade ono što vam treba, jer se usluge i radno vreme menjaju. Zato uz neke adrese piše „proveriti“.</li>
+          <li>Pogledajte ocene i komentare na mapi, i pitajte poznanike koji su već sekli ploče.</li>
+          <li>Zamolite da vam ponudu pošalju pisano, sa cenom po komadu ili po metru i rokom.</li>
+          <li>Ako vam je neka firma prvi put, počnite od manjeg posla pa tek onda šaljite ceo projekat.</li>
+          <li>Pre sečenja pitajte da li će proveriti mere i smer šare sa vama, jer se loše sečena ploča ne može vratiti.</li>
+        </ul>
+      </article>
+
+      <article class="fz-box">
+        <h3>Šta je na nama, a šta na firmi</h3>
+        <ul>
+          <li><b>Mi:</b> nacrt, krojna lista sa merama za sečenje, kantovanje i smerom šare, bušenje i šema sklapanja.</li>
+          <li><b>Firma:</b> sečenje i kantovanje ploča po listi, a kod nekih i bušenje i CNC.</li>
+          <li><b>Vi:</b> izbor firme i dekora, preuzimanje i sklapanje.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong>Zavrni<i>Sam</i></strong><br>Nameštaj po meri na papiru, ostalo je šrafilica</div>
+    <div>Email: <a href='mailto:zavrnisam@gmail.com'>zavrnisam@gmail.com</a><br>Poslujemo online, širom Srbije</div>
+    <div>© <span id="y"></span> ZavrniSam</div>
+  </div>
+</footer>
+
+<script src="back-guard.js"></script>
+<script>
+/* ===== Spisak firmi za sečenje: čita firme.json, prikazuje firme tek kad se izabere grad ===== */
+(function(){
+  var list=document.getElementById('fz-list');if(!list)return;
+  var box=document.getElementById('fz-cities'),near=document.getElementById('fz-near'),geo=document.getElementById('fz-geo'),flt=document.getElementById('fz-filters');
+  var ok=document.getElementById('fz-ok'),cnt=document.getElementById('fz-count');
+  var NAZ={secenje:'Sečenje',kantovanje:'Kantovanje',cnc:'CNC'},data=[],on={},city='';
+  var ALIAS={'Novi Beograd':'Beograd','Futog':'Novi Sad','Veternik':'Novi Sad'};
+  /* približne koordinate gradova iz spiska, samo za "najbliži grad" (računa se u pregledaču, ništa se ne šalje) */
+  var XY={'Beograd':[44.787,20.457],'Novi Sad':[45.267,19.833],'Niš':[43.320,21.896],'Kragujevac':[44.012,20.911],'Pančevo':[44.870,20.640],'Smederevo':[44.665,20.927],'Nova Pazova':[44.945,20.216],'Stara Pazova':[44.985,20.160],'Ivanjica':[43.580,20.230]};
+  var esc=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var strip=function(g){return String(g).replace(/\s*\(.*\)\s*$/,'')};
+  var base=function(g){var b=strip(g);return ALIAS[b]||b};
+  function url(u){return /^https?:\/\//.test(u||'')?u:''}
+  function km(a,b){var R=6371,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)*Math.sin(dn/2);return 2*R*Math.asin(Math.sqrt(x))}
+  function save(c){try{localStorage.setItem('zs_grad',c)}catch(e){}}
+  function setCity(c,quiet){
+    city=c;if(!quiet)save(c);
+    [].forEach.call(box.querySelectorAll('.fz-city'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-g')===c?'true':'false')});
+    flt.hidden=!c;render();
+  }
+  function render(){
+    if(!city){cnt.textContent='';list.innerHTML='<div class="fz-empty">Izaberite grad da vidite firme koje seku i kantuju ploče.</div>';return}
+    var only=ok.checked,keys=Object.keys(on).filter(function(k){return on[k]}),out=[];
+    data.forEach(function(f){
+      if(keys.some(function(k){return (f.usluge||[]).indexOf(k)<0}))return;
+      var locs=(f.lokacije||[]).filter(function(l){return base(l.grad)===city&&(!only||l.status==='potvrdjeno')});
+      if(!locs.length)return;
+      out.push({f:f,locs:locs});
+    });
+    out.sort(function(a,b){return (b.f.usluge||[]).length-(a.f.usluge||[]).length||b.locs.length-a.locs.length||a.f.naziv.localeCompare(b.f.naziv,'sr')});
+    cnt.textContent=out.length?(city+': '+out.length+' '+(out.length===1?'firma':'firmi')):'';
+    if(!out.length){list.innerHTML='<div class="fz-empty">Nema firmi za ovaj izbor. Skinite neki filter ili izaberite najbliži veći grad.</div>';return}
+    list.innerHTML=out.map(function(o){
+      var f=o.f,site=url(f.sajt),tags=(f.usluge||[]).map(function(u){return '<span>'+esc(NAZ[u]||u)+'</span>'}).join('');
+      if(f.usluge_proveriti||!(f.usluge||[]).length)tags+='<span class="q">Usluge proveriti</span>';
+      var ls=o.locs.map(function(l){
+        var known=!/proverava/.test(l.adresa||''),q=encodeURIComponent((known?l.adresa+', ':'')+strip(l.grad)+', Srbija');
+        return '<li><b>'+esc(l.grad)+'</b>, '+esc(l.adresa)+(l.tip?' <small>· '+esc(l.tip)+'</small>':'')+(l.status==='potvrdjeno'?'':'<span class="fz-badge">proveriti</span>')+' <a class="fz-map" href="https://www.google.com/maps/search/?api=1&query='+q+'" target="_blank" rel="noopener noreferrer">Mapa</a>'+(l.napomena?'<br><small>'+esc(l.napomena)+'</small>':'')+'</li>';
+      }).join('');
+      return '<article class="fz-card"><h3>'+(site?'<a href="'+esc(site)+'" target="_blank" rel="noopener noreferrer">'+esc(f.naziv)+'</a>':esc(f.naziv))+'</h3><div class="fz-tags">'+tags+'</div><p>'+esc(f.opis)+'</p><ul class="fz-locs">'+ls+'</ul>'+(f.napomena?'<p class="fz-n">'+esc(f.napomena)+'</p>':'')+'</article>';
+    }).join('');
+  }
+  function init(j){
+    data=(j&&Array.isArray(j.firme))?j.firme:[];
+    if(!data.length){box.hidden=near.hidden=true;list.innerHTML='<div class="fz-empty">Spisak se trenutno ne učitava. Pokušajte ponovo malo kasnije.</div>';return}
+    var c={};data.forEach(function(f){var seen={};(f.lokacije||[]).forEach(function(l){var g=base(l.grad);if(!seen[g]){seen[g]=1;c[g]=(c[g]||0)+1}})});
+    Object.keys(c).sort(function(a,b){return c[b]-c[a]||a.localeCompare(b,'sr')}).forEach(function(g){
+      var b=document.createElement('button');b.type='button';b.className='fz-city';b.setAttribute('data-g',g);b.setAttribute('aria-pressed','false');
+      b.innerHTML=esc(g)+' <small>'+c[g]+'</small>';box.appendChild(b)});
+    var s='';try{s=localStorage.getItem('zs_grad')||''}catch(e){}
+    if(s&&c[s])setCity(s,true);else render();
+  }
+  box.addEventListener('click',function(e){var b=e.target.closest('.fz-city');if(!b)return;geo.textContent='';setCity(b.getAttribute('data-g'))});
+  ok.addEventListener('change',render);
+  [].forEach.call(document.querySelectorAll('.fz-chip'),function(b){b.addEventListener('click',function(){var u=b.getAttribute('data-u');on[u]=!on[u];b.setAttribute('aria-pressed',on[u]?'true':'false');render()})});
+  near.addEventListener('click',function(){
+    if(!navigator.geolocation){geo.textContent='Pregledač ne podržava određivanje lokacije. Izaberite grad iznad.';return}
+    geo.textContent='Tražim…';near.disabled=true;
+    navigator.geolocation.getCurrentPosition(function(p){
+      near.disabled=false;var me=[p.coords.latitude,p.coords.longitude],best=null,bd=1e9;
+      [].forEach.call(box.querySelectorAll('.fz-city'),function(b){var g=b.getAttribute('data-g'),xy=XY[g];if(!xy)return;var d=km(me,xy);if(d<bd){bd=d;best=g}});
+      if(!best){geo.textContent='Ne možemo da odredimo najbliži grad. Izaberite ga iznad.';return}
+      setCity(best);geo.textContent='Najbliži grad sa firmama: '+best+(bd>=5?' (oko '+Math.round(bd)+' km)':'')+'. Lokacija se ne čuva niti šalje.';
+    },function(){near.disabled=false;geo.textContent='Lokacija nije dostupna. Izaberite grad iznad.'},{timeout:9000,maximumAge:600000});
+  });
+  fetch('firme.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(init).catch(function(){init(null)});
+})();
+</script>
+<script>
+(function(){
+var h=document.querySelector('header'),b=document.getElementById('burger'),m=document.getElementById('menu');
+if(!h||!b||!m)return;
+function set(o){h.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o?'true':'false')}
+b.addEventListener('click',function(e){e.stopPropagation();set(!h.classList.contains('menu-open'))});
+m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('click',function(e){if(!h.contains(e.target))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('menu-open')){set(false);b.focus()}});
+window.matchMedia('(min-width:1021px)').addEventListener('change',function(q){if(q.matches)set(false)});
+})();
+</script>
+<script src="logo-sraf.js" defer></script>
+</body>
+</html>
