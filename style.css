@@ -1015,14 +1015,14 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:
 /* ===== Sraf preko logoa: povremeno se malo zavrne, na klik napravi pun krug ===== */
 .logo .logo-wrap{position:relative;display:block;width:64px;height:64px;flex:none}
 .logo .logo-wrap .logo-main{width:100%;height:100%}
-.logo .sraf{position:absolute;left:31.8%;top:32.2%;width:36.2%;height:36.2%;border-radius:50%;cursor:pointer;
-  transform:rotate(var(--sr,0deg)) scale(var(--ss,1.04));transition:transform .55s cubic-bezier(.3,1.4,.5,1),filter .2s;
-  filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.55));-webkit-tap-highlight-color:transparent}
+.logo .sraf{position:absolute;left:20px;top:20.5px;width:24px;height:24px;   /* top 20.5 = sraf spušten za ~0.5px: rupa u logou je malo niže od geometrijskog centra */
+  border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}   /* bez senke: pomerala je vizuelni centar srafa nadole */
+.logo .sraf .sr-rot{position:absolute;inset:0;transform:rotate(var(--sr,0deg));transition:transform .55s cubic-bezier(.3,1.4,.5,1)}
 .logo .sraf img{display:block;width:100%;height:100%;pointer-events:none;user-select:none}
-.logo .sraf:hover{--ss:1.12;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
-.logo .sraf.klik{transition:transform .7s cubic-bezier(.4,0,.2,1)}
-@media (max-width:559px){.logo .logo-wrap{width:54px;height:54px}}
-@media (prefers-reduced-motion:reduce){.logo .sraf{transition:none}}
+.logo .sraf .sr-metal,.logo .sraf .sr-glare{position:absolute;inset:0}   /* metal i odsjaj su nepomični; okreće se samo krst */
+.logo .sraf.klik .sr-rot{transition:transform .7s cubic-bezier(.45,.05,.25,1)}
+@media (max-width:559px){.logo .logo-wrap{width:54px;height:54px}.logo .sraf{left:17px;top:17.4px;width:20px;height:20px}}
+@media (prefers-reduced-motion:reduce){.logo .sraf .sr-rot{transition:none}}
 
 .rsp button.rsp-undo{font-weight:600;padding:8px 14px}
 .rsp button.rsp-undo:disabled{opacity:.45;cursor:not-allowed}
@@ -1048,3 +1048,23 @@ form.poslato #s-help{margin-top:14px!important}
 .fz-near:disabled{opacity:.6}
 .fz-geo{font-size:.88rem;color:var(--muted)}
 .fz-filters[hidden]{display:none}
+
+/* v53: opcije rasporeda u prozoru (dodir na crtež), traka sa vratima ispod crteža */
+.rsp-tb{display:grid;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.rsp-tbr{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rsp-tip{margin:0;font-size:.84rem;color:var(--muted)}
+.rsp-pop{display:none}.rsp-pop.open{display:block}
+.rsp-pc{display:flex;flex-direction:column;max-height:calc(100vh - 110px);border:1.5px solid var(--accent);border-radius:14px;background:var(--surface);box-shadow:0 10px 30px rgba(15,23,42,.18);overflow:hidden}
+.rsp-ph{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px 10px 14px;border-bottom:1px solid var(--line);background:var(--bg)}
+.rsp-pb{overflow:auto;padding:12px;display:grid;gap:12px;min-height:0;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.rsp-pf{padding:10px 12px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
+.rsp button.rsp-x{width:38px;height:38px;padding:0;font-size:1rem}
+.rsp-sh{font-weight:700;font-size:.95rem;margin-bottom:8px}.rsp-sh small{font-weight:500;color:var(--muted)}
+.rsp svg .dhit{fill:transparent;cursor:pointer;pointer-events:all}
+.rsp-s li .sr-bot{gap:8px;flex-wrap:wrap}
+@media(max-width:820px){
+  .rsp-pop.open{position:fixed;left:0;right:0;bottom:0;z-index:90}
+  .rsp-pop.open .rsp-pc{border-radius:16px 16px 0 0;border-bottom:0;max-height:56vh;box-shadow:0 -8px 28px rgba(15,23,42,.22)}
+  body.zs-pop{padding-bottom:58vh}
+  .rsp-draw{scroll-margin-top:76px}
+}

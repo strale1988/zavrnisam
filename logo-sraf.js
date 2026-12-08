@@ -1,29 +1,39 @@
-/* Sraf u logou: povremeno se malo zavrne (zanimljivosti radi), na klik napravi pun krug.
-   Klik na sraf ne vodi na link; klik na ostatak logoa radi kao i pre. */
+/* Sraf u logou: povremeno se malo zavrne pa se vrati, na klik napravi pun krug, na hover se okrene za 45°.
+   Sraf se uvek zaustavi pod pravim uglom (krst uspravan). Slojevi: metal (nepomičan), odsjaj (nepomičan), krst (jedini se okreće). Bez skaliranja. Klik na sraf ne vodi na link. */
 (function () {
   var sr = document.querySelector('.logo .sraf');
   if (!sr) return;
-  var ugao = 0, busy = false, t = null;
+  var rots = sr.querySelectorAll('.sr-rot'), busy = false, hov = false, t = null;
   var mirno = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function postavi(a) { ugao = a; sr.style.setProperty('--sr', a + 'deg'); }
+  function postavi(a) { sr.style.setProperty('--sr', a + 'deg'); }
+  function tiho(a) { rots.forEach(function (r) { r.style.transition = 'none'; }); postavi(a); void sr.offsetWidth; rots.forEach(function (r) { r.style.transition = ''; }); }
+  function trenutni() {   /* stvarni ugao u ovom trenutku (i usred animacije) */
+    if (!rots.length) return 0;
+    var m = getComputedStyle(rots[0]).transform; if (!m || m === 'none') return 0;
+    var v = m.match(/matrix\(([^)]+)\)/); if (!v) return 0; var p = v[1].split(',');
+    return Math.atan2(parseFloat(p[1]), parseFloat(p[0])) * 180 / Math.PI;
+  }
   function zavrni() {
-    if (busy || document.hidden) return;
+    if (busy || hov || document.hidden) return;
     var smer = Math.random() < 0.75 ? 1 : -1, d = (35 + Math.random() * 55) * smer;
-    postavi(ugao + d);
-    setTimeout(function () { if (!busy) postavi(ugao - d * 0.25); }, 700);   /* mali povratak, kao kad se odvijač olabavi */
+    postavi(d);
+    setTimeout(function () { if (!busy && !hov) postavi(0); }, 700);      /* vraća se u pravi ugao */
   }
   function raspored() { t = setTimeout(function () { zavrni(); raspored(); }, 5000 + Math.random() * 6000); }
   if (!mirno) raspored();
+  sr.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; hov = true; if (!busy && !mirno) postavi(45); });
+  sr.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'mouse') return; hov = false; if (!busy) postavi(0); });
   sr.addEventListener('click', function (e) {
     e.preventDefault(); e.stopPropagation();
     if (busy) return; busy = true;
+    var cur = trenutni(), meta = 360 * (Math.floor(cur / 360) + 1);
+    if (meta - cur < 270) meta += 360;                                       /* uvek bar skoro pun krug */
+    tiho(cur);                                                               /* kreće tačno odatle gde je sraf sada */
     sr.classList.add('klik');
-    sr.style.setProperty('--ss', '0.94');                                    /* malo se "utisne" */
-    postavi(ugao + 360);
-    setTimeout(function () { sr.style.removeProperty('--ss'); }, 350);
+    postavi(meta);                                                           /* završava na 360° = uspravan krst */
     setTimeout(function () {
       sr.classList.remove('klik'); busy = false;
-      ugao = ugao % 360; sr.style.transition = 'none'; postavi(ugao); void sr.offsetWidth; sr.style.transition = '';
-    }, 750);
+      tiho(0);                                                               /* isti izgled kao 360°, bez vidljivog skoka */
+    }, 760);
   });
 })();

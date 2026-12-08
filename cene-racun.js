@@ -180,7 +180,7 @@
         vrata = broj('broj_vrata', 'broj vrata'), klizna = broj('broj_klizna', 'broj kliznih krila'), ogl = broj('broj_ogledala', 'broj ogledala'),
         stakl = broj('broj_staklena', 'broj staklenih krila'), izv = broj('broj_izvlacni', 'broj izvlačnih elemenata'),
         sipke = broj('broj_sipki', 'broj šipki'), led = broj('broj_led', 'LED osvetljenje');
-    var krila = vrata + klizna + stakl, push = (e.otvaranje === 'Bez ručica (push)' || has('Bez ručica (push)')) ? Math.max(1, krila + fioke) : 0;
+    var krila = vrata + klizna + stakl, push = (e.broj_push != null && e.broj_push !== '' && !isNaN(+e.broj_push)) ? Math.max(0, Math.floor(+e.broj_push)) : ((e.otvaranje === 'Bez ručica (push)' || has('Bez ručica (push)')) ? Math.max(1, krila + fioke) : 0);
     var delova = (D.osnova || 0) + polja * (D.po_polju || 0) + police * (D.po_polici || 0) + fioke * (D.po_fioci || 0) + krila * (D.po_krilu || 0);
     return { miss: miss, ulaz: { naziv: e.naziv || ('Element ' + (i + 1)), tip: tip, sirina_mm: sir, visina_mm: vis, komada: 1,
       cnc: x.some(function (t) { return /CNC/i.test(t); }), fioke: fioke, vrata: vrata, klizna_vrata: klizna, ogledala: ogl, polja: polja, delova: delova,
