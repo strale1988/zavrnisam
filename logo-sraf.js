@@ -1,4 +1,4 @@
-/* Sraf u logou: povremeno se malo zavrne pa se vrati, na klik napravi pun krug, na hover se okrene za 45°.
+/* Sraf u logou: pri učitavanju kreće od 45° pa dolazi na 90°; povremeno se malo zavrne pa se vrati, na klik napravi pun krug, na hover se okrene za 45°.
    Sraf se uvek zaustavi pod pravim uglom (krst uspravan). Slojevi: metal (nepomičan), odsjaj (nepomičan), krst (jedini se okreće). Bez skaliranja. Klik na sraf ne vodi na link. */
 (function () {
   var sr = document.querySelector('.logo .sraf');
@@ -20,7 +20,18 @@
     setTimeout(function () { if (!busy && !hov) postavi(0); }, 700);      /* vraća se u pravi ugao */
   }
   function raspored() { t = setTimeout(function () { zavrni(); raspored(); }, 5000 + Math.random() * 6000); }
-  if (!mirno) raspored();
+  /* Pri učitavanju: sraf stoji pod 45°, pa se kad se stranica učita dovrši do 90° (uspravan krst) */
+  function uvod() {
+    busy = true; tiho(45);
+    function kreni() {
+      setTimeout(function () {
+        postavi(90);
+        setTimeout(function () { tiho(0); busy = false; if (hov) postavi(45); }, 700);   /* 90° izgleda isto kao 0°, bez vidljivog skoka */
+      }, 250);
+    }
+    if (document.readyState === 'complete') kreni(); else window.addEventListener('load', kreni, { once: true });
+  }
+  if (!mirno) { uvod(); raspored(); }
   sr.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; hov = true; if (!busy && !mirno) postavi(45); });
   sr.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'mouse') return; hov = false; if (!busy) postavi(0); });
   sr.addEventListener('click', function (e) {

@@ -1068,3 +1068,23 @@ form.poslato #s-help{margin-top:14px!important}
   body.zs-pop{padding-bottom:58vh}
   .rsp-draw{scroll-margin-top:76px}
 }
+
+/* ===== Primer paketa: gomila papira iz pravog PDF-a ===== */
+.stack{position:relative;height:clamp(420px,62vw,640px);background:var(--soft);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  --w:50%;--g:13%;background-image:radial-gradient(ellipse at 50% 100%,rgba(15,23,42,.10),transparent 60%)}
+.stack .sheet{position:absolute;left:50%;top:7%;width:var(--w);height:92%;margin:0;padding:0;border:1px solid var(--line);border-radius:3px;background:#fff;overflow:hidden;pointer-events:none;
+  transform-origin:50% 100%;transform:translateX(-50%) translateX(calc(var(--o,0)*var(--g))) rotate(calc(var(--o,0)*3.2deg));
+  box-shadow:0 1px 2px rgba(15,23,42,.1),0 14px 30px -12px rgba(15,23,42,.38);transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.stack .sheet[hidden]{display:none}
+.stack .sheet img{display:block;width:100%;height:auto}
+.stack .sheet::after{content:"";position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(transparent,#fff)}
+.stack .ghost{position:absolute;left:50%;top:7%;width:var(--w);height:92%;background:#fff;border:1px solid var(--line);border-radius:3px;transform-origin:50% 100%;
+  transform:translateX(-50%) translateX(calc(var(--o,0)*var(--g))) rotate(calc(var(--o,0)*3.2deg));box-shadow:0 10px 24px -12px rgba(15,23,42,.3)}
+.stack:hover .sheet{transform:translateX(-50%) translateX(calc(var(--o,0)*var(--g)*1.25)) rotate(calc(var(--o,0)*3.8deg))}
+.stack-cap{margin:12px 0 0;text-align:center;font:500 .85rem var(--sans);color:var(--muted)}
+.stack-cap b{font:700 .74rem var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+@media (max-width:700px){.stack{--w:68%;--g:9%}}
+
+/* Svi prozori primera (3D, nacrt, krojna lista, bušenje, šema) iste visine */
+#primer .v3stage,#primer .stack{height:clamp(440px,68vh,660px);border-radius:12px}
+@media (max-width:700px){#primer .v3stage,#primer .stack{height:clamp(400px,62vh,520px)}}
