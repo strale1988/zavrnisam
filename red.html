@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Red čekanja | ZavrniSam</title>
 <meta name="description" content="Svi vide sve narudžbine u redu čekanja. Pronađite svoju, vidite mesto, rok za crtež.">
+<link rel="canonical" href="https://zavrnisam.com/red.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sr_RS">
+<meta property="og:site_name" content="ZavrniSam">
+<meta property="og:title" content="Red čekanja | ZavrniSam">
+<meta property="og:description" content="Svi vide sve narudžbine u redu čekanja. Pronađite svoju, vidite mesto, rok za crtež.">
+<meta property="og:url" content="https://zavrnisam.com/red.html">
+<meta property="og:image" content="https://zavrnisam.com/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#18314F">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -25,10 +36,6 @@
 .rd-row label{display:block;font-size:.88rem;font-weight:600}
 .rd-row input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:var(--text)}
 .rd-row input:focus{outline:2px solid var(--accent);outline-offset:1px}
-.rd-steps{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
-.rd-step{font-size:.82rem;padding:5px 11px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
-.rd-step.done{background:var(--soft);color:var(--text)}
-.rd-step.now{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
 .rd-big{font-size:1.5rem;font-weight:800;margin:6px 0}
 .rd-tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}
 .rd-tier{display:block;border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;position:relative}
@@ -52,7 +59,7 @@
 .rd-item .t{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .rd-fair{overflow-wrap:anywhere}
 html,body{overflow-x:clip}
-@media(max-width:560px){.rd-box{padding:14px}.rd-stats{gap:8px;margin:20px 0}.rd-stat{padding:12px}.rd-stat b{font-size:1.5rem}.rd-tiers{grid-template-columns:1fr}.rd-fair{padding-left:18px}.rd-steps{gap:4px}.rd-step{font-size:.76rem;padding:4px 9px}.rd-item{flex-wrap:wrap;padding:8px 12px}}
+@media(max-width:560px){.rd-box{padding:14px}.rd-stats{gap:8px;margin:20px 0}.rd-stat{padding:12px}.rd-stat b{font-size:1.5rem}.rd-tiers{grid-template-columns:1fr}.rd-fair{padding-left:18px}.rd-item{flex-wrap:wrap;padding:8px 12px}}
 @media(prefers-reduced-motion:reduce){.rd-item{transition:none}}
 </style>
 </head>
@@ -132,13 +139,12 @@ var SB_URL='https://mlamsgpxlrubhvfnglkm.supabase.co',SB_KEY='sb_publishable_Kml
 var FAZE=[['ponuda','Narudžbina'],['crtez','Crtež'],['pregled','3D pregled'],['ostatak','Ostatak'],['paket','Paket'],['predato','Predato']];
 var NIVO={eko:'Ekonomično',standard:'Standard',brzo:'Brzo',hitno:'Hitno'};
 var $=function(i){return document.getElementById(i)};
-var pub=null,cur=null;
+var pub=null;
 function rpc(fn,args){
   var c=window.AbortController?new AbortController():null,t=c?setTimeout(function(){c.abort()},20000):0;
   return fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',signal:c?c.signal:undefined,headers:{'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY},body:JSON.stringify(args||{})})
    .then(function(r){clearTimeout(t);return r.json().then(function(j){if(!r.ok){var er=new Error(j&&j.message||'HTTP '+r.status);er.http=true;throw er}return j})},function(e){clearTimeout(t);throw e})}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
-function fmt(n){return n==null?null:String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' RSD'}
 function dat(s){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?(+m[3])+'.'+(+m[2])+'.'+m[1]+'.':''}
 
 /* ===== brojači ===== */
@@ -150,53 +156,27 @@ rpc('red_javni').then(function(s){
 
 /* ===== cela lista: svi vide sve narudžbine ===== */
 function loadPublic(){
-  return rpc('red_lista_sve').catch(function(){return rpc('red_lista')}).then(function(a){if(!Array.isArray(a))throw new Error('format');return a})
-    .catch(function(){return rpc('red_pregled',{p_elem:1}).then(function(r){return (r.red||[]).map(function(x,i){return{poz:i+1,uid:x.uid,tip:x.tip,nivo:x.nivo,faza:x.faza}})})})
+  return rpc('red_lista').then(function(a){if(!Array.isArray(a))throw new Error('format');return a})
     .then(function(rows){pub=rows;paintList(null)})
     .catch(function(){$('rd-list').textContent='Lista trenutno nije dostupna. Pokušajte kasnije.'})}
 function paintList(d,scroll,uid){
   var rows=pub||[];
-  if(d&&d.red&&d.red.length){
-    var by={};rows.forEach(function(x){by[x.uid]=x});
-    rows=d.red.map(function(x){var o=by[x.uid]||{};
-      return{uid:x.uid,tip:x.moj?(d.elementi&&d.elementi[0]):x.naziv,nivo:x.nivo,faza:x.faza||o.faza,poz:o.poz,datum:x.moj?d.datum:o.datum,moj:!!x.moj}})}
   $('rd-cnt').textContent=rows.length?'('+rows.length+')':'';
-  ZSRed.list($('rd-list'),{rows:rows,myUid:d?d.uid:(uid||null),scrollToMe:!!scroll})}
+  ZSRed.list($('rd-list'),{rows:rows,myUid:uid||null,scrollToMe:!!scroll})}
 loadPublic();
 
-/* ===== moja narudžbina: mesto, rok, uplata (nivo se ne menja) ===== */
-function render(d){
-  cur=d;var out=$('rd-out');out.hidden=false;out.textContent='';
-  var box=el('div','rd-box');
-  var ey=el('div','eyebrow','Narudžbina ');var u=el('span',null,d.uid);u.setAttribute('data-notr','');ey.appendChild(u);box.appendChild(ey);
-  if(d.status==='otkazano'){box.appendChild(el('div','rd-big','Otkazano'));out.appendChild(box);paintList(null);return}
-  var idx=FAZE.map(function(f){return f[0]}).indexOf(d.faza==='upit'?'ponuda':d.faza),st=el('div','rd-steps');
-  FAZE.forEach(function(f,i){st.appendChild(el('span','rd-step'+(i<idx?' done':i===idx?' now':''),f[1]))});
-  box.appendChild(st);
-  var inQ=d.poz!=null,placeno=d.faza!=='upit'&&d.faza!=='ponuda';
-  box.appendChild(el('div','rd-big',inQ?'Mesto '+d.poz+' od '+d.red_ukupno:'Status: '+FAZE[idx][1]));
-  var info=[];
-  if(d.nivo)info.push('Nivo brzine: '+(NIVO[d.nivo]||d.nivo));
-  if(d.cena!=null)info.push('Cena: '+fmt(d.cena));
-  if(info.length)box.appendChild(el('p','note',info.join(' · ')));
-  if(inQ&&d.datum)box.appendChild(el('p','note','Rok za crtež: do '+dat(d.datum)+''));
-  if(d.faza==='predato'&&d.predato_at)box.appendChild(el('p','note','Završeno i predato '+dat(d.predato_at)+'.'));
-  if(inQ){var b=el('button','btn btn-o','Pokaži moju narudžbinu u listi');b.type='button';b.style.cssText='width:auto;margin-top:10px';
-    b.addEventListener('click',function(){var m=document.querySelector('#rd-list .zr-me');if(m)m.scrollIntoView({behavior:'smooth',block:'center'})});box.appendChild(b)}
-  out.appendChild(box);paintList(d,true);}
-
-/* skraćen prikaz iz javne liste (kada detaljan upit nije dostupan) */
+/* prikaz narudžbine iz javne liste */
 function renderList(x,uid){
-  cur=null;var out=$('rd-out');out.hidden=false;out.textContent='';
+  var out=$('rd-out');out.hidden=false;out.textContent='';
   var box=el('div','rd-box'),ey=el('div','eyebrow','Narudžbina ');var u=el('span',null,x.uid);u.setAttribute('data-notr','');ey.appendChild(u);box.appendChild(ey);
-  var f=null;FAZE.forEach(function(p){if(p[0]===(x.faza==='upit'?'ponuda':x.faza))f=p[1]});
+  var fz=x.faza||(x.placeno?'crtez':'ponuda'),f=null;FAZE.forEach(function(p){if(p[0]===(fz==='upit'?'ponuda':fz))f=p[1]});
   box.appendChild(el('div','rd-big',x.poz!=null&&x.faza!=='predato'?'Mesto '+x.poz+' u listi':'Status: '+(f||'Narudžbina')));
   var info=[];if(f)info.push('Faza: '+f);if(x.nivo)info.push('Nivo brzine: '+(NIVO[x.nivo]||x.nivo));if(x.datum)info.push('Rok za crtež: do '+dat(x.datum));
   if(info.length)box.appendChild(el('p','note',info.join(' · ')));
   box.appendChild(el('p','note','Vaša narudžbina je istaknuta u listi ispod.'));
   out.appendChild(box);paintList(null,true,uid)}
 
-var T0=Date.now(),LAST=0;
+var LAST=0;
 $('rd-form').addEventListener('submit',function(e){
   e.preventDefault();var f=e.target,err=$('rd-err'),go=$('rd-go');
   var uid=f.querySelector('[name=uid]').value.trim().toUpperCase();err.textContent='';
@@ -207,21 +187,13 @@ $('rd-form').addEventListener('submit',function(e){
   if(Date.now()-LAST<3000){err.textContent='Sačekajte nekoliko sekundi pa pokušajte ponovo.';return}
   LAST=Date.now();
   go.disabled=true;go.textContent='Tražim…';
-  var done=function(){go.disabled=false;go.textContent='Prikaži'};
-  /* ako detaljan upit ne uspe, narudžbinu nalazimo u listi koja je već učitana: ističe se i skroluje se do nje */
-  var viaList=function(){
-    return(pub?Promise.resolve():loadPublic()).then(function(){
-      var hit=(pub||[]).filter(function(x){return x.uid===uid})[0];
-      done();
-      if(hit){renderList(hit,uid);return}
-      $('rd-out').hidden=true;
-      if(!pub){paintList(null);err.textContent='Nema veze sa serverom. Pokušajte ponovo.';return}
-      paintList(null);err.textContent='Ne nalazimo narudžbinu sa tim brojem. Proverite broj.'})};
-  rpc('upit_status',{p_uid:uid}).then(function(r){
-    if(r&&r.ok){done();render(r);return}
-    if(r&&r.greska==='limit'){done();$('rd-out').hidden=true;paintList(null);err.textContent='Previše pokušaja. Probajte kasnije.';return}
-    return viaList()
-  }).catch(function(){return viaList()})});
+  /* narudžbinu nalazimo u javnoj listi: ističe se i skroluje se do nje */
+  (pub?Promise.resolve():loadPublic()).then(function(){
+    var hit=(pub||[]).filter(function(x){return x.uid===uid})[0];
+    go.disabled=false;go.textContent='Prikaži';
+    if(hit){renderList(hit,uid);return}
+    $('rd-out').hidden=true;paintList(null);
+    err.textContent=pub?'Ne nalazimo narudžbinu sa tim brojem. Proverite broj.':'Nema veze sa serverom. Pokušajte ponovo.'})});
 var q=/[?&]id=([A-Za-z0-9-]+)/.exec(location.search);if(q)document.querySelector('[name=uid]').value=q[1].toUpperCase();
 document.getElementById('y').textContent=new Date().getFullYear();
 })();
