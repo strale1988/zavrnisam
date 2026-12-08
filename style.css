@@ -1034,3 +1034,17 @@ form.poslato .wsteps,form.poslato .step:not([data-step="3"]),form.poslato .step[
 form.poslato .ok{background:transparent;padding:0;font-size:1rem}
 form.poslato .ok>strong{display:block;font-size:clamp(1.4rem,3.5vw,1.9rem);margin-bottom:14px}
 form.poslato #s-help{margin-top:14px!important}
+
+/* Gde seći: prvo izbor grada, firme tek posle */
+.fz-pick{margin:0 0 16px}
+.fz-lbl{display:block;font-size:.8rem;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.fz-cities{display:flex;flex-wrap:wrap;gap:8px}
+.fz-city{font:500 .95rem var(--sans);padding:9px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--text);cursor:pointer}
+.fz-city small{color:var(--muted);font-size:.78rem;margin-left:4px}
+.fz-city[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.fz-city[aria-pressed=true] small{color:inherit;opacity:.8}
+.fz-geo-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px}
+.fz-near{font:600 .92rem var(--sans);padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);cursor:pointer}
+.fz-near:disabled{opacity:.6}
+.fz-geo{font-size:.88rem;color:var(--muted)}
+.fz-filters[hidden]{display:none}

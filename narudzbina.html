@@ -62,10 +62,6 @@
         <label data-v><span class="lt">Broj telefona<i class="rq">*</i></span><div class="phone-field"><span class="phone-prefix" aria-hidden="true">+381</span><input name="telefon" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" required placeholder="64 123 4567" aria-label="Ostatak broja telefona posle +381"></div><span class="fe" role="alert"></span></label>
         <label data-v><span class="lt">Email<i class="rq">*</i></span><input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required placeholder="ime@primer.com"><span class="fe" role="alert"></span></label>
       </div>
-      <div class='row2'>
-        <label>Kako da vas kontaktiramo<select name="kontakt"><option value="">Bilo kako</option><option>Viber</option><option>WhatsApp</option><option>Email</option></select></label>
-        <label>Grad / adresa (neobavezno)<input name="adresa" type="text" autocomplete="street-address" maxlength="120" placeholder="npr. Novi Sad, Bulevar oslobođenja 1"></label>
-      </div>
         <div class="step-err" role="alert"></div>
         <div class="step-nav"><span></span><button type="button" class="btn btn-p" data-go="2">Dalje: Elementi →</button></div>
       </div>
@@ -263,7 +259,7 @@
     '<label><span class="lt">Otvaranje vrata i fioka</span><select data-field="push" name="item_'+n+'_push"><option>Sa ručicama</option><option>Bez ručica (push)</option></select></label></div></fieldset>'+
     '<label data-sidef hidden>Šarke na strani<select data-field="side" name="item_'+n+'_side"><option value="">Nije bitno / ne znam</option><option>Levo</option><option>Desno</option></select></label>'+
     '<div class="sub-box wide" data-kuh hidden><strong>Kuhinja – kako izgleda prostor</strong><div class="dims" style="margin-top:10px"><label>Oblik<select data-field="k_oblik" name="item_'+n+'_k_oblik"><option value="Ravna">Ravna (jedan zid)</option><option value="L">L (dva zida)</option><option value="U">U (tri zida)</option></select></label><label>Zid A<input data-field="k_a" name="item_'+n+'_k_a" type="number" inputmode="decimal" min="0" step="any" placeholder="dužina"></label><label data-kb hidden>Zid B<input data-field="k_b" name="item_'+n+'_k_b" type="number" inputmode="decimal" min="0" step="any" placeholder="dužina"></label><label data-kc hidden>Zid C<input data-field="k_c" name="item_'+n+'_k_c" type="number" inputmode="decimal" min="0" step="any" placeholder="dužina"></label></div><p class="note" style="margin:6px 0 10px">Dužine zidova upišite u istoj jedinici kao dimenzije iznad (cm ili mm). U polja Š × V × D iznad upišite najdužu stranu, visinu i dubinu elemenata.</p><fieldset class="chips" style="border:0;padding:0;margin:0"><legend>Aparati koji treba da uđu</legend><label><input type="checkbox" data-field="k_ap" name="item_'+n+'_k_ap" value="Sudopera"> Sudopera</label><label><input type="checkbox" data-field="k_ap" name="item_'+n+'_k_ap" value="Šporet / ploča za kuvanje"> Šporet / ploča</label><label><input type="checkbox" data-field="k_ap" name="item_'+n+'_k_ap" value="Sudomašina"> Sudomašina</label><label><input type="checkbox" data-field="k_ap" name="item_'+n+'_k_ap" value="Frižider"> Frižider</label><label><input type="checkbox" data-field="k_ap" name="item_'+n+'_k_ap" value="Visoki element"> Visoki element</label></fieldset></div>'+
-    '<fieldset class="chips wide"><legend>Dodatno za ovaj element</legend><label><input type="checkbox" data-field="extra" name="item_'+n+'_extra" value="Imam fotografiju / skicu"> Imam fotografiju / skicu</label><label><input type="checkbox" data-field="extra" name="item_'+n+'_extra" value="Nemam ideju, predložite mi rešenje"> Predložite mi rešenje</label><label><input type="checkbox" data-field="extra" name="item_'+n+'_extra" value="Priprema za CNC bušenje"> Priprema za CNC bušenje</label></fieldset>'+
+    '<fieldset class="chips wide"><legend>Dodatno za ovaj element</legend><label><input type="checkbox" data-field="extra" name="item_'+n+'_extra" value="Imam fotografiju / skicu"> Imam fotografiju / skicu</label><label><input type="checkbox" data-field="extra" name="item_'+n+'_extra" value="Nemam ideju, predložite mi rešenje"> Predložite mi rešenje</label></fieldset>'+
     '<div class="rdy wide" data-ready></div>'+
     '<label class="wide">Opis i želje<textarea data-field="description" name="item_'+n+'_description" placeholder="Sve što ne može da se nacrta: posebne mere polja, okov, razmaci, način spajanja i sve što vam je važno..."></textarea></label>'+
     '<label class="wide">Komentar / napomena<textarea data-field="comment" name="item_'+n+'_comment" placeholder="Dodatne napomene za ovaj element..."></textarea></label>'+
@@ -593,7 +589,7 @@ f.addEventListener('submit',function(e){
   var prezime=String(d.get('prezime')||'').trim().replace(/\s+/g,' ');
   var telefonUnet=String(d.get('telefon')||'').trim().replace(/\s+/g,' ');
   var email=String(d.get('email')||'').trim();
-  var adresa=String(d.get('adresa')||'').trim().replace(/\s+/g,' '),rok=String(d.get('rok')||''),kontakt=String(d.get('kontakt')||'');
+  var rok=String(d.get('rok')||'');
   var bad=window.zsValidateAll?window.zsValidateAll(true):null;
   if(bad){err.dataset.k='fields';err.textContent=window.zsFieldsMsg(bad.count);bad.first();return;}
   var telefon='+381 '+telefonUnet;
@@ -608,11 +604,11 @@ f.addEventListener('submit',function(e){
   var slug=(ime+'-'+prezime).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'dj').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'klijent';
   fileName='upit-'+slug+'-'+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+'-'+pad(now.getHours())+pad(now.getMinutes())+'.json';
   var uid=RED.uid;
-  var payload={format:'zavrnisam-upit',verzija:3,id:uid,nivo:RED.pick,rok:rok,kontakt:kontakt,poslato:now.toISOString(),hitno:items.urgent,klijent:{ime:ime,prezime:prezime,telefon:telefon,email:email,adresa:adresa},elementi:items.data};
+  var payload={format:'zavrnisam-upit',verzija:3,id:uid,nivo:RED.pick,rok:rok,poslato:now.toISOString(),hitno:items.urgent,klijent:{ime:ime,prezime:prezime,telefon:telefon,email:email},elementi:items.data};
   try{if(window.ZSCene&&window.ZS_CENE){payload.procena=ZSCene.cenaUpita(window.ZS_CENE,items.data);payload.procena.valuta=window.ZS_CENE.valuta;payload.procena.cene_od=window.ZS_CENE.azurirano}}catch(e){}
   payload.cena=redPayloadCena();window.ZS_PROCENA=payload.procena||null;window.ZS_FINAL=finalHtml(payload);window.ZS_UPL=uplData(payload);
   fileJson=JSON.stringify(payload,null,2);
-  mailBody='Poštovanje,\n\nu prilogu je fajl sa mojom narudžbinom ('+fileName+').\n\n'+ime+' '+prezime+'\nTelefon: '+telefon+'\nEmail: '+email+(adresa?'\nGrad / adresa: '+adresa:'')+(rok?'\nRok: '+rok:'')+(kontakt?'\nKontakt: '+kontakt:'')+'\nBroj narudžbine: '+uid+'\n';
+  mailBody='Poštovanje,\n\nu prilogu je fajl sa mojom narudžbinom ('+fileName+').\n\n'+ime+' '+prezime+'\nTelefon: '+telefon+'\nEmail: '+email+(rok?'\nRok: '+rok:'')+'\nBroj narudžbine: '+uid+'\n';
   mailSub=sub;
   qs('s-mail').href='mailto:'+TO+'?subject='+enc(sub)+'&body='+enc(mailBody);
   qs('s-gm').href='https://mail.google.com/mail/?view=cm&fs=1&to='+TO+'&su='+enc(sub)+'&body='+enc(mailBody);
@@ -791,8 +787,6 @@ qs('s-share').addEventListener('click',function(){
     c.appendChild(row('Ime i prezime',v('ime')+' '+v('prezime')));
     c.appendChild(row('Telefon','+381 '+v('telefon')));
     c.appendChild(row('Email',v('email')));
-    c.appendChild(row('Kontakt',v('kontakt')||'Bilo kako'));
-    if(v('adresa'))c.appendChild(row('Grad / adresa',v('adresa')));
     host.appendChild(c);
     var it=window.zsCollectItems?window.zsCollectItems():{data:[]},pan=document.querySelectorAll('.item-panel');
     it.data.forEach(function(d){

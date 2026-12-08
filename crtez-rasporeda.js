@@ -372,7 +372,7 @@
     });
     h.push('</ol><div class="rsp-row"><span class="rsp-st">Dodaj:</span>' + ['police', 'fioke', 'sipka', 'prazno'].map(function (k) { return '<button type="button" data-a="addsec" data-k="' + k + '">+ ' + KIND[k] + '</button>'; }).join('') +
       '<button type="button" data-a="autoh">Visine automatski</button></div>' +
-      '<p class="rsp-hint">Visinu ili širinu ostavite praznu (auto) da se rasporedi ravnomerno, ili upišite željenu meru. Ploče i pregrade možete i da povučete narandžastim ručicama na crtežu.</p></div></div>');
+      '<p class="rsp-hint">Visinu ili širinu ostavite praznu (auto) da se rasporedi ravnomerno, ili upišite željenu meru.</p></div></div>');
 
     /* vrata */
     var mode = st.kl ? 'kl' : (groups(st).length ? 'sarke' : 'nema');
@@ -639,7 +639,7 @@
     var host = panel.querySelector('[data-rsp-host]'); if (!host || (INST && INST.get(panel))) return;
     var inst = { id: ++SEQ, panel: panel, host: host, st: null, sel: { f: 0, s: 0 }, touched: false, confirmed: false, showDoors: true, msg: '', dm: { side: 'L' } };
     if (INST) INST.set(panel, inst);
-    host.innerHTML = '<div class="rsp" tabindex="-1"><div class="rsp-bar" aria-live="polite"></div><div class="rsp-body"><div class="rsp-draw"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crtež fronta elementa. Dodirnite polje da ga izaberete. Povucite ručice na pregradama i pločama da ih pomerite."></svg><p class="rsp-hint"><b class=\"rsp-key\"><i class=\"k-ns\" aria-hidden=\"true\">⇕</i> Povucite narandžastu ručicu</b> da pomerite ploču gore-dole (npr. granicu fioka i polica) ili <i class=\"k-ew\" aria-hidden=\"true\">⇔</i> levo-desno da promenite širinu polja. Dodirnite polje da ga izaberete. Ostatak crteža možete slobodno da skrolujete.</p></div><div class="rsp-c"></div></div><div class="rsp-sum"></div></div>';
+    host.innerHTML = '<div class="rsp" tabindex="-1"><div class="rsp-bar" aria-live="polite"></div><div class="rsp-body"><div class="rsp-draw"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crtež fronta elementa. Dodirnite polje da ga izaberete. Povucite ručice na pregradama i pločama da ih pomerite."></svg></div><div class="rsp-c"></div></div><div class="rsp-sum"></div></div>';
     inst.st = template(inst);
     host.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('button[data-a]') : null; if (!b || b.disabled) return;

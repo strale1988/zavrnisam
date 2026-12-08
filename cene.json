@@ -8,8 +8,8 @@
       {
         "id": "mali",
         "naziv": "Mali elementi",
-        "od": 2000,
-        "do": 3500,
+        "od": 1500,
+        "do": 2200,
         "jedinica": "RSD",
         "opis": "Cipelarnik, manja komoda, TV polica, radni sto.",
         "istaknuto": false
@@ -17,8 +17,8 @@
       {
         "id": "srednji",
         "naziv": "Srednji elementi / plakari",
-        "od": 3500,
-        "do": 6500,
+        "od": 1800,
+        "do": 3000,
         "jedinica": "RSD",
         "opis": "Garderober do 2 m, komoda sa fiokama.",
         "istaknuto": true
@@ -26,8 +26,8 @@
       {
         "id": "veliki",
         "naziv": "Veliki / američki plakari",
-        "od": 6500,
-        "do": 10000,
+        "od": 2200,
+        "do": 3800,
         "jedinica": "RSD",
         "opis": "Od poda do plafona, klizni sistemi.",
         "istaknuto": false
@@ -35,8 +35,8 @@
     ],
     "kuhinja": {
       "naziv": "Kuhinje po meri",
-      "od": 2500,
-      "do": 3500,
+      "od": 1500,
+      "do": 2200,
       "jedinica": "RSD / dužni metar",
       "opis": "Donji i gornji elementi.",
       "popust_od_metara": 5,
@@ -46,8 +46,8 @@
       "naziv": "Alternativni model",
       "od_procenat": 8,
       "do_procenat": 12,
-      "minimum": 2000,
-      "opis": "Minimum 2.000 RSD. Pogodno kada je projekat velik, a materijal skup."
+      "minimum": 1500,
+      "opis": "Minimum 1.500 RSD. Pogodno kada je projekat velik, a materijal skup."
     },
     "dodaci": {
       "cnc_procenat": 30
@@ -64,7 +64,7 @@
           "mera": "polja",
           "jedinica": "polje",
           "uracunato": 1,
-          "iznos": 300
+          "iznos": 150
         },
         {
           "id": "fioke",
@@ -72,7 +72,7 @@
           "mera": "fioke",
           "jedinica": "fioka",
           "uracunato": 0,
-          "iznos": 250
+          "iznos": 120
         },
         {
           "id": "vrata",
@@ -80,7 +80,7 @@
           "mera": "vrata",
           "jedinica": "krilo",
           "uracunato": 2,
-          "iznos": 150
+          "iznos": 80
         },
         {
           "id": "klizna",
@@ -88,7 +88,7 @@
           "mera": "klizna_vrata",
           "jedinica": "krilo",
           "uracunato": 0,
-          "iznos": 400
+          "iznos": 200
         },
         {
           "id": "ogledalo",
@@ -96,7 +96,7 @@
           "mera": "ogledala",
           "jedinica": "kom",
           "uracunato": 0,
-          "iznos": 200
+          "iznos": 100
         },
         {
           "id": "delovi",
@@ -104,7 +104,7 @@
           "mera": "delova",
           "jedinica": "deo",
           "uracunato": 25,
-          "iznos": 30
+          "iznos": 15
         },
         {
           "id": "sipke",
@@ -112,7 +112,7 @@
           "mera": "sipke",
           "jedinica": "kom",
           "uracunato": 0,
-          "iznos": 150
+          "iznos": 80
         },
         {
           "id": "push",
@@ -120,7 +120,7 @@
           "mera": "push_krila",
           "jedinica": "krilo",
           "uracunato": 0,
-          "iznos": 100
+          "iznos": 50
         },
         {
           "id": "led",
@@ -128,7 +128,7 @@
           "mera": "led",
           "jedinica": "kom",
           "uracunato": 0,
-          "iznos": 300
+          "iznos": 150
         },
         {
           "id": "izvlacni",
@@ -136,7 +136,7 @@
           "mera": "izvlacni",
           "jedinica": "kom",
           "uracunato": 0,
-          "iznos": 250
+          "iznos": 120
         },
         {
           "id": "staklo",
@@ -144,7 +144,7 @@
           "mera": "staklena",
           "jedinica": "krilo",
           "uracunato": 0,
-          "iznos": 200
+          "iznos": 100
         },
         {
           "id": "police",
@@ -152,7 +152,7 @@
           "mera": "police",
           "jedinica": "polica",
           "uracunato": 4,
-          "iznos": 50
+          "iznos": 30
         }
       ]
     },
@@ -184,7 +184,7 @@
         "do": null,
         "procenat": 20,
         "naslov": "za 5 i više elemenata",
-        "opis": "Opremate stan? Ovo je vaša kategorija. Kuhinje: −10% od 5 metara."
+        "opis": "Opremate stan? Ovo je vaša kategorija."
       }
     ],
     "popust_primena": "ukupan_iznos",
