@@ -1180,3 +1180,42 @@ form.poslato #s-help{margin-top:14px!important}
   .foot a[href^=mailto]{padding:0;display:inline}
   .foot>div:last-child{padding-top:16px;border-top:1px solid rgba(255,255,255,.14)}
 }
+
+/* ===== UX poboljšanja (telefon) ===== */
+@media (max-width:700px){
+  /* Nazad / Dalje uvek na vidiku u koracima elementa (nema skrolovanja do dna liste modela) */
+  .item-panel.on .pw-nav{position:sticky;bottom:0;z-index:20;margin:0 -16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-top:1px solid var(--line);box-shadow:0 -6px 16px rgba(24,49,79,.08)}
+}
+@media (max-width:560px){
+  /* "Šta dobijate": 2 × 2 umesto četiri duge kartice */
+  .trust{grid-template-columns:1fr 1fr;gap:10px;padding:28px 16px}
+  .trust>div{padding-top:10px}
+  .trust h3{font-size:1rem}
+  .trust p{font-size:.84rem;line-height:1.4;margin-top:4px}
+  .trust .ti{margin-bottom:8px}
+  /* tabovi pregleda projekta: jedan red koji se klizne, bez nejednakih redova */
+  .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs>*{flex:none;white-space:nowrap}
+  /* cene: precrtana cena se ne lomi na dva reda */
+  #cenovnik .price .was-price del{white-space:nowrap}
+  #cenovnik .price .was-price{font-size:.72rem}
+  #cenovnik .price .now-price{font-size:1.02rem}
+}
+
+
+/* ===== kvalitet: kontrast (WCAG AA), pristupačnost ===== */
+:root{--orange-a:#B04E16;--orange-a-d:#964113}
+/* tekst na narandžastoj podlozi i narandžasti tekst na svetloj: tamnija nijansa (min 4,5:1) */
+.btn-p,.hero-pill b,.badge,.pill,.trust .pt,#cenovnik .sale-sticker,.steps li:last-child .num{background:var(--orange-a);border-color:var(--orange-a)}
+@media (hover:hover){.btn-p:hover{background:var(--orange-a-d);border-color:var(--orange-a-d)}}
+.eyebrow,.cu,.tag,.stag,.steps li:nth-child(3) .stag,.steps li:last-child .stag,.pbar span,.plan-dim,.plan-foot a,.fz-tags span,.yes li::before,.hero-stats b.cu,.est .ev,.price.hl .tag,summary::after,.who .cu{color:var(--orange-a)}
+header .logo .wm span,.foot strong i,footer a:hover,.foot strong i{color:var(--yellow)}
+#upit-cta .eyebrow{color:#F3894A}
+.stars{color:#c77700}
+/* preskoči na sadržaj */
+.skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;background:var(--accent);color:#fff;border-radius:10px;font-weight:700;text-decoration:none;transition:top .15s}
+.skip:focus{top:max(12px,env(safe-area-inset-top,0px));outline:3px solid var(--yellow);outline-offset:2px}
+/* veće površine za dodir */
+.tab{min-height:40px}
+summary{min-height:44px}
