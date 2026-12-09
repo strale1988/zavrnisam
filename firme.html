@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=46">
+<link rel="stylesheet" href="style.css?v=50">
 </head>
 <body>
 
@@ -40,9 +40,10 @@
       <a href="red.html">Red čekanja</a>
       <a href="index.html#utisci">Utisci</a>
       <a href="index.html#faq">Pitanja</a>
-      <a class="btn btn-p nav-inline-cta" href="index.html#saveti">Saveti pre slanja</a>
+      <button type="button" class="lang" id="lang" data-notr aria-label="Prebaci na ćirilicu">ЋИР</button>
+      <a class="btn btn-p nav-inline-cta" href="narudzbina.html">Naručite</a>
     </nav>
-    <a class="btn btn-p nav-cta" href="index.html#saveti">Saveti</a>
+    <a class="btn btn-p nav-cta" href="narudzbina.html">Naručite</a>
     <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Meni"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -214,6 +215,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList
 window.matchMedia('(min-width:1021px)').addEventListener('change',function(q){if(q.matches)set(false)});
 })();
 </script>
+<script src="lang.js"></script>
 <script src="logo-sraf.js" defer></script>
 </body>
 </html>

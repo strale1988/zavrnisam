@@ -1149,3 +1149,34 @@ form.poslato #s-help{margin-top:14px!important}
   .pv-body{flex-direction:column}.pv-thumb{width:100%}
   .pw-nav .btn{flex:1}
 }
+
+/* ===== kompaktnije zaglavlje dok se radi element ===== */
+.ord-sec{padding-bottom:40px}
+.contact form .wsteps{margin:0 0 14px;gap:6px}
+.contact form .wsteps button{padding:6px 10px;font-size:.85rem;border-radius:10px}
+.contact form .wsteps .n{width:22px;height:22px;font-size:.78rem}
+.step[data-step="2"][data-mode="edit"] .extra-items>h3{display:none}
+.pw-title{display:none}
+.item-panel{gap:10px}
+.item-panel .item-head{gap:8px}
+.item-head strong{display:flex;align-items:center;gap:8px;min-width:0}
+.item-head .ih-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item-head .cnt{flex:none}
+.item-panel .item-head .remove-item{padding:5px 10px;font-size:.8rem;gap:6px}
+.item-panel .item-head .remove-item svg{width:14px;height:14px}
+.pw-steps button{padding:6px 8px}
+.pw-nav{margin-top:0;padding-top:12px}
+.step[data-step="2"] .extra-items{padding-top:0!important}
+.contact.wide-step{gap:0}
+.contact form .wsteps li.done .n{font-size:0}.contact form .wsteps li.done .n::before{font-size:.8rem}
+.item-panel{border:0;padding:0}
+.item-panel .item-head{padding-bottom:2px}
+/* footer na telefonu: jedna kolona, levo poravnato */
+@media(max-width:700px){
+  footer{padding:30px 0 calc(26px + env(safe-area-inset-bottom))}
+  .foot{flex-direction:column;align-items:flex-start;gap:18px}
+  .foot>div{width:100%;line-height:1.55}
+  .foot>div:first-child small,.foot>div:first-child br+*{font-size:.9rem}
+  .foot a[href^=mailto]{padding:0;display:inline}
+  .foot>div:last-child{padding-top:16px;border-top:1px solid rgba(255,255,255,.14)}
+}
