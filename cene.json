@@ -221,6 +221,20 @@
         ],
         "ako_klizna": "veliki"
       },
+      "Ormarić za kupatilo": {
+        "kategorija": "mali"
+      },
+      "Vitrina / servant": {
+        "kategorija": "mali",
+        "ako_fioke": "srednji"
+      },
+      "Garderober / hodnik": {
+        "kategorija": "srednji",
+        "ako_visina_mm": [
+          2000,
+          "veliki"
+        ]
+      },
       "Kuhinja": {
         "kuhinja": true
       },

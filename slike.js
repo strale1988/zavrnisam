@@ -15,7 +15,7 @@ function wrap(w,h,body,label){
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+f(-P)+' '+f(-P)+' '+f(w+2*P)+' '+f(h+2*P)+'" width="'+f(w+2*P)+'" height="'+f(h+2*P)+'" role="img" aria-label="'+(label||'')+'" focusable="false" style="max-width:100%;height:auto;display:block">'+body+'</svg>'}
 
 function cabinet(p,sc){
-  var W=p.w*sc,H=p.h*sc,pos=p.pos||'',nog=/nogic/i.test(pos),vis=/Visec/i.test(pos),base=(vis?0:(p.sk||0))*sc;
+  var W=p.w*sc,H=p.h*sc,pos=p.pos||'',nog=/nogic/i.test(pos),vis=/Vise[cć]/i.test(pos),base=(vis?0:(p.sk||0))*sc;
   if(base>H*.4)base=H*.4;
   var Hb=H-base,t=Math.max(1.6,18*sc),o='';
   /* postolje */
@@ -67,7 +67,7 @@ function sto(p,sc){
 function preset(p,sc){return p.sto?sto(p,sc):cabinet(p,sc)}
 function fit(list,mw,mh){var W=1,H=1;list.forEach(function(p){if(p.w>W)W=p.w;if(p.h>H)H=p.h});return Math.min(mw/W,mh/H)}
 
-var REP={'Plakar':1,'Komoda / cipelarnik':1,'TV komoda / polica':0,'Regal / biblioteka':0,'Radni sto':0};
+var REP={'Plakar':1,'Komoda / cipelarnik':1,'TV komoda / polica':0,'Regal / biblioteka':0,'Radni sto':0,'Ormarić za kupatilo':0,'Vitrina / servant':0,'Garderober / hodnik':0};
 function tip(k){var l=(window.ZS_PRESETI||{})[k];if(!l||!l.length)return '';var p=l[REP[k]||0];return preset(p,Math.min(100/p.w,76/p.h))}
 function own(){return wrap(92,70,'<rect x="6" y="6" width="80" height="52" rx="3" fill="none" stroke="'+INK+'" stroke-width="1.2" stroke-dasharray="4 3"/>'
   +'<path d="M6 66h80M6 63v6M86 63v6" stroke="'+ACC+'" stroke-width="1.5" fill="none" stroke-linecap="round"/>'

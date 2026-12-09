@@ -1030,7 +1030,7 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:
 /* posle slanja narudžbine: samo potvrda, uplata i sledeći koraci */
 .contact.poslato{grid-template-columns:1fr;max-width:760px;margin-left:auto;margin-right:auto}
 .contact.poslato>div:first-child{display:none}
-form.poslato .wsteps,form.poslato .step:not([data-step="3"]),form.poslato .step[data-step="3"]>*:not(#ok){display:none!important}
+form.poslato .wsteps,form.poslato .step:not([data-step="4"]),form.poslato .step[data-step="4"]>*:not(#ok){display:none!important}
 form.poslato .ok{background:transparent;padding:0;font-size:1rem}
 form.poslato .ok>strong{display:block;font-size:clamp(1.4rem,3.5vw,1.9rem);margin-bottom:14px}
 form.poslato #s-help{margin-top:14px!important}
@@ -1110,4 +1110,42 @@ form.poslato #s-help{margin-top:14px!important}
 @media (pointer:coarse){
   .tab{min-height:44px}
   footer a[href^="mailto"],.plan-foot a,.foot a{display:inline-block;padding:12px 0}
+}
+
+/* ===== čarobnjak po elementu ===== */
+.item-panel [data-ph]:not(.ph-on){display:none!important}
+.item-panel[data-phase="1"] .item-rest,.item-panel[data-phase="2"] .item-rest{display:none!important}
+.item-panel[data-phase="4"] .item-rest>:not([data-ph="4"]):not([data-ph]){display:none}
+.step[data-step="2"][data-mode="edit"] .list-only{display:none!important}
+.pw-steps{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.pw-steps li{flex:1;min-width:0}
+.pw-steps button{width:100%;display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--muted,#666);font:600 .82rem var(--sans);cursor:pointer;text-align:left}
+.pw-steps button:disabled{opacity:.45;cursor:default}
+.pw-steps .n{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--text);font-size:.78rem}
+.pw-steps .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pw-steps li.on button{border-color:var(--accent);color:var(--accent)}
+.pw-steps li.on .n{background:var(--accent);color:#fff}
+.pw-steps li.done .n{background:#3a9d5d;color:#fff;font-size:0}.pw-steps li.done .n::before{content:"✓";font-size:.8rem}
+.pw-title{margin:4px 0 0;font-size:1.1rem}
+.pw-err{margin:0;color:#c62f2f;font-weight:600;font-size:.9rem}.pw-err:empty{display:none}
+.pw-nav{display:flex;justify-content:space-between;gap:10px;margin-top:4px;padding-top:14px;border-top:1px solid var(--line)}
+.pw-nav .btn{width:auto}
+.item-panel .item-head strong{font-size:.95rem}
+.el-list{display:grid;gap:10px;margin:0 0 14px}
+.el-card{display:grid;grid-template-columns:120px 1fr auto;gap:14px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.el-thumb{display:flex;align-items:flex-end;justify-content:center;min-height:96px;background:#F1F5F9;border-radius:8px;padding:4px}
+.el-thumb svg{max-width:100%;height:auto;max-height:96px}
+.el-info{display:grid;gap:2px;min-width:0}.el-info strong{font-size:1rem}.el-info span{font-size:.86rem;color:var(--muted,#666)}
+.el-act{display:flex;flex-direction:column;gap:6px}.el-act .btn{width:auto;padding:6px 14px;font-size:.85rem}
+.el-del{color:#c62f2f;border-color:#c62f2f}
+.el-next{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px;border:1.5px dashed var(--accent);border-radius:12px;margin:0 0 14px}
+.el-next .el-q{margin:0}.el-next .btn{width:auto}
+.pv-body{display:flex;gap:14px;align-items:flex-start}.pv-rows{flex:1;min-width:0}
+.pv-thumb{flex:none;width:170px;display:flex;align-items:flex-end;justify-content:center;background:#F1F5F9;border-radius:8px;padding:6px}
+.pv-thumb svg{max-width:100%;height:auto}
+@media(max-width:560px){
+  .pw-steps .t{display:none}.pw-steps li.on .t{display:block}.pw-steps li.on{flex:2.4}
+  .el-card{grid-template-columns:84px 1fr}.el-act{grid-column:1/-1;flex-direction:row}.el-act .btn{flex:1}
+  .pv-body{flex-direction:column}.pv-thumb{width:100%}
+  .pw-nav .btn{flex:1}
 }
