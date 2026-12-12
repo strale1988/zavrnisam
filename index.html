@@ -129,7 +129,7 @@
     <div class="head"><div class="eyebrow">Procedura rada</div><h2>Kako funkcioniše ZavrniSam u 6 koraka</h2><p class="lead" style="margin-top:12px">Od vaše grube skice i mera zida do gotovog komada nameštaja u sobi: jasno, transparentno i bez skrivenih troškova.</p></div>
     <ol class="steps">
       <li><div class="num">01</div><span class="stag">ONLAJN UPIT</span><div><h3>Naručite i vidite cenu</h3><p>Unesite tip elementa, dimenzije (širina × visina × dubina) i broj komada (do 10 elemenata po porudžbini). Odmah vidite tačnu cenu i mesto u redu.</p></div></li>
-      <li><div class="num">02</div><span class="stag">REZERVACIJA</span><div><h3>Avans 50%</h3><p>Uplatom 50% avansa (brzo putem IPS QR koda ili standardne uplatnice) zaključavate svoj termin u redu čekanja i počinje izrada nacrta.</p></div></li>
+      <li><div class="num">02</div><span class="stag">REZERVACIJA</span><div><h3>Avans 50%</h3><p>Uplatom 50% avansa (brzo putem IPS QR koda ili standardne uplatnice) zaključavate svoj termin u redu čekanja i počinje izrada nacrta. Dok avans nije uplaćen, narudžbina se svakog sledećeg dana pomera nazad u redu.</p></div></li>
       <li><div class="num">03</div><span class="stag">+1 REVIZIJA</span><div><h3>Interaktivni 3D prikaz</h3><p>Dobijate link za 3D pregled vašeg elementa iz svih uglova (sa vodenim žigom, bez krojne liste). U cenu je uračunata jedna runda izmena po vašoj želji.</p></div></li>
       <li><div class="num">04</div><span class="stag">KOMPLETAN PDF</span><div><h3>Ostatak i paket</h3><p>Nakon odobrenja 3D modela, uplaćujete preostalih 50% i dobijate ceo paket: kotirane nacrte, krojnu listu, šemu bušenja, spisak okova i uputstvo.</p></div></li>
       <li><div class="num">05</div><span class="stag">STOVARIŠTE</span><div><h3>Materijal i sečenje</h3><p>Krojnu listu šaljete mejlom bilo kom stovarištu (Pinoles, Darex, Artinvest, lokalni drvni centar), birate dezen uživo i preuzimate isečene i kantovane ploče.</p></div></li>
@@ -197,7 +197,7 @@
       <div class="price"><span class="pill">−50%</span><span class="tag">Mali elementi</span><div class="amt promo-amt"><span class="was-price">Redovno: <del>1.500 – 2.200 RSD</del></span><span class="now-price">Praznično: 750 – 1.100 <small>RSD</small></span></div><p>Cipelarnik, manja komoda, TV polica, radni sto.</p></div>
       <div class="price"><span class="pill">−50%</span><span class="tag">Srednji elementi / plakari</span><div class="amt promo-amt"><span class="was-price">Redovno: <del>1.800 – 3.000 RSD</del></span><span class="now-price">Praznično: 900 – 1.500 <small>RSD</small></span></div><p>Garderober do 2 m, komoda sa fiokama.</p></div>
       <div class="price"><span class="pill">−50%</span><span class="tag">Veliki / američki plakari</span><div class="amt promo-amt"><span class="was-price">Redovno: <del>2.200 – 3.800 RSD</del></span><span class="now-price">Praznično: 1.100 – 1.900 <small>RSD</small></span></div><p>Od poda do plafona, klizni sistemi.</p></div>
-      <div class="price"><span class="tag">Kuhinje po meri</span><div class="amt"><b>Uskoro</b></div><p>Donji i gornji elementi.</p></div>
+      <div class="price"><span class="tag">Kuhinje po meri</span><div class="amt">1.500 – 2.200 <small>RSD / dužni metar</small></div><p>Donji i gornji elementi.</p></div>
     </div>
   <div class='disc' id='cenik-disc'>
       <div class='price'><span class='tag'>Popust na količinu</span><div class='amt'>−10% <small>za 2 elementa</small></div><p>Pravite komodu i TV policu? Drugi element je jeftiniji.</p></div>
@@ -299,7 +299,7 @@ document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click'
       return '<div class="amt promo-amt"><span class="was-price">Redovno: <del>'+fmt(od)+' – '+fmt(doC)+' '+esc(jedinica)+'</del></span><span class="now-price">'+(ak.naziv.indexOf('Praznič')==0?'Praznično':esc(ak.naziv))+': '+fmt(od*pf)+' – '+fmt(doC*pf)+' <small>'+esc(jedinica)+'</small></span></div>';
     }
     var pl=ak?'<span class="pill">\u2212'+ak.procenat+'%</span>':'';k.kategorije.forEach(function(x){h+='<div class="price'+''+'">'+pl+'<span class="tag">'+esc(x.naziv)+'</span>'+promoAmt(x.od,x['do'],x.jedinica)+'<p>'+esc(x.opis)+'</p></div>'});
-    h+='<div class="price"><span class="tag">'+esc(k.kuhinja.naziv)+'</span><div class="amt"><b>Uskoro</b></div><p>'+esc(k.kuhinja.opis)+'</p></div>';
+    h+='<div class="price">'+pl+'<span class="tag">'+esc(k.kuhinja.naziv)+'</span>'+promoAmt(k.kuhinja.od,k.kuhinja['do'],k.kuhinja.jedinica)+'<p>'+esc(k.kuhinja.opis)+' Crtate jedan zid po izgledima, uz gotove modele.</p></div>';
     document.getElementById('cenik-prices').innerHTML=h;
     /* nalepnica akcije: prati cene.json (nestaje kad akcija istekne ili se isključi, datum i procenat se uzimaju odatle) */
     var sw=document.querySelector('#cenovnik .sale-wrap');

@@ -170,6 +170,7 @@
     var S = (cene && cene.sajt) || {}, D = S.delovi || {}, d = e.dimenzije || {}, k = /mm/i.test(d.jedinica || '') ? 1 : 10,
         s = e.sadrzi || [], x = e.dodatno || [], miss = [], has = function (t) { return s.indexOf(t) > -1; },
         sir = num(d.sirina) * k, vis = num(d.visina) * k, tip = String(e.tip || '');
+    if (e.kuhinja) { var zz = e.kuhinja.zidovi_mm || e.kuhinja.zidovi || [], zsum = 0; for (var zi = 0; zi < zz.length; zi++) zsum += num(zz[zi]); if (zsum > 0) sir = zsum; }  /* kuhinja se računa po dužini zida */
     var nr = !!e.raspored_nepotvrdjen, nrIma = false, IZVEDENO = ['broj_polja', 'broj_polica', 'broj_fioka', 'broj_vrata', 'broj_klizna', 'broj_ogledala', 'broj_staklena', 'broj_sipki'];
     function broj(key, ime, min) {
       /* raspored sa crteža još nije potvrđen: umesto spiska brojeva traži se jedna stvar */
@@ -188,7 +189,7 @@
   }
   function cenaSajta(cene, elementi, danas) {
     if (!cene || !cene.crtanje) return null;
-    var out = { konacna: true, nedostaje: [], ulaz: [] }, em = (elementi || []).filter(function (e) { return !e.kuhinja; });
+    var out = { konacna: true, nedostaje: [], ulaz: [] }, em = (elementi || []).slice();
     em.forEach(function (e, i) { var u = ulazSajta(cene, e, i); out.ulaz.push(u.ulaz); if (u.miss.length) out.nedostaje.push({ i: i, naziv: u.ulaz.naziv, polja: u.miss }); });
     var p = cenaPonude(cene, out.ulaz, danas); if (!p) return null;
     out.ponuda = p; out.ukupno = p.ukupno; out.popust = p.popust; out.akcija = p.akcija;

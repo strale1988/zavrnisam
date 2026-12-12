@@ -6,7 +6,7 @@
    Format (raspored.verzija = 1), sve mere u mm, delovi polja idu ODOZGO NANIŽE (kao u Studiju):
    { verzija:1,
      polja:[ { sirina_mm, delovi:[ { tip:"police"|"fioke"|"sipka"|"prazno", n, visina_mm|null } ] } ],
-     vrata:[ { od, do, vrsta:"sarke"|"staklena"|"ogledalo", krila, rucke:bool } ],   // od/do = indeksi polja (uključivo); fioke u delovima imaju rucke:bool; broj_bez_rucki = ukupno
+     vrata:[ { od, do, vrsta:"sarke"|"staklena"|"ogledalo", krila, rucke:bool, preko_fioka:bool } ],   // preko_fioka: fioke su unutrašnje (fronta unutar korpusa), vrata se zatvaraju preko njih   // od/do = indeksi polja (uključivo); fioke u delovima imaju rucke:bool; broj_bez_rucki = ukupno
      klizna:{ krila, ogledalo }|null }
    Browser: <script src="crtez-rasporeda.js"></script>  ->  window.ZSRaspored */
 (function () {
@@ -106,7 +106,7 @@
     return g.side !== 'D';
   }
   function counts(st) {
-    var c = { polja: st.f.length, police: 0, fioke: 0, sipke: 0, vrata: 0, klizna: 0, ogledala: 0, staklena: 0, push: 0 };
+    var c = { polja: st.f.length, police: 0, fioke: 0, sipke: 0, vrata: 0, klizna: 0, ogledala: 0, staklena: 0, push: 0, fin: 0 };
     st.f.forEach(function (f) { f.z.forEach(function (q) { if (q.k === 'police') c.police += q.n; else if (q.k === 'fioke') c.fioke += q.n; else if (q.k === 'sipka') c.sipke++; }); });
     if (st.kl) { c.klizna = st.kl.m; if (st.kl.og) c.ogledala += st.kl.m; }
     else groups(st).forEach(function (q) {
@@ -162,6 +162,7 @@
   function validate(inst, g) {
     var st = inst.st, err = [], warn = [], c = counts(st), j;
     c.push = pushCount(inst, g, st);
+    var covV = covSet(inst, g); st.f.forEach(function (f, j) { if (covV[j]) f.z.forEach(function (q) { if (q.k === 'fioke') c.fin += q.n; }); });
     if (!g.ok) err.push('Upišite širinu, visinu i dubinu elementa (iznad), pa će crtež biti u pravoj razmeri.');
     st.f.forEach(function (f, j) {
       var nm = 'Polje ' + (j + 1);
@@ -390,7 +391,11 @@
         (cnt ? '<span class="stp"><button type="button" data-a="dn" data-i="' + i + '" aria-label="Manje">−</button><b>' + q.n + '</b><button type="button" data-a="up" data-i="' + i + '" aria-label="Više">+</button></span>' : '') +
         '<span class="mv"><button type="button" data-a="mvu" data-i="' + i + '"' + (i === 0 ? ' disabled' : '') + ' aria-label="Pomeri gore">↑</button><button type="button" data-a="mvd" data-i="' + i + '"' + (i === f.z.length - 1 ? ' disabled' : '') + ' aria-label="Pomeri dole">↓</button></span></div>' +
         '<div class="sr-bot"><label class="rsp-in">željena visina <input data-a="sh" data-i="' + i + '" type="number" step="any" min="0" placeholder="auto" value="' + hv + '"> ' + unit + '</label>' +
+        (q.k === 'fioke' ? '<div class="rsp-seg rsp-fin" role="radiogroup" aria-label="Vrsta fioka">' + [['out', 'Spoljne (fronta spolja)'], ['in', 'Unutrašnje (iza vrata)']].map(function (m) {
+          var on = (m[0] === 'in') === !!cov[j];
+          return '<label class="' + (on ? 'on' : '') + '"><input type="radio" name="rsp-fin-' + inst.id + '-' + j + '-' + i + '" data-a="fin" data-i="' + i + '" value="' + m[0] + '"' + (on ? ' checked' : '') + (st.kl && m[0] === 'in' ? ' disabled' : '') + '>' + m[1] + '</label>'; }).join('') + '</div>' : '') +
         (q.k === 'fioke' && !cov[j] ? '<label class="rsp-ck"><input type="checkbox" data-a="qh" data-i="' + i + '"' + (q.nr ? '' : ' checked') + '> ručke na fiokama</label>' : '') +
+        (q.k === 'fioke' && cov[j] ? '<span class="rsp-hint" style="margin:0">Vrata se zatvaraju preko fioka, fioke su bez ručke.</span>' : '') +
         '<button type="button" class="rm" data-a="del" data-i="' + i + '"' + (f.z.length < 2 ? ' disabled' : '') + ' aria-label="Ukloni ovu sekciju">✕ Ukloni</button></div></li>');
     });
     h.push('</ol><div class="rsp-row"><span class="rsp-st">Dodaj:</span>' + ['police', 'fioke', 'sipka', 'prazno'].map(function (k) { return '<button type="button" data-a="addsec" data-k="' + k + '">+ ' + KIND[k] + '</button>'; }).join('') +
@@ -445,7 +450,7 @@
   function closePop(inst) { inst.pop = null; render(inst); }
 
   function summary(c, g) {
-    var a = [c.polja + ' ' + (c.polja === 1 ? 'polje' : 'polja'), c.police + ' police', c.fioke + ' fioka'];
+    var a = [c.polja + ' ' + (c.polja === 1 ? 'polje' : 'polja'), c.police + ' police', c.fioke + ' fioka' + (c.fin ? ' (' + (c.fin === c.fioke ? 'unutrašnje' : c.fin + ' unutrašnje') + ')' : '')];
     if (c.sipke) a.push(c.sipke + ' šipka');
     if (c.vrata) a.push(c.vrata + ' vrata na šarke');
     if (c.klizna) a.push(c.klizna + ' klizna krila');
@@ -474,6 +479,7 @@
     var h = '';
     if (!g.ok) h += '<div class="rsp-msg warn">Upišite širinu, visinu i dubinu iznad. Crtež je za sada u probnoj razmeri.</div>';
     if (inst.msg) h += '<div class="rsp-msg err">' + esc(inst.msg) + '</div>';
+    if (inst.note) h += '<div class="rsp-msg info">' + esc(inst.note) + '</div>';
     V.err.forEach(function (m) { if (g.ok || m.indexOf('Upišite širinu') !== 0) h += '<div class="rsp-msg err">' + esc(m) + '</div>'; });
     V.warn.forEach(function (m) { h += '<div class="rsp-msg warn">' + esc(m) + '</div>'; });
     if (!inst.confirmed) h += '<div class="rsp-msg info">Ovo je <b>predlog</b> rasporeda za izabrani tip. Prilagodite ga svom elementu (dodajte pregrade, police, fioke, vrata) pa potvrdite. Cena se računa tek kad potvrdite raspored.</div>';
@@ -488,6 +494,7 @@
 
   /* upis izvedenih brojeva u skrivena polja forme (ista polja koja forma i cena već koriste) */
   function commit(inst, user) {
+    if (val(inst.panel, 'type') === 'Kuhinja') return;   /* kuhinju računa crtež kuhinje (crtez-kuhinje.js) */
     /* sto nema raspored polja: brojevi su fiksni (jedno polje, bez polica, fioka i vrata) */
     if (inst.panel.getAttribute('data-kind') === 'sto') {
       var ch = false;
@@ -537,7 +544,7 @@
   }
   function act0(inst, a, el) {
     var st = inst.st, j = inst.sel.f, f = st.f[j], g = inst.g, i = el && el.getAttribute('data-i') != null ? +el.getAttribute('data-i') : -1, dj = el && el.getAttribute('data-j') != null ? +el.getAttribute('data-j') : -1;
-    inst.msg = '';
+    inst.msg = ''; inst.note = '';
     switch (a) {
       case 'confirm': touch(inst); break;
       case 'gof': inst.sel.f = clamp(dj, 0, st.f.length - 1); inst.sel.s = 0; inst.pop = { t: 'f' }; break;
@@ -606,6 +613,28 @@
         var e2 = dj; while (e2 < st.f.length - 1 && st.jn[e2]) e2++;
         for (var u4 = dj; u4 <= e2; u4++) st.fd[u4].pf = el.checked ? 1 : 0;
         touch(inst); break;
+      case 'fin': {   /* fioke unutrašnje (vrata preko njih) ili spoljne (fronta preko korpusa) */
+        if (!el.checked) break;
+        var gF = groupAt(st, j), uF;
+        if (el.value === 'in') {
+          if (st.kl) { inst.msg = 'Klizna vrata ne mogu preko fioka. Za unutrašnje fioke izaberite vrata na šarke.'; break; }
+          if (st.fd[gF.s].v === 'nema') {
+            var wF = spanW(g, gF.s, gF.e), mF = clamp(Math.ceil(wF / 600), 1, 4);
+            for (uF = gF.s; uF <= gF.e; uF++) { st.fd[uF].v = 'sarke'; st.fd[uF].m = mF; }
+            inst.note = 'Na polje ' + (j + 1) + ' su dodata vrata na šarke koja se zatvaraju preko fioka.';
+          }
+          for (uF = gF.s; uF <= gF.e; uF++) st.fd[uF].pf = 1;
+          inst.showDoors = true;
+        } else {
+          for (uF = gF.s; uF <= gF.e; uF++) st.fd[uF].pf = 0;
+          if (st.fd[gF.s].v !== 'nema' && groupExt(inst, { od: gF.s, 'do': gF.e, pf: false }, g).cov) {
+            /* fioke zauzimaju celo polje ili su u sredini: sa vratima mogu biti samo unutrašnje, pa vrata sklanjamo */
+            for (uF = gF.s; uF <= gF.e; uF++) st.fd[uF].v = 'nema';
+            inst.note = 'Fioke zauzimaju celu visinu polja ili su u sredini, pa su vrata sa ' + (gF.e > gF.s ? 'polja ' + (gF.s + 1) + '–' + (gF.e + 1) : 'polja ' + (gF.s + 1)) + ' uklonjena da bi fioke bile spoljne.';
+          }
+        }
+        inst.sel.s = i; touch(inst); break;
+      }
       case 'kn': st.kl.m = +el.value; touch(inst); break;
       case 'kog': st.kl.og = el.checked; touch(inst); break;
     }
@@ -715,6 +744,7 @@
     bindSvg(inst);
     var onDims = function (e) {
       if (e.target.closest && e.target.closest('.rsp')) return;
+      if (val(panel, 'type') === 'Kuhinja') return;
       var k = e.target.getAttribute && e.target.getAttribute('data-field'); if (DIMK.indexOf(k) < 0) return;
       /* blur šalje 'change' bez promene vrednosti: bez ovoga bi se dugme zamenilo između pritiska i otpuštanja */
       var sig = JSON.stringify(dims(inst)); if (sig === inst.sig) return; inst.sig = sig;
