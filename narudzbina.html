@@ -2,7 +2,7 @@
 <html lang="sr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Naručite | ZavrniSam</title>
 <meta name="description" content="Unesite mere i količine nameštaja koji pravite, odmah vidite konačnu cenu i naručite crtež.">
 <link rel="canonical" href="https://zavrnisam.com/narudzbina.html">
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=50">
+<link rel="stylesheet" href="style.css?v=51">
 </head>
 <body>
 <a class="skip" href="#top">Preskoči na sadržaj</a>
@@ -57,7 +57,7 @@
       <h1 style="font-size:clamp(1.8rem,4vw,2.6rem)">Opišite šta pravite i odmah vidite konačnu cenu</h1>
       <p class="lead" style="margin-top:16px">Element pravimo korak po korak: izaberete šta pravite, pa najbliži gotov model, zatim mere i na kraju raspored (polja, police, fioke, vrata). Kad element potvrdite, možete dodati još jedan (do 10). Pre slanja vidite pregled svih elemenata i konačnu cenu. Nemate ideju kako da ga rešite? Predložićemo vam rešenje. Majstor ste? U opisu napišite kako vi radite (okov, razmaci, spajanje), pa crtamo po vašem.</p>
       <p class="note">Pre slanja pogledajte <a href="index.html#saveti" target="_blank" rel="noopener">savete šta proveriti</a> i <a href="index.html#faq" target="_blank" rel="noopener">česta pitanja</a>. Otvaraju se u novoj kartici, pa ono što ste uneli ostaje na mestu.</p>
-      <p class="note">Dekor (boju) ploče ne birate sada: njega biramo u radnji kada nosite krojnu listu, pa ga ne morate znati unapred.</p>
+      <p class="note">Dekor (boju) možete okvirno izabrati uz elemente ili ostaviti za kasnije. Konačno ga potvrdite uživo u radnji, kada naručujete ploče.</p>
     </div>
     <form id="f" novalidate>
       <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"><label>Ne popunjavajte ovo polje<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -89,7 +89,12 @@
           <button class='btn btn-o' type='button' id='add-item'>+ Dodaj još jedan element</button>
         </div>
         <div id='item-panels'></div>
-      </section>
+       </section>
+       <fieldset class="fs wide" id="mat-box" style="margin:14px 0" hidden><legend>Dekori (neobavezno)</legend>
+         <p class="note" style="margin:0 0 10px">Izaberite okvirno i vidite na crtežu. Boje na ekranu nisu verne: <b>pre naručivanja ploča pogledajte uzorak uživo.</b></p>
+         <div id="mat-host"></div>
+         <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="mat-defs"></defs></svg>
+       </fieldset>
       <fieldset class="fs wide list-only" id="slike-box" style="margin:14px 0"><legend>Slike, skice, fotografije prostora (neobavezno)</legend>
         <input type="file" id="slike" accept="image/*,application/pdf" multiple style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)" aria-label="Izaberite slike ili PDF fajlove">
         <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px">
@@ -105,6 +110,7 @@
       </div>
       <div class="step" data-step="3">
       <div id="pregled" class="pv" aria-live="polite"></div>
+      <p class="note" id="mat-pregled" hidden></p>
       <fieldset class="fs wide" id="cena-box" style="margin:14px 0" hidden>
         <legend>Vaša cena</legend>
         <div id="cena-host"></div>
@@ -160,8 +166,9 @@
 <script src="uplata.js"></script>
 <script src="red-lista.js"></script>
 <script src="crtez-rasporeda.js"></script>
-<script src="crtez-kuhinje.js"></script>
+<script src="crtez-kuhinje.js?v=51"></script>
 <script src="crtez-stola.js"></script>
+<script src="materijali.js"></script>
 <script>if(window.ZSCene)ZSCene.ucitaj("cene.json").then(function(c){window.ZS_CENE=c}).catch(function(){})</script>
 <script>
 /* Svaki element ima svoj kompletan upit i zaseban tab. */
@@ -466,7 +473,7 @@
     '<details class="wide namebox" data-namebox data-ph="5"><summary>Naziv elementa: <b data-nm>Element '+n+'</b> <span>(promeni)</span></summary><label>Naziv elementa<input data-field="name" maxlength="100" name="item_'+n+'_name" value="Element '+n+'" placeholder="npr. TV komoda u dnevnoj sobi"></label></details>'+
     '<fieldset class="fs wide" data-ph="3"><legend>Dimenzije elementa (Š × V × D), obavezno</legend><div class="dims"><label><span class="lt">Širina<i class="rq">*</i></span><input data-field="width" name="item_'+n+'_width" type="number" inputmode="decimal" step="any" min="0" placeholder="240"><span class="fe"></span></label><label><span class="lt">Visina<i class="rq">*</i></span><input data-field="height" name="item_'+n+'_height" type="number" inputmode="decimal" step="any" min="0" placeholder="260"><span class="fe"></span></label><label><span class="lt">Dubina<i class="rq">*</i></span><input data-field="depth" name="item_'+n+'_depth" type="number" inputmode="decimal" step="any" min="0" placeholder="60"><span class="fe"></span></label><label>Jedinica<select data-field="unit" name="item_'+n+'_unit"><option>cm</option><option>mm</option></select></label></div></fieldset>'+
     '<label data-cabonly data-ph="3">Kako stoji<select data-field="position" name="item_'+n+'_position"><option value="Nisam siguran/na, predložite">Nisam siguran/na, predložite</option><option value="Na podu, sa soklom">Na podu, sa soklom</option><option value="Na nogicama">Na nogicama</option><option value="Viseći na zid">Viseći na zid</option><option value="Ugradni u nišu">Ugradni u nišu</option></select></label>'+
-    '<label data-ph="3">Debljina ploče (dekor birate u radnji)<select data-field="board" name="item_'+n+'_board"><option>18 mm (standard)</option><option>16 mm</option><option>25 mm</option><option>Ne znam, predložite</option></select></label>'+
+    '<label data-ph="3">Debljina ploče (dekor potvrdite uživo u radnji)<select data-field="board" name="item_'+n+'_board"><option>18 mm (standard)</option><option>16 mm</option><option>25 mm</option><option>Ne znam, predložite</option></select></label>'+
     '<label data-soklaf data-ph="3" hidden><span class="lt">Visina sokle / nogica (<span data-sunit>cm</span>)</span><input data-field="sokla" name="item_'+n+'_sokla" type="number" inputmode="decimal" min="0" step="any" placeholder="5"><span class="fe"></span></label>'+
     '<fieldset class="fs wide" data-sto data-ph="3" hidden><legend>Konstrukcija stola</legend><div class="sto-wrap"><div class="sto-draw" data-sto-draw></div><div class="sto-opt"><label>Oslonac<select data-field="sto_kon" name="item_'+n+'_sto_kon"><option value="noge">Noge (radni, pisaći sto)</option><option value="ploce">Bočne ploče (trpezarijski sto)</option></select></label><label class="chk" data-sto-pojas><input type="checkbox" data-field="sto_pojas" name="item_'+n+'_sto_pojas" checked> Pojas (okvir) ispod ploče</label><fieldset class="chips" style="border:0;padding:0;margin:8px 0 0"><legend>Dodatno za sto</legend><label><input type="checkbox" data-field="extra" name="item_'+n+'_extra" value="Rupa za kablove"> Rupa za kablove</label><label><input type="checkbox" data-field="extra" name="item_'+n+'_extra" value="Fioka ispod ploče"> Fioka ispod ploče</label><label><input type="checkbox" data-field="extra" name="item_'+n+'_extra" value="Zaštitna ploča pozadi"> Zaštitna ploča pozadi</label></fieldset><p class="note" style="margin:8px 0 0">Crtež je shema, mere ploče su one koje ste upisali iznad. Dodatke ćemo ubaciti pri crtanju.</p></div></div></fieldset>'+
     '<fieldset class="fs wide" data-cab data-ph="4"><legend>Raspored elementa, obavezno</legend><p class="note" style="margin:0 0 10px">Mere ste već upisali, pa na crtežu fronta složite raspored: polja (vertikalne pregrade), police, fioke, šipku i vrata. Ništa ne morate da brojite, brojevi se računaju sami i od njih se računa konačna cena.</p><div data-rsp-host></div><div class="cnt-grid" style="margin-top:14px">'+
@@ -537,7 +544,8 @@
      var cnt=function(feat,k){return features.indexOf(feat)>-1&&num(k)>0?Math.round(num(k)):null};
      var rowObj={redni_broj:i+1,naziv:title,tip:get('type'),dimenzije:{sirina:w||null,visina:h||null,dubina:d||null,jedinica:unit},kako_stoji:get('position'),visina_sokle_mm:sokV?Math.round(sokV*(unit==='cm'?10:1)*10)/10:null,debljina_ploce:get('board'),sadrzi:features,dodatno:extras,opis:description,komentar:comment,broj_polica:C.police,broj_fioka:C.fioke,broj_vrata:C.vrata,broj_klizna:C.klizna,broj_ogledala:C.ogledala,broj_izvlacni:C.izvlacni,broj_staklena:C.staklena,broj_polja:C.polja,broj_sipki:C.sipke,broj_led:C.led,broj_push:C.push||0,raspored:RS,raspored_nepotvrdjen:isK?!(kuh&&kuh.raspored):(!!window.ZSRaspored&&panel.dataset.kind!=='sto'&&!RS),preset:panel.dataset.preset||'',sto:isSto?{konstrukcija:get('sto_kon')==='ploce'?'ploce':'noge',pojas:get('sto_kon')==='ploce'?false:stoPojas}:null,otvaranje:push?'Bez ručica (push)':'Sa ručicama',strana_sarki:features.indexOf('Vrata na šarke')>-1?side:'',kuhinja:kuh};
      if(!rowObj.raspored_nepotvrdjen)delete rowObj.raspored_nepotvrdjen;
-     data.push(rowObj);
+     if(window.ZSMat&&ZSMat.tekst())rowObj.dekor=ZSMat.tekst();
+      data.push(rowObj);
    });
    return {text:output.join('\n\n--------------------\n\n'),data:data,problems:problems,urgent:hasUrgent,count:output.length};
  };
@@ -838,7 +846,7 @@ f.addEventListener('submit',function(e){
   var slug=(ime+'-'+prezime).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'dj').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'klijent';
   fileName='upit-'+slug+'-'+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+'-'+pad(now.getHours())+pad(now.getMinutes())+'.json';
   var uid=RED.uid;
-  var payload={format:'zavrnisam-upit',verzija:3,id:uid,nivo:RED.pick,rok:rok,poslato:now.toISOString(),hitno:items.urgent,klijent:{ime:ime,prezime:prezime,telefon:telefon,email:email},elementi:items.data};
+  var payload={format:'zavrnisam-upit',verzija:3,id:uid,nivo:RED.pick,rok:rok,poslato:now.toISOString(),hitno:items.urgent,klijent:{ime:ime,prezime:prezime,telefon:telefon,email:email},materijali:window.ZSMat?ZSMat.izbor():{},elementi:items.data};
   try{if(window.ZSCene&&window.ZS_CENE){payload.procena=ZSCene.cenaUpita(window.ZS_CENE,items.data);payload.procena.valuta=window.ZS_CENE.valuta;payload.procena.cene_od=window.ZS_CENE.azurirano}}catch(e){}
   payload.cena=redPayloadCena();window.ZS_PROCENA=payload.procena||null;window.ZS_FINAL=finalHtml(payload);window.ZS_UPL=uplData(payload);
   fileJson=JSON.stringify(payload,null,2);

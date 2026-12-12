@@ -14,6 +14,7 @@ elementi[i].kuhinja.raspored = {
   mere: { sokla_mm, radna_visina_mm, debljina_radne_mm: 38, dubina_donji_mm,
           gornji_od_poda_mm, gornji_visina_mm, dubina_gornji_mm: 320 },   // gornji_* = null ako nema gornjih
   ugao: { strana: "levo"|"desno"|null, donji: bool, gornji: bool },        // L element na kraju zida
+  gornji_prati_donje: bool,   // true = klijent je tražio da gornji red prati širine donjeg (isti redosled i širine)
   donji:  [ modul... ],   // redom sleva udesno, x_mm od levog ugla zida
   visoki: [ modul... ],   // frižider / kolona, stoje u donjem redu, + visina_mm
   gornji: [ modul... ],   // gornji red (preskače visoke)
@@ -26,9 +27,13 @@ modul = { redni, tip, x_mm, sirina_mm, opcije:{...}, napomena, visoki?:true, vis
 ## Tipovi
 - **donji**: `vrata`, `fioke` (`broj`), `sudopera` (`korito`: jedno|dvostruko|sa_ocedivacem, `krila`), `ploca` (`vrsta`: gas|elektricna|indukciona, `ispod`: rerna|fioke|vrata),
   `sporet` (slobodnostojeći, bez korpusa), `sudomasina` (`front`), `frizpod`, `otvoreno` (`broj` polica), `ugao` (`ugao_tip`: slepi|karusel|fioke), `popuna`, `prazno`
-- **visoki**: `frizider` (`frizider`: ugradni|slobodnostojeci), `kolona` (`kolona`: rerna_mikro|rerna|rerna_fioke|mikro|ostava|ostava_police)
+- **visoki**: `frizider` (`frizider`: ugradni|slobodnostojeci), `kolona` (`kolona`: rerna_mikro|rerna|rerna_fioke|mikro|ostava|ostava_police|sekcije)
 - **gornji**: `vrata`, `staklo`, `police` (`broj`), `otvoreno` (niša), `klapna` (podizna), `napa` (`napa`: ugradna|izvlacna|dekorativna), `mikro`, `sus`, `ugao`, `popuna`, `prazno`
 - `opcije.rucke: false` = bez ručica (push). `opcije.krila` je uvek konkretan broj u izvozu.
+
+- **kolona `sekcije`** (celom visinom: spajz, ugradni frižider/rerna/mikro/aparat za kafu): `opcije.sekcije = [ { tip, visina_mm, broj? } ]`, redom **odozgo nadole**.
+  `tip`: `vrata`, `police` (`broj` polica), `fioke` (`broj`), `rerna`, `mikro`, `kafa`, `frizider`, `zamrzivac`. `visina_mm` je već izračunata
+  (sekcija bez zadate visine popunjava ostatak). Zbir = `visina_mm` kolone minus soklu. `opcije.rucke` važi za vrata i fioke.
 
 ## Pravila koja crtež garantuje
 - zbir `sirina_mm` donjeg reda <= širina zida; gornji red + visoki <= širina zida; `slobodno.*` je ostatak
