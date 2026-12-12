@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=51">
+<link rel="stylesheet" href="style.css?v=52">
 </head>
 <body>
 <a class="skip" href="#top">Preskoči na sadržaj</a>
@@ -61,12 +61,14 @@
     </div>
     <form id="f" novalidate>
       <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"><label>Ne popunjavajte ovo polje<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="wspace" id="wspace" role="group" aria-label="Širina radnog prostora"><span>Radni prostor:</span><button type="button" data-w="uze" aria-pressed="false">Uže</button><button type="button" data-w="siroko" aria-pressed="true">Široko</button><button type="button" data-w="celo" aria-pressed="false">Celi ekran</button></div>
       <ol class="wsteps" id="steps" aria-label="Koraci narudžbine">
         <li class="on"><button type="button" data-go="1"><span class="n">1</span><span class="t">Podaci</span></button></li>
         <li><button type="button" data-go="2"><span class="n">2</span><span class="t">Elementi</span></button></li>
         <li><button type="button" data-go="3"><span class="n">3</span><span class="t">Pregled</span></button></li>
         <li><button type="button" data-go="4"><span class="n">4</span><span class="t">Naručivanje</span></button></li>
       </ol>
+      <div class="mob-note" id="mob-note" role="note"><strong>Za rad preporučujemo računar ili tablet</strong>Na telefonu je ekran mali, pa je crtež rasporeda sitan, a mere, police i fioke lako pogrešite. Možete nastaviti, ali pre slanja pažljivo proverite sve u koraku „Pregled“.<button type="button" id="mob-ok">Razumem</button></div>
       <div class="step on" data-step="1">
       <div class='row2'>
         <label data-v><span class="lt">Ime<i class="rq">*</i></span><input name="ime" type="text" autocomplete="given-name" autocapitalize="words" maxlength="60" required placeholder="Vaše ime"><span class="fe" role="alert"></span></label>
@@ -1125,6 +1127,26 @@ if(!f||!window.ZSBack)return;
 ZSBack.guard(function(){return touched&&!(ok&&ok.classList.contains('show'))},'Narudžbina još nije poslata. Ako izađete, uneti podaci će biti izgubljeni. Želite li da izađete?');
 function t(){touched=1;ZSBack.arm()}
 f.addEventListener('input',t);f.addEventListener('change',t)})();
+</script>
+<script>
+/* Radni prostor: širina na računaru (Uže / Široko / Celi ekran, pamti se) i upozorenje na telefonu */
+(function(){
+ var c=document.querySelector('.contact'),w=document.getElementById('wspace'),n=document.getElementById('mob-note'),ok=document.getElementById('mob-ok');
+ function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+ function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+ if(c&&w){
+  var cur=get('zs_sirina');if(cur!=='uze'&&cur!=='siroko'&&cur!=='celo')cur='siroko';
+  function apply(m,save){cur=m;c.setAttribute('data-w',m);[].forEach.call(w.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-w')===m?'true':'false')});
+   if(save)set('zs_sirina',m);try{window.dispatchEvent(new Event('resize'))}catch(e){}}
+  apply(cur,false);
+  w.addEventListener('click',function(e){var b=e.target.closest('button[data-w]');if(b)apply(b.getAttribute('data-w'),true)});
+ }
+ if(n){
+  var seen=false;try{seen=sessionStorage.getItem('zs_mob_ok')==='1'}catch(e){}
+  if(seen)n.hidden=true;
+  if(ok)ok.addEventListener('click',function(){n.hidden=true;try{sessionStorage.setItem('zs_mob_ok','1')}catch(e){}});
+ }
+})();
 </script>
 <script src="lang.js"></script>
 <script src="logo-sraf.js" defer></script>

@@ -1318,3 +1318,34 @@ summary{min-height:44px}
 .zsm-r .khsvg .kwtp{fill:var(--m-r)}
 .zsm-f .rsp svg .door.sarke,.zsm-f .rsp svg .door.kl{fill:var(--m-f);fill-opacity:.6}
 .zsm-k .rsp svg .p,.zsm-k .rsp svg .pp,.zsm-k .rsp svg .pp.fr{fill:var(--m-k)}
+
+/* ===== v52: narudžbina – radni prostor se širi sa ekranom (računar), upozorenje na telefonu ===== */
+.wspace{display:none}
+.mob-note{display:none}
+.mob-note[hidden]{display:none!important}
+@media(min-width:1100px){
+  /* koraci 2-4 (Elementi, Pregled, Naručivanje) koriste širinu ekrana; korak 1 (Podaci) ostaje uzak */
+  .contact.wrap.wide-step{max-width:min(1560px,calc(100vw - 48px));transition:max-width .25s ease}
+  .contact.wrap.wide-step[data-w="uze"]{max-width:1200px}
+  .contact.wrap.wide-step[data-w="celo"]{max-width:calc(100vw - 32px)}
+  .contact.wide-step .wspace{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;margin:0 0 10px;font-size:.85rem;color:var(--muted,#666)}
+  .wspace>span{margin-right:2px}
+  .wspace button{padding:5px 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--text);font:600 .82rem var(--sans);cursor:pointer}
+  .wspace button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent)}
+  @media(hover:hover){.wspace button:hover{border-color:var(--accent)}}
+  .wspace button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
+  /* crtež rasporeda i sto dobijaju više mesta */
+  .contact.wide-step .rsp-body{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px}
+  .contact.wide-step .rsp-draw svg{max-height:min(82vh,1000px)}
+  .contact.wide-step .sto-draw svg{max-height:min(70vh,720px)}
+  .contact.wide-step .item-panel{gap:12px 22px}
+}
+@media(min-width:1500px){
+  .contact.wide-step .rsp-body{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+}
+@media(max-width:700px){
+  .mob-note:not([hidden]){display:block;margin:0 0 12px;padding:10px 12px;border:1.5px solid #d99a1b;border-left-width:5px;border-radius:10px;background:color-mix(in srgb,#f2b632 14%,var(--bg,#fff));font-size:.88rem;line-height:1.45;color:var(--text)}
+  .mob-note strong{display:block;margin-bottom:2px}
+  .mob-note button{display:block;margin-top:8px;padding:6px 14px;border:1.5px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:600 .85rem var(--sans);cursor:pointer}
+}
+@media(prefers-reduced-motion:reduce){.contact.wrap.wide-step{transition:none}}
