@@ -62,10 +62,10 @@ function row(label,val,copyTxt){
   if(copyTxt){var c=el('button','btn btn-o','Kopiraj');c.type='button';c.addEventListener('click',function(){copy(copyTxt,c)});r.appendChild(c)}
   return r}
 
-/* o: {uid, iznos (RSD), naslov} */
+/* o: {uid, iznos (RSD), naslov, svrha (podrazumevano „Avans <uid>“)} */
 function render(host,o){
   css();host.textContent='';
-  var box=el('div','zu'),svrha='Avans '+o.uid,a=acc18(CFG.racun);
+  var box=el('div','zu'),svrha=o.svrha||('Avans '+o.uid),a=acc18(CFG.racun);
   box.appendChild(el('h3',null,o.naslov||'Uplata avansa (50%)'));
   box.appendChild(el('div','zu-amt',fmt(o.iznos)+' RSD'));
   var g=el('div','zu-g'),svg=null;

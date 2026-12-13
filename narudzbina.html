@@ -217,13 +217,13 @@ function plocaMat(rows){
 }
 fetch('materijali.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(l){PLOCE=l;if(window.ZSMat)ZSMat.ucitaj(l);document.querySelectorAll('.item-panel').forEach(function(p){plocaSync(p);dekSync(p)})}).catch(function(){});
 /* Vrste klizača kao u Studiju. Sa ručicama: sporozatvarajući; bez ručica: push + sporozatvarajući. */
-var KLIZ={soft:'Sporozatvarajući (preporuka)',std:'Standardni kuglični',podgr:'Skriveni podgradni (Blum, Hettich)',metal:'Metalne kutije (npr. Legrabox)',push_soft:'Push-to-open + sporozatvarajući',push:'Push-to-open, bez usporivača'};
+var KLIZ={soft:'Kuglični sa usporivačem, GTV (preporuka)',std:'Standardni kuglični, GTV',podgr:'Skriveni podgradni (Blum, Hettich)',metal:'Metalne kutije GTV Modern Box',push_soft:'Push-to-open + sporozatvarajući',push:'Push-to-open, bez usporivača'};
 function klizSync(panel){
  var s=panel.querySelector('[data-field="klizaci"]');if(!s)return'';
  var num=function(k){var i=panel.querySelector('[data-field="'+k+'"]');return i?parseFloat(i.value)||0:0};
  var ima=num('n_fioke')>0,push=num('n_push')>0,mod=push?'push':'ruc';
  s.closest('[data-klizbox]').hidden=!ima;
- if(s.dataset.mod!==mod){s.dataset.mod=mod;s.innerHTML=(push?['push_soft','push']:['soft','std','podgr','metal']).map(function(k){return'<option value="'+k+'">'+KLIZ[k]+'</option>'}).join('')}
+ if(s.dataset.mod!==mod){s.dataset.mod=mod;s.innerHTML=(push?['push_soft','push']:['soft','std','metal']).map(function(k){return'<option value="'+k+'">'+KLIZ[k]+'</option>'}).join('')}
  return ima?s.value:'';
 }
 </script>
@@ -434,11 +434,11 @@ function klizSync(panel){
  var PHN={1:'Šta pravite',2:'Model',3:'Dimenzije',4:'Raspored',5:'Završetak'},PHT={1:'Šta pravite?',2:'Izaberite najbliži gotov model',3:'Dimenzije i kako stoji',4:'Raspored: polja, police, fioke i vrata',5:'Naziv, dodatno i napomene'};
  var PHK={2:'Izaberite najbliži gotov model zida',3:'Zid kuhinje: mere',4:'Zid kuhinje: donji, gornji i visoki elementi'};
  function setMode(m){mode=m;if(step2)step2.dataset.mode=m}
- function phases(p){return p.dataset.kind==='sto'?[1,2,3,5]:[1,2,3,4,5]}
+ function phases(p){return [1,2,3,4,5]}
  function el_(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
  function renderSteps(p){var box=p.querySelector('.pw-steps'),L=phases(p),cur=+p.dataset.phase,mx=+p.dataset.maxph||1;box.textContent='';
-   L.forEach(function(ph,i){var li=el_('li',ph===cur?'on':(ph<cur?'done':'')),b=el_('button'),n=el_('span','n',String(i+1)),t=el_('span','t',PHN[ph]);b.type='button';b.setAttribute('data-pw',ph);b.disabled=ph>mx;if(ph===cur)b.setAttribute('aria-current','step');b.appendChild(n);b.appendChild(t);li.appendChild(b);box.appendChild(li)});
-   var h=p.querySelector('.pw-title');if(h)h.textContent=(p.dataset.tip==='Kuhinja'&&PHK[cur])||PHT[cur];
+   L.forEach(function(ph,i){var li=el_('li',ph===cur?'on':(ph<cur?'done':'')),b=el_('button'),n=el_('span','n',String(i+1)),t=el_('span','t',(ph===4&&p.dataset.kind==='sto')?'Dekor':PHN[ph]);b.type='button';b.setAttribute('data-pw',ph);b.disabled=ph>mx;if(ph===cur)b.setAttribute('aria-current','step');b.appendChild(n);b.appendChild(t);li.appendChild(b);box.appendChild(li)});
+   var h=p.querySelector('.pw-title');if(h)h.textContent=(p.dataset.tip==='Kuhinja'&&PHK[cur])||(cur===4&&p.dataset.kind==='sto'?'Dekor stola':PHT[cur]);
    var L2=L.indexOf(cur),bk=p.querySelector('.pw-back'),nx=p.querySelector('.pw-next');bk.style.visibility=L2>0?'visible':'hidden';
    nx.textContent=L2===L.length-1?(p.dataset.conf==='1'?'✓ Sačuvaj element':'✓ Potvrdi element'):'Dalje →';nx.classList.toggle('pw-final',L2===L.length-1)}
  function setPhase(p,ph,keep){if(phases(p).indexOf(ph)<0)ph=ph===4?5:1;
@@ -451,7 +451,7 @@ function klizSync(panel){
    if(r){er.textContent=r.m;return}
    var L=phases(p),i=L.indexOf(ph);if(i<L.length-1)setPhase(p,L[i+1]);else confirmEl(p)}
  function confirmEl(p){var er=p.querySelector('.pw-err'),L=[1,2,3,4];
-   for(var i=0;i<L.length;i++){if(L[i]===4&&p.dataset.kind==='sto')continue;var r=checkPh(p,L[i]);if(r){setPhase(p,L[i]);p.querySelector('.pw-err').textContent=r.m;return}}
+   for(var i=0;i<L.length;i++){var r=checkPh(p,L[i]);if(r){setPhase(p,L[i]);p.querySelector('.pw-err').textContent=r.m;return}}
    var nov=p.dataset.conf!=='1';p.dataset.conf='1';
    var tb=tabs.querySelector('[data-item="'+p.dataset.item+'"]');if(tb)tb.classList.remove('bad');
    if(msgEl)msgEl.textContent=nov?'Element je dodat.':'Izmene su sačuvane.';
@@ -674,7 +674,7 @@ function showOk(title,help,mailOptions,uid,pay){
   up.hidden=ks.hidden=!U;
   if(U){ZSUplata.render(up,{uid:U.uid,iznos:U.avans,naslov:'Uplatite avans (50%)'});
     var dd=U.datum?String(U.datum).split('-').reverse().join('.')+'.':'';
-    ks.textContent='Čim uplata bude evidentirana, krećemo sa crtanjem i vaša narudžbina ulazi u red čekanja. Uplate evidentiramo radnim danima, a vikendom ne radimo, pa uplata iz vikenda važi od ponedeljka.'+(dd?' Ako avans bude evidentiran '+(U.zadrziDan?'do '+U.zadrzi:'danas ('+U.zadrzi+')')+', rok za crtež je do '+dd+'.':'')+' Svaki sledeći dan bez uplate narudžbina se pomera nazad u redu, a kad avans bude evidentiran, mesto se zaključava. Rok se računa u radnim danima.'}
+    ks.textContent='Čim uplata bude evidentirana, krećemo sa crtanjem i vaša narudžbina ulazi u red čekanja. Uplate evidentiramo radnim danima, a vikendom ne radimo, pa uplata iz vikenda važi od ponedeljka.'+(dd?' Ako avans bude evidentiran '+(U.zadrziDan?'do '+U.zadrzi:'danas ('+U.zadrzi+')')+', rok za crtež je do '+dd:'')+' Svaki sledeći dan bez uplate narudžbina se pomera nazad u redu, a kad avans bude evidentiran, mesto se zaključava. Rok se računa u radnim danima.'}
   ok.querySelector('.send').hidden=!mailOptions;
   qs('s-mail').hidden=qs('s-gm').hidden=!mailOptions;qs('s-dl').hidden=!mailOptions;
   sh.hidden=!mailOptions||!canShareFile(makeFile());
@@ -781,10 +781,10 @@ function sendOnline(payload){
     });
   }).then(function(r){
     resetSend();if(!r)return;
-    redPosle(payload);
+    var upisano=redPosle(payload);
     var sf=r.slikeFail||[];
     showOk('Hvala na narudžbini!',(sf.length?'Ove slike nisu stigle: '+sf.join(', ')+'. Pošaljite ih mejlom na zavrnisam@gmail.com i navedite broj narudžbine. ':'')+'Ništa više ne morate da šaljete, samo zapamtite broj narudžbine. Mesto u redu i rok uvek vidite na stranici Red čekanja.',false,payload.id,true);
-    mejlPotvrda(payload);
+    upisano.then(function(){mejlPotvrda(payload)});
   }).catch(function(e){
     resetSend();if(window.console)console.warn('Slanje nije uspelo ('+stage+')',e);
     showOk(stage==='fajl'?'Narudžbina je upisana, ali fajl nije stigao. Pošaljite ga mejlom:':'Slanje direktno nije uspelo. Pošaljite narudžbinu ovim putem:',
@@ -842,7 +842,7 @@ function finalHtml(payload){
   var F=ZSCene.fmt,R=c.valuta||'RSD',fk=0,nz='',n=(RED.nivoi||[]).filter(function(x){return x.kljuc===payload.nivo})[0];
   if(n){fk=n.faktor||0;nz=String(n.naziv).split(' · ')[0]}
   var cena=Math.round(c.osnova*(1+fk)/10)*10,S=(window.ZS_CENE&&window.ZS_CENE.sajt)||{},Z=zadrziDo();
-  return '<b>Konačna cena: '+F(cena)+' '+R+'</b>'+(nz?' <small>(nivo: '+nz+')</small>':'')+'<div class="note" style="margin:6px 0 0">Avans 50%: <b>'+F(cena/2)+' '+R+'</b>. Ovo mesto u redu važi '+(Z.dn?'do <b>'+Z.ds+'</b>':'<b>danas ('+Z.ds+')</b>')+'. Svaki sledeći dan bez uplate narudžbina se pomera nazad u redu, a kad avans bude evidentiran, mesto se zaključava i više se ne pomera. Posle '+(S.istice_dana||14)+' dana bez uplate narudžbina ističe.</div>'}
+  return '<b>Konačna cena: '+F(cena)+' '+R+'</b>'+(nz?' <small>(nivo: '+nz+')</small>':'')+'<div class="note" style="margin:6px 0 0">Avans 50%: <b>'+F(cena/2)+' '+R+'</b>. Ovo mesto u redu važi '+(Z.dn?'do <b>'+Z.ds+'</b>':'<b>danas ('+Z.ds+')</b>.')+' Svaki sledeći dan bez uplate narudžbina se pomera nazad u redu, a kad avans bude evidentiran, mesto se zaključava i više se ne pomera. Posle '+(S.istice_dana||14)+' dana bez uplate narudžbina ističe.</div>'}
 /* do kog dana važi mesto u redu bez uplate (zadrzi_dana iz baze; 0 = samo danas, od sutra se pomera) */
 function zadrziDo(){
   var S=(window.ZS_CENE&&window.ZS_CENE.sajt)||{},dn=S.zadrzi_dana!=null&&!isNaN(+S.zadrzi_dana)?Math.max(0,+S.zadrzi_dana):0,d=new Date(Date.now()+dn*864e5);
@@ -876,10 +876,12 @@ function redOsvezi(){
     if(!RED.touched&&o&&o.hitno)RED.c.set('hitno')},500)}
 /* posle uspešnog slanja: upisujemo izabrani nivo (baza ga ne prima u samom upitu) i pripremamo novi broj */
 function redPosle(payload){
-  var k=payload.nivo;
-  if(payload.cena&&payload.cena.konacna&&payload.cena.osnova>0)rpc('upit_cena_postavi',{p_uid:payload.id,p_email:String(payload.klijent.email||'').toLowerCase(),p_osnova:payload.cena.osnova}).catch(function(){});
-  if(k&&(k!=='standard'||payload.hitno))rpc('upit_nivo_promeni',{p_uid:payload.id,p_email:String(payload.klijent.email||'').toLowerCase(),p_nivo:k}).catch(function(){});
-  RED.touched=false;RED.pick='standard';redNoviUid();if(RED.c)RED.c.set('standard');RED.n=0}
+  var k=payload.nivo,pr=[];
+  if(payload.cena&&payload.cena.konacna&&payload.cena.osnova>0)pr.push(rpc('upit_cena_postavi',{p_uid:payload.id,p_email:String(payload.klijent.email||'').toLowerCase(),p_osnova:payload.cena.osnova}).catch(function(){}));
+  if(k&&(k!=='standard'||payload.hitno))pr.push(rpc('upit_nivo_promeni',{p_uid:payload.id,p_email:String(payload.klijent.email||'').toLowerCase(),p_nivo:k}).catch(function(){}));
+  RED.touched=false;RED.pick='standard';redNoviUid();if(RED.c)RED.c.set('standard');RED.n=0;
+  /* mejl potvrda čita nivo i cenu iz baze, pa se šalje tek kad su oba upisana (inače bi mogao da stigne sa pogrešnim nivoom) */
+  return Promise.all(pr)}
 redNoviUid();
 setTimeout(cenaRender,1200);
 if(window.ZSRed){redUcitaj();
@@ -1020,10 +1022,10 @@ qs('s-share').addEventListener('click',function(){
     if(ph===3){var bad=0;['width','height','depth','sokla'].forEach(function(k){if(showDim(panel,k,true))bad++});
       var tab=tabsEl.querySelector('[data-item="'+panel.dataset.item+'"]');if(tab)tab.classList.toggle('bad',!!bad);
       return bad?{m:'Proverite dimenzije, označena polja nisu ispravna.'}:null}
-    if(ph===4){if(panel.dataset.kind==='sto')return null;
+    if(ph===4){if(panel.dataset.kind==='sto')return dekSync(panel).korpus?null:{m:'Izaberite dekor stola (može i „Još ne znam“).'};
       if(panel.dataset.tip==='Kuhinja'){var kh=panel.querySelector('.kh'),kok=window.ZSKuhinja?ZSKuhinja.confirmed(panel):true;if(kh)kh.classList.toggle('bad',!kok);if(!dekSync(panel).korpus)return{m:'Izaberite dekor korpusa (može i „Još ne znam“).'};var pl=plocaSync(panel);if(pl.kuh&&!pl.v)return{m:'Izaberite radnu ploču.'};return kok?null:{m:'Popunite zid kuhinje na crtežu, pa kliknite „✓ Potvrđujem raspored“.'}}
       var rs=panel.querySelector('.rsp'),ok=window.ZSRaspored?ZSRaspored.confirmed(panel):true;
-      if(rs)rs.classList.toggle('bad',!ok);return ok?null:{m:'Prilagodite raspored na crtežu, pa kliknite „✓ Potvrđujem raspored“.'}}
+      if(rs)rs.classList.toggle('bad',!ok);if(!ok)return{m:'Prilagodite raspored na crtežu, pa kliknite „✓ Potvrđujem raspored“.'};if(!dekSync(panel).korpus)return{m:'Izaberite dekor korpusa (može i „Još ne znam“).'};return null}
     return null};
   function firstUnconf(){var r=null;Array.prototype.forEach.call(panelsEl.querySelectorAll('.item-panel'),function(p){if(!r&&p.dataset.conf!=='1')r=p});return r}
   function itemTitle(panel,i){var x=panel.querySelector('[data-field="name"]'),t=x&&x.value.trim();return t||'Element '+(i+1)}

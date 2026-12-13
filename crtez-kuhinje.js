@@ -29,7 +29,7 @@
     vrata: { n: 'Vrata', w: 600 }, fioke: { n: 'Fioke', w: 600 }, sudopera: { n: 'Sudopera', w: 800 },
     ploca: { n: 'Ploča za kuvanje', w: 600 }, sporet: { n: 'Šporet (slobodnostojeći)', w: 600 },
     sudomasina: { n: 'Sudomašina', w: 600 }, frizpod: { n: 'Podpultni frižider', w: 600 },
-    otvoreno: { n: 'Otvorene police', w: 600 }, ugao: { n: 'Ugaoni element (L)', w: 900 },
+    kargo: { n: 'Izvlačna korpa (ulja, začini)', w: 150 }, otvoreno: { n: 'Otvorene police', w: 600 }, ugao: { n: 'Ugaoni element (L)', w: 900 },
     popuna: { n: 'Popuna', w: 50 }, prazno: { n: 'Prazan prostor', w: 600 }
   };
   var TV = { frizider: { n: 'Frižider (visoki)', w: 600 }, kolona: { n: 'Visoka kolona', w: 600 } };
@@ -257,7 +257,8 @@
         case 'staklo': c.staklena += leaves(m); break;
         case 'fioke': dr(o.broj || 3); break;
         case 'ploca': if (o.ispod === 'rerna') dr(1); else if (o.ispod === 'fioke') dr(3); else dv(leaves(m)); break;
-        case 'otvoreno': case 'police': c.police += o.broj || 0; break;
+        case 'kargo': dv(1); break;
+      case 'otvoreno': case 'police': c.police += o.broj || 0; break;
         case 'ugao': dv(2); break;
         case 'klapna': dv(1); break;
         case 'kolona':
@@ -519,6 +520,7 @@
       var x = m.x, w = m.w, y = yK, h = hK, rk = m.o.rucke !== false, s = '', n;
       switch (m.t) {
         case 'vrata': s += doors(x, y, w, h, leaves(m), rk, true); break;
+        case 'kargo': s += doors(x, y, w, h, 1, rk, true); break;
         case 'fioke': s += drawers(x, y, w, h, m.o.broj || 3, rk); break;
         case 'sudopera':
           s += doors(x, y, w, h, leaves(m), rk, true);
@@ -678,7 +680,7 @@
   var PAL = {
     d: [
       { g: 'Osnovni elementi', i: [
-        { l: 'Vrata', t: 'vrata', w: 600 }, { l: 'Fioke (3)', t: 'fioke', w: 600 }, { l: 'Otvorene police', t: 'otvoreno', w: 600 },
+        { l: 'Korpa 15 cm', t: 'kargo', w: 150 }, { l: 'Korpa 20 cm', t: 'kargo', w: 200 }, { l: 'Korpa 30 cm', t: 'kargo', w: 300 }, { l: 'Vrata', t: 'vrata', w: 600 }, { l: 'Fioke (3)', t: 'fioke', w: 600 }, { l: 'Otvorene police', t: 'otvoreno', w: 600 },
         { l: 'Popuna', t: 'popuna', w: 50 }, { l: 'Prazan prostor', t: 'prazno', w: 600 }] },
       { g: 'Sudopera i pranje', i: [
         { l: 'Sudopera (jedno korito)', t: 'sudopera', w: 600, o: { korito: 'jedno' } },
