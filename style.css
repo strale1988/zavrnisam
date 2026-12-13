@@ -1197,7 +1197,7 @@ form.poslato #s-help{margin-top:14px!important}
   .tabs::-webkit-scrollbar{display:none}
   .tabs>*{flex:none;white-space:nowrap}
   /* cene: precrtana cena se ne lomi na dva reda */
-  #cenovnik .price .was-price del{white-space:nowrap}
+  #cenovnik .price .was-price del{white-space:normal;overflow-wrap:break-word}
   #cenovnik .price .was-price{font-size:.72rem}
   #cenovnik .price .now-price{font-size:1.02rem}
 }
@@ -1349,3 +1349,31 @@ summary{min-height:44px}
   .mob-note button{display:block;margin-top:8px;padding:6px 14px;border:1.5px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:600 .85rem var(--sans);cursor:pointer}
 }
 @media(prefers-reduced-motion:reduce){.contact.wrap.wide-step{transition:none}}
+
+/* ===== Široki ekran: crtež levo, opcije desno ===== */
+@media(min-width:1100px){
+  .contact.wide-step .kh,.contact.wide-step .rsp{grid-template-columns:minmax(0,1.75fr) minmax(380px,1fr);column-gap:22px;align-items:start}
+  .contact.wide-step .kh{grid-template-rows:repeat(6,auto) 1fr}
+  .contact.wide-step .rsp{grid-template-rows:repeat(3,auto) 1fr}
+  .contact.wide-step .kh>*,.contact.wide-step .rsp>*{grid-column:2;min-width:0}
+  .contact.wide-step .rsp-body{display:contents}
+  /* crtež stoji u levoj koloni i ostaje na ekranu dok se skroluje kroz opcije */
+  .contact.wide-step .kh>.kh-draw,.contact.wide-step .rsp-draw{grid-column:1;grid-row:1/-1;position:sticky;top:76px;align-self:start}
+  .contact.wide-step .kh-svg svg{max-height:calc(100vh - 180px)}
+  .contact.wide-step .rsp-draw svg{max-height:calc(100vh - 200px)}
+  .contact.wide-step .kh-bar{grid-row:1}
+  .contact.wide-step .kh-tabs{grid-row:2}
+  .contact.wide-step .kh-strip{grid-row:3;flex-wrap:wrap;overflow:visible}
+  .contact.wide-step .kh-opts{grid-row:4}
+  .contact.wide-step .kh-set{grid-row:5}
+  .contact.wide-step .kh-sum{grid-row:6}
+  .contact.wide-step .rsp-bar{grid-row:1}
+  .contact.wide-step .rsp-c{grid-column:2;grid-row:2}
+  .contact.wide-step .rsp-sum{grid-row:3}
+  .contact.wide-step .kh-sr{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr)}
+  .contact.wide-step .kh-sr .kh-ob{grid-column:2/4}
+}
+
+/* cene: raspon ostaje u jednom komadu, a jedinica sme u novi red */
+#cenovnik .price .now-price .rng{display:block;white-space:nowrap}
+@media(max-width:359px){#cenovnik .price .now-price .rng{white-space:normal}}

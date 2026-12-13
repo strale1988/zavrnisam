@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=52">
+<link rel="stylesheet" href="style.css?v=54">
 </head>
 <body>
 <a class="skip" href="#top">Preskoči na sadržaj</a>
@@ -69,6 +69,7 @@
         <li><button type="button" data-go="4"><span class="n">4</span><span class="t">Naručivanje</span></button></li>
       </ol>
       <div class="mob-note" id="mob-note" role="note"><strong>Za rad preporučujemo računar ili tablet</strong>Na telefonu je ekran mali, pa je crtež rasporeda sitan, a mere, police i fioke lako pogrešite. Možete nastaviti, ali pre slanja pažljivo proverite sve u koraku „Pregled“.<button type="button" id="mob-ok">Razumem</button></div>
+         <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="mat-defs"></defs></svg>
       <div class="step on" data-step="1">
       <div class='row2'>
         <label data-v><span class="lt">Ime<i class="rq">*</i></span><input name="ime" type="text" autocomplete="given-name" autocapitalize="words" maxlength="60" required placeholder="Vaše ime"><span class="fe" role="alert"></span></label>
@@ -78,6 +79,7 @@
         <label data-v><span class="lt">Broj telefona<i class="rq">*</i></span><div class="phone-field"><span class="phone-prefix" aria-hidden="true">+381</span><input name="telefon" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" required placeholder="64 123 4567" aria-label="Ostatak broja telefona posle +381"></div><span class="fe" role="alert"></span></label>
         <label data-v><span class="lt">Email<i class="rq">*</i></span><input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required placeholder="ime@primer.com"><span class="fe" role="alert"></span></label>
       </div>
+        <label class="chk"><input type="checkbox" id="zapamti" checked> Zapamti moje podatke na ovom uređaju</label>
         <div class="step-err" role="alert"></div>
         <div class="step-nav"><span></span><button type="button" class="btn btn-p" data-go="2">Dalje: Elementi →</button></div>
       </div>
@@ -92,11 +94,6 @@
         </div>
         <div id='item-panels'></div>
        </section>
-       <fieldset class="fs wide" id="mat-box" style="margin:14px 0" hidden><legend>Dekori (neobavezno)</legend>
-         <p class="note" style="margin:0 0 10px">Izaberite okvirno i vidite na crtežu. Boje na ekranu nisu verne: <b>pre naručivanja ploča pogledajte uzorak uživo.</b></p>
-         <div id="mat-host"></div>
-         <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="mat-defs"></defs></svg>
-       </fieldset>
       <fieldset class="fs wide list-only" id="slike-box" style="margin:14px 0"><legend>Slike, skice, fotografije prostora (neobavezno)</legend>
         <input type="file" id="slike" accept="image/*,application/pdf" multiple style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)" aria-label="Izaberite slike ili PDF fajlove">
         <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px">
@@ -113,6 +110,10 @@
       <div class="step" data-step="3">
       <div id="pregled" class="pv" aria-live="polite"></div>
       <p class="note" id="mat-pregled" hidden></p>
+       <fieldset class="fs wide" id="mat-box" style="margin:14px 0" hidden><legend>Dekori (neobavezno)</legend>
+         <p class="note" style="margin:0 0 10px">Izaberite okvirno i vidite na crtežu. Boje na ekranu nisu verne: <b>pre naručivanja ploča pogledajte uzorak uživo.</b></p>
+         <div id="mat-host"></div>
+       </fieldset>
       <fieldset class="fs wide" id="cena-box" style="margin:14px 0" hidden>
         <legend>Vaša cena</legend>
         <div id="cena-host"></div>
@@ -1135,7 +1136,7 @@ f.addEventListener('input',t);f.addEventListener('change',t)})();
  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
  if(c&&w){
-  var cur=get('zs_sirina');if(cur!=='uze'&&cur!=='siroko'&&cur!=='celo')cur='siroko';
+  var cur=get('zs_sirina');if(cur!=='uze'&&cur!=='siroko'&&cur!=='celo')cur='celo';
   function apply(m,save){cur=m;c.setAttribute('data-w',m);[].forEach.call(w.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-w')===m?'true':'false')});
    if(save)set('zs_sirina',m);try{window.dispatchEvent(new Event('resize'))}catch(e){}}
   apply(cur,false);
@@ -1150,5 +1151,20 @@ f.addEventListener('input',t);f.addEventListener('change',t)})();
 </script>
 <script src="lang.js"></script>
 <script src="logo-sraf.js" defer></script>
+<script>
+/* Podaci kupca se pamte samo u ovom pregledaču (localStorage) i sami se popunjavaju. */
+(function(){
+ var K='zs_kupac',P=['ime','prezime','telefon','email'],c=document.getElementById('zapamti');if(!c)return;
+ var f=c.closest('form'),d=null;
+ try{d=JSON.parse(localStorage.getItem(K))}catch(e){}
+ if(d)P.forEach(function(n){var i=f.elements[n];if(i&&!i.value&&d[n]){i.value=d[n];i.dispatchEvent(new Event('input',{bubbles:true}))}});
+ try{c.checked=localStorage.getItem(K+'_ne')!=='1'}catch(e){}
+ function sacuvaj(){try{
+  if(!c.checked){localStorage.removeItem(K);localStorage.setItem(K+'_ne','1');return}
+  localStorage.removeItem(K+'_ne');var o={};P.forEach(function(n){o[n]=f.elements[n].value.trim()});localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
+ f.addEventListener('input',function(e){if(P.indexOf(e.target.name)>-1)sacuvaj()});
+ f.addEventListener('change',function(e){if(e.target===c||P.indexOf(e.target.name)>-1)sacuvaj()});
+})();
+</script>
 </body>
 </html>
