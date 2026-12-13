@@ -1377,3 +1377,7 @@ summary{min-height:44px}
 /* cene: raspon ostaje u jednom komadu, a jedinica sme u novi red */
 #cenovnik .price .now-price .rng{display:block;white-space:nowrap}
 @media(max-width:359px){#cenovnik .price .now-price .rng{white-space:normal}}
+
+/* dekor po elementu */
+.dek-note{margin:0 0 12px;padding:10px 12px;border:1.5px solid #d99a1b;border-left-width:5px;border-radius:10px;background:color-mix(in srgb,#f2b632 14%,transparent);font-size:.9rem;line-height:1.45}
+.dek-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
