@@ -1,0 +1,226 @@
+[
+ {
+  "id": "egger-w1000-st9",
+  "naziv": "Premijum bela",
+  "sifra": "W1000",
+  "boja": "#F4F4F0",
+  "grupa": "ploca",
+  "sara": ""
+ },
+ {
+  "id": "egger-w980-st2",
+  "naziv": "Platinasto bela (Korpus bela)",
+  "sifra": "W980",
+  "boja": "#EDEDEB",
+  "grupa": "ploca",
+  "sara": ""
+ },
+ {
+  "id": "egger-u104-st9",
+  "naziv": "Alabaster bela",
+  "sifra": "U104",
+  "boja": "#ECE8DF",
+  "grupa": "ploca",
+  "sara": ""
+ },
+ {
+  "id": "egger-u156-st9",
+  "naziv": "Pesak bež",
+  "sifra": "U156",
+  "boja": "#D7C9B8",
+  "grupa": "ploca",
+  "sara": ""
+ },
+ {
+  "id": "egger-u201-st9",
+  "naziv": "Šljunak siva",
+  "sifra": "U201",
+  "boja": "#C8C2B8",
+  "grupa": "ploca",
+  "sara": ""
+ },
+ {
+  "id": "egger-u702-st9",
+  "naziv": "Kašmir siva",
+  "sifra": "U702",
+  "boja": "#CFC7BE",
+  "grupa": "ploca",
+  "sara": ""
+ },
+ {
+  "id": "egger-u705-st9",
+  "naziv": "Angora siva",
+  "sifra": "U705",
+  "boja": "#C2BBB3",
+  "grupa": "ploca",
+  "sara": ""
+ },
+ {
+  "id": "egger-u708-st9",
+  "naziv": "Svetlo siva",
+  "sifra": "U708",
+  "boja": "#C5C7C4",
+  "grupa": "ploca",
+  "sara": ""
+ },
+ {
+  "id": "egger-u963-st9",
+  "naziv": "Dijamant siva (Antracit)",
+  "sifra": "U963",
+  "boja": "#545658",
+  "grupa": "ploca",
+  "sara": ""
+ },
+ {
+  "id": "egger-h1180-st37",
+  "naziv": "Hrast Halifax natur",
+  "sifra": "H1180",
+  "boja": "#A98358",
+  "grupa": "ploca",
+  "sara": "drvo"
+ },
+ {
+  "id": "egger-h1176-st37",
+  "naziv": "Hrast Halifax beli",
+  "sifra": "H1176",
+  "boja": "#D8CFC2",
+  "grupa": "ploca",
+  "sara": "drvo"
+ },
+ {
+  "id": "egger-h3303-st10",
+  "naziv": "Hrast Hamilton natur",
+  "sifra": "H3303",
+  "boja": "#B48B5B",
+  "grupa": "ploca",
+  "sara": "drvo"
+ },
+ {
+  "id": "egger-h3309-st28",
+  "naziv": "Hrast Gladstone beli",
+  "sifra": "H3309",
+  "boja": "#D5CEC4",
+  "grupa": "ploca",
+  "sara": "drvo"
+ },
+ {
+  "id": "egger-h3326-st12",
+  "naziv": "Hrast Gladstone sivo-bež",
+  "sifra": "H3326",
+  "boja": "#9E8D7B",
+  "grupa": "ploca",
+  "sara": "drvo"
+ },
+ {
+  "id": "egger-h1145-st10",
+  "naziv": "Hrast Bardolino natur",
+  "sifra": "H1145",
+  "boja": "#B59A7B",
+  "grupa": "ploca",
+  "sara": "drvo"
+ },
+ {
+  "id": "egger-f186-st9",
+  "naziv": "Beton Čikago svetlo sivi",
+  "sifra": "F186",
+  "boja": "#B4B2AD",
+  "grupa": "ploca",
+  "sara": "kamen"
+ },
+ {
+  "id": "egger-f274-st9",
+  "naziv": "Beton svetli",
+  "sifra": "F274",
+  "boja": "#C2C0BA",
+  "grupa": "ploca",
+  "sara": "kamen"
+ },
+ {
+  "id": "egger-f206-st9",
+  "naziv": "Pietra Grigia crna",
+  "sifra": "F206",
+  "boja": "#333334",
+  "grupa": "ploca",
+  "sara": "kamen"
+ },
+ {
+  "id": "egger-u999-st2",
+  "naziv": "Crna",
+  "sifra": "U999",
+  "boja": "#222324",
+  "grupa": "ploca",
+  "sara": ""
+ },
+ {
+  "id": "wt-egger-h1180-st37",
+  "naziv": "Hrast Halifax natur",
+  "sifra": "H1180",
+  "boja": "#A98358",
+  "grupa": "radna",
+  "sara": "drvo"
+ },
+ {
+  "id": "wt-egger-h3303-st10",
+  "naziv": "Hrast Hamilton natur",
+  "sifra": "H3303",
+  "boja": "#B48B5B",
+  "grupa": "radna",
+  "sara": "drvo"
+ },
+ {
+  "id": "wt-egger-f186-st9",
+  "naziv": "Beton Čikago svetlo sivi",
+  "sifra": "F186",
+  "boja": "#B4B2AD",
+  "grupa": "radna",
+  "sara": "kamen"
+ },
+ {
+  "id": "wt-egger-f204-st75",
+  "naziv": "Mermer Karara beli",
+  "sifra": "F204",
+  "boja": "#E7E6E2",
+  "grupa": "radna",
+  "sara": "kamen"
+ },
+ {
+  "id": "wt-egger-f206-st9",
+  "naziv": "Pietra Grigia crna",
+  "sifra": "F206",
+  "boja": "#333334",
+  "grupa": "radna",
+  "sara": "kamen"
+ },
+ {
+  "id": "wt-egger-f638-st16",
+  "naziv": "Chromix srebrni",
+  "sifra": "F638",
+  "boja": "#A8A6A1",
+  "grupa": "radna",
+  "sara": "kamen"
+ },
+ {
+  "id": "wt-egger-f235-st76",
+  "naziv": "Škriljac Scivaro",
+  "sifra": "F235",
+  "boja": "#4D4E4F",
+  "grupa": "radna",
+  "sara": "kamen"
+ },
+ {
+  "id": "wt-krono-k003-pw",
+  "naziv": "Hrast Gold Craft",
+  "sifra": "K003",
+  "boja": "#A67C4E",
+  "grupa": "radna",
+  "sara": "drvo"
+ },
+ {
+  "id": "wt-krono-k551-su",
+  "naziv": "Mermer Kalakata",
+  "sifra": "K551",
+  "boja": "#EAE8E3",
+  "grupa": "radna",
+  "sara": "kamen"
+ }
+]
