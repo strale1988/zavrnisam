@@ -6,7 +6,8 @@
 
    Sve mere su u mm. Izvoz (elementi[].kuhinja.raspored, verzija 2), opisan u KUHINJA-FORMAT.md:
    { verzija:2, tip:"kuhinja_front", preset, zid:{sirina_mm,visina_mm,uloga},
-     mere:{sokla_mm,radna_visina_mm,debljina_radne_mm,dubina_donji_mm,gornji_od_poda_mm,gornji_visina_mm,dubina_gornji_mm},
+     mere:{sokla_mm,radna_visina_mm,debljina_radne_mm,dubina_donji_mm,gornji_od_poda_mm,gornji_visina_mm,dubina_gornji_mm,
+           postolje:"sokla"|"nogice", zid_levo:bool, zid_desno:bool},   // nogice = podesive nogice + sokla na klik (napred i sa strane, osim uz zid)
      ugao:{strana:"levo"|"desno"|null, donji:bool, gornji:bool},
      donji:[ {redni,tip,x_mm,sirina_mm,opcije{...},napomena} ], visoki:[ ... + visina_mm ], gornji:[ ... ],
      slobodno:{donji_mm,gornji_mm}, ukupno:{...}, aparati:[...], broj_bez_rucki }
@@ -63,7 +64,7 @@
   function leaves(m) { return m.o.krila ? m.o.krila : (m.w > MAXLEAF ? 2 : 1); }
 
   /* ---------- stanje i raspored po x ---------- */
-  function newState() { return { d: [], g: [], m: { rad: 900, gd: 1400, gv: 720 }, zid: 'jedan', preset: '', touched: false, confirmed: false, sync: false }; }
+  function newState() { return { d: [], g: [], m: { rad: 900, gd: 1400, gv: 720 }, zid: 'jedan', preset: '', touched: false, confirmed: false, sync: false, pod: 'sokla', zl: false, zd: false }; }
 
   function subTall(a, b, tall) {
     var segs = [[a, b]];
@@ -341,7 +342,7 @@
     return {
       verzija: 2, tip: 'kuhinja_front', preset: inst.presetName || '',
       zid: { sirina_mm: Math.round(D.W), visina_mm: Math.round(D.H), uloga: st.zid },
-      mere: { sokla_mm: Math.round(D.sk), radna_visina_mm: Math.round(M.rad), debljina_radne_mm: WT, dubina_donji_mm: Math.round(D.D) || 600, gornji_od_poda_mm: st.g.length ? Math.round(M.gd) : null, gornji_visina_mm: st.g.length ? Math.round(M.gv) : null, dubina_gornji_mm: DG },
+      mere: { sokla_mm: Math.round(D.sk), radna_visina_mm: Math.round(M.rad), debljina_radne_mm: WT, dubina_donji_mm: Math.round(D.D) || 600, gornji_od_poda_mm: st.g.length ? Math.round(M.gd) : null, gornji_visina_mm: st.g.length ? Math.round(M.gv) : null, dubina_gornji_mm: DG, postolje: st.pod === 'nogice' ? 'nogice' : 'sokla', zid_levo: st.pod === 'nogice' && !!st.zl, zid_desno: st.pod === 'nogice' && !!st.zd },
       ugao: { strana: V.ugao || null, donji: st.d.some(function (m) { return m.t === 'ugao'; }), gornji: st.g.some(function (m) { return m.t === 'ugao'; }) },
       donji: low.map(function (m) { return modOut(m, st.d.indexOf(m), D.sk); }),
       visoki: tall.map(function (m) { return modOut(m, st.d.indexOf(m), D.sk); }),
@@ -766,6 +767,8 @@
     var num = function (a, label, v) { return '<label class="kh-f">' + label + ' (' + u + ')<input type="number" inputmode="decimal" step="any" min="0" data-a="' + a + '" value="' + inst.dv(v) + '"></label>'; };
     return '<div class="kh-sg">' + num('rad', 'Radna ploča od poda', M.rad) + num('gd', 'Gornji elementi od poda', M.gd) + num('gv', 'Visina gornjih elemenata', M.gv) +
       '<label class="kh-f">Ovaj zid je<select data-a="zid"><option value="jedan"' + (st.zid === 'jedan' ? ' selected' : '') + '>Jedini zid kuhinje</option><option value="prvi"' + (st.zid === 'prvi' ? ' selected' : '') + '>Prvi zid (L ili U)</option><option value="drugi"' + (st.zid === 'drugi' ? ' selected' : '') + '>Drugi zid (L ili U)</option><option value="treci"' + (st.zid === 'treci' ? ' selected' : '') + '>Treći zid (U)</option></select></label></div>' +
+      '<div class="kh-pod"><label class="kh-f">Dole ispod elemenata<select data-a="pod"><option value="sokla"' + (st.pod !== 'nogice' ? ' selected' : '') + '>Sokla (zatvorena, elementi stoje na podu)</option><option value="nogice"' + (st.pod === 'nogice' ? ' selected' : '') + '>Podesive nogice + sokla na klik (napred i sa strane)</option></select></label>' +
+      (st.pod === 'nogice' ? '<span class="kh-pz"><span class="rsp-st">Ima li zid sa strane? Tamo sokla ne ide.</span><label class="kh-c"><input type="checkbox" data-a="zl"' + (st.zl ? ' checked' : '') + '> Levi kraj je uz zid</label><label class="kh-c"><input type="checkbox" data-a="zd"' + (st.zd ? ' checked' : '') + '> Desni kraj je uz zid</label></span>' : '') + '</div>' +
       '<label class="kh-c kh-sync"><input type="checkbox" data-a="sync"' + (st.sync ? ' checked' : '') + '> Gornji elementi prate širine donjih</label>' +
       '<div class="kh-q"><span class="rsp-st">Gornji red</span><button type="button" data-a="qg" data-v="vrata">Sva vrata</button><button type="button" data-a="qg" data-v="police">Otvorene police</button><button type="button" data-a="qg" data-v="stakla">Staklena vrata</button><button type="button" data-a="qg" data-v="nema">Bez gornjih</button>' +
       '<span class="rsp-st" style="margin-left:10px">Donji red</span><button type="button" data-a="qd" data-v="fioke">Sve fioke</button><button type="button" data-a="qd" data-v="vrata">Sva vrata</button></div>';
@@ -813,10 +816,10 @@
     root.classList.toggle('conf', !!(st.confirmed && !V.err.length));
     commit(inst, false);
   }
-  function snap(st) { var f = function (m) { return { id: m.id, t: m.t, w: m.w, v: m.v, o: m.o, nap: m.nap, src: m.src, srcC: m.srcC }; }; return JSON.stringify({ d: st.d.map(f), g: st.g.map(f), m: st.m, zid: st.zid, sync: !!st.sync }); }
+  function snap(st) { var f = function (m) { return { id: m.id, t: m.t, w: m.w, v: m.v, o: m.o, nap: m.nap, src: m.src, srcC: m.srcC }; }; return JSON.stringify({ d: st.d.map(f), g: st.g.map(f), m: st.m, zid: st.zid, sync: !!st.sync, pod: st.pod, zl: !!st.zl, zd: !!st.zd }); }
   function restore(inst, js) {
     var x = JSON.parse(js), st = inst.st, mm = function (a) { return a.map(function (m) { return { id: m.id || 'm' + (++UID), t: m.t, w: m.w, v: m.v, o: m.o, nap: m.nap || '', src: m.src, srcC: m.srcC }; }); };
-    st.d = mm(x.d); st.g = mm(x.g); st.m = x.m; st.zid = x.zid; st.sync = !!x.sync;
+    st.d = mm(x.d); st.g = mm(x.g); st.m = x.m; st.zid = x.zid; st.sync = !!x.sync; st.pod = x.pod === 'nogice' ? 'nogice' : 'sokla'; st.zl = !!x.zl; st.zd = !!x.zd;
   }
   function pushHist(inst) { inst.hist.push(snap(inst.st)); if (inst.hist.length > 40) inst.hist.shift(); }
   function touch(inst) { inst.st.touched = true; inst.st.confirmed = true; inst.msg = ''; }
@@ -895,6 +898,9 @@
       case 'nap': if (!m) return; pushHist(inst); m.nap = String(el.value || '').slice(0, 120); touch(inst); redraw(inst, true, 'lite'); return;
       case 'rad': case 'gd': case 'gv': mm = toMM(inst, el.value); if (!(mm > 0)) { redraw(inst, false); return; } mutate(function () { st.m[a] = Math.round(mm); }); return;
       case 'zid': mutate(function () { st.zid = el.value; }); return;
+      case 'pod': mutate(function () { st.pod = el.value === 'nogice' ? 'nogice' : 'sokla'; if (st.pod !== 'nogice') { st.zl = false; st.zd = false; } }); return;
+      case 'zl': mutate(function () { st.zl = !!el.checked; }); return;
+      case 'zd': mutate(function () { st.zd = !!el.checked; }); return;
       case 'qg': mutate(function () {
         if (v === 'nema') { st.g = []; st.sync = false; s.i = s.r === 'g' ? -1 : s.i; return; }
         var src = st.d.filter(function (q) { return !q.v; });
