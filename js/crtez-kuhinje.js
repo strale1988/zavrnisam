@@ -427,11 +427,12 @@
       return s;
     }
     function tall(m, k) {
-      var x = m.x, w = m.w, vis = m.o.visina || 2000, yT = H - vis, free = m.o.frizider === 'slobodnostojeci', yE = free ? H - 20 : H - sk, h = yE - yT, s = '', hy;
+      var x = m.x, w = m.w, vis = m.o.visina || 2000, yT = H - vis, free = /^slobodnostojeci/.test(m.o.frizider || ''), two = !/^(ugradni|slobodnostojeci_samo)$/.test(m.o.frizider || 'ugradni'), yE = free ? H - 20 : H - sk, h = yE - yT, s = '', hy;
       if (m.t === 'frizider') {
         var sp = yT + h * 0.64;
-        s += R(x + 3, yT + 3, w - 6, h - 6, 'kap') + Ln(x + 3, sp, x + w - 3, sp);
-        s += hv(x + w - 40, sp - 190, 160) + hv(x + w - 40, sp + 30, 90);
+        s += R(x + 3, yT + 3, w - 6, h - 6, 'kap');
+        if (two) s += Ln(x + 3, sp, x + w - 3, sp) + hv(x + w - 40, sp - 190, 160) + hv(x + w - 40, sp + 30, 90);
+        else s += hv(x + w - 40, yT + h * 0.35, 200);
         if (!mini) s += T(x + w / 2, yT + h * 0.3, 'Frižider', fs * 0.72);
         if (!free) { /* sokla ispod ugradnog */ }
         return s;
@@ -593,7 +594,7 @@
     });
     sokR.forEach(function (r) { o.push(R(r.a, yB, r.b - r.a, sk, 'ksok')); });
     S.d.forEach(function (m, k) {
-      if (m.v && m.o.frizider !== 'slobodnostojeci') o.push(R(m.x, H - sk, m.w, sk, 'ksok'));
+      if (m.v && !/^slobodnostojeci/.test(m.o.frizider || '')) o.push(R(m.x, H - sk, m.w, sk, 'ksok'));
     });
     /* slobodan prostor */
     if (S.endD < W - 0.5) o.push('<rect class="kgap" x="' + S.endD + '" y="' + yK + '" width="' + (W - S.endD) + '" height="' + hK + '" fill="url(#' + id + 'h)"/>');
@@ -660,7 +661,9 @@
       { g: 'Frižider i visoki elementi', i: [
         { l: 'Podpultni frižider', t: 'frizpod', w: 600 },
         { l: 'Visoki frižider (ugradni)', t: 'frizider', w: 600, v: 1, o: { frizider: 'ugradni', visina: 1780 } },
-        { l: 'Visoki frižider (slobodnostojeći)', t: 'frizider', w: 600, v: 1, o: { frizider: 'slobodnostojeci', visina: 1850 } },
+        { l: 'Visoki frižider + zamrzivač (ugradni)', t: 'frizider', w: 600, v: 1, o: { frizider: 'ugradni_zamrzivac', visina: 1780 } },
+        { l: 'Visoki frižider + zamrzivač (slobodnostojeći)', t: 'frizider', w: 600, v: 1, o: { frizider: 'slobodnostojeci', visina: 1850 } },
+        { l: 'Frižider bez zamrzivača (slobodnostojeći)', t: 'frizider', w: 600, v: 1, o: { frizider: 'slobodnostojeci_samo', visina: 1450 } },
         { l: 'Kolona: rerna + mikrotalasna', t: 'kolona', w: 600, v: 1, o: { kolona: 'rerna_mikro' } },
         { l: 'Kolona: rerna', t: 'kolona', w: 600, v: 1, o: { kolona: 'rerna' } },
         { l: 'Kolona: ostava (vrata)', t: 'kolona', w: 600, v: 1, o: { kolona: 'ostava' } },
@@ -720,6 +723,7 @@
     var auto = (m.w > MAXLEAF ? 2 : 1), KR = [[0, 'Automatski (' + auto + ')'], [1, '1 krilo'], [2, '2 krila'], [3, '3 krila']];
     if (m.t === 'vrata' || m.t === 'staklo' || m.t === 'sudopera' || (m.t === 'ploca' && o.ispod === 'vrata') || (m.t === 'kolona' && o.kolona === 'ostava')) h += selCtrl('Broj krila vrata', 'krila', o.krila || 0, KR);
     if (m.t === 'fioke') h += selCtrl('Broj fioka', 'broj', o.broj || 3, [[1, '1 fioka'], [2, '2 fioke'], [3, '3 fioke'], [4, '4 fioke'], [5, '5 fioka']]);
+    if (m.t === 'lebdeca') h += selCtrl('Broj lebdećih polica', 'broj', o.broj || 2, [[1, '1 polica'], [2, '2 police'], [3, '3 police'], [4, '4 police'], [5, '5 polica']]);
     if (m.t === 'otvoreno' || m.t === 'police') h += selCtrl('Broj polica', 'broj', o.broj || 2, [[0, 'Bez polica'], [1, '1 polica'], [2, '2 police'], [3, '3 police'], [4, '4 police']]);
     if (m.t === 'sudopera') h += selCtrl('Korito', 'korito', o.korito || 'jedno', [['jedno', 'Jedno korito'], ['dvostruko', 'Dvostruko korito'], ['sa_ocedivacem', 'Korito sa oceđivačem']]);
     if (m.t === 'ploca') {
@@ -731,7 +735,7 @@
     if (m.t === 'ugao') {
       h += selCtrl('Vrsta ugla', 'ugao_tip', o.ugao_tip || (row === 'g' ? 'vrata' : 'slepi'), row === 'g' ? [['vrata', 'Ugaoni sa vratima'], ['police', 'Ugaoni otvoreni']] : [['slepi', 'Ugaoni „slepi“ (sa vratima)'], ['karusel', 'Ugaoni sa vrtećim policama'], ['fioke', 'Ugaoni sa izvlačnim korpama']]);
     }
-    if (m.t === 'frizider') h += selCtrl('Frižider', 'frizider', o.frizider || 'ugradni', [['ugradni', 'Ugradni (u elementu)'], ['slobodnostojeci', 'Slobodnostojeći (u niši)']]);
+    if (m.t === 'frizider') h += selCtrl('Frižider', 'frizider', o.frizider || 'ugradni', [['ugradni', 'Ugradni – samo frižider (front u dekoru)'], ['ugradni_zamrzivac', 'Ugradni – frižider + zamrzivač (front u dekoru)'], ['slobodnostojeci', 'Slobodnostojeći – frižider + zamrzivač (u niši)'], ['slobodnostojeci_samo', 'Slobodnostojeći – samo frižider (u niši)']]);
     if (m.t === 'kolona') h += selCtrl('Sadržaj kolone', 'kolona', o.kolona || 'rerna_mikro', Object.keys(KOL).map(function (q) { return [q, KOL[q]]; }));
     if (m.t === 'napa') h += selCtrl('Vrsta nape', 'napa', o.napa || 'ugradna', [['ugradna', 'Ugradna'], ['izvlacna', 'Izvlačna'], ['dekorativna', 'Dekorativna (dimnjak)']]);
     if (m.t === 'kolona' && o.kolona === 'sekcije') {

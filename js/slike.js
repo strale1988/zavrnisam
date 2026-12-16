@@ -73,9 +73,23 @@ function own(){return wrap(92,70,'<rect x="6" y="6" width="80" height="52" rx="3
   +'<path d="M6 66h80M6 63v6M86 63v6" stroke="'+ACC+'" stroke-width="1.5" fill="none" stroke-linecap="round"/>'
   +'<path d="M92 6v52M89 6h6M89 58h6" stroke="'+ACC+'" stroke-width="1.5" fill="none" stroke-linecap="round"/>'
   +'<path d="M30 46l22-22 8 8-22 22-10 2z" fill="'+SOFT+'" stroke="'+INK+'" stroke-width="1.2" stroke-linejoin="round"/>','Po sopstvenoj meri')}
-function kuhinja(){var o='';
-  o+=R(0,0,26,24,'fill="'+SUR+'" '+LN)+R(28,0,26,24,'fill="'+SUR+'" '+LN)+R(56,0,36,24,'fill="'+SUR+'" '+LN);
-  o+=R(0,40,92,5,'fill="'+SOFT+'" '+LN)+R(2,45,28,22,'fill="'+SUR+'" '+LN)+R(32,45,28,22,'fill="'+SUR+'" '+LN)+R(62,45,28,22,'fill="'+SUR+'" '+LN);
-  return wrap(92,67,o,'Kuhinja')}
+function kuhinja(){var o='',HD='stroke="'+ACC+'" stroke-width="1.6" stroke-linecap="round"',SF='fill="'+SUR+'" fill-opacity=".72" '+LN,i,x;
+  /* visoki frižider */
+  o+=R(0,2,17,70,'fill="'+SOFT+'" '+LN)+L(0,50,17,50,TH)+L(14,36,14,46,HD)+L(14,54,14,62,HD);
+  /* gornji elementi: 4 vrata sa ručkama */
+  for(i=0;i<4;i++){x=19+i*20.5;o+=R(x,4,19.5,24,SF)+L(x+(i%2?3:16.5),20,x+(i%2?3:16.5),26,HD)}
+  /* radna ploča + sudopera sa slavinom */
+  o+=R(19,45,81,3,'fill="'+SOFT+'" '+LN)+R(38,44,16,1.6,'fill="'+INK+'" opacity=".5"')+'<path d="M46 44V35q0-3 3-3h3" fill="none" stroke="'+INK+'" stroke-width="1.2" stroke-linecap="round"/>';
+  /* donji: vrata */
+  o+=R(19,48,16,24,SF)+L(32,52,32,58,HD);
+  /* sudopera: dva krila */
+  o+=R(36,48,18,24,SF)+L(52,52,52,58,HD)+L(36+9,48,36+9,72,TH);
+  /* šporet */
+  o+=R(56,48,20,24,'fill="'+SOFT+'" '+LN)+R(59,56,14,10,'fill="'+SUR+'" '+LN)+L(60,53,72,53,HD)+'<circle cx="61" cy="50" r="1.2" fill="'+INK+'"/><circle cx="66" cy="50" r="1.2" fill="'+INK+'"/><circle cx="71" cy="50" r="1.2" fill="'+INK+'"/>';
+  /* fioke */
+  for(i=0;i<3;i++)o+=R(78,48+i*8,22,7.6,SF)+L(85,51.8+i*8,93,51.8+i*8,HD);
+  /* sokla */
+  o+=R(19,72,81,4,'fill="'+INK+'" opacity=".75"')+R(0,72,17,4,'fill="'+INK+'" opacity=".75"');
+  return wrap(100,76,o,'Kuhinja')}
 window.ZSSlike={preset:preset,fit:fit,tip:tip,own:own,kuhinja:kuhinja};
 })();
