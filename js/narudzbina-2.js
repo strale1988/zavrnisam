@@ -78,7 +78,8 @@
   /* provera jedne faze čarobnjaka; vraća {m:poruka} ili null */
   window.zsPhaseCheck=function(panel,ph){
     if(ph===1){var tb=panel.querySelector('[data-tipbox]');if(!panel.dataset.tip){tb.classList.add('bad');tb.querySelector('.fe').textContent='Izaberite šta pravite';return{m:'Izaberite šta pravite.'}}tb.classList.remove('bad');tb.querySelector('.fe').textContent='';return null}
-    if(ph===2){if(panel.dataset.pi===''||panel.dataset.pi==null)return{m:'Izaberite gotov model ili „Po sopstvenoj meri“.'};return null}
+    if(ph===2){if(panel.dataset.tip==='Kuhinja'&&window.ZSOblik){var ob=ZSOblik.check(panel);if(ob)return ob}
+      if(panel.dataset.pi===''||panel.dataset.pi==null)return{m:'Izaberite gotov model ili „Po sopstvenoj meri“.'};return null}
     if(ph===3){var bad=0;['width','height','depth','sokla'].forEach(function(k){if(showDim(panel,k,true))bad++});
       var tab=tabsEl.querySelector('[data-item="'+panel.dataset.item+'"]');if(tab)tab.classList.toggle('bad',!!bad);
       return bad?{m:'Proverite dimenzije, označena polja nisu ispravna.'}:null}
@@ -100,7 +101,7 @@
   var errEl=document.getElementById('err');
   window.zsFieldsMsg=function(n){return 'Još '+n+' '+(n===1?'polje nije ispravno':'polja nisu ispravna')+'. Označena su crvenom bojom.'};
   function focusFirst(first){
-    if(window.zsGoStep)window.zsGoStep(first.panel?2:1,true);
+    if(window.zsGoStep)window.zsGoStep(first.panel?1:2,true);
     if(first.panel&&window.zsActivate)window.zsActivate(+first.panel.dataset.item,first.el);
     first.el.scrollIntoView({behavior:'smooth',block:'center'});
     setTimeout(function(){try{first.el.focus({preventScroll:true})}catch(e){}},250)}
@@ -125,8 +126,8 @@
   /* provera jednog koraka pre prelaska dalje */
   window.zsValidateStep=function(st){
     var count=0,first=null;
-    if(st===1){att1=true;KEYS.forEach(function(k){var r=showField(k,true);if(r){count++;if(!first)first={el:fld(k)}}})}
-    else if(st===2){att2=true;var uc=firstUnconf();
+    if(st===2){att1=true;KEYS.forEach(function(k){var r=showField(k,true);if(r){count++;if(!first)first={el:fld(k)}}})}
+    else if(st===1){att2=true;var uc=firstUnconf();
       if(uc){updateNeed();var nm=uc.querySelector('[data-field="name"]');
         return{count:1,msg:'Završite i potvrdite element „'+((nm&&nm.value.trim())||'bez naziva')+'“ pre nastavka.',first:function(){focusFirst({el:uc.querySelector('.pw-next')||uc,panel:uc})}}}
       var c={n:0},fv={v:null};collectItems(true,c,fv);count=c.n;first=fv.v}
@@ -149,7 +150,7 @@
     updateNeed()});
   need.addEventListener('click',function(e){
     var s=e.target.closest('span[data-k],span[data-p]');if(!s)return;
-    if(window.zsGoStep)window.zsGoStep(s.dataset.k?1:2,true);
+    if(window.zsGoStep)window.zsGoStep(s.dataset.k?2:1,true);
     var el;if(s.dataset.k)el=fld(s.dataset.k);else{var p=panelsEl.querySelector('.item-panel[data-item="'+s.dataset.p+'"]');if(window.zsActivate)window.zsActivate(+s.dataset.p);el=p.querySelector('[data-field="width"]')}
     el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){try{el.focus({preventScroll:true})}catch(x){}},250)});
   updateNeed();

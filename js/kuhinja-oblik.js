@@ -1,0 +1,265 @@
+/* Oblik kuhinje: prvi korak je izbor ravna / L / U / prilagođeni oblik.
+   Sajt sam pravi zidove (svaki zid je jedan element „Kuhinja“) i spojeve: ugaoni element na krajevima koji se spajaju
+   (to radi crtez-kuhinje.js preko ZSKuhinja.setLink), a klijent unosi ugao između zidova (90° običan, 120°/135° kosi zid, erker).
+   U narudžbinu ide: kuhinja.oblik, zid_redni, zidova, uglovi_deg[j] (spoj zida j+1 i j+2, mereno u prostoriji), raspored.zid.redni/od. */
+(function () {
+  'use strict';
+  var G = [], GID = 0, MAXW = 5, AMIN = 45, AMAX = 175;
+  var ULO = ['', 'prvi', 'drugi', 'treci', 'cetvrti', 'peti'];
+  var SH = [
+    { k: 'ravna', n: 'Ravna', s: 'jedan zid', w: 1 },
+    { k: 'L', n: 'L oblik', s: 'dva zida pod uglom', w: 2 },
+    { k: 'U', n: 'U oblik', s: 'tri zida', w: 3 },
+    { k: 'custom', n: 'Prilagođeni oblik', s: 'erker, kosi zid, više zidova', w: 2 }
+  ];
+  var LBL = { ravna: 'Ravna', L: 'L', U: 'U', custom: 'Prilagođeni' };
+  function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function PN() { return window.ZSPanels; }
+  function isKuh(p) { return p && p.dataset.tip === 'Kuhinja'; }
+  function wallsOf(p) { return p && p._kg ? p._kg.walls.length : 0; }
+
+  /* ---------- tlocrt (pogled odozgo): zidovi pod uglovima ---------- */
+  function plan(ang, W, H, act, labels) {
+    var n = ang.length + 1, th = 0, x = 0, y = 0, P = [[0, 0]], i;
+    for (i = 0; i < n; i++) { x += Math.cos(th); y += Math.sin(th); P.push([x, y]); if (i < n - 1) th += (180 - ang[i]) * Math.PI / 180; }
+    var x0 = Math.min.apply(null, P.map(function (q) { return q[0]; })), x1 = Math.max.apply(null, P.map(function (q) { return q[0]; })),
+      y0 = Math.min.apply(null, P.map(function (q) { return q[1]; })), y1 = Math.max.apply(null, P.map(function (q) { return q[1]; })),
+      pad = labels ? 26 : 12, bw = Math.max(0.6, x1 - x0), bh = Math.max(0.6, y1 - y0), sc = Math.min((W - 2 * pad) / bw, (H - 2 * pad) / bh),
+      ox = (W - bw * sc) / 2 - x0 * sc, oy = (H - bh * sc) / 2 - y0 * sc,
+      T = function (q) { return [ox + q[0] * sc, oy + q[1] * sc]; }, o = [];
+    o.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" class="ksvg" role="img" aria-hidden="true">');
+    for (i = 0; i < n; i++) {
+      var a = T(P[i]), b = T(P[i + 1]), on = act === i + 1;
+      o.push('<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" class="ksw' + (on ? ' on' : '') + '"/>');
+      if (labels) {
+        var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l * 15, ny = dx / l * 15;
+        o.push('<circle cx="' + (mx + nx).toFixed(1) + '" cy="' + (my + ny).toFixed(1) + '" r="9" class="ksn' + (on ? ' on' : '') + '"/><text x="' + (mx + nx).toFixed(1) + '" y="' + (my + ny + 3.5).toFixed(1) + '" text-anchor="middle" class="kst' + (on ? ' on' : '') + '">' + (i + 1) + '</text>');
+      }
+    }
+    if (labels) for (i = 0; i < n - 1; i++) {
+      var v = T(P[i + 1]), pr = T(P[i]), nx2 = T(P[i + 2]), u1 = [pr[0] - v[0], pr[1] - v[1]], u2 = [nx2[0] - v[0], nx2[1] - v[1]],
+        l1 = Math.hypot(u1[0], u1[1]) || 1, l2 = Math.hypot(u2[0], u2[1]) || 1, bs = [u1[0] / l1 + u2[0] / l2, u1[1] / l1 + u2[1] / l2], bl = Math.hypot(bs[0], bs[1]) || 1;
+      o.push('<text x="' + (v[0] + bs[0] / bl * 24).toFixed(1) + '" y="' + (v[1] + bs[1] / bl * 24 + 3).toFixed(1) + '" text-anchor="middle" class="ksa">' + ang[i] + '°</text>');
+    }
+    return o.join('') + '</svg>';
+  }
+
+  /* ---------- grupa zidova jedne kuhinje ---------- */
+  function derive(g) {
+    var n = g.walls.length;
+    if (n === 1) return 'ravna';
+    if (g.shape === 'custom') return 'custom';
+    return n === 2 ? 'L' : n === 3 ? 'U' : 'custom';
+  }
+  function gIndex(g) { var k = 0, i; for (i = 0; i < G.length; i++) { if (G[i] === g) return k; if (G[i].walls.length > 1) k++; } return 0; }
+  function setName(p, base) {
+    if (p.dataset.auto !== '1') return;
+    var nm = p.querySelector('[data-field="name"]'); if (!nm) return;
+    var taken = [];
+    document.querySelectorAll('#item-panels .item-panel').forEach(function (q) { if (q !== p) { var x = q.querySelector('[data-field="name"]'); if (x) taken.push(x.value.trim().toLowerCase()); } });
+    var v = base, i = 2; while (taken.indexOf(v.toLowerCase()) > -1) v = base + ' (' + (i++) + ')';
+    if (nm.value !== v) { nm.value = v; nm.dispatchEvent(new Event('input', { bubbles: true })); }
+  }
+  function wallName(g, i) { var n = g.walls.length, gi = gIndex(g); return n === 1 ? 'Kuhinja' : 'Kuhinja' + (gi > 0 ? ' ' + (gi + 1) : '') + ' – zid ' + (i + 1); }
+  function rename(p) { var g = p._kg; if (!g) return; var i = g.walls.indexOf(p); if (i >= 0) setName(p, wallName(g, i)); }
+
+  function linkOf(g, i) {
+    var n = g.walls.length, levo = i > 0, desno = i < n - 1;
+    var opis = n === 1 ? 'Jedini zid kuhinje (ravna kuhinja)' : 'Zid ' + (i + 1) + ' od ' + n + ' · ' + (g.shape === 'custom' ? 'prilagođeni oblik' : g.shape + ' kuhinja') +
+      (levo ? ' · ugao prema zidu ' + i + ': ' + g.ang[i - 1] + '°' : '') + (desno ? ' · ugao prema zidu ' + (i + 2) + ': ' + g.ang[i] + '°' : '');
+    return { uloga: n === 1 ? 'jedan' : ULO[i + 1], redni: i + 1, od: n, levo: levo, desno: desno, angL: levo ? g.ang[i - 1] : null, angR: desno ? g.ang[i] : null, nbL: levo ? 'zid ' + i : '', nbR: desno ? 'zid ' + (i + 2) : '', opis: opis, pod: g.pod };
+  }
+  function apply(g, quiet) {
+    var n = g.walls.length;
+    g.shape = derive(g);
+    while (g.ang.length > Math.max(0, n - 1)) g.ang.pop();
+    while (g.ang.length < n - 1) g.ang.push(90);
+    g.walls.forEach(function (p, i) {
+      p.dataset.kg = g.id; p.dataset.kw = i; p.dataset.kn = n; p.dataset.kshape = g.shape;
+      if (window.ZSKuhinja && ZSKuhinja.setLink(p, linkOf(g, i))) {
+        /* spoj se promenio posle potvrde: raspored mora ponovo da se potvrdi */
+        p.dataset.conf = '0';
+        var tb = document.querySelector('#item-tabs [data-item="' + p.dataset.item + '"]'); if (tb) tb.classList.add('bad');
+        var em = document.getElementById('el-msg'); if (em) em.textContent = 'Oblik kuhinje je promenjen: proverite i ponovo potvrdite raspored zida „' + (p.querySelector('[data-field="name"]') || {}).value + '“.';
+      }
+      if (window.ZSKuhinja) ZSKuhinja.setPod(p, g.pod, i === 0 && g.zl, i === n - 1 && g.zd);
+      var pb = p.querySelector('[data-presets]'); if (pb && isKuh(p)) pb.hidden = false;
+      setName(p, wallName(g, i));
+    });
+    g.walls.forEach(render);
+    if (window.zsRefresh) window.zsRefresh();
+  }
+  function startGroup(p) {
+    if (p._kg) return p._kg;
+    var g = { id: ++GID, shape: '', ang: [], walls: [p], bad: {}, pod: 'sokla', zl: false, zd: false }; p._kg = g; G.push(g); return g;
+  }
+  function touched(p) { return p.dataset.conf === '1' || !!(p.querySelector('[data-field="width"]') || {}).value; }
+  function activateFirst(g) { if (g.walls.length && PN()) PN().activate(g.walls[0]); }
+
+  function choose(panel, shape) {
+    var g = panel._kg, cur = g ? g.walls.length : 1, def = SH.filter(function (x) { return x.k === shape; })[0];
+    if (!def) return;
+    if (g && g.shape === shape && shape !== 'custom') return;
+    var want = shape === 'custom' ? Math.max(2, Math.min(MAXW, g && g.shape === 'custom' ? cur : (cur > 1 ? cur : 2))) : def.w;
+    g = startGroup(panel);
+    var have = g.walls.length;
+    if (want < have) {
+      var del = g.walls.slice(want);
+      if (del.some(touched) && !window.confirm('Oblik „' + def.n + '“ ima ' + want + (want === 1 ? ' zid' : ' zida') + '. Zidovi koje ste već počeli da crtate (' + del.length + ') biće obrisani. Nastaviti?')) { render(panel); return; }
+      var origin = del.indexOf(panel) > -1;
+      del.forEach(function (x) { g.walls.splice(g.walls.indexOf(x), 1); x._kg = null; PN().remove(x); });
+      if (origin) activateFirst(g);
+    }
+    var lim = false;
+    while (g.walls.length < want) {
+      var np = PN() ? PN().create() : null;
+      if (!np) { lim = true; break; }
+      np._kg = g; g.walls.push(np);
+      var card = np.querySelector('.tipcard[data-tip="Kuhinja"]'); if (card) card.click();
+      np.dataset.kg = g.id;
+      copyDims(g.walls[0], np);
+    }
+    g.shape = lim ? derive(g) : shape;
+    if (shape === 'ravna') g.ang = [];
+    apply(g);
+    if (lim) g.walls.forEach(function (p) { var m = p.querySelector('[data-kmsg]'); if (m) { m.textContent = 'Narudžbina može da ima najviše ' + PN().max + ' elemenata, pa oblik nema sve zidove. Obrišite neki drugi element ili izaberite manji oblik.'; m.hidden = false; } });
+  }
+  function setAngle(panel, j, v) {
+    var g = panel._kg; if (!g || j < 0 || j >= g.ang.length) return;
+    v = Math.round(+v);
+    if (!(v >= AMIN && v <= AMAX)) { g.bad[j] = true; render(panel); return; }
+    delete g.bad[j]; g.ang[j] = v; apply(g);
+  }
+  function setWalls(panel, d) {
+    var g = panel._kg; if (!g || g.shape !== 'custom') return;
+    var n = g.walls.length + d; if (n < 2 || n > MAXW) return;
+    if (d < 0) {
+      var last = g.walls[g.walls.length - 1];
+      if (touched(last) && !window.confirm('Obrisati zid ' + g.walls.length + ' koji ste već počeli da crtate?')) return;
+      var origin = last === panel; g.walls.pop(); last._kg = null; PN().remove(last); g.ang.pop(); if (origin) activateFirst(g);
+    } else {
+      var np = PN() ? PN().create() : null;
+      if (!np) { var m = panel.querySelector('[data-kmsg]'); if (m) { m.textContent = 'Narudžbina može da ima najviše ' + PN().max + ' elemenata.'; m.hidden = false; } return; }
+      np._kg = g; g.walls.push(np); var card = np.querySelector('.tipcard[data-tip="Kuhinja"]'); if (card) card.click(); copyDims(g.walls[0], np); g.ang.push(90);
+    }
+    g.shape = 'custom'; apply(g);
+  }
+
+  /* zidovi iste kuhinje podrazumevano imaju iste mere (visina zida, dubina, sokla); klijent može da ih promeni po zidu */
+  var DIMS = ['height', 'depth', 'sokla', 'unit'];
+  function copyDims(from, to) {
+    DIMS.forEach(function (k) {
+      var a = from.querySelector('[data-field="' + k + '"]'), b = to.querySelector('[data-field="' + k + '"]');
+      if (!a || !b || a.value === '' || b.value === a.value) return;
+      b.value = a.value; b.dataset.kauto = '1'; b.dispatchEvent(new Event(b.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true }));
+    });
+  }
+  function onField(panel, e) {
+    var t = e.target, k = t && t.getAttribute && t.getAttribute('data-field');
+    if (!k || DIMS.indexOf(k) < 0) return;
+    if (e.isTrusted) t.dataset.kauto = '';
+    var g = panel._kg; if (!g || g.walls.length < 2 || !e.isTrusted) return;
+    g.walls.forEach(function (p) {
+      if (p === panel) return;
+      var b = p.querySelector('[data-field="' + k + '"]'); if (!b || b.value === t.value) return;
+      if (k === 'unit' || b.value === '' || b.dataset.kauto === '1') { b.value = t.value; b.dataset.kauto = '1'; b.dispatchEvent(new Event(b.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true })); }
+    });
+  }
+
+  /* ---------- izgled bloka u koraku „Model“ ---------- */
+  function render(panel) {
+    var host = panel.querySelector('[data-kshape]'); if (!host) return;
+    var on = isKuh(panel); host.hidden = !on; if (!on) { host.innerHTML = ''; return; }
+    var g = panel._kg, n = g ? g.walls.length : 0, i = g ? g.walls.indexOf(panel) : -1, h = '';
+    h += '<span class="lt">Kakvog je oblika kuhinja?<i class="rq">*</i></span><div class="kscards" role="radiogroup" aria-label="Oblik kuhinje">';
+    SH.forEach(function (s) {
+      var sel = g && ((s.k === g.shape) || (s.k === 'custom' && g.shape === 'custom'));
+      var ang = s.k === 'ravna' ? [] : s.k === 'L' ? [90] : s.k === 'U' ? [90, 90] : [135, 135];
+      h += '<button type="button" class="kscard' + (sel ? ' on' : '') + '" role="radio" aria-checked="' + (sel ? 'true' : 'false') + '" data-ks="' + s.k + '"><span class="ksimg">' + plan(ang, 120, 84, 0, false) + '</span><strong>' + s.n + '</strong><span>' + s.s + '</span></button>';
+    });
+    h += '</div><p class="kserr" data-kmsg hidden></p>';
+    if (g && n > 0) {
+      h += '<div class="ksbox"><div class="ksplan">' + plan(g.ang, 220, 150, i + 1, true) + '</div><div class="ksside">';
+      if (n > 1) {
+        h += '<p class="note" style="margin:0 0 8px">Ugao između zidova merite u prostoriji, sa strane gde ide kuhinja. Običan ugao je 90°, a kosi zid ili erker obično ima 120° ili 135°.</p>';
+        g.ang.forEach(function (a, j) {
+          h += '<div class="ksj' + (g.bad[j] ? ' bad' : '') + '"><label>Ugao između zida ' + (j + 1) + ' i zida ' + (j + 2) + '<span class="ksin"><input type="number" inputmode="numeric" min="' + AMIN + '" max="' + AMAX + '" step="1" data-kj="' + j + '" value="' + a + '" aria-label="Ugao između zida ' + (j + 1) + ' i zida ' + (j + 2) + ' u stepenima"><b>°</b></span></label>' +
+            '<span class="ksq">' + [90, 120, 135].map(function (v) { return '<button type="button" data-kq="' + j + '" data-v="' + v + '"' + (a === v ? ' class="on"' : '') + '>' + v + '°</button>'; }).join('') + '</span>' +
+            (g.bad[j] ? '<span class="fe">Ugao mora biti između ' + AMIN + '° i ' + AMAX + '°.</span>' : '') + '</div>';
+        });
+        if (g.shape === 'custom') h += '<div class="ksn2"><span>Broj zidova</span><button type="button" data-kwd="-1" aria-label="Manje zidova"' + (n <= 2 ? ' disabled' : '') + '>−</button><b>' + n + '</b><button type="button" data-kwd="1" aria-label="Više zidova"' + (n >= MAXW ? ' disabled' : '') + '>+</button></div>';
+        h += '<div class="kswalls"><span>Zidovi:</span>' + g.walls.map(function (p, q) { return '<button type="button" data-kgo="' + q + '"' + (q === i ? ' class="on"' : '') + '>Zid ' + (q + 1) + '</button>'; }).join('') + '</div>';
+        h += '<p class="note" style="margin:8px 0 0">Ovo je <b>zid ' + (i + 1) + ' od ' + n + '</b>. Svaki zid crtate posebno, u svom elementu (kartice gore). Ugaoni element se sam postavlja na mestu gde se zidovi spajaju.</p>';
+      } else {
+        h += '<p class="note" style="margin:0">Ravna kuhinja ima jedan zid. Ako se kuhinja nastavlja uz drugi zid, izaberite L, U ili prilagođeni oblik.</p>';
+      }
+      h += '</div></div>';
+    } else {
+      h += '<p class="note" style="margin:10px 0 0">Izaberite oblik pre crtanja: sajt će sam napraviti zidove i spojeve među njima.</p>';
+    }
+    if (g && n > 0) {
+      h += '<div class="kspod"><span class="lt">Postolje (dole ispod elemenata)</span><div class="kscards kspc">' +
+        [['sokla', 'Sokla po elementu', 'zatvorena sokla, elementi stoje na podu'], ['nogice', 'Podesive nogice + sokla', 'sokla se kači na klik napred i sa strane']].map(function (o) {
+          return '<button type="button" class="kscard kspb' + (g.pod === o[0] ? ' on' : '') + '" role="radio" aria-checked="' + (g.pod === o[0] ? 'true' : 'false') + '" data-kp="' + o[0] + '"><strong>' + o[1] + '</strong><span>' + o[2] + '</span></button>';
+        }).join('') + '</div>' +
+        (g.pod === 'nogice' ? '<p class="note" style="margin:8px 0 4px">Ima li zid sa strane? Tamo se bočna sokla ne pravi.</p><label class="kh-c"><input type="checkbox" data-kz="l"' + (g.zl ? ' checked' : '') + '> Levi kraj kuhinje (zid 1) je uz zid</label><label class="kh-c"><input type="checkbox" data-kz="d"' + (g.zd ? ' checked' : '') + '> Desni kraj kuhinje' + (n > 1 ? ' (zid ' + n + ')' : '') + ' je uz zid</label>' : '') + '</div>';
+    }
+    host.innerHTML = h;
+  }
+  function setPod(panel, pod, zl, zd) {
+    var g = panel._kg; if (!g) return;
+    if (pod) g.pod = pod === 'nogice' ? 'nogice' : 'sokla';
+    if (zl != null) g.zl = !!zl; if (zd != null) g.zd = !!zd;
+    if (g.pod !== 'nogice') { g.zl = false; g.zd = false; }
+    apply(g);
+  }
+  function mount(panel) {
+    var host = panel.querySelector('[data-kshape]'); if (!host || host._kmounted) return; host._kmounted = true;
+    host.addEventListener('click', function (e) {
+      var t = e.target; if (!t.closest) return;
+      var b = t.closest('[data-ks]'); if (b) { choose(panel, b.getAttribute('data-ks')); return; }
+      b = t.closest('[data-kp]'); if (b) { setPod(panel, b.getAttribute('data-kp')); return; }
+      b = t.closest('[data-kq]'); if (b) { setAngle(panel, +b.getAttribute('data-kq'), +b.getAttribute('data-v')); return; }
+      b = t.closest('[data-kwd]'); if (b && !b.disabled) { setWalls(panel, +b.getAttribute('data-kwd')); return; }
+      b = t.closest('[data-kgo]'); if (b && panel._kg && PN()) { var w = panel._kg.walls[+b.getAttribute('data-kgo')]; if (w) PN().activate(w); }
+    });
+    host.addEventListener('change', function (e) {
+      var t = e.target; if (t && t.getAttribute && t.getAttribute('data-kj') != null) setAngle(panel, +t.getAttribute('data-kj'), t.value);
+      else if (t && t.getAttribute && t.getAttribute('data-kz')) setPod(panel, null, t.getAttribute('data-kz') === 'l' ? t.checked : null, t.getAttribute('data-kz') === 'd' ? t.checked : null);
+    });
+    host.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT') { e.preventDefault(); e.target.blur(); } });
+    panel.addEventListener('input', function (e) { onField(panel, e); });
+    panel.addEventListener('change', function (e) { onField(panel, e); });
+    render(panel);
+  }
+
+  /* panel je postao / prestao da bude kuhinja */
+  function left(panel) {
+    var g = panel._kg; if (!g) return;
+    var i = g.walls.indexOf(panel), n = g.walls.length;
+    g.walls.splice(i, 1); panel._kg = null; delete panel.dataset.kg; delete panel.dataset.kw; delete panel.dataset.kn; delete panel.dataset.kshape;
+    if (window.ZSKuhinja) ZSKuhinja.setLink(panel, null);
+    if (!g.walls.length) { G.splice(G.indexOf(g), 1); return; }
+    if (n > 1) { if (i === 0) g.ang.shift(); else if (i === n - 1) g.ang.pop(); else g.ang.splice(i, 1); }
+    g.bad = {}; apply(g);
+  }
+  function onType(panel) {
+    if (isKuh(panel)) { render(panel); return; }
+    if (panel._kg) left(panel);
+    render(panel);
+  }
+  function chosen(panel) { return !!(panel && panel._kg && panel._kg.shape); }
+  function check(panel) {
+    var g = panel._kg;
+    if (!g || !g.shape) { var m = panel.querySelector('[data-kmsg]'); if (m) { m.textContent = 'Izaberite oblik kuhinje.'; m.hidden = false; } return { m: 'Izaberite oblik kuhinje (ravna, L, U ili prilagođeni).' }; }
+    for (var j = 0; j < g.ang.length; j++) if (!(g.ang[j] >= AMIN && g.ang[j] <= AMAX) || g.bad[j]) return { m: 'Proverite ugao između zida ' + (j + 1) + ' i zida ' + (j + 2) + ' (' + AMIN + '°–' + AMAX + '°).' };
+    return null;
+  }
+  function info(panel) {
+    var g = panel._kg; if (!g) return null;
+    var i = g.walls.indexOf(panel), n = g.walls.length;
+    return { oblik: LBL[g.shape] || 'Ravna', redni: i + 1, od: n, uglovi: g.ang.slice(), prethodni: i > 0 ? g.ang[i - 1] : null, sledeci: i < n - 1 ? g.ang[i] : null };
+  }
+
+  window.ZSOblik = { mount: mount, onType: onType, left: left, chosen: chosen, check: check, info: info, rename: rename, wallsOf: wallsOf, _choose: choose, _setAngle: setAngle, _setWalls: setWalls, _groups: G };
+})();

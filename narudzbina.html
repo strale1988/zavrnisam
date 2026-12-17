@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=55">
+<link rel="stylesheet" href="css/style.css?v=59">
 </head>
 <body>
 <a class="skip" href="#top">Preskoči na sadržaj</a>
@@ -55,7 +55,7 @@
     <div>
       <div class="eyebrow">Narudžbina</div>
       <h1 style="font-size:clamp(1.8rem,4vw,2.6rem)">Opišite šta pravite i odmah vidite konačnu cenu</h1>
-      <p class="lead" style="margin-top:16px">Element pravimo korak po korak: izaberete šta pravite, pa najbliži gotov model, zatim mere i na kraju raspored (polja, police, fioke, vrata). Kad element potvrdite, možete dodati još jedan (do 10). Pre slanja vidite pregled svih elemenata i konačnu cenu. Nemate ideju kako da ga rešite? Predložićemo vam rešenje. Majstor ste? U opisu napišite kako vi radite (okov, razmaci, spajanje), pa crtamo po vašem.</p>
+      <p class="lead" style="margin-top:16px">Element pravimo korak po korak: izaberete šta pravite, pa najbliži gotov model, zatim mere i na kraju raspored (polja, police, fioke, vrata). Kad element potvrdite, možete dodati još jedan (do 10). Svaki element na kraju vidite sa svim detaljima i konačnom cenom, a tek onda upisujete podatke i šaljete narudžbinu. Nemate ideju kako da ga rešite? Predložićemo vam rešenje. Majstor ste? U opisu napišite kako vi radite (okov, razmaci, spajanje), pa crtamo po vašem.</p>
       <p class="note">Pre slanja pogledajte <a href="index.html#saveti" target="_blank" rel="noopener">savete šta proveriti</a> i <a href="index.html#faq" target="_blank" rel="noopener">česta pitanja</a>. Otvaraju se u novoj kartici, pa ono što ste uneli ostaje na mestu.</p>
       <p class="note">Dekor (boju) možete okvirno izabrati uz elemente ili ostaviti za kasnije. Konačno ga potvrdite uživo u radnji, kada naručujete ploče.</p>
     </div>
@@ -63,27 +63,12 @@
       <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"><label>Ne popunjavajte ovo polje<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="wspace" id="wspace" role="group" aria-label="Širina radnog prostora"><span>Radni prostor:</span><button type="button" data-w="uze" aria-pressed="false">Uže</button><button type="button" data-w="siroko" aria-pressed="true">Široko</button><button type="button" data-w="celo" aria-pressed="false">Celi ekran</button></div>
       <ol class="wsteps" id="steps" aria-label="Koraci narudžbine">
-        <li class="on"><button type="button" data-go="1"><span class="n">1</span><span class="t">Podaci</span></button></li>
-        <li><button type="button" data-go="2"><span class="n">2</span><span class="t">Elementi</span></button></li>
-        <li><button type="button" data-go="3"><span class="n">3</span><span class="t">Pregled</span></button></li>
-        <li><button type="button" data-go="4"><span class="n">4</span><span class="t">Naručivanje</span></button></li>
+        <li class="on"><button type="button" data-go="1"><span class="n">1</span><span class="t">Elementi</span></button></li>
+        <li><button type="button" data-go="2"><span class="n">2</span><span class="t">Podaci i naručivanje</span></button></li>
       </ol>
-      <div class="mob-note" id="mob-note" role="note"><strong>Za rad preporučujemo računar ili tablet</strong>Na telefonu je ekran mali, pa je crtež rasporeda sitan, a mere, police i fioke lako pogrešite. Možete nastaviti, ali pre slanja pažljivo proverite sve u koraku „Pregled“.<button type="button" id="mob-ok">Razumem</button></div>
+      <div class="mob-note" id="mob-note" role="note"><strong>Za rad preporučujemo računar ili tablet</strong>Na telefonu je ekran mali, pa je crtež rasporeda sitan, a mere, police i fioke lako pogrešite. Možete nastaviti, ali pre slanja pažljivo proverite sve u listi elemenata.<button type="button" id="mob-ok">Razumem</button></div>
          <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="mat-defs"></defs></svg>
-      <div class="step on" data-step="1">
-      <div class='row2'>
-        <label data-v><span class="lt">Ime<i class="rq">*</i></span><input name="ime" type="text" autocomplete="given-name" autocapitalize="words" maxlength="60" required placeholder="Vaše ime"><span class="fe" role="alert"></span></label>
-        <label data-v><span class="lt">Prezime<i class="rq">*</i></span><input name="prezime" type="text" autocomplete="family-name" autocapitalize="words" maxlength="60" required placeholder="Vaše prezime"><span class="fe" role="alert"></span></label>
-      </div>
-      <div class='row2'>
-        <label data-v><span class="lt">Broj telefona<i class="rq">*</i></span><div class="phone-field"><span class="phone-prefix" aria-hidden="true">+381</span><input name="telefon" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" required placeholder="64 123 4567" aria-label="Ostatak broja telefona posle +381"></div><span class="fe" role="alert"></span></label>
-        <label data-v><span class="lt">Email<i class="rq">*</i></span><input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required placeholder="ime@primer.com"><span class="fe" role="alert"></span></label>
-      </div>
-        <label class="chk"><input type="checkbox" id="zapamti" checked> Zapamti moje podatke na ovom uređaju</label>
-        <div class="step-err" role="alert"></div>
-        <div class="step-nav"><span></span><button type="button" class="btn btn-p" data-go="2">Dalje: Elementi →</button></div>
-      </div>
-      <div class="step" data-step="2" data-mode="edit">
+      <div class="step on" data-step="1" data-mode="edit">
       <section class='extra-items' style='padding:8px 0 0'>
         <h3>Elementi u narudžbini<span class="cnt" id="item-count">1/10</span></h3>
         <div class='tabs' id='item-tabs' role='tablist' aria-label='Elementi u narudžbini' style='display:none'></div>
@@ -104,20 +89,31 @@
         <p class="note" id="slike-err" style="margin:6px 0 0;color:#c0392b" hidden></p>
         <div id="slike-list"></div>
       </fieldset>
-        <div class="step-err" role="alert"></div>
-        <div class="step-nav list-only"><button type="button" class="btn btn-o" data-go="1">← Nazad</button><button type="button" class="btn btn-p" data-go="3">Dalje: Pregled →</button></div>
-      </div>
-      <div class="step" data-step="3">
-      <div id="pregled" class="pv" aria-live="polite"></div>
-      <fieldset class="fs wide" id="cena-box" style="margin:14px 0" hidden>
+      <fieldset class="fs wide list-only" id="cena-box" style="margin:14px 0" hidden>
         <legend>Vaša cena</legend>
         <div id="cena-host"></div>
       </fieldset>
-        <div class="step-nav"><button type="button" class="btn btn-o" data-go="2">← Nazad na elemente</button><button type="button" class="btn btn-p" data-go="4">Dalje: Naručivanje →</button></div>
+      <div class="list-only el-notes">
+        <p class="note">Pre slanja pogledajte <a href="index.html#saveti" target="_blank" rel="noopener">savete šta proveriti</a> i <a href="index.html#faq" target="_blank" rel="noopener">česta pitanja</a>. Otvaraju se u novoj kartici, pa ono što ste uneli ostaje na mestu.</p>
+        <p class="note">Dekor (boju) možete okvirno izabrati uz elemente ili ostaviti za kasnije. Konačno ga potvrdite uživo u radnji, kada naručujete ploče.</p>
       </div>
-      <div class="step" data-step="4">
-      <h3 class="pv-title">Mesto u redu i narudžbina</h3>
-      <p class="note">Elementi i cena su potvrđeni u pregledu. Ovde birate mesto u redu i šaljete narudžbinu.</p>
+        <div class="step-err" role="alert"></div>
+        <div class="step-nav list-only"><span></span><button type="button" class="btn btn-p" data-go="2">Dalje: Podaci i naručivanje →</button></div>
+      </div>
+      <div class="step" data-step="2">
+      <h3 class="pv-title">Podaci i naručivanje</h3>
+      <p class="note">Elementi i cena su gotovi. Upišite svoje podatke, izaberite mesto u redu i pošaljite narudžbinu.</p>
+
+      <div class='row2'>
+        <label data-v><span class="lt">Ime<i class="rq">*</i></span><input name="ime" type="text" autocomplete="given-name" autocapitalize="words" maxlength="60" required placeholder="Vaše ime"><span class="fe" role="alert"></span></label>
+        <label data-v><span class="lt">Prezime<i class="rq">*</i></span><input name="prezime" type="text" autocomplete="family-name" autocapitalize="words" maxlength="60" required placeholder="Vaše prezime"><span class="fe" role="alert"></span></label>
+      </div>
+      <div class='row2'>
+        <label data-v><span class="lt">Broj telefona<i class="rq">*</i></span><div class="phone-field"><span class="phone-prefix" aria-hidden="true">+381</span><input name="telefon" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" required placeholder="64 123 4567" aria-label="Ostatak broja telefona posle +381"></div><span class="fe" role="alert"></span></label>
+        <label data-v><span class="lt">Email<i class="rq">*</i></span><input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required placeholder="ime@primer.com"><span class="fe" role="alert"></span></label>
+      </div>
+        <label class="chk"><input type="checkbox" id="zapamti" checked> Zapamti moje podatke na ovom uređaju</label>
+
       <fieldset class="fs wide" id="red-box" style="margin:14px 0" hidden>
         <legend>Mesto u redu i brzina</legend>
         <div class="note" style="margin:0 0 10px">Vaš broj narudžbine je već određen: <b id="red-uid" data-notr style="letter-spacing:.03em"></b>. Pogledajte celu listu i prevucite svoju narudžbinu (ručka ⋮⋮) gde želite. Bliže početku je kraći rok i viša cena. Posle slanja narudžbine mesto se više ne menja, a rok vidite uvek.</div>
@@ -126,7 +122,7 @@
       <div class="rdy" id="need" aria-live="polite"></div>
       <div class="err" id="err" role="alert"></div>
       <p class="note" style="margin:0 0 10px">Broj narudžbine vidite i posle slanja. Zapišite ga, njime vas lakše pronalazimo.</p>
-      <div class="step-nav"><button type="button" class="btn btn-o" data-go="3">← Nazad na pregled</button><button class="btn btn-p" type="submit">Naručite</button></div>
+      <div class="step-nav"><button type="button" class="btn btn-o" data-go="1">← Nazad na elemente</button><button class="btn btn-p" type="submit">Naručite</button></div>
       <div class='ok' id='ok' role='status'>
         <strong>Narudžbina je spremna kao fajl. Izaberite kako da je pošaljete:</strong>
         <div id='s-procena' hidden style='margin:10px 0;padding:12px 14px;border:1px solid currentColor;border-radius:10px'></div>
@@ -165,7 +161,8 @@
 <script src="js/red-lista.js"></script>
 <script src="js/crtez-rasporeda.js"></script>
 <script src="js/kuhinja-katalog.js?v=1"></script>
-<script src="js/crtez-kuhinje.js?v=52"></script>
+<script src="js/crtez-kuhinje.js?v=53"></script>
+<script src="js/kuhinja-oblik.js?v=1"></script>
 <script src="js/crtez-stola.js"></script>
 <script src="js/materijali.js?v=2"></script>
 <script>
@@ -229,9 +226,10 @@ function klizSync(panel){
 }
 </script>
 <script>if(window.ZSCene)ZSCene.ucitaj("cene.json").then(function(c){window.ZS_CENE=c}).catch(function(){})</script>
-<script src="js/narudzbina-1.js?v=1"></script>
-<script src="js/narudzbina-2.js?v=1"></script>
-<script src="js/narudzbina-3.js?v=1"></script>
+<script src="js/uzorci.js?v=1"></script>
+<script src="js/narudzbina-1.js?v=3"></script>
+<script src="js/narudzbina-2.js?v=2"></script>
+<script src="js/narudzbina-3.js?v=2"></script>
 <script>
 (function(){
   document.documentElement.classList.add('js');
@@ -281,7 +279,7 @@ f.addEventListener('input',t);f.addEventListener('change',t)})();
 })();
 </script>
 <script src="js/lang.js"></script>
-<script src="js/logo-sraf.js" defer></script>
+<script src="js/logo-sraf.js?v=2" defer></script>
 <script>
 /* Podaci kupca se pamte samo u ovom pregledaču (localStorage) i sami se popunjavaju. */
 (function(){

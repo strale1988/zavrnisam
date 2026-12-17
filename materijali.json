@@ -1,5 +1,11 @@
 [
  {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
   "id": "egger-w1000-st9",
   "naziv": "Premijum bela",
   "sifra": "W1000",
@@ -8,6 +14,12 @@
   "sara": ""
  },
  {
+  "brend": "Egger",
+  "struktura": "ST2",
+  "povrsina": "Blaga kora pomorandže",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
   "id": "egger-w980-st2",
   "naziv": "Platinasto bela (Korpus bela)",
   "sifra": "W980",
@@ -16,6 +28,12 @@
   "sara": ""
  },
  {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
   "id": "egger-u104-st9",
   "naziv": "Alabaster bela",
   "sifra": "U104",
@@ -24,6 +42,12 @@
   "sara": ""
  },
  {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
   "id": "egger-u156-st9",
   "naziv": "Pesak bež",
   "sifra": "U156",
@@ -32,6 +56,12 @@
   "sara": ""
  },
  {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
   "id": "egger-u201-st9",
   "naziv": "Šljunak siva",
   "sifra": "U201",
@@ -40,6 +70,12 @@
   "sara": ""
  },
  {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
   "id": "egger-u702-st9",
   "naziv": "Kašmir siva",
   "sifra": "U702",
@@ -48,6 +84,12 @@
   "sara": ""
  },
  {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
   "id": "egger-u705-st9",
   "naziv": "Angora siva",
   "sifra": "U705",
@@ -56,6 +98,12 @@
   "sara": ""
  },
  {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
   "id": "egger-u708-st9",
   "naziv": "Svetlo siva",
   "sifra": "U708",
@@ -64,6 +112,12 @@
   "sara": ""
  },
  {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
   "id": "egger-u963-st9",
   "naziv": "Dijamant siva (Antracit)",
   "sifra": "U963",
@@ -72,6 +126,12 @@
   "sara": ""
  },
  {
+  "brend": "Egger",
+  "struktura": "ST37",
+  "povrsina": "Sinhropora hrast",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
   "id": "egger-h1180-st37",
   "naziv": "Hrast Halifax natur",
   "sifra": "H1180",
@@ -80,6 +140,12 @@
   "sara": "drvo"
  },
  {
+  "brend": "Egger",
+  "struktura": "ST37",
+  "povrsina": "Sinhropora hrast",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
   "id": "egger-h1176-st37",
   "naziv": "Hrast Halifax beli",
   "sifra": "H1176",
@@ -88,6 +154,12 @@
   "sara": "drvo"
  },
  {
+  "brend": "Egger",
+  "struktura": "ST10",
+  "povrsina": "Duboka hrapava struktura",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
   "id": "egger-h3303-st10",
   "naziv": "Hrast Hamilton natur",
   "sifra": "H3303",
@@ -96,6 +168,12 @@
   "sara": "drvo"
  },
  {
+  "brend": "Egger",
+  "struktura": "ST28",
+  "povrsina": "Autentična struktura drveta sa čvorovima",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
   "id": "egger-h3309-st28",
   "naziv": "Hrast Gladstone beli",
   "sifra": "H3309",
@@ -104,6 +182,12 @@
   "sara": "drvo"
  },
  {
+  "brend": "Egger",
+  "struktura": "ST12",
+  "povrsina": "Nepravilne pore drveta",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
   "id": "egger-h3326-st12",
   "naziv": "Hrast Gladstone sivo-bež",
   "sifra": "H3326",
@@ -112,6 +196,12 @@
   "sara": "drvo"
  },
  {
+  "brend": "Egger",
+  "struktura": "ST10",
+  "povrsina": "Duboka hrapava struktura",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
   "id": "egger-h1145-st10",
   "naziv": "Hrast Bardolino natur",
   "sifra": "H1145",
@@ -120,6 +210,12 @@
   "sara": "drvo"
  },
  {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
   "id": "egger-f186-st9",
   "naziv": "Beton Čikago svetlo sivi",
   "sifra": "F186",
@@ -128,6 +224,12 @@
   "sara": "kamen"
  },
  {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
   "id": "egger-f274-st9",
   "naziv": "Beton svetli",
   "sifra": "F274",
@@ -136,6 +238,12 @@
   "sara": "kamen"
  },
  {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
   "id": "egger-f206-st9",
   "naziv": "Pietra Grigia crna",
   "sifra": "F206",
@@ -144,6 +252,12 @@
   "sara": "kamen"
  },
  {
+  "brend": "Egger",
+  "struktura": "ST2",
+  "povrsina": "Blaga kora pomorandže",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
   "id": "egger-u999-st2",
   "naziv": "Crna",
   "sifra": "U999",
@@ -152,6 +266,12 @@
   "sara": ""
  },
  {
+  "brend": "Egger",
+  "struktura": "ST37",
+  "povrsina": "Sinhropora hrast",
+  "materijal": "Radna ploča (HPL na ivernom jezgru)",
+  "debljine": "38",
+  "smer": "h",
   "id": "wt-egger-h1180-st37",
   "naziv": "Hrast Halifax natur",
   "sifra": "H1180",
@@ -160,6 +280,12 @@
   "sara": "drvo"
  },
  {
+  "brend": "Egger",
+  "struktura": "ST10",
+  "povrsina": "Duboka hrapava struktura",
+  "materijal": "Radna ploča (HPL na ivernom jezgru)",
+  "debljine": "38",
+  "smer": "h",
   "id": "wt-egger-h3303-st10",
   "naziv": "Hrast Hamilton natur",
   "sifra": "H3303",
@@ -168,6 +294,12 @@
   "sara": "drvo"
  },
  {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Radna ploča (HPL na ivernom jezgru)",
+  "debljine": "38",
+  "smer": "v",
   "id": "wt-egger-f186-st9",
   "naziv": "Beton Čikago svetlo sivi",
   "sifra": "F186",
@@ -176,6 +308,12 @@
   "sara": "kamen"
  },
  {
+  "brend": "Egger",
+  "struktura": "ST75",
+  "povrsina": "Saten kamen",
+  "materijal": "Radna ploča (HPL na ivernom jezgru)",
+  "debljine": "38",
+  "smer": "h",
   "id": "wt-egger-f204-st75",
   "naziv": "Mermer Karara beli",
   "sifra": "F204",
@@ -184,6 +322,12 @@
   "sara": "kamen"
  },
  {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Radna ploča (HPL na ivernom jezgru)",
+  "debljine": "38",
+  "smer": "h",
   "id": "wt-egger-f206-st9",
   "naziv": "Pietra Grigia crna",
   "sifra": "F206",
@@ -192,6 +336,12 @@
   "sara": "kamen"
  },
  {
+  "brend": "Egger",
+  "struktura": "ST16",
+  "povrsina": "Struktura maltera/betona",
+  "materijal": "Radna ploča (HPL na ivernom jezgru)",
+  "debljine": "38",
+  "smer": "v",
   "id": "wt-egger-f638-st16",
   "naziv": "Chromix srebrni",
   "sifra": "F638",
@@ -200,6 +350,12 @@
   "sara": "kamen"
  },
  {
+  "brend": "Egger",
+  "struktura": "ST76",
+  "povrsina": "Hrapavi kamen",
+  "materijal": "Radna ploča (HPL na ivernom jezgru)",
+  "debljine": "38",
+  "smer": "v",
   "id": "wt-egger-f235-st76",
   "naziv": "Škriljac Scivaro",
   "sifra": "F235",
@@ -208,6 +364,12 @@
   "sara": "kamen"
  },
  {
+  "brend": "Kronospan",
+  "struktura": "PW",
+  "povrsina": "Prirodno drvo",
+  "materijal": "Radna ploča (HPL na ivernom jezgru)",
+  "debljine": "38",
+  "smer": "h",
   "id": "wt-krono-k003-pw",
   "naziv": "Hrast Gold Craft",
   "sifra": "K003",
@@ -216,6 +378,12 @@
   "sara": "drvo"
  },
  {
+  "brend": "Kronospan",
+  "struktura": "SU",
+  "povrsina": "Super Matt",
+  "materijal": "Radna ploča (HPL na ivernom jezgru)",
+  "debljine": "38",
+  "smer": "h",
   "id": "wt-krono-k551-su",
   "naziv": "Mermer Kalakata",
   "sifra": "K551",
