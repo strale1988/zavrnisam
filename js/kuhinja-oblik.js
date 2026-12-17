@@ -24,7 +24,7 @@
     for (i = 0; i < n; i++) { x += Math.cos(th); y += Math.sin(th); P.push([x, y]); if (i < n - 1) th += (180 - ang[i]) * Math.PI / 180; }
     var x0 = Math.min.apply(null, P.map(function (q) { return q[0]; })), x1 = Math.max.apply(null, P.map(function (q) { return q[0]; })),
       y0 = Math.min.apply(null, P.map(function (q) { return q[1]; })), y1 = Math.max.apply(null, P.map(function (q) { return q[1]; })),
-      pad = labels ? 26 : 12, bw = Math.max(0.6, x1 - x0), bh = Math.max(0.6, y1 - y0), sc = Math.min((W - 2 * pad) / bw, (H - 2 * pad) / bh),
+      pad = labels ? 34 : 12, bw = Math.max(0.6, x1 - x0), bh = Math.max(0.6, y1 - y0), sc = Math.min((W - 2 * pad) / bw, (H - 2 * pad) / bh),
       ox = (W - bw * sc) / 2 - x0 * sc, oy = (H - bh * sc) / 2 - y0 * sc,
       T = function (q) { return [ox + q[0] * sc, oy + q[1] * sc]; }, o = [];
     o.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" class="ksvg" role="img" aria-hidden="true">');
@@ -32,14 +32,14 @@
       var a = T(P[i]), b = T(P[i + 1]), on = act === i + 1;
       o.push('<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" class="ksw' + (on ? ' on' : '') + '"/>');
       if (labels) {
-        var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l * 15, ny = dx / l * 15;
-        o.push('<circle cx="' + (mx + nx).toFixed(1) + '" cy="' + (my + ny).toFixed(1) + '" r="9" class="ksn' + (on ? ' on' : '') + '"/><text x="' + (mx + nx).toFixed(1) + '" y="' + (my + ny + 3.5).toFixed(1) + '" text-anchor="middle" class="kst' + (on ? ' on' : '') + '">' + (i + 1) + '</text>');
+        var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = dy / l * 18, ny = -dx / l * 18;
+        o.push('<circle cx="' + (mx + nx).toFixed(1) + '" cy="' + (my + ny).toFixed(1) + '" r="10" class="ksn' + (on ? ' on' : '') + '"/><text x="' + (mx + nx).toFixed(1) + '" y="' + (my + ny + 4).toFixed(1) + '" text-anchor="middle" class="kst' + (on ? ' on' : '') + '">' + (i + 1) + '</text>');
       }
     }
     if (labels) for (i = 0; i < n - 1; i++) {
       var v = T(P[i + 1]), pr = T(P[i]), nx2 = T(P[i + 2]), u1 = [pr[0] - v[0], pr[1] - v[1]], u2 = [nx2[0] - v[0], nx2[1] - v[1]],
         l1 = Math.hypot(u1[0], u1[1]) || 1, l2 = Math.hypot(u2[0], u2[1]) || 1, bs = [u1[0] / l1 + u2[0] / l2, u1[1] / l1 + u2[1] / l2], bl = Math.hypot(bs[0], bs[1]) || 1;
-      o.push('<text x="' + (v[0] + bs[0] / bl * 24).toFixed(1) + '" y="' + (v[1] + bs[1] / bl * 24 + 3).toFixed(1) + '" text-anchor="middle" class="ksa">' + ang[i] + '°</text>');
+      o.push('<text x="' + (v[0] + bs[0] / bl * 28).toFixed(1) + '" y="' + (v[1] + bs[1] / bl * 28 + 4).toFixed(1) + '" text-anchor="middle" class="ksa">' + ang[i] + '°</text>');
     }
     return o.join('') + '</svg>';
   }

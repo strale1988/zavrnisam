@@ -72,13 +72,13 @@
       var take = function (pref) { var i = pool.indexOf(pref); if (pref && i >= 0) { pool.splice(i, 1); return pref; } return pool.length ? pool.shift() : null; };
       var uL = null, uR = null;
       if (row === 'd') {
-        if (J.levo) uL = take(first) || mk('d', 'ugao', z[1]);
-        if (J.desno) uR = take(last) || mk('d', 'ugao', z[1]);
+        if (J.levo) uL = take(first) || mk('d', 'ugao', defCW(inst, 'd', 'l'));
+        if (J.desno) uR = take(last) || mk('d', 'ugao', defCW(inst, 'd', 'r'));
       } else {
         /* gornji ugaoni: sam se dodaje jednom, čim gornji red ima elemente; klijent ga može obrisati (otvoren gornji ugao) */
         st.ga = st.ga || { l: 0, r: 0 };
-        if (J.levo) { uL = take(first); if (uL) st.ga.l = 1; else if (core.length && !st.ga.l) { uL = mk('g', 'ugao', z[1]); st.ga.l = 1; } }
-        if (J.desno) { uR = take(last); if (uR) st.ga.r = 1; else if (core.length && !st.ga.r) { uR = mk('g', 'ugao', z[1]); st.ga.r = 1; } }
+        if (J.levo) { uL = take(first); if (uL) st.ga.l = 1; else if (core.length && !st.ga.l) { uL = mk('g', 'ugao', defCW(inst, 'g', 'l')); st.ga.l = 1; } }
+        if (J.desno) { uR = take(last); if (uR) st.ga.r = 1; else if (core.length && !st.ga.r) { uR = mk('g', 'ugao', defCW(inst, 'g', 'r')); st.ga.r = 1; } }
       }
       st[row] = (uL ? [uL] : []).concat(core, uR ? [uR] : []);
     });
@@ -89,6 +89,50 @@
     if (inst.st.sync && inst.st.g.length) syncUpper(inst.st);
   }
   function leaves(m) { return m.o.krila ? m.o.krila : (m.w > MAXLEAF ? 2 : 1); }
+
+  /* ---------- ugaoni (L) element: koliko se vidi na ovom zidu ----------
+     Ugaoni element je JEDAN korpus koji zalazi iza ugla. Na zidu koji gledamo, deo uz ugao (dubina susednog kraka, mereno ugaono)
+     zaklanja kuhinja koja se nastavlja uz drugi zid; vrata mogu samo na preostalom, vidljivom frontu.
+     Isto pravilo koristi Studio (vidljiv front = krak - dubina / tan(ugao/2)). Vrata ugla (opcije.ugao_vrata, sa gledišta ovog zida):
+     auto | ovde (vrata samo na ovom zidu) | drugi (vrata samo na drugom zidu) | oba | kosa */
+  var UFR = 250, UMIN = 100;
+  function covOf(D, ang) { var a = (ang >= 45 && ang <= 175 ? ang : 90) * Math.PI / 180; return D * (1 + Math.cos(a)) / Math.sin(a); }
+  function cornerRes(w, wOther, D, ang, sel, open) {
+    var cov = covOf(D, ang), fa = Math.max(0, w - cov), fb = wOther > 0 ? Math.max(0, wOther - cov) : fa, mode = sel;
+    if (open) mode = 'otv';
+    else if (!/^(oba|ovde|drugi|kosa)$/.test(mode || '')) mode = fa >= UFR && fb >= UFR ? 'oba' : (fa < UFR && fb < UFR ? 'kosa' : (fa >= UFR ? 'ovde' : 'drugi'));
+    return { cov: Math.min(w, cov), front: fa, other: fb, mode: mode, sel: /^(oba|ovde|drugi|kosa)$/.test(sel || '') ? sel : 'auto', open: !!open };
+  }
+  function mirV(v) { return v === 'ovde' ? 'drugi' : v === 'drugi' ? 'ovde' : v; }
+  function nbInst(inst, side) {
+    if (!inst.link || !window.ZSOblik || !ZSOblik.groupOf) return null;
+    var gw = ZSOblik.groupOf(inst.panel), i = gw.indexOf(inst.panel), p = gw[side === 'l' ? i - 1 : i + 1];
+    return p && INST ? (INST.get(p) || null) : null;
+  }
+  function cornerEl(inst, row, side) {
+    var R = inst.st[row]; if (!R.length || (side === 'r' && R.length < 2)) return null;
+    var m = side === 'l' ? R[0] : R[R.length - 1]; return m && m.t === 'ugao' ? m : null;
+  }
+  function cornerInfo(inst, row, side) {
+    var m = cornerEl(inst, row, side); if (!m) return null;
+    var nb = nbInst(inst, side), nm = nb ? cornerEl(nb, row, side === 'l' ? 'r' : 'l') : null;
+    var D = row === 'g' ? DG : ((inst.dm && inst.dm.D) || 600), ang = inst.link ? (side === 'l' ? inst.link.angL : inst.link.angR) : 90;
+    return cornerRes(m.w, nm ? nm.w : 0, D, ang, m.o.ugao_vrata, row === 'g' && m.o.ugao_tip === 'police');
+  }
+  /* mali tlocrt ugla (pogled odozgo): gornji zid je OVAJ zid, levi je drugi zid; narandžasto = vrata, isprekidano = slepi front */
+  function cornerIco(mode, on) {
+    var A = mode === 'oba' || mode === 'ovde', B = mode === 'oba' || mode === 'drugi', K = mode === 'kosa';
+    var dr = 'stroke="#D96B27" stroke-width="3.5" stroke-linecap="round"', bl = 'stroke="#7a838c" stroke-width="2.5" stroke-dasharray="3 3"';
+    return '<svg viewBox="0 0 84 72" width="84" height="72" aria-hidden="true" focusable="false"><polygon points="5,5 80,5 80,27 27,27 27,67 5,67" fill="#e4e8ee" stroke="#1a1d21" stroke-width="1.2"/>' +
+      '<line x1="5" y1="5" x2="80" y2="5" stroke="#14171c" stroke-width="3"/><line x1="5" y1="5" x2="5" y2="67" stroke="#14171c" stroke-width="3"/>' +
+      (K ? '<line x1="80" y1="27" x2="27" y2="67" ' + dr + '/>' : '<line x1="27" y1="27" x2="80" y2="27" ' + (A ? dr : bl) + '/><line x1="27" y1="27" x2="27" y2="67" ' + (B ? dr : bl) + '/>') +
+      '<text x="52" y="19" font-size="7.5" text-anchor="middle" fill="#14171c" font-weight="700">ovaj zid</text><text x="16" y="46" font-size="7.5" text-anchor="middle" fill="#14171c" font-weight="700" transform="rotate(-90 16 46)">drugi zid</text></svg>';
+  }
+  /* podrazumevana širina ugaonog elementa: dovoljno da vidljiv front bude bar 30 cm i za oštre uglove */
+  function defCW(inst, row, side) {
+    var D = row === 'g' ? DG : ((inst.dm && inst.dm.D) || 600), ang = inst.link ? (side === 'l' ? inst.link.angL : inst.link.angR) : 90;
+    return Math.max(row === 'g' ? 600 : 900, Math.ceil((covOf(D, ang) + 300) / 50) * 50);
+  }
 
   /* ---------- stanje i raspored po x ---------- */
   function newState() { return { d: [], g: [], m: { rad: 900, gd: 1400, gv: 720 }, zid: 'jedan', mown: false, preset: '', touched: false, confirmed: false, sync: false, pod: 'sokla', zl: false, zd: false }; }
@@ -408,6 +452,14 @@
     if (!inst.link && uD && uG && uD !== -1 && uG !== -1 && uD !== uG) err.push('Ugaoni element gore i dole mora biti na istom kraju zida.');
     if (!inst.link && uG !== -1 && uD === -1) warn.push('Gore je ugaoni (L) element, a dole ga nema. Dodajte i donji ugaoni element.');
     if (inst.link) { if (inst.link.levo && !(st.d.length && st.d[0].t === 'ugao')) err.push('Ugaoni element na levom kraju nedostaje.'); if (inst.link.desno && !(st.d.length && st.d[st.d.length - 1].t === 'ugao')) err.push('Ugaoni element na desnom kraju nedostaje.'); }
+    [['d', 'Donji'], ['g', 'Gornji']].forEach(function (rw) {
+      ['l', 'r'].forEach(function (sd) {
+        var ci = cornerInfo(inst, rw[0], sd); if (!ci || ci.open) return;
+        var wm = cornerEl(inst, rw[0], sd).w, doors = ci.mode === 'oba' || ci.mode === 'ovde' || ci.mode === 'kosa';
+        if (ci.front < UMIN) err.push(rw[1] + ' ugaoni element je preuzak: od ' + fm(wm) + ' njegove širine ' + fm(ci.cov) + ' zaklanja kuhinja koja se nastavlja uz drugi zid, pa ostaje samo ' + fm(ci.front) + ' fronta. Uvećajte ga na bar ' + fm(Math.ceil((ci.cov + 300) / 50) * 50) + '.');
+        else if (ci.front < UFR && doors) warn.push(rw[1] + ' ugaoni element: vidljivi front na ovom zidu je samo ' + fm(ci.front) + ', pa su vrata uska. Izaberite slepi front ili kosa vrata, ili uvećajte element.');
+      });
+    });
     if (L.freeD > 0.5) warn.push('Donji red: slobodno ' + fm(L.freeD) + ' zida (dodajte popunu ili uvećajte element, ili ostavite, pa će Studio predložiti rešenje).');
     if (st.g.length && L.freeG > 0.5 && L.endG <= D.W + 0.5) warn.push('Gornji red: slobodno ' + fm(L.freeG) + ' zida.');
     return { err: err, warn: warn, c: counts(st), L: L, ugao: inst.link ? (inst.link.levo && inst.link.desno ? 'oba' : inst.link.levo ? 'levo' : inst.link.desno ? 'desno' : null) : (uD !== -1 ? uD : (uG !== -1 ? uG : null)) };
@@ -419,6 +471,7 @@
     if (m.t === 'vrata' || m.t === 'staklo' || m.t === 'sudopera' || (m.t === 'ploca' && o.ispod === 'vrata') || m.t === 'ugao' || (m.t === 'kolona' && /ostava$/.test(o.kolona || ''))) o.krila = leaves(m);
     if (m.t === 'ugao' && m.t) o.krila = 2;
     for (k in o) if (k !== 'visina') r[k] = o[k];
+    if (m.t === 'ugao') r.ugao_vrata = o.ugao_vrata || 'auto';
     if (m.t === 'kolona' && o.kolona === 'sekcije') {
       r.sekcije = Z.razradi(o.sek || [], o.visina || 0, m.sk || 0);
       delete r.sek;
@@ -456,7 +509,7 @@
     });
     var g = (R.gornji || []).map(function (m) { return { x: m.x_mm, w: m.sirina_mm, t: m.tip, v: false, o: m.opcije || {} }; });
     var M = R.mere || {};
-    return { W: R.zid.sirina_mm, H: R.zid.visina_mm, sk: M.sokla_mm || 100, rad: M.radna_visina_mm || 900, gd: M.gornji_od_poda_mm || 1400, gv: M.gornji_visina_mm || 720, d: d, g: g, ugaoL: !!(R.ugao && (R.ugao.levo || R.ugao.strana === 'levo')), ugaoR: !!(R.ugao && (R.ugao.desno || R.ugao.strana === 'desno')), angL: R.ugao && R.ugao.levo_deg, angR: R.ugao && R.ugao.desno_deg };
+    return { W: R.zid.sirina_mm, H: R.zid.visina_mm, sk: M.sokla_mm || 100, rad: M.radna_visina_mm || 900, gd: M.gornji_od_poda_mm || 1400, gv: M.gornji_visina_mm || 720, dd: M.dubina_donji_mm || 600, d: d, g: g, ugaoL: !!(R.ugao && (R.ugao.levo || R.ugao.strana === 'levo')), ugaoR: !!(R.ugao && (R.ugao.desno || R.ugao.strana === 'desno')), angL: R.ugao && R.ugao.levo_deg, angR: R.ugao && R.ugao.desno_deg };
   }
 
   /* ---------- crtež (SVG front zida) ---------- */
@@ -466,13 +519,14 @@
     var st = inst.st, D = inst.dm, M = st.m;
     var L = st.d.length && st.d[0].t === 'ugao' || st.g.length && st.g[0].t === 'ugao';
     var R = st.d.length && st.d[st.d.length - 1].t === 'ugao' || st.g.length && st.g[st.g.length - 1].t === 'ugao';
-    return { W: D.W, H: D.H, sk: D.sk, rad: M.rad, gd: M.gd, gv: M.gv, d: st.d, g: st.g, ugaoL: !!L, ugaoR: !!R, goL: inst.link && inst.link.levo ? inst.link.redni - 2 : null, goR: inst.link && inst.link.desno ? inst.link.redni : null, redni: inst.link && inst.link.od > 1 ? inst.link.redni : 0, od: inst.link ? inst.link.od : 1, angL: inst.link && inst.link.angL, angR: inst.link && inst.link.angR, nbL: inst.link && inst.link.nbL, nbR: inst.link && inst.link.nbR, gaps: inst.lay ? inst.lay.gaps : [], endD: inst.lay ? inst.lay.endD : 0 };
+    return { W: D.W, H: D.H, sk: D.sk, rad: M.rad, gd: M.gd, gv: M.gv, dd: (D.D || 600), ci: { dl: cornerInfo(inst, 'd', 'l'), dr: cornerInfo(inst, 'd', 'r'), gl: cornerInfo(inst, 'g', 'l'), gr: cornerInfo(inst, 'g', 'r') }, d: st.d, g: st.g, ugaoL: !!L, ugaoR: !!R, goL: inst.link && inst.link.levo ? inst.link.redni - 2 : null, goR: inst.link && inst.link.desno ? inst.link.redni : null, redni: inst.link && inst.link.od > 1 ? inst.link.redni : 0, od: inst.link ? inst.link.od : 1, angL: inst.link && inst.link.angL, angR: inst.link && inst.link.angR, nbL: inst.link && inst.link.nbL, nbR: inst.link && inst.link.nbR, gaps: inst.lay ? inst.lay.gaps : [], endD: inst.lay ? inst.lay.endD : 0 };
   }
   function draw(S, opt) {
     opt = opt || {};
     var mini = !!opt.mini, W = S.W, H = S.H, sk = S.sk, rad = S.rad, K = opt.K || 10, id = 'kh' + (++SVGSEQ);
-    var fs = Math.max(34, Math.round(Math.max(W, H) * 0.0165)), gh = mini ? 300 : 520, o = [];
-    var dimL = !S.ugaoL, ML = mini ? 30 : (dimL ? 290 : 150), MR = mini ? 30 : (dimL ? 150 : 290), MT = mini ? 30 : 150, MB = mini ? 30 : 190;
+    var fs = mini ? Math.max(34, Math.round(Math.max(W, H) * 0.0165)) : Math.max(64, Math.round(Math.max(W, H) * 0.031)), gh = mini ? 300 : 520, o = [];
+    var sp, side2, dimL = !S.ugaoL, sp = Math.round(fs * 1.35), side2 = Math.round(60 + 3 * sp + fs * 0.9 + 30),
+      ML = mini ? 30 : (dimL ? side2 : 150), MR = mini ? 30 : (dimL ? 150 : side2), MT = mini ? 30 : Math.round(120 + fs * 0.95 + 30), MB = mini ? 30 : Math.round(120 + fs * 0.95 + fs * 0.7 + 50);
     if (S.ugaoL) ML += gh; if (S.ugaoR) MR += gh;
     var yK = H - rad + WT, yB = H - sk, hK = yB - yK, gTop = H - S.gd - S.gv, gBot = H - S.gd, hG = S.gv;
     var hasG = S.g && S.g.length;
@@ -484,7 +538,11 @@
       var gi = side === 'l' ? S.goL : S.goR, nb = side === 'l' ? S.nbL : S.nbR, go = !mini && gi != null && gi >= 0;
       o.push('<g class="kgh' + (go ? ' kgo' : '') + '"' + (go ? ' data-kgo="' + gi + '" role="button" tabindex="0"' : '') + '>' + (go ? '<title>Otvori ' + nb + '</title>' : '') + '<rect x="' + x0 + '" y="' + (H - rad) + '" width="' + gh + '" height="' + rad + '" fill="url(#' + id + 'h)" class="kghr"/>');
       if (hasG) o.push('<rect x="' + x0 + '" y="' + gTop + '" width="' + gh + '" height="' + hG + '" fill="url(#' + id + 'h)" class="kghr"/>');
-      if (!mini) o.push('<text class="kt" x="' + (x0 + gh / 2) + '" y="' + (H - rad - fs * 1.5) + '" text-anchor="middle" font-size="' + (fs * 0.66).toFixed(0) + '">' + (side === 'l' ? (S.nbL ? 'nastavlja se uz ' + S.nbL + (go ? ' ›' : '') : 'L: nastavlja se') : (S.nbR ? 'nastavlja se uz ' + S.nbR + (go ? ' ›' : '') : 'L: nastavlja se')) + '</text><text class="kt" x="' + (x0 + gh / 2) + '" y="' + (H - rad - fs * 0.7) + '" text-anchor="middle" font-size="' + (fs * 0.66).toFixed(0) + '">' + ((side === 'l' ? S.angL : S.angR) ? 'ugao ' + (side === 'l' ? S.angL : S.angR) + '°' : 'uz drugi zid') + '</text>');
+      if (!mini) {
+        var nbT = side === 'l' ? S.nbL : S.nbR, angT = side === 'l' ? S.angL : S.angR, gfs = (fs * 0.72).toFixed(0), gx = x0 + gh / 2;
+        o.push('<text class="kt kgt" x="' + gx + '" y="' + (H - rad - fs * 1.7) + '" text-anchor="middle" font-size="' + gfs + '">' + (nbT ? 'uz ' + nbT + (go ? ' ›' : '') : 'nastavak zida') + '</text>' +
+          '<text class="kt kgt" x="' + gx + '" y="' + (H - rad - fs * 0.7) + '" text-anchor="middle" font-size="' + gfs + '">' + (angT ? 'ugao ' + angT + '°' : 'uz drugi zid') + '</text>');
+      }
       o.push('</g>');
     }
     if (S.ugaoL) ghost(-gh, 'l'); if (S.ugaoR) ghost(W, 'r');
@@ -577,6 +635,42 @@
       });
       return s;
     }
+    /* ugaoni element: zaklonjen deo uz ugao (nastavlja se uz drugi zid) + vidljiv front sa vratima ili slepom blendom */
+    function cdoors(x, y, w, h, n, rk, top, hl) {
+      var g = 3, lw = (w - g * (n + 1)) / n, s = '', i;
+      for (i = 0; i < n; i++) {
+        var rx = x + g + i * (lw + g); s += R(rx, y + g, lw, h - 2 * g, 'kfr');
+        if (rk) s += hv((n === 1 ? hl : i % 2 === (hl ? 1 : 0)) ? rx + 34 : rx + lw - 34, top ? y + g + 40 : y + h - g - 40 - 150, 150);
+      }
+      return s;
+    }
+    function cornerDraw(m, k, row, y, h, rk) {
+      var arr = row === 'g' ? S.g : S.d, x = m.x, w = m.w, s = '', j;
+      var side = k === 0 && !(arr.length === 1 && !S.ugaoL && S.ugaoR) ? 'l' : 'r';
+      var info = (S.ci && S.ci[row + side]) || cornerRes(w, 0, row === 'g' ? DG : (S.dd || 600), side === 'l' ? S.angL : S.angR, m.o.ugao_vrata, row === 'g' && m.o.ugao_tip === 'police');
+      var cov = info.cov, fw = w - cov, fx = side === 'l' ? x + cov : x, cx = side === 'l' ? x : x + w - cov, md = info.mode, top = row === 'd';
+      if (cov > 0.5) s += R(cx, y, cov, h, 'kcov') + '<rect x="' + cx.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + cov.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="url(#' + id + 'h)" class="kghr"/>' + Ln(side === 'l' ? cx + cov : cx, y, side === 'l' ? cx + cov : cx, y + h, 'kdi');
+      if (fw < 5) return s;
+      var tp = m.o.ugao_tip;
+      if (md === 'otv') {
+        s += R(fx + 3, y + 3, fw - 6, h - 6, 'kin'); for (j = 1; j <= 2; j++) s += Ln(fx + 3, y + h * j / 3, fx + fw - 3, y + h * j / 3, 'kshl');
+      } else if (md === 'drugi') {
+        s += R(fx + 3, y + 3, fw - 6, h - 6, 'kap'); if (!mini && fw >= 220) s += T(fx + fw / 2, y + h * 0.3, 'slepi front', fs * 0.55, 'kt kmut');
+      } else if (md === 'kosa') {
+        s += cdoors(fx, y, fw, h, 1, rk, top, side === 'l') + Ln(fx + 3, y + 3, fx + fw - 3, y + h - 3, 'kdi');
+      } else if (tp === 'fioke' && row === 'd') {
+        s += drawers(fx, y, fw, h, 2, rk);
+      } else {
+        var n = Math.max(1, Math.ceil(fw / MAXLEAF));
+        s += n === 1 ? cdoors(fx, y, fw, h, 1, rk, top, side === 'l') : doors(fx, y, fw, h, n, rk, top);
+      }
+      if (md !== 'otv') {
+        var br = Math.min(fw * 0.2, row === 'd' ? 55 : 45);
+        s += C(fx + fw / 2, y + h / 2, br, 'kbadge') + T(fx + fw / 2, y + h / 2 + fs * 0.3, 'L', fs * 0.9, 'ktb');
+        if (!mini && fw >= 200) s += T(fx + fw / 2, y + h / 2 + br + fs * 0.95, (tp === 'karusel' && row === 'd' ? 'karusel · ' : '') + 'front ' + numFmt(info.front, K), fs * 0.55, 'kt kmut');
+      }
+      return s;
+    }
     function lower(m, k) {
       var x = m.x, w = m.w, y = yK, h = hK, rk = m.o.rucke !== false, s = '', n;
       switch (m.t) {
@@ -615,10 +709,7 @@
           s += R(x + 3, y + 3, w - 6, h - 6, 'kin'); n = m.o.broj || 2;
           for (var j = 1; j <= n; j++) s += Ln(x + 3, y + h * j / (n + 1), x + w - 3, y + h * j / (n + 1), 'kshl');
           break;
-        case 'ugao':
-          s += doors(x, y, w, h, 2, rk, true) + Ln(x + 3, y + 3, x + w - 3, y + h - 3, 'kdi');
-          s += C(x + w / 2, y + h / 2, Math.min(w * 0.18, 70), 'kbadge') + T(x + w / 2, y + h / 2 + fs * 0.3, 'L', fs * 0.9, 'ktb');
-          break;
+        case 'ugao': s += cornerDraw(m, k, 'd', y, h, rk); break;
         case 'popuna': s += R(x, y, w, h, 'kpop') + '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="url(#' + id + 'h)" class="kghr"/>'; break;
         case 'prazno': s += R(x + 3, y + 3, w - 6, h - 6, 'kemp'); if (!mini) s += T(x + w / 2, y + h / 2, 'Prazno', fs * 0.62, 'kt kmut'); break;
         default: break;
@@ -667,10 +758,7 @@
           s += R(x + 3, y + 3, w - 6, h - 6, 'kin');
           for (j = 1; j < 7; j++) s += Ln(x + 3 + (w - 6) * j / 7, y + 30, x + 3 + (w - 6) * j / 7, y + h - 30, 'kshl');
           break;
-        case 'ugao':
-          s += doors(x, y, w, h, w > MAXLEAF ? 2 : 1, rk, false) + Ln(x + 3, y + 3, x + w - 3, y + h - 3, 'kdi');
-          s += C(x + w / 2, y + h / 2, Math.min(w * 0.2, 60), 'kbadge') + T(x + w / 2, y + h / 2 + fs * 0.3, 'L', fs * 0.9, 'ktb');
-          break;
+        case 'ugao': s += cornerDraw(m, k, 'g', y, h, rk); break;
         case 'popuna': s += R(x, y, w, h, 'kpop') + '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="url(#' + id + 'h)" class="kghr"/>'; break;
         case 'prazno': s += R(x + 3, y + 3, w - 6, h - 6, 'kemp'); break;
         default: break;
@@ -713,26 +801,26 @@
       var dy = H + 70;
       S.d.forEach(function (m) {
         o.push(Ln(m.x, H + 30, m.x, H + 110, 'kdm'));
-        if (m.w >= fs * 2.5) o.push(T(m.x + m.w / 2, dy + fs * 0.9, numFmt(m.w, K), fs * 0.82, 'kd'));
+        if (m.w >= fs * 1.7) o.push(T(m.x + m.w / 2, dy + fs * 0.95, numFmt(m.w, K), fs * 0.82, 'kd'));
       });
       if (S.d.length) o.push(Ln(S.d[S.d.length - 1].x + S.d[S.d.length - 1].w, H + 30, S.d[S.d.length - 1].x + S.d[S.d.length - 1].w, H + 110, 'kdm'));
-      if (S.endD < W - 0.5) o.push(T(S.endD + (W - S.endD) / 2, dy + fs * 0.9, 'slobodno ' + numFmt(W - S.endD, K), fs * 0.7, 'kd kmut'));
+      if (S.endD < W - 0.5) o.push(T(S.endD + (W - S.endD) / 2, dy + fs * 0.95, 'slobodno ' + numFmt(W - S.endD, K), fs * 0.7, 'kd kmut'));
       var gy = Math.min(gTop, S.d.reduce(function (a, m) { return m.v ? Math.min(a, H - (m.o.visina || 2000)) : a; }, gTop)) - 30;
-      S.g.forEach(function (m) { if (m.w >= fs * 2.5) o.push(T(m.x + m.w / 2, (hasG ? gTop : 0) - 26, numFmt(m.w, K), fs * 0.82, 'kd')); });
-      S.d.forEach(function (m) { if (m.v && m.w >= fs * 2.5) o.push(T(m.x + m.w / 2, H - (m.o.visina || 2000) - 26, numFmt(m.w, K), fs * 0.82, 'kd')); });
+      S.g.forEach(function (m) { if (m.w >= fs * 1.7) o.push(T(m.x + m.w / 2, (hasG ? gTop : 0) - 26, numFmt(m.w, K), fs * 0.82, 'kd')); });
+      S.d.forEach(function (m) { if (m.v && m.w >= fs * 1.7) o.push(T(m.x + m.w / 2, H - (m.o.visina || 2000) - 26, numFmt(m.w, K), fs * 0.82, 'kd')); });
       /* ukupno zid */
-      o.push(Ln(0, -80, W, -80, 'kdl') + Ln(0, -110, 0, -50, 'kdm') + Ln(W, -110, W, -50, 'kdm') + T(W / 2, -96, (S.redni ? 'zid ' + S.redni + ' od ' + S.od + ': ' : 'zid ') + numFmt(W, K), fs * 0.95, 'kd kdb'));
+      o.push(Ln(0, -90, W, -90, 'kdl') + Ln(0, -120, 0, -60, 'kdm') + Ln(W, -120, W, -60, 'kdm') + T(W / 2, -110, (S.redni ? 'zid ' + S.redni + ' od ' + S.od + ': ' : 'zid ') + numFmt(W, K), fs * 0.95, 'kd kdb'));
       /* visine */
       var xs = dimL ? -60 : W + 60, sg = dimL ? -1 : 1, an = 'middle';
       function vd(x, y1, y2, label) {
         var r = [Ln(x, y1, x, y2, 'kdl'), Ln(x - 20, y1, x + 20, y1, 'kdm'), Ln(x - 20, y2, x + 20, y2, 'kdm')];
-        r.push('<text class="kd" font-size="' + (fs * 0.82).toFixed(0) + '" text-anchor="middle" transform="translate(' + (x + sg * -16) + ' ' + ((y1 + y2) / 2) + ') rotate(-90)">' + esc(label) + '</text>');
+        r.push('<text class="kd" font-size="' + (fs * 0.82).toFixed(0) + '" text-anchor="middle" transform="translate(' + (sg < 0 ? x - 18 : x + fs * 0.8 + 6) + ' ' + ((y1 + y2) / 2) + ') rotate(-90)">' + esc(label) + '</text>');
         return r.join('');
       }
       o.push(vd(xs, H - rad, H, numFmt(rad, K)));
-      if (hasG) { o.push(vd(xs + sg * 70, H - S.gd, H, numFmt(S.gd, K))); o.push(vd(xs + sg * 140, gTop, gBot, numFmt(S.gv, K))); }
-      o.push(vd(xs + sg * 210, 0, H, numFmt(H, K)));
-      o.push(T(dimL ? -ML + 14 : W + MR - 14, H + MB - 30, 'mere u ' + (K === 1 ? 'mm' : 'cm'), fs * 0.62, 'kt kmut', dimL ? 'start' : 'end'));
+      if (hasG) { o.push(vd(xs + sg * sp, H - S.gd, H, numFmt(S.gd, K))); o.push(vd(xs + sg * 2 * sp, gTop, gBot, numFmt(S.gv, K))); }
+      o.push(vd(xs + sg * 3 * sp, 0, H, numFmt(H, K)));
+      o.push(T(dimL ? -ML + 14 : W + MR - 14, H + MB - 34, 'mere u ' + (K === 1 ? 'mm' : 'cm'), fs * 0.7, 'kt kmut', dimL ? 'start' : 'end'));
     }
     o.push('</svg>');
     return o.join('');
@@ -831,7 +919,18 @@
     if (m.t === 'sporet') h += selCtrl('Šporet', 'vrsta', o.vrsta || 'kombinovani', [['gas', 'Gasni'], ['elektricni', 'Električni'], ['kombinovani', 'Kombinovani']]);
     if (m.t === 'sudomasina' || m.t === 'frizpod') h += selCtrl('Prednja ploča', 'front', o.front === false ? 'ne' : 'da', [['da', 'Ugradni, sa frontom'], ['ne', 'Slobodnostojeći (bez fronta)']]);
     if (m.t === 'ugao') {
-      h += selCtrl('Vrsta ugla', 'ugao_tip', o.ugao_tip || (row === 'g' ? 'vrata' : 'slepi'), row === 'g' ? [['vrata', 'Ugaoni sa vratima'], ['police', 'Ugaoni otvoreni']] : [['slepi', 'Ugaoni „slepi“ (sa vratima)'], ['karusel', 'Ugaoni sa vrtećim policama'], ['fioke', 'Ugaoni sa izvlačnim korpama']]);
+      h += selCtrl('Vrsta ugla', 'ugao_tip', o.ugao_tip || (row === 'g' ? 'vrata' : 'slepi'), row === 'g' ? [['vrata', 'Ugaoni sa vratima'], ['police', 'Ugaoni otvoreni']] : [['slepi', 'Ugaoni sa vratima'], ['karusel', 'Ugaoni sa vrtećim policama'], ['fioke', 'Ugaoni sa izvlačnim korpama']]);
+    }
+    if (m.t === 'ugao' && !(row === 'g' && o.ugao_tip === 'police')) {
+      var csd = s.i === 0 ? 'l' : 'r', ci = cornerInfo(inst, row, csd);
+      if (ci) {
+        var OPT = [['auto', 'Automatski', ci.mode], ['ovde', 'Vrata samo na ovom zidu', 'ovde'], ['drugi', 'Vrata samo na drugom zidu', 'drugi'], ['oba', 'Vrata na oba zida', 'oba'], ['kosa', 'Jedna kosa vrata', 'kosa']];
+        h += '<div class="kh-f kh-wide kh-ugv"><span class="rsp-st">Vrata ugaonog elementa</span><div class="kh-ugs">' + OPT.map(function (q) {
+          var on = ci.sel === q[0];
+          return '<button type="button" class="kh-ug' + (on ? ' on' : '') + '" data-a="ugv" data-v="' + q[0] + '" aria-pressed="' + on + '">' + cornerIco(q[2]) + '<span>' + q[1] + (q[0] === 'auto' ? '' : '') + '</span></button>';
+        }).join('') + '</div><p class="rsp-hint">Ugaoni element je jedan korpus koji zalazi iza ugla. Na ovom zidu se vidi samo front od <b>' + inst.f(ci.front) + '</b> (od ukupno ' + inst.f(cornerEl(inst, row, csd).w) + '): ostalih ' + inst.f(ci.cov) + ' uz ugao zaklanja kuhinja koja se nastavlja uz drugi zid, pa se tu ne mogu staviti vrata. ' +
+          (ci.mode === 'oba' ? 'Vrata su na oba zida, svaka na svom vidljivom frontu.' : ci.mode === 'ovde' ? 'Vrata su samo na ovom zidu, front na drugom zidu je slepi.' : ci.mode === 'drugi' ? 'Ovde je slepi front, vrata su na drugom zidu.' : 'Jedna kosa vrata u uglu.') + '</p></div>';
+      }
     }
     if (m.t === 'frizider') h += selCtrl('Frižider', 'frizider', o.frizider || 'ugradni', [['ugradni', 'Ugradni – samo frižider (front u dekoru)'], ['ugradni_zamrzivac', 'Ugradni – frižider + zamrzivač (front u dekoru)'], ['slobodnostojeci', 'Slobodnostojeći – frižider + zamrzivač (u niši)'], ['slobodnostojeci_samo', 'Slobodnostojeći – samo frižider (u niši)']]);
     if (m.t === 'kolona') h += selCtrl('Sadržaj kolone', 'kolona', o.kolona || 'rerna_mikro', Object.keys(KOL).map(function (q) { return [q, KOL[q]]; }));
@@ -900,7 +999,7 @@
   function wallsHtml(inst) {
     var l = inst.link, W = window.ZSOblik && l && l.od > 1 ? ZSOblik.walls(inst.panel) : [];
     if (W.length < 2) return '';
-    var h = '<div class="kh-wp">' + ZSOblik.planOf(inst.panel, 140, 92) + '</div><div class="kh-wb"><span class="rsp-st">Zidovi kuhinje: sada crtate zid ' + l.redni + ' od ' + l.od + '</span><div class="kh-wl">';
+    var h = '<div class="kh-wp">' + ZSOblik.planOf(inst.panel, 176, 118) + '</div><div class="kh-wb"><span class="rsp-st">Zidovi kuhinje: sada crtate zid ' + l.redni + ' od ' + l.od + '</span><div class="kh-wl">';
     W.forEach(function (w) {
       h += '<button type="button" class="kh-chip' + (w.on ? ' on' : '') + '" data-kgo="' + w.i + '" aria-pressed="' + (w.on ? 'true' : 'false') + '"><b>' + (w.i + 1) + '</b><span>Zid ' + (w.i + 1) + '</span><i>' + (w.on ? 'otvoren' : w.conf ? 'potvrđen' : w.has ? 'u izradi' : 'prazan') + '</i></button>';
     });
@@ -936,9 +1035,16 @@
   }
   function pushHist(inst) { inst.hist.push(snap(inst.st)); if (inst.hist.length > 40) inst.hist.shift(); }
   function touch(inst) { inst.st.touched = true; inst.st.confirmed = true; inst.msg = ''; }
-  function redraw(inst, user, only) { render(inst, only); commit(inst, user !== false); }
+  function redraw(inst, user, only) {
+    render(inst, only); commit(inst, user !== false);
+    /* ugaoni element je zajednički za dva zida: susedni zid se precrta (širina / vrata ugla) */
+    ['l', 'r'].forEach(function (sd) {
+      var nb = nbInst(inst, sd), o = sd === 'l' ? 'r' : 'l';
+      if (nb && (cornerEl(nb, 'd', o) || cornerEl(nb, 'g', o)) && val(nb.panel, 'type') === 'Kuhinja') render(nb);
+    });
+  }
   function applyBuild(inst) {
-    var D = inst.dm, st = inst.st, cw = inst.link ? (inst.link.levo ? 900 : 0) + (inst.link.desno ? 900 : 0) : 0, b = build(inst.presetKey || 'prazno', cw ? Math.max(600, D.W - cw) : D.W, D.H, inst.link);
+    var D = inst.dm, st = inst.st, cw = inst.link ? (inst.link.levo ? defCW(inst, 'd', 'l') : 0) + (inst.link.desno ? defCW(inst, 'd', 'r') : 0) : 0, b = build(inst.presetKey || 'prazno', cw ? Math.max(600, D.W - cw) : D.W, D.H, inst.link);
     st.d = b.d; st.g = b.g; st.sync = b.g.length > 0;
     st.m.gd = 1400; st.m.gv = 720;
     if (D.H > 0 && st.m.gd + st.m.gv > D.H - 40) { st.m.gv = Math.max(400, D.H - 40 - st.m.gd); if (st.m.gd + st.m.gv > D.H - 20) st.m.gd = Math.max(st.m.rad + 350, D.H - 20 - st.m.gv); }
@@ -1000,6 +1106,13 @@
           });
           if (s.r === 'g' && !st.d.some(function (q) { return q.t === 'ugao'; })) { var nd = mk('d', 'ugao', 900); if (v === 'levo') st.d.unshift(nd); else st.d.push(nd); }
         }, true); return;
+      }
+      case 'ugv': {
+        if (!m || m.t !== 'ugao') return;
+        var sd = s.i === 0 ? 'l' : 'r', nb = nbInst(inst, sd), nm = nb ? cornerEl(nb, s.r, sd === 'l' ? 'r' : 'l') : null;
+        mutate(function () { m.o.ugao_vrata = v; if (nm) nm.o.ugao_vrata = mirV(v); }, false);
+        if (nb && nm) { render(nb); commit(nb, false); }
+        return;
       }
       case 'del': if (!m) return; mutate(function () { L.splice(s.i, 1); s.i = L.length ? Math.min(s.i, L.length - 1) : -1; }, false, true); return;
       case 'dup': if (!m) return; mutate(function () { var c = mk(s.r, m.t, m.w, null, m.v); c.o = clone(m.o); c.nap = m.nap; L.splice(s.i + 1, 0, c); s.i++; }, false, true); return;

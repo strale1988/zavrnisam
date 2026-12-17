@@ -1271,6 +1271,7 @@ summary{min-height:44px}
 .kh-ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
 .kh-pg{margin:10px 0}.kh-pb{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.kh-pb button{font-size:.86rem}
 .kh-sum{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;font-size:.92rem;border-top:1px solid var(--line);padding-top:12px}
+.kh-ugs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:6px}.kh-ug{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;font-size:.78rem;line-height:1.25;text-align:center;border:1.5px solid var(--line);border-radius:10px;background:var(--surface,#fff);cursor:pointer;min-height:44px}.kh-ug svg{width:100%;max-width:92px;height:auto}.kh-ug.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);font-weight:700}
 .kh-act{display:flex;gap:8px;flex-wrap:wrap}
 .khsvg .kw{fill:#f6f8fb;stroke:#8f99a4;stroke-width:1.2;vector-effect:non-scaling-stroke}
 .khsvg .kfl{stroke:#14171c;stroke-width:2.4;vector-effect:non-scaling-stroke}
@@ -1288,6 +1289,7 @@ summary{min-height:44px}
 .khsvg .khd{stroke:#14171c;stroke-width:2.6;stroke-linecap:round;fill:none;vector-effect:non-scaling-stroke}
 .khsvg .kl{stroke:#14171c;stroke-width:1.1;vector-effect:non-scaling-stroke;fill:none}
 .khsvg .kshl{stroke:#586069;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.khsvg .kcov{fill:#e4e8ee;stroke:#1a1d21;stroke-width:1.1;vector-effect:non-scaling-stroke}
 .khsvg .kdi{stroke:#14171c;stroke-opacity:.5;stroke-width:1;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
 .khsvg .kk{fill:#14171c}
 .khsvg .kbadge{fill:#D96B27;stroke:#14171c;stroke-width:1.2;vector-effect:non-scaling-stroke}
@@ -1498,7 +1500,40 @@ summary{min-height:44px}
 .kswr>b{min-width:3.6em}.kswr.on>b{color:var(--accent)}
 .kswr label{display:flex;gap:6px;align-items:center;font-size:.84rem;color:var(--muted,#555)}
 .kswr .ksin input{width:96px}
-/* gotovi modeli kuhinje sa više zidova: zidovi jedan ispod drugog */
-.pimg.khp.khg{flex-direction:column;align-items:stretch;justify-content:center;gap:2px;height:auto;min-height:92px}
-.pimg.khp.khg svg{height:auto;max-height:100%}
-.pimg.khp.khg2 svg{height:56px}.pimg.khp.khg3 svg{height:40px}.pimg.khp.khg4 svg{height:30px}
+/* gotovi modeli kuhinje sa više zidova: zidovi jedan pored drugog */
+.pcards:has(.khg){grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.pimg.khp.khg{display:grid;gap:6px;align-items:end;height:auto;padding:8px}
+.pimg.khp.khg2{grid-template-columns:1fr 1fr}.pimg.khp.khg3,.pimg.khp.khg4{grid-template-columns:repeat(3,1fr)}
+.pimg.khp.khg svg{width:100%;height:auto;max-height:none}
+@media(max-width:560px){.pcards:has(.khg){grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+
+/* v65: čitljiviji crtež i raspored kuhinje */
+.khsvg .kgt{paint-order:stroke;stroke:#f6f8fb;stroke-width:14px;stroke-linejoin:round}
+.kh-wp{flex:0 0 176px;height:118px}
+.kst{font-size:11px}.ksa{font-size:12px}
+.kh-wb .rsp-st{display:block;line-height:1.35}
+.kh-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 16px}.kh-sg{align-items:end}
+.kh-f{font-size:.88rem;line-height:1.3}
+.kh-opts{padding:16px}
+.kh-sum{margin-top:4px}
+@media(min-width:1100px){.contact.wide-step .kh{row-gap:14px}.contact.wide-step .kh>.kh-draw{padding:12px}}
+.ksj{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 14px;margin-bottom:10px}.ksj .ksq{padding-bottom:4px}
+
+/* v68: greške se vide: crveni okvir, poruka ispod polja, upadljiva traka */
+label.bad input,label.bad select,label.bad textarea,label.bad .phone-field{border:2px solid #c62f2f!important;background:#fff3f3!important}
+label.bad{color:#9b1c1c}label.bad .fe{display:block;font-weight:700;font-size:.84rem}
+label.bad .fe::before{content:"! ";font-weight:800}
+.pw-flag:not(label){outline:3px solid #c62f2f;outline-offset:4px;border-radius:12px}
+.kh.bad,.rsp.bad{border:2px solid #c62f2f!important;box-shadow:0 0 0 4px rgba(198,47,47,.18)!important}
+[data-pcards].bad{outline:3px solid #c62f2f;outline-offset:6px;border-radius:12px}
+@keyframes pwshake{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.pw-flag{animation:pwshake .45s ease-in-out 1}
+@media(prefers-reduced-motion:reduce){.pw-flag{animation:none}}
+.pw-err,.step-err{padding:12px 14px;border:2px solid #c62f2f;border-left-width:6px;border-radius:10px;background:#fff3f3;color:#8f1d1d;font-weight:700;font-size:.95rem;line-height:1.4}
+.pw-err:empty,.step-err:empty{display:none;padding:0;border:0}
+.pw-err::before,.step-err::before{content:"⚠ ";font-weight:800}
+label.bad .mat-grid,label.bad + .mat-grid,label.bad .mat-cur{outline:3px solid #c62f2f;outline-offset:4px;border-radius:10px;background:#fff3f3}
+label.bad + .uz,label.bad + .uz-lista{outline:3px solid #c62f2f;outline-offset:4px;border-radius:10px}
+label.bad + .uz{margin-top:8px}
+
+.rev-pics{display:flex;flex-wrap:wrap;gap:8px}.rev-pics img{display:block;width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}

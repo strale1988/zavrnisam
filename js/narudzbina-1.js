@@ -187,7 +187,7 @@
      setName(t?t.ime:tip);if(window.ZSOblik&&isKuh)ZSOblik.rename(panel);ev(panel,'change')}
    /* za kuhinju se isti obrazac mera zove drugačije: dužina zida, visina zida, dubina donjih elemenata */
    function kuhLabels(isK){var fs3=panel.querySelector('fieldset[data-ph="3"]'),lg=fs3&&fs3.querySelector('legend'),ls=fs3?fs3.querySelectorAll('.lt'):[];
-     if(lg)lg.textContent=isK?'Dubina donjih elemenata i sokla, obavezno (dužinu i visinu zida ste upisali uz oblik kuhinje)':'Dimenzije elementa (Š × V × D), obavezno';
+     if(lg)lg.textContent=isK?'Dubina donjih elemenata i visina sokle, obavezno':'Dimenzije elementa (Š × V × D), obavezno';
      ['width','height'].forEach(function(k){var x=q(k),lb=x&&x.closest('label');if(lb)lb.hidden=isK});
      var T=isK?['Dužina zida','Visina zida','Dubina donjih elem.']:['Širina','Visina','Dubina'],P=isK?[360,260,60]:[240,260,60];
      for(var i=0;i<3&&i<ls.length;i++){if(ls[i].firstChild)ls[i].firstChild.nodeValue=T[i]}
@@ -231,11 +231,23 @@
    var er=p.querySelector('.pw-err');if(er)er.textContent='';renderSteps(p);
    if(!keep){try{var r=p.getBoundingClientRect();if(r.top<0||r.top>window.innerHeight*.6)window.scrollTo({top:window.pageYOffset+r.top-80,behavior:'smooth'})}catch(e){}}}
  function checkPh(p,ph){return window.zsPhaseCheck?window.zsPhaseCheck(p,ph):null}
+ /* označi polje sa greškom: crveni okvir, poruka ispod polja, skrol do njega i fokus; skida se čim se polje promeni */
+ function flag(p,el,msg){
+   clearFlags(p);if(!el)return;
+   var lb=el.closest&&el.closest('label'),tg=lb||el;
+   tg.classList.add('bad','pw-flag');tg.setAttribute('data-pwflag','1');
+   if(lb){var fe=lb.querySelector('.fe');if(!fe){fe=el_('span','fe');fe.setAttribute('data-pwfe','1');lb.appendChild(fe)}fe.textContent=msg||'';el.setAttribute('aria-invalid','true')}
+   setTimeout(function(){try{tg.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}try{if(el.focus)el.focus({preventScroll:true})}catch(e){}},60)}
+ function clearFlags(p){p.querySelectorAll('[data-pwflag]').forEach(function(t){t.classList.remove('bad','pw-flag');t.removeAttribute('data-pwflag');var fe=t.querySelector('[data-pwfe]');if(fe)fe.textContent='';var i=t.querySelector&&t.querySelector('[aria-invalid="true"]');if(i)i.setAttribute('aria-invalid','false')})}
+ function showErr(p,r){var er=p.querySelector('.pw-err');if(er)er.textContent=r.m;flag(p,r.el,r.m)}
+ /* prvi korak koji nije u redu: otvara ga i označava polje (koristi se pri prelasku na podatke i pri potvrdi) */
+ window.zsWizardFix=function(p){var L=phases(p);for(var i=0;i<L.length;i++){var r=checkPh(p,L[i]);if(r){setPhase(p,L[i],true);showErr(p,r);return r}}return null};
+ window.zsPhaseTo=function(p,el){var f=el&&el.closest&&el.closest('[data-ph]');if(f&&+f.dataset.ph!==+p.dataset.phase)setPhase(p,+f.dataset.ph,true)};
  function advance(p){var ph=+p.dataset.phase,r=checkPh(p,ph),er=p.querySelector('.pw-err');
-   if(r){er.textContent=r.m;return}
+   if(r){showErr(p,r);return}clearFlags(p);
    var L=phases(p),i=L.indexOf(ph);if(i<L.length-1)setPhase(p,L[i+1]);else confirmEl(p)}
  function confirmEl(p){var er=p.querySelector('.pw-err'),L=[1,2,3,4];
-   for(var i=0;i<L.length;i++){var r=checkPh(p,L[i]);if(r){setPhase(p,L[i]);p.querySelector('.pw-err').textContent=r.m;return}}
+   for(var i=0;i<L.length;i++){var r=checkPh(p,L[i]);if(r){setPhase(p,L[i],true);showErr(p,r);return}}clearFlags(p);
    var nov=p.dataset.conf!=='1';p.dataset.conf='1';
    var tb=tabs.querySelector('[data-item="'+p.dataset.item+'"]');if(tb)tb.classList.remove('bad');
    if(msgEl)msgEl.textContent=nov?'Element je dodat.':'Izmene su sačuvane.';
@@ -248,7 +260,7 @@
    p.dataset.phase=1;p.dataset.maxph=1;p.dataset.conf='0';p.dataset.tipw='';p.dataset.piw='';
    p.addEventListener('click',function(e){
      var t=e.target;if(!t.closest)return;
-     var sb=t.closest('[data-pw]');if(sb){if(!sb.disabled)setPhase(p,+sb.getAttribute('data-pw'));return}
+     var sb=t.closest('[data-pw]');if(sb){if(sb.disabled)return;var tp=+sb.getAttribute('data-pw'),cp=+p.dataset.phase;if(tp>cp){var LL=phases(p);for(var q=LL.indexOf(cp);q<LL.indexOf(tp);q++){var rr=checkPh(p,LL[q]);if(rr){if(LL[q]!==cp)setPhase(p,LL[q],true);showErr(p,rr);return}}}clearFlags(p);setPhase(p,tp);return}
      if(t.closest('.pw-next')){advance(p);return}
      if(t.closest('.pw-back')){var L=phases(p),i=L.indexOf(+p.dataset.phase);if(i>0)setPhase(p,L[i-1]);return}
      var tc=t.closest('.tipcard[data-tip]');
@@ -258,6 +270,7 @@
        return}
      var pc=t.closest('.pcard');
      if(pc){var ch2=p.dataset.pi!==p.dataset.piw;p.dataset.piw=p.dataset.pi||'';if(ch2)p.dataset.maxph=2}});
+   p.addEventListener('input',function(e){var t=e.target.closest&&e.target.closest('[data-pwflag]');if(t)clearFlags(p)});p.addEventListener('change',function(e){var t=e.target.closest&&e.target.closest('[data-pwflag]');if(t){clearFlags(p);var er=p.querySelector('.pw-err');if(er)er.textContent=''}});
    /* kad se promeni vrsta elementa, raspored i mere se ponovo prave: sve posle modela se ponovo prolazi */
    setPhase(p,1,true)}
 
@@ -356,7 +369,7 @@
     '<label hidden data-derived><span class="lt">Šipke za garderobu<i class="rq">*</i></span><input data-field="n_sipke" name="item_'+n+'_n_sipke" type="number" inputmode="numeric" min="0" max="6" step="1" placeholder="0"><span class="fe"></span></label>'+
     '<label hidden data-hide><span class="lt">LED osvetljenje (kom)<i class="rq">*</i></span><input data-field="n_led" name="item_'+n+'_n_led" type="number" inputmode="numeric" min="0" max="6" step="1" placeholder="0" value="0"><span class="fe"></span></label>'+
     '<label hidden data-hide><span class="lt">Bez ručica (kom)<i class="rq">*</i></span><input data-field="n_push" name="item_'+n+'_n_push" type="number" inputmode="numeric" min="0" max="60" step="1" placeholder="0" value="0"><span class="fe"></span></label></div></fieldset>'+
-    '<fieldset class="fs wide" data-kuhdraw data-ph="4" hidden><legend>Zid kuhinje: raspored po izgledu, obavezno</legend><p class="note" style="margin:0 0 10px">Izmerili ste ceo zid gde ide kuhinja. Sada ga popunite po frontovima: donji elementi, gornji elementi i visoki elementi (frižider, kolona sa rernom). Oblik kuhinje i ugao između zidova ste već izabrali u koraku „Model“, a ugaoni element se sam postavlja na mestu gde se zid spaja sa drugim zidom. Svaki zid crtate u svom elementu.</p><div data-kh-host></div></fieldset>'+
+    '<fieldset class="fs wide" data-kuhdraw data-ph="4" hidden><legend>Zid kuhinje: raspored po izgledu, obavezno</legend><p class="note" style="margin:0 0 10px">Popunite zid po frontovima: donji, gornji i visoki elementi (frižider, kolona). Ugaoni element se sam postavlja tamo gde se zid spaja sa drugim zidom. Svaki zid crtate u svom elementu.</p><div data-kh-host></div></fieldset>'+
     '<div class="wide" data-ph="4"><label data-klizbox hidden>Klizači za fioke (od vrste zavise mere fioka)<select data-field="klizaci" name="item_'+n+'_klizaci"></select></label></div>'+
     '<fieldset class="fs wide" data-ph="4"><legend>Dekor ovog elementa, obavezno</legend><p class="dek-note"><strong>Želite li više dekora? Označite to sada.</strong> Od broja dekora zavisi na koliko ploča se seče. Ako tačnu boju još ne znate, dovoljno je da izaberete „Drugi dekor – biram kasnije“.</p><div class="dek-grid"><label><span class="lt">Korpus<i class="rq">*</i></span><select data-field="dk_korpus" name="item_'+n+'_dk_korpus"></select></label><label data-dkfront>Frontovi (vrata i fioke)<select data-field="dk_front" name="item_'+n+'_dk_front"></select></label><label data-dkfront>Police i pregrade<select data-field="dk_unutra" name="item_'+n+'_dk_unutra"></select></label><label data-dkfioke>Kutije fioka<select data-field="dk_fioke" name="item_'+n+'_dk_fioke"></select></label><label data-dkledja>Leđa<select data-field="dk_ledja" name="item_'+n+'_dk_ledja"></select></label></div></fieldset>'+
     '<div class="wide" data-ph="4"><label data-plocabox hidden><span class="lt" data-plocat></span><select data-field="ploca" name="item_'+n+'_ploca"></select><span class="fe"></span></label></div>'+
