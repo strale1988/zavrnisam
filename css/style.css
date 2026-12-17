@@ -1537,3 +1537,7 @@ label.bad + .uz,label.bad + .uz-lista{outline:3px solid #c62f2f;outline-offset:4
 label.bad + .uz{margin-top:8px}
 
 .rev-pics{display:flex;flex-wrap:wrap;gap:8px}.rev-pics img{display:block;width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+
+/* dizajneri: isti oblik kao blok za majstore, druga boja */
+.hero-diz{max-width:640px;margin:-8px 0 26px;padding:14px 18px;background:#EAF1FA;border:1px solid rgba(36,69,110,.3);border-radius:14px;color:var(--text)}
+.hero-diz p{margin:0;font-size:.95rem;line-height:1.5;color:var(--text)}.hero-diz b{color:var(--accent-l);font-weight:800}
