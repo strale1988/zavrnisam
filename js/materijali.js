@@ -8,7 +8,7 @@
   return p+'</pattern>'}
  window.ZSMat={
   ucitaj:function(l){l.forEach(function(m){if(/^#[0-9a-f]{6}$/i.test(m.boja))by[m.id]=m});var d=document.getElementById('mat-defs');if(d)d.innerHTML=Object.keys(by).map(function(k){return sara(by[k])}).join('')},
-  boji:function(el,front,korpus,radna){[['f',front],['k',korpus],['r',radna]].forEach(function(u){var m=by[u[1]],k=u[0];el.classList.toggle('zsm-'+k,!!m);
+  boji:function(el,front,korpus,radna,unutra){[['f',front],['k',korpus],['r',radna],['u',unutra]].forEach(function(u){var m=by[u[1]],k=u[0];el.classList.toggle('zsm-'+k,!!m);
    if(!m){el.style.removeProperty('--m-'+k);el.style.removeProperty('--m-'+k+'l');return}
    el.style.setProperty('--m-'+k,'url(#zsm-'+m.id+')');el.style.setProperty('--m-'+k+'l',tamna(m.boja)?'#e8eaed':'#14171c')})}
  };

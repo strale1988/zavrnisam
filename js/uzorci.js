@@ -1,4 +1,4 @@
-/* Uzorci dekora: ispod svake liste pokazuje boju, šaru i materijal; klik otvara sve dekore.
+/* Uzorci dekora: boja, šara i materijal; svi dekori su stalno vidljivi dok se bira.
    Lista (select) ostaje izvor istine, pa cena, crtež i narudžbina rade kao i pre. */
 (function () {
   'use strict';
@@ -27,7 +27,7 @@
   /* "Isti kao korpus" i sl. -> dekor koji se stvarno vidi */
   function dekor(panel, s, v) {
     var val = function (k) { var i = panel.querySelector('[data-field="' + k + '"]'); return i ? i.value : ''; };
-    if (s.dataset.field === 'dk_front' && v === '') v = val('dk_korpus');
+    if ((s.dataset.field === 'dk_front' || s.dataset.field === 'dk_unutra' || s.dataset.field === 'dk_fioke') && v === '') v = val('dk_korpus');
     if (v === '=korpus') v = val('dk_korpus');
     if (v === '=front') v = val('dk_front') || val('dk_korpus');
     return nadji(v);
@@ -42,69 +42,77 @@
     return d;
   }
 
-  var dlg, lista, veliki, naslov;
-  function prozor() {
-    if (dlg) return;
-    dlg = el('dialog', 'uz-dlg');
-    var vrh = el('div', 'uz-vrh'); naslov = el('strong');
-    var x = el('button', 'uz-x', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Zatvori'); x.onclick = function () { dlg.close(); };
-    vrh.appendChild(naslov); vrh.appendChild(x);
-    veliki = el('div', 'uz-veliki'); lista = el('div', 'uz-lista');
-    dlg.appendChild(vrh); dlg.appendChild(veliki); dlg.appendChild(lista);
-    dlg.appendChild(el('p', 'uz-nap', 'Prikaz na ekranu je okviran. Boju i strukturu potvrdite na pravom uzorku u stovarištu.'));
-    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-    document.body.appendChild(dlg);
-  }
+  var DELOVI = [['dk_korpus', 'Korpus'], ['dk_front', 'Frontovi'], ['dk_unutra', 'Police'], ['dk_fioke', 'Kutije fioka'], ['dk_ledja', 'Leđa'], ['ploca', 'Radna / gornja ploča']];
+  var polje = function (panel, k) { return panel.querySelector('[data-field="' + k + '"]'); };
 
-  function otvori(panel, s) {
-    prozor();
-    var izabran = s.value;
-    naslov.textContent = { dk_korpus: 'Dekor korpusa', dk_front: 'Dekor frontova', ploca: 'Radna / gornja ploča' }[s.dataset.field];
-    lista.textContent = '';
+  /* jedan birač: veliki prikaz + svi dekori; prelaz mišem pokazuje, klik bira */
+  function birac(panel, s, host) {
+    var veliki = el('div', 'uz-veliki'), lista = el('div', 'uz-lista');
     var pokazi = function (v) {
       var m = dekor(panel, s, v); veliki.textContent = ''; veliki.hidden = !m;
       if (!m) return;
       var p = el('span', 'uz-ploha'); p.style.backgroundImage = slika(m);
       veliki.appendChild(p); veliki.appendChild(opis(m));
     };
-    var ok = el('button', 'btn btn-p uz-ok', 'Izaberi ovaj dekor'); ok.type = 'button';
-    ok.onclick = function () {
-      s.value = izabran; dlg.close();
-      ['input', 'change'].forEach(function (t) { s.dispatchEvent(new Event(t, { bubbles: true })); });
-    };
     Array.prototype.forEach.call(s.options, function (o) {
+      if (/^—/.test(o.text)) return;
       var m = nadji(o.value), b = el('button', m ? 'uz-kom' : 'uz-kom uz-tekst'); b.type = 'button';
-      if (!o.value && !m && s.dataset.field !== 'dk_front' && /^—/.test(o.text)) return;
       if (m) { var p = el('i'); p.style.backgroundImage = slika(m); b.appendChild(p); }
       b.appendChild(el('span', '', m ? m.naziv : o.text));
-      b.setAttribute('aria-pressed', String(o.value === izabran));
-      b.onclick = function () {
-        izabran = o.value;
-        Array.prototype.forEach.call(lista.children, function (c) { c.setAttribute('aria-pressed', String(c === b)); });
-        pokazi(izabran);
-      };
+      b.setAttribute('aria-pressed', String(o.value === s.value));
+      b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') pokazi(o.value); });
+      b.addEventListener('click', function () {
+        s.value = o.value;
+        ['input', 'change'].forEach(function (t) { s.dispatchEvent(new Event(t, { bubbles: true })); });
+        window.dekSync(panel);
+      });
       lista.appendChild(b);
     });
-    lista.appendChild(ok);
-    pokazi(izabran);
-    dlg.showModal();
+    lista.addEventListener('pointerleave', function () { pokazi(s.value); });
+    pokazi(s.value);
+    host.appendChild(veliki); host.appendChild(lista);
+  }
+
+  /* crta ponovo samo kad se nešto promeni, da se lista ne pomera pod prstom */
+  function crtaj(host, potpis, fn) {
+    if (host.dataset.potpis === potpis) return;
+    var stara = host.querySelector('.uz-lista'), y = stara ? stara.scrollTop : 0, deo = host.dataset.deo;
+    host.dataset.potpis = potpis; host.textContent = ''; fn();
+    var nova = host.querySelector('.uz-lista'); if (nova && deo === host.dataset.deo) nova.scrollTop = y;
   }
 
   function osvezi(panel) {
     if (!PLOCE.length) return;
-    panel.querySelectorAll('[data-field="dk_korpus"],[data-field="dk_front"],[data-field="ploca"]').forEach(function (s) {
-      var b = s.parentNode.querySelector('.uz');
-      if (!b) {
-        b = el('button', 'uz'); b.type = 'button';
-        b.addEventListener('click', function (e) { e.preventDefault(); otvori(panel, s); });
-        s.insertAdjacentElement('afterend', b);
-      }
-      var m = dekor(panel, s, s.value), kljuc = m ? m.id : '';
-      if (b.dataset.id === kljuc) return;
-      b.dataset.id = kljuc; b.textContent = '';
-      if (!m) { b.appendChild(el('span', 'uz-svi', 'Pogledajte boje i materijale')); return; }
-      var p = el('i'); p.style.backgroundImage = slika(m); b.appendChild(p); b.appendChild(opis(m));
-    });
+    var grid = panel.querySelector('.dek-grid');
+    if (grid) {
+      var host = grid.nextElementSibling;
+      if (!host) { host = el('div', 'uz'); grid.insertAdjacentElement('afterend', host); grid.classList.add('uz-skriveno'); }
+      var delovi = DELOVI.slice(0, 5).filter(function (d) { return !polje(panel, d[0]).parentNode.hidden; });
+      var akt = delovi.filter(function (d) { return d[0] === host.dataset.deo; })[0] || delovi[0];
+      host.dataset.deo = akt[0];
+      var potpis = akt[0] + '|' + delovi.map(function (d) { return d[0] + '=' + polje(panel, d[0]).value; }).join('|');
+      crtaj(host, potpis, function () {
+        var tabs = el('div', 'uz-tabovi');
+        delovi.forEach(function (d) {
+          var s = polje(panel, d[0]), m = dekor(panel, s, s.value), b = el('button', 'uz-tab'); b.type = 'button';
+          b.setAttribute('aria-pressed', String(d[0] === akt[0]));
+          var i = el('i'); if (m) i.style.backgroundImage = slika(m); b.appendChild(i);
+          var t = el('span'); t.appendChild(el('b', '', d[1]));
+          t.appendChild(el('small', '', m ? m.naziv : (s.value ? s.options[s.selectedIndex].text : 'izaberite')));
+          b.appendChild(t);
+          b.addEventListener('click', function () { host.dataset.deo = d[0]; osvezi(panel); });
+          tabs.appendChild(b);
+        });
+        host.appendChild(tabs);
+        birac(panel, polje(panel, akt[0]), host);
+      });
+    }
+    var r = polje(panel, 'ploca');
+    if (r) {
+      var h = r.parentNode.nextElementSibling;
+      if (!h || !h.classList.contains('uz')) { h = el('div', 'uz'); r.parentNode.insertAdjacentElement('afterend', h); r.classList.add('uz-skriveno'); }
+      crtaj(h, r.value + '|' + r.options.length + '|' + polje(panel, 'dk_korpus').value + '|' + polje(panel, 'dk_front').value, function () { birac(panel, r, h); });
+    }
   }
 
   var staro = window.dekSync;

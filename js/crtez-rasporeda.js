@@ -227,7 +227,7 @@
       f.z.forEach(function (q, i) {
         var h = zr[i].h, yb = bodyB - t - zr[i].y, yt = yb - h;
         o.push(R(x0, yt, w, h, 'class="sec' + (j === sel.f && i === sel.s ? ' on' : '') + '" data-f="' + j + '" data-s="' + i + '"'));
-        if (q.k === 'police') for (k = 1; k <= q.n; k++) o.push(PH(x0, yb - h * k / (q.n + 1) - t / 2, w));
+        if (q.k === 'police') for (k = 1; k <= q.n; k++) o.push(R(x0, yb - h * k / (q.n + 1) - t / 2 + cc, w, tv, 'class="pp pol"'));
         else if (q.k === 'sipka') {
           var ry = yt + Math.min(60, h * .5), hx;                               /* Studio: šipka 60 mm ispod gornje ploče sekcije */
           o.push(Lf(x0 + 15, ry, x0 + w - 15, ry, 'class="rod"'));
