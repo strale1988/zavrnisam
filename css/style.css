@@ -1455,3 +1455,50 @@ summary{min-height:44px}
 .uz-kom i{display:block;height:58px;border-radius:5px;margin-bottom:4px;background-size:200px}
 @media(max-width:560px){.uz-veliki{grid-template-columns:1fr}.uz-ploha{height:110px}}
 .zsm-u .rsp svg .pp.pol{fill:var(--m-u)}
+
+/* ===== v54: manje okvira (kutija u kutiji u kutiji) i bez promene dezena na hover =====
+   Ostaje samo spoljni okvir panela elementa; unutra se odvaja tankom linijom, ne novim okvirom. */
+.kh,.rsp{border:0;border-radius:10px;padding:0;background:none}
+.kh.conf{box-shadow:-4px 0 0 -1px #2e8b57;padding-left:8px}
+.rsp.conf{border:0;box-shadow:-4px 0 0 -1px #2e8b57;padding-left:8px}
+.rsp.bad{border:0}
+.kh-opts,.rsp-box,.rsp-tb{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:10px 0 0}
+.kh-draw,.rsp-draw{border:0;padding:0;border-radius:8px}
+.rsp-dr{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:6px 0}
+.rsp-s li{border:0;border-radius:8px;background:none;padding:6px 8px}
+.rsp-s li.on{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.rsp-s li+li{box-shadow:0 -1px 0 var(--line)}
+.ksbox{border:0;background:none;padding:0}
+.item-panel{padding:12px}
+.item-panel .kh,.item-panel .rsp{gap:8px}
+.uz-tab i{border:0}
+.uz-ploha{height:96px}
+.uz-lista{max-height:260px}
+@media(max-width:560px){.uz-ploha{height:80px}}
+
+/* v55: traka zidova kuhinje i klik na nastavak zida u crtežu */
+.kh-walls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.kh-walls:empty{display:none}
+.kh-wp{flex:0 0 140px;height:92px;background:#F1F5F9;border-radius:8px}
+.kh-wb{flex:1 1 260px;min-width:0}.kh-wl{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.khsvg .kgo{cursor:pointer}.khsvg .kgo .kghr{opacity:.6}.khsvg .kgo:hover .kghr,.khsvg .kgo:focus-visible .kghr{opacity:1}.khsvg .kgo text{text-decoration:underline}
+
+/* v56: provera pre slanja u koraku Elementi */
+.el-check{padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;margin:0 0 14px}
+.el-check[hidden]{display:none}
+.ck-h{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.ck-s{font-size:.88rem;font-weight:600}
+.ck-s.err{color:#8f2217}.ck-s.warn{color:#6d5200}.ck-s.ok{color:#1f7a3f}
+.ck-l{list-style:none;margin:8px 0 0;padding:0;display:grid}
+.ck-l li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:.92rem}
+.ck-l li.err span::before{content:"! ";font-weight:800;color:#c0392b}.ck-l li.warn span::before{content:"· ";font-weight:800;color:#b58a00}
+.ck-l .btn{width:auto;padding:5px 12px;font-size:.84rem;flex:none}
+
+/* v57: mere zidova uz izbor oblika */
+.kswd{display:grid;gap:2px;margin:0 0 10px}
+.kswr{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.kswr>b{min-width:3.6em}.kswr.on>b{color:var(--accent)}
+.kswr label{display:flex;gap:6px;align-items:center;font-size:.84rem;color:var(--muted,#555)}
+.kswr .ksin input{width:96px}
+/* gotovi modeli kuhinje sa više zidova: zidovi jedan ispod drugog */
+.pimg.khp.khg{flex-direction:column;align-items:stretch;justify-content:center;gap:2px;height:auto;min-height:92px}
+.pimg.khp.khg svg{height:auto;max-height:100%}
+.pimg.khp.khg2 svg{height:56px}.pimg.khp.khg3 svg{height:40px}.pimg.khp.khg4 svg{height:30px}

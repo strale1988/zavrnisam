@@ -68,7 +68,7 @@
     if (/Plakar/.test(tip)) {
       nF = clamp(Math.ceil(W / 900), 1, 6);
       for (i = 0; i < nF; i++) f.push({ z: i % 2 === 0 ? [sec('sipka'), sec('police', 2, Math.min(600, r10(ih * 0.3)))] : [sec('police', clamp(Math.round(ih / 350) - 1, 2, 8))] });
-    } else if (/Regal/.test(tip)) {
+    } else if (/Regal|Police/.test(tip)) {
       nF = clamp(Math.round(W / 800), 1, 5);
       for (i = 0; i < nF; i++) f.push({ z: [sec('police', clamp(Math.round(ih / 320) - 1, 1, 8))] });
     } else if (/TV/.test(tip)) {

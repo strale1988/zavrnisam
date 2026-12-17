@@ -67,7 +67,7 @@ function sto(p,sc){
 function preset(p,sc){return p.sto?sto(p,sc):cabinet(p,sc)}
 function fit(list,mw,mh){var W=1,H=1;list.forEach(function(p){if(p.w>W)W=p.w;if(p.h>H)H=p.h});return Math.min(mw/W,mh/H)}
 
-var REP={'Plakar':1,'Komoda / cipelarnik':1,'TV komoda / polica':0,'Regal / biblioteka':0,'Radni sto':0,'Ormarić za kupatilo':0,'Vitrina / servant':0,'Garderober / hodnik':0};
+var REP={'Plakar':1,'Komoda / cipelarnik':1,'TV komoda / polica':0,'Regal / biblioteka':0,'Police':1,'Radni sto':0,'Ormarić za kupatilo':0,'Vitrina / servant':0,'Garderober / hodnik':0};
 function tip(k){var l=(window.ZS_PRESETI||{})[k];if(!l||!l.length)return '';var p=l[REP[k]||0];return preset(p,Math.min(100/p.w,76/p.h))}
 function own(){return wrap(92,70,'<rect x="6" y="6" width="80" height="52" rx="3" fill="none" stroke="'+INK+'" stroke-width="1.2" stroke-dasharray="4 3"/>'
   +'<path d="M6 66h80M6 63v6M86 63v6" stroke="'+ACC+'" stroke-width="1.5" fill="none" stroke-linecap="round"/>'

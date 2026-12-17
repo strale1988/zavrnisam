@@ -84,9 +84,11 @@
       }
       if (window.ZSKuhinja) ZSKuhinja.setPod(p, g.pod, i === 0 && g.zl, i === n - 1 && g.zd);
       var pb = p.querySelector('[data-presets]'); if (pb && isKuh(p)) pb.hidden = false;
+      p.dispatchEvent(new Event('zs:presets'));
       setName(p, wallName(g, i));
     });
     g.walls.forEach(render);
+    g.walls.forEach(function (p) { if (window.ZSKuhinja && ZSKuhinja.share) ZSKuhinja.share(p); });
     if (window.zsRefresh) window.zsRefresh();
   }
   function startGroup(p) {
@@ -146,7 +148,7 @@
   }
 
   /* zidovi iste kuhinje podrazumevano imaju iste mere (visina zida, dubina, sokla); klijent može da ih promeni po zidu */
-  var DIMS = ['height', 'depth', 'sokla', 'unit'];
+  var DIMS = ['unit', 'height', 'depth', 'sokla', 'board', 'klizaci'];
   function copyDims(from, to) {
     DIMS.forEach(function (k) {
       var a = from.querySelector('[data-field="' + k + '"]'), b = to.querySelector('[data-field="' + k + '"]');
@@ -167,6 +169,37 @@
   }
 
   /* ---------- izgled bloka u koraku „Model“ ---------- */
+  /* mere zidova (dužina i visina) odmah uz izbor oblika; to su ista polja kao u koraku „Dimenzije“ */
+  function fval(p, k) { var x = p.querySelector('[data-field="' + k + '"]'); return x ? x.value : ''; }
+  function dimsHtml(g, cur) {
+    var h = '<div class="kswd"><span class="lt">Mere zidova</span>';
+    g.walls.forEach(function (p, q) {
+      var u = fval(p, 'unit') || 'cm', inp = function (f, lab) { return '<label>' + lab + '<span class="ksin"><input type="number" inputmode="decimal" step="any" min="0" data-kdw="' + q + '" data-kdf="' + f + '" value="' + esc(fval(p, f)) + '" aria-label="' + lab + ' zida ' + (q + 1) + ' (' + u + ')"><b>' + u + '</b></span></label>'; };
+      h += '<div class="kswr' + (q === cur ? ' on' : '') + '"><b>' + (g.walls.length > 1 ? 'Zid ' + (q + 1) : 'Zid') + '</b>' + inp('width', 'Dužina') + inp('height', 'Visina') + '</div>';
+    });
+    return h + '<p class="note" style="margin:4px 0 0">Upišite mere celog zida gde ide kuhinja. Visina se podrazumevano prenosi na ostale zidove dok je ne promenite na nekom od njih. Dubina donjih elemenata i visina sokle upisuju se u sledećem koraku.</p></div>';
+  }
+  function refreshDims(g) {
+    if (!g) return;
+    g.walls.forEach(function (p) {
+      var host = p.querySelector('[data-kshape]'); if (!host) return;
+      Array.prototype.forEach.call(host.querySelectorAll('[data-kdf]'), function (el) {
+        var w = g.walls[+el.getAttribute('data-kdw')]; if (!w || el === document.activeElement) return;
+        var v = fval(w, el.getAttribute('data-kdf')); if (el.value !== v) el.value = v;
+      });
+    });
+  }
+  function setDim(panel, q, f, v) {
+    var g = panel._kg, p = g ? g.walls[q] : (q === 0 ? panel : null), fld = p && p.querySelector('[data-field="' + f + '"]'); if (!fld) return;
+    fld.value = v; fld.dispatchEvent(new Event('input', { bubbles: true }));
+    fld.dataset.kauto = ''; onField(p, { target: fld, isTrusted: true });
+    refreshDims(g || { walls: [panel] });
+  }
+  /* označi / skini grešku sa polja mere zida q (data-kdf = width|height) */
+  function mark(panel, q, f, bad) {
+    var host = panel.querySelector('[data-kshape]'), el = host && host.querySelector('[data-kdw="' + q + '"][data-kdf="' + f + '"]'), lb = el && el.closest('label');
+    if (lb) lb.classList.toggle('bad', !!bad);
+  }
   function render(panel) {
     var host = panel.querySelector('[data-kshape]'); if (!host) return;
     var on = isKuh(panel); host.hidden = !on; if (!on) { host.innerHTML = ''; return; }
@@ -180,6 +213,7 @@
     h += '</div><p class="kserr" data-kmsg hidden></p>';
     if (g && n > 0) {
       h += '<div class="ksbox"><div class="ksplan">' + plan(g.ang, 220, 150, i + 1, true) + '</div><div class="ksside">';
+      h += dimsHtml(g, i);
       if (n > 1) {
         h += '<p class="note" style="margin:0 0 8px">Ugao između zidova merite u prostoriji, sa strane gde ide kuhinja. Običan ugao je 90°, a kosi zid ili erker obično ima 120° ili 135°.</p>';
         g.ang.forEach(function (a, j) {
@@ -223,13 +257,21 @@
       b = t.closest('[data-kwd]'); if (b && !b.disabled) { setWalls(panel, +b.getAttribute('data-kwd')); return; }
       b = t.closest('[data-kgo]'); if (b && panel._kg && PN()) { var w = panel._kg.walls[+b.getAttribute('data-kgo')]; if (w) PN().activate(w); }
     });
+    host.addEventListener('input', function (e) {
+      var t = e.target; if (t && t.getAttribute && t.getAttribute('data-kdf')) setDim(panel, +t.getAttribute('data-kdw'), t.getAttribute('data-kdf'), t.value);
+    });
     host.addEventListener('change', function (e) {
       var t = e.target; if (t && t.getAttribute && t.getAttribute('data-kj') != null) setAngle(panel, +t.getAttribute('data-kj'), t.value);
       else if (t && t.getAttribute && t.getAttribute('data-kz')) setPod(panel, null, t.getAttribute('data-kz') === 'l' ? t.checked : null, t.getAttribute('data-kz') === 'd' ? t.checked : null);
     });
     host.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT') { e.preventDefault(); e.target.blur(); } });
-    panel.addEventListener('input', function (e) { onField(panel, e); });
-    panel.addEventListener('change', function (e) { onField(panel, e); });
+    var fromOther = function (e) {
+      var k = e.target && e.target.getAttribute && e.target.getAttribute('data-field');
+      if (k === 'unit') { var g0 = panel._kg; (g0 ? g0.walls : [panel]).forEach(render); }
+      else if (k === 'width' || k === 'height') refreshDims(panel._kg || { walls: [panel] });
+    };
+    panel.addEventListener('input', function (e) { onField(panel, e); fromOther(e); });
+    panel.addEventListener('change', function (e) { onField(panel, e); fromOther(e); });
     render(panel);
   }
 
@@ -261,5 +303,11 @@
     return { oblik: LBL[g.shape] || 'Ravna', redni: i + 1, od: n, uglovi: g.ang.slice(), prethodni: i > 0 ? g.ang[i - 1] : null, sledeci: i < n - 1 ? g.ang[i] : null };
   }
 
-  window.ZSOblik = { mount: mount, onType: onType, left: left, chosen: chosen, check: check, info: info, rename: rename, wallsOf: wallsOf, _choose: choose, _setAngle: setAngle, _setWalls: setWalls, _groups: G };
+  /* za crtež: spisak zidova ove kuhinje, mali tlocrt i prelazak na drugi zid */
+  function walls(panel) { var g = panel._kg; return g ? g.walls.map(function (p, q) { return { i: q, on: p === panel, conf: p.dataset.conf === '1', has: touched(p) }; }) : []; }
+  function siblings(panel) { var g = panel._kg; return g ? g.walls.filter(function (p) { return p !== panel; }) : []; }
+  function groupOf(panel) { var g = panel._kg; return g ? g.walls.slice() : [panel]; }
+  function go(panel, q) { var g = panel._kg, w = g && g.walls[q]; if (w && w !== panel && PN()) PN().draw(w); }
+  function planOf(panel, W, H) { var g = panel._kg; return g ? plan(g.ang, W, H, g.walls.indexOf(panel) + 1, true) : ''; }
+  window.ZSOblik = { mark: mark, siblings: siblings, groupOf: groupOf, walls: walls, go: go, planOf: planOf, mount: mount, onType: onType, left: left, chosen: chosen, check: check, info: info, rename: rename, wallsOf: wallsOf, _choose: choose, _setAngle: setAngle, _setWalls: setWalls, _groups: G };
 })();

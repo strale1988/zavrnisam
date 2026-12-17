@@ -45,7 +45,7 @@
   var DELOVI = [['dk_korpus', 'Korpus'], ['dk_front', 'Frontovi'], ['dk_unutra', 'Police'], ['dk_fioke', 'Kutije fioka'], ['dk_ledja', 'Leđa'], ['ploca', 'Radna / gornja ploča']];
   var polje = function (panel, k) { return panel.querySelector('[data-field="' + k + '"]'); };
 
-  /* jedan birač: veliki prikaz + svi dekori; prelaz mišem pokazuje, klik bira */
+  /* jedan birač: prikaz izabranog dekora + svi dekori; klik bira (bez promene prikaza na hover) */
   function birac(panel, s, host) {
     var veliki = el('div', 'uz-veliki'), lista = el('div', 'uz-lista');
     var pokazi = function (v) {
@@ -60,7 +60,6 @@
       if (m) { var p = el('i'); p.style.backgroundImage = slika(m); b.appendChild(p); }
       b.appendChild(el('span', '', m ? m.naziv : o.text));
       b.setAttribute('aria-pressed', String(o.value === s.value));
-      b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') pokazi(o.value); });
       b.addEventListener('click', function () {
         s.value = o.value;
         ['input', 'change'].forEach(function (t) { s.dispatchEvent(new Event(t, { bubbles: true })); });
@@ -68,7 +67,6 @@
       });
       lista.appendChild(b);
     });
-    lista.addEventListener('pointerleave', function () { pokazi(s.value); });
     pokazi(s.value);
     host.appendChild(veliki); host.appendChild(lista);
   }

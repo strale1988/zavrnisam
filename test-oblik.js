@@ -66,6 +66,35 @@ const {JSDOM}=require("jsdom"),path=require("path");
  /* U oblik */
  a.querySelector('[data-ks="U"]').click();await new Promise(r=>setTimeout(r,300));
  ok(P().length==3,"U pravi 3 zida ("+P().length+")");
+ { const w2=P()[1], bar=w2.querySelector('.kh-walls');
+   ok(bar&&bar.querySelectorAll('[data-kgo]').length==3,"traka zidova ima 3 dugmeta na zidu 2");
+   ok(/zid 2 od 3/.test(bar&&bar.textContent||""),"traka kaže da je otvoren zid 2 od 3");
+   const gh=w2.querySelectorAll('.khsvg .kgo');
+   ok(gh.length==2,"nastavci levo i desno su klikabilni ("+gh.length+")");
+   ok(/zid 2 od 3/.test((w2.querySelector('.kh-svg')||{}).textContent||""),"crtež označava zid 2 od 3");
+   w.ZSPanels.activate(w2);await new Promise(r=>setTimeout(r,100));const before=d.querySelector(".item-panel.on");
+   gh[1].dispatchEvent(new w.MouseEvent('click',{bubbles:true}));await new Promise(r=>setTimeout(r,100));
+   ok(d.querySelector(".item-panel.on")===P()[2]&&before===w2,"klik na nastavak otvara zid 3"); }
+ { const bl=P()[0].querySelector('[data-kshape]'), f=(i,k)=>P()[i].querySelector('[data-field="'+k+'"]');
+   ok(bl.querySelectorAll('[data-kdf]').length==6,"u izboru oblika ima 6 polja (3 zida × dužina i visina)");
+   const wi=bl.querySelector('[data-kdw="1"][data-kdf="width"]'); wi.value="3200"; wi.dispatchEvent(new w.Event("input",{bubbles:true}));
+   ok(f(1,"width").value=="3200","dužina zida 2 iz izbora oblika ide u polje Dimenzije ("+f(1,"width").value+")");
+   const hi=bl.querySelector('[data-kdw="0"][data-kdf="height"]'); hi.value="2600"; hi.dispatchEvent(new w.Event("input",{bubbles:true}));
+   ok(f(0,"height").value=="2600"&&f(1,"height").value=="2600"&&f(2,"height").value=="2600","visina sa zida 1 se prenosi na ostale zidove");
+   const ov=P()[2].querySelector('[data-kshape] [data-kdw="1"][data-kdf="width"]');
+   ok(ov&&ov.value=="3200","isti podatak se vidi i u bloku zida 3 ("+(ov&&ov.value)+")");
+   f(2,"width").value="1800"; f(2,"width").dispatchEvent(new w.Event("input",{bubbles:true}));
+   ok(bl.querySelector('[data-kdw="2"][data-kdf="width"]').value=="1800","upis u Dimenzije se vraća u izbor oblika"); }
+ { const rad=i=>P()[i].querySelector('.kh input[data-a="rad"]');
+   const inp=rad(0); inp.value="850"; inp.dispatchEvent(new w.Event("change",{bubbles:true}));await new Promise(r=>setTimeout(r,100));
+   ok(rad(1).value=="850"&&rad(2).value=="850","zidovi 2 i 3 preuzimaju radnu visinu sa zida 1 ("+rad(1).value+", "+rad(2).value+")");
+   const i2=rad(1); i2.value="900"; i2.dispatchEvent(new w.Event("change",{bubbles:true}));await new Promise(r=>setTimeout(r,100));
+   const i1=rad(0); i1.value="800"; i1.dispatchEvent(new w.Event("change",{bubbles:true}));await new Promise(r=>setTimeout(r,100));
+   ok(rad(1).value=="900","zid 2 koji je klijent menjao više ne preuzima ("+rad(1).value+")");
+   ok(rad(2).value=="800","zid 3 i dalje prati ("+rad(2).value+")");
+   const L=w.ZSProvera.collect();
+   ok(L.some(x=>x.l==="err"&&/zid|Kuhinja/i.test(x.t)),"provera javlja šta fali po zidovima: "+L.map(x=>x.t).slice(0,3).join(" | "));
+   ok(L.some(x=>x.l==="warn"&&/Radna ploča/.test(x.t)),"provera javlja različite radne visine među zidovima"); }
  const mid=P()[1],ik=w.eval("JSON.stringify(ZSOblik.info(document.querySelectorAll('#item-panels .item-panel')[1]))");
  ok(JSON.parse(ik).prethodni==135&&JSON.parse(ik).sledeci==90&&JSON.parse(ik).od==3,"srednji zid U: "+ik);
  {const ws=P(),ang=[135,120];

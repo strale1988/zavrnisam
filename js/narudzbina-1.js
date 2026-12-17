@@ -13,7 +13,7 @@
  var MAX=10,cntEl=document.getElementById('item-count'),limEl=document.getElementById('item-limit');
  function sync(){var k=panels.querySelectorAll('.item-panel').length;if(cntEl)cntEl.textContent=k+'/'+MAX;add.disabled=k>=MAX;if(limEl)limEl.textContent=k>=MAX?'Dostigli ste najviše od 10 elemenata po narudžbini. Za više pošaljite drugu narudžbinu.':'Želite li da dodate još jedan element?';panels.querySelectorAll('.item-panel').forEach(function(p,i){var c=p.querySelector('.ih-cnt');if(c)c.textContent=(i+1)+'/'+k});panels.querySelectorAll('[data-remove]').forEach(function(b){b.disabled=k<=1;b.title=k<=1?'Narudžbina mora da ima bar jedan element':''})}
 
- var TIPS=[{v:'Plakar',t:'Plakar',ime:'Plakar',s:'Šarke ili klizna vrata'},{v:'Komoda / cipelarnik',t:'Komoda ili ormarić',ime:'Komoda',s:'Fioke, vrata, cipelarnik'},{v:'TV komoda / polica',t:'TV komoda',ime:'TV komoda',s:'Niska komoda ili polica'},{v:'Regal / biblioteka',t:'Regal, police',ime:'Regal',s:'Regali, biblioteke, zidne police'},{v:'Radni sto',t:'Sto',ime:'Sto',s:'Radni, pisaći, trpezarijski'},{v:'Ormarić za kupatilo',t:'Kupatilo',ime:'Ormarić za kupatilo',s:'Viseći, donji, kolona'},{v:'Vitrina / servant',t:'Vitrina, servant',ime:'Vitrina',s:'Staklena vrata, fioke'},{v:'Garderober / hodnik',t:'Hodnik, garderober',ime:'Garderober',s:'Šipka, police, vrata'},{v:'Kuhinja',t:'Kuhinja',ime:'Kuhinja',s:'Jedan zid, donji i gornji elementi'}];
+ var TIPS=[{v:'Plakar',t:'Plakar',ime:'Plakar',s:'Šarke ili klizna vrata'},{v:'Komoda / cipelarnik',t:'Komoda ili ormarić',ime:'Komoda',s:'Fioke, vrata, cipelarnik'},{v:'TV komoda / polica',t:'TV komoda',ime:'TV komoda',s:'Niska i viseća TV komoda'},{v:'Regal / biblioteka',t:'Regal, biblioteka',ime:'Regal',s:'Regali i biblioteke, stoje na podu'},{v:'Police',t:'Police',ime:'Polica',s:'Zidne, viseće i otvorene police'},{v:'Radni sto',t:'Sto',ime:'Sto',s:'Radni, pisaći, trpezarijski'},{v:'Ormarić za kupatilo',t:'Kupatilo',ime:'Ormarić za kupatilo',s:'Viseći, donji, kolona'},{v:'Vitrina / servant',t:'Vitrina, servant',ime:'Vitrina',s:'Staklena vrata, fioke'},{v:'Garderober / hodnik',t:'Hodnik, garderober',ime:'Garderober',s:'Šipka, police, vrata'},{v:'Kuhinja',t:'Kuhinja',ime:'Kuhinja',s:'Jedan zid, donji i gornji elementi'}];
  /* gotovi modeli: mere u mm (kao u Studiju), raspored odozgo nanize: [vrsta, broj, visina mm]; d = vrata po poljima */
  var NG='Na nogicama',SK='Na podu, sa soklom',VS='Viseći na zid';
  var PRE={
@@ -86,18 +86,19 @@
    {n:'Regal sa 2 polja',g:'Regali i biblioteke',s:'otvorene police',w:1000,h:1800,d:350,pos:SK,sk:50,l:{f:[[['police',4]],[['police',4]]]}},
    {n:'Regal za tegle (špajz)',g:'Regali i biblioteke',s:'uski, 7 polica',w:600,h:2000,d:400,pos:SK,sk:50,l:{f:[[['police',7]]],d:[{od:0,m:1}]}},
    {n:'Niski regal, jedno polje',g:'Regali i biblioteke',s:'3 police',w:800,h:1100,d:300,pos:SK,sk:50,l:{f:[[['police',3]]]}},
-   {n:'Regal sa fiokama',g:'Regali i biblioteke',s:'police gore, fioke dole',w:800,h:1800,d:350,pos:SK,sk:50,l:{f:[[['police',3],['fioke',2,300]]]}},
-   {n:'Viseća polica',g:'Police',s:'jedna otvorena polica na zid',w:1000,h:250,d:250,pos:VS,l:{f:[[['prazno']]]}},
-   {n:'Dve viseće police',g:'Police',s:'dve niše jedna iznad druge, na zid',w:800,h:500,d:250,pos:VS,l:{f:[[['police',1]]]}},
-   {n:'Viseća polica sa 3 niše',g:'Police',s:'tri otvorena polja, na zid',w:1200,h:300,d:250,pos:VS,l:{f:[[['prazno']],[['prazno']],[['prazno']]]}},
-   {n:'Polica iznad kreveta',g:'Police',s:'duga, tri otvorena polja, na zid',w:1800,h:300,d:250,pos:VS,l:{f:[[['prazno']],[['prazno']],[['prazno']]]}},
-   {n:'Polica iznad radnog stola',g:'Police',s:'dva otvorena polja, na zid',w:1200,h:350,d:250,pos:VS,l:{f:[[['police',1]],[['police',1]]]}},
-   {n:'Zidna polica za knjige',g:'Police',s:'3 police, na zid',w:800,h:900,d:250,pos:VS,l:{f:[[['police',3]]]}},
-   {n:'Polica za začine',g:'Police',s:'uska, 2 police, na zid',w:600,h:600,d:150,pos:VS,l:{f:[[['police',2]]]}},
-   {n:'Polica za kupatilo',g:'Police',s:'jedna polica, na zid',w:600,h:400,d:150,pos:VS,l:{f:[[['police',1]]]}},
-   {n:'Niska polica na nogicama',g:'Police',s:'otvorena, za obuću ili knjige',w:800,h:400,d:300,pos:NG,sk:150,l:{f:[[['police',1]]]}},
-   {n:'Uska polica do plafona',g:'Police',s:'uska, mnogo polica',w:300,h:2200,d:250,pos:SK,sk:50,l:{f:[[['police',8]]]}},
-   {n:'Niša sa policama',g:'Police',s:'ugradna u nišu, otvorene police',w:800,h:1200,d:300,pos:'Ugradni u nišu',l:{f:[[['police',4]]]}}],
+   {n:'Regal sa fiokama',g:'Regali i biblioteke',s:'police gore, fioke dole',w:800,h:1800,d:350,pos:SK,sk:50,l:{f:[[['police',3],['fioke',2,300]]]}}],
+  'Police':[
+   {n:'Viseća polica',s:'jedna otvorena polica na zid',w:1000,h:250,d:250,pos:VS,l:{f:[[['prazno']]]}},
+   {n:'Dve viseće police',s:'dve niše jedna iznad druge, na zid',w:800,h:500,d:250,pos:VS,l:{f:[[['police',1]]]}},
+   {n:'Viseća polica sa 3 niše',s:'tri otvorena polja, na zid',w:1200,h:300,d:250,pos:VS,l:{f:[[['prazno']],[['prazno']],[['prazno']]]}},
+   {n:'Polica iznad kreveta',s:'duga, tri otvorena polja, na zid',w:1800,h:300,d:250,pos:VS,l:{f:[[['prazno']],[['prazno']],[['prazno']]]}},
+   {n:'Polica iznad radnog stola',s:'dva otvorena polja, na zid',w:1200,h:350,d:250,pos:VS,l:{f:[[['police',1]],[['police',1]]]}},
+   {n:'Zidna polica za knjige',s:'3 police, na zid',w:800,h:900,d:250,pos:VS,l:{f:[[['police',3]]]}},
+   {n:'Polica za začine',s:'uska, 2 police, na zid',w:600,h:600,d:150,pos:VS,l:{f:[[['police',2]]]}},
+   {n:'Polica za kupatilo',s:'jedna polica, na zid',w:600,h:400,d:150,pos:VS,l:{f:[[['police',1]]]}},
+   {n:'Niska polica na nogicama',s:'otvorena, za obuću ili knjige',w:800,h:400,d:300,pos:NG,sk:150,l:{f:[[['police',1]]]}},
+   {n:'Uska polica do plafona',s:'uska, mnogo polica',w:300,h:2200,d:250,pos:SK,sk:50,l:{f:[[['police',8]]]}},
+   {n:'Niša sa policama',s:'ugradna u nišu, otvorene police',w:800,h:1200,d:300,pos:'Ugradni u nišu',l:{f:[[['police',4]]]}}],
   'Radni sto':[
    {n:'Radni sto',s:'noge i pojas',w:1400,h:750,d:700,sto:{kon:'noge',pojas:1}},
    {n:'Pisaći sto, manji',s:'noge i pojas',w:1200,h:750,d:600,sto:{kon:'noge',pojas:1}},
@@ -165,7 +166,7 @@
      var v=base,i=2;while(taken.indexOf(v.toLowerCase())>-1)v=base+' '+(i++);name.value=v;ev(name,'input')}
    name.addEventListener('input',function(e){if(e.isTrusted)panel.dataset.auto='0';nm.textContent=name.value.trim()||'—'});
    function renderPresets(){var L=PRE[panel.dataset.tip]||[],cur=panel.dataset.pi||'';
-     if(panel.dataset.tip==='Kuhinja'&&window.ZSKuhinja){pc.innerHTML=ZSKuhinja.cardsHtml(cur);pbox.hidden=!(window.ZSOblik&&ZSOblik.chosen(panel));return}
+     if(panel.dataset.tip==='Kuhinja'&&window.ZSKuhinja){var gn=(window.ZSOblik&&ZSOblik.info(panel)||{}).od||1;if(panel.dataset.pset!==String(gn)){panel.dataset.pset=String(gn);if(cur!==''&&cur!=='-1'){cur='';panel.dataset.pi=''}}pc.innerHTML=ZSKuhinja.cardsHtml(cur,panel);pbox.hidden=!(window.ZSOblik&&ZSOblik.chosen(panel));return}
      var sc=window.ZSSlike?ZSSlike.fit(L,104,108):0;
      var lg='';pc.innerHTML=L.map(function(p,i){var gh=(p.g&&p.g!==lg)?'<div class="pgrp">'+esc2(p.g)+'</div>':'';if(p.g)lg=p.g;return gh+'<button type="button" class="pcard'+(String(i)===cur?' on':'')+'" data-pi="'+i+'" title="'+esc2(p.s)+'"><span class="pimg">'+(sc?ZSSlike.preset(p,sc):'')+'</span><strong>'+esc2(p.n)+'</strong><span>'+conv(p.w)+' × '+conv(p.h)+' × '+conv(p.d)+' '+unit()+'</span></button>'}).join('')+'<button type="button" class="pcard own'+(cur==='-1'?' on':'')+'" data-pi="-1"><span class="pimg">'+(window.ZSSlike?ZSSlike.own():'')+'</span><strong>Po sopstvenoj meri</strong><span>sami upisujete mere</span></button>';
      pbox.hidden=!L.length}
@@ -177,7 +178,7 @@
      rest.hidden=false;sto.hidden=!isSto;
      panel.querySelectorAll('[data-cab],[data-cabonly]').forEach(function(e){e.hidden=isSto||isKuh});
      var kd=panel.querySelector('[data-kuhdraw]');if(kd)kd.hidden=!isKuh;
-     kuhLabels(isKuh);
+     kuhLabels(isKuh);try{panel.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}
      renderPresets();ev(sel,'change');
      if(isSto){setVal('position','Nisam siguran/na, predložite');setVal('push','Sa ručicama');if(window.ZSSto){ZSSto.mount(panel);ZSSto.draw(panel)}}
      if(window.ZSRaspored)ZSRaspored.reset(panel);
@@ -186,14 +187,15 @@
      setName(t?t.ime:tip);if(window.ZSOblik&&isKuh)ZSOblik.rename(panel);ev(panel,'change')}
    /* za kuhinju se isti obrazac mera zove drugačije: dužina zida, visina zida, dubina donjih elemenata */
    function kuhLabels(isK){var fs3=panel.querySelector('fieldset[data-ph="3"]'),lg=fs3&&fs3.querySelector('legend'),ls=fs3?fs3.querySelectorAll('.lt'):[];
-     if(lg)lg.textContent=isK?'Zid za kuhinju: dužina × visina zida × dubina donjih elemenata, obavezno':'Dimenzije elementa (Š × V × D), obavezno';
+     if(lg)lg.textContent=isK?'Dubina donjih elemenata i sokla, obavezno (dužinu i visinu zida ste upisali uz oblik kuhinje)':'Dimenzije elementa (Š × V × D), obavezno';
+     ['width','height'].forEach(function(k){var x=q(k),lb=x&&x.closest('label');if(lb)lb.hidden=isK});
      var T=isK?['Dužina zida','Visina zida','Dubina donjih elem.']:['Širina','Visina','Dubina'],P=isK?[360,260,60]:[240,260,60];
      for(var i=0;i<3&&i<ls.length;i++){if(ls[i].firstChild)ls[i].firstChild.nodeValue=T[i]}
      ['width','height','depth'].forEach(function(k,i){var x=q(k);if(x)x.placeholder=conv(P[i]*10)})}
    function applyPreset(i){
      var tip=panel.dataset.tip,p=(PRE[tip]||[])[i],cab=tip!=='Radni sto';
      panel.dataset.pi=String(i);pc.querySelectorAll('.pcard').forEach(function(b){b.classList.toggle('on',+b.dataset.pi===i)});
-     if(tip==='Kuhinja'&&window.ZSKuhinja){var kn=ZSKuhinja.pick(panel,i);panel.dataset.preset=i>=0?kn:'';setName('Kuhinja');if(window.ZSOblik)ZSOblik.rename(panel);ev(panel,'change');return}
+     if(tip==='Kuhinja'&&window.ZSKuhinja){var kn=ZSKuhinja.pick(panel,i);if(kn===null){panel.dataset.pi='';renderPresets();return}panel.dataset.preset=i>=0?kn:'';setName('Kuhinja');if(window.ZSOblik)ZSOblik.rename(panel);ev(panel,'change');return}
      if(!p){panel.dataset.preset='';if(window.ZSRaspored)ZSRaspored.reset(panel);return}
      setVal('width',conv(p.w));setVal('height',conv(p.h));setVal('depth',conv(p.d));setVal('board','18 mm (standard)');setVal('push','Sa ručicama');
      if(cab){setVal('position',p.pos||SK);setVal('sokla',p.sk?conv(p.sk):'')}
@@ -203,6 +205,7 @@
      setName(p.n);ev(panel,'change')}
    tb.addEventListener('click',function(e){var b=e.target.closest('.tipcard[data-tip]');if(b&&b.dataset.tip!==panel.dataset.tip)applyType(b.dataset.tip)});
    pc.addEventListener('click',function(e){var b=e.target.closest('.pcard');if(b)applyPreset(+b.dataset.pi)});
+   panel.addEventListener('zs:presets',function(){if(panel.dataset.tip==='Kuhinja')renderPresets()});
    var lastU=unit();
    q('unit').addEventListener('change',function(){var u=unit();
      if(u!==lastU){var k=u==='mm'?10:0.1;['width','height','depth','sokla'].forEach(function(f){var x=q(f),v=parseFloat(String(x.value||'').replace(',','.'));if(!isNaN(v)&&v>0)x.value=String(Math.round(v*k*10)/10)});lastU=u;ev(q('width'),'input')}
@@ -213,7 +216,7 @@
  /* ===== Čarobnjak po elementu: 1 šta pravite, 2 model, 3 dimenzije, 4 raspored, 5 završetak. Dodavanje novog elementa se nudi tek kad je element potvrđen. ===== */
  var step2=document.querySelector('.step[data-step="1"]'),listEl=document.getElementById('el-list'),msgEl=document.getElementById('el-msg'),mode='edit';
  var PHN={1:'Šta pravite',2:'Model',3:'Dimenzije i opis',4:'Raspored'},PHT={1:'Šta pravite?',2:'Izaberite najbliži gotov model',3:'Dimenzije, naziv i napomene',4:'Raspored: polja, police, fioke i vrata'};
- var PHK={2:'Oblik kuhinje i gotov model zida',3:'Zid kuhinje: mere',4:'Zid kuhinje: donji, gornji i visoki elementi'};
+ var PHK={2:'Oblik kuhinje i gotov model zida',3:'Zid kuhinje: dubina, sokla i napomene',4:'Zid kuhinje: donji, gornji i visoki elementi'};
  function setMode(m){mode=m;if(step2)step2.dataset.mode=m}
  function phases(p){return [1,2,3,4]}
  function el_(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -331,7 +334,7 @@
    panel.innerHTML=
     '<div class="item-head wide"><strong><span class="cnt ih-cnt"></span><span class="ih-t">Element '+n+'</span></strong><button class="btn remove-item" type="button" data-remove="'+n+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>Obriši element</button></div>'+
     '<div class="tipbox wide" data-tipbox data-ph="1"><span class="lt">Šta pravite?<i class="rq">*</i></span><div class="tipcards" role="radiogroup" aria-label="Tip elementa">'+tipCards()+'</div><span class="fe"></span></div>'+
-    '<select data-field="type" name="item_'+n+'_type" hidden aria-hidden="true" tabindex="-1"><option value="">—</option><option value="Plakar">Plakar</option><option value="Komoda / cipelarnik">Komoda / cipelarnik</option><option value="Kuhinja">Kuhinja</option><option value="TV komoda / polica">TV komoda / polica</option><option value="Radni sto">Radni sto</option><option value="Regal / biblioteka">Regal / biblioteka</option><option value="Ormarić za kupatilo">Ormarić za kupatilo</option><option value="Vitrina / servant">Vitrina / servant</option><option value="Garderober / hodnik">Garderober / hodnik</option></select>'+
+    '<select data-field="type" name="item_'+n+'_type" hidden aria-hidden="true" tabindex="-1"><option value="">—</option><option value="Plakar">Plakar</option><option value="Komoda / cipelarnik">Komoda / cipelarnik</option><option value="Kuhinja">Kuhinja</option><option value="TV komoda / polica">TV komoda / polica</option><option value="Radni sto">Radni sto</option><option value="Regal / biblioteka">Regal / biblioteka</option><option value="Police">Police</option><option value="Ormarić za kupatilo">Ormarić za kupatilo</option><option value="Vitrina / servant">Vitrina / servant</option><option value="Garderober / hodnik">Garderober / hodnik</option></select>'+
     '<div class="kshape wide" data-kshape data-ph="2" hidden></div>'+
     '<div class="presets wide" data-presets data-ph="2" hidden><span class="lt">Izaberite najbliži gotov model, pa sve možete da promenite</span><div class="pcards" data-pcards></div></div>'+
     '<div class="item-rest" data-rest hidden>'+
@@ -366,7 +369,7 @@
    var name=panel.querySelector('[data-field="name"]');
    name.addEventListener('input',function(){var label=name.value.trim()||'Element '+n;tab.textContent=label.length>22?label.slice(0,20)+'…':label;panel.querySelector('.ih-t').textContent=label});
    function syncSokla(){var pos=panel.querySelector('[data-field="position"]').value,u=panel.querySelector('[data-field="unit"]').value||'cm',sl=panel.querySelector('[data-soklaf]');
-     sl.hidden=!(pos==='Na podu, sa soklom'||pos==='Na nogicama');sl.querySelector('[data-sunit]').textContent=u;sl.querySelector('input').placeholder=u==='mm'?'50':'5'}
+     sl.hidden=!(panel.dataset.tip==='Kuhinja'||pos==='Na podu, sa soklom'||pos==='Na nogicama');sl.querySelector('[data-sunit]').textContent=u;sl.querySelector('input').placeholder=u==='mm'?'50':'5'}
    panel.addEventListener('change',syncSokla);syncSokla();
 
    if(window.ZSRaspored)ZSRaspored.mount(panel);else panel.querySelectorAll('[data-derived]').forEach(function(l){l.hidden=false});
@@ -392,7 +395,8 @@
  window.ZSPanels={max:MAX,count:function(){return panels.querySelectorAll('.item-panel').length},
   create:function(){var cur=panels.querySelector('.item-panel.on'),before=panels.querySelectorAll('.item-panel').length;create();var all=panels.querySelectorAll('.item-panel');if(all.length<=before)return null;var np=all[all.length-1];if(cur&&cur!==np)activate(+cur.dataset.item);return np},
   remove:function(p){var tb=tabs.querySelector('[data-item="'+p.dataset.item+'"]');if(tb)tb.remove();p.remove();sync();if(window.zsRefresh)window.zsRefresh()},
-  activate:function(p){activate(+p.dataset.item)}};
+  activate:function(p){activate(+p.dataset.item)},
+  draw:function(p){var kd=p.querySelector('[data-kuhdraw]'),w=p.querySelector('[data-field="width"]');activate(+p.dataset.item,kd&&w&&w.value!==''?kd:null);try{p.scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}}};
  add.addEventListener('click',function(){create();try{step2.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}});
  create();
  window.zsCollectItems=function(){

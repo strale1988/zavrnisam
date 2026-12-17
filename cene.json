@@ -206,6 +206,9 @@
         "kategorija": "mali",
         "fiksno": true
       },
+      "Police": {
+        "kategorija": "mali"
+      },
       "Regal / biblioteka": {
         "kategorija": "mali",
         "ako_visina_mm": [

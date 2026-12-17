@@ -68,7 +68,7 @@
     if(!panel.dataset.tip){var shw=!!(force||att2);tbx.classList.toggle('bad',shw);tbx.querySelector('.fe').textContent=shw?'Izaberite šta pravite':'';if(tabx)tabx.classList.toggle('bad',shw);return{n:1,first:tbx.querySelector('button'),panel:panel}}
     tbx.classList.remove('bad');tbx.querySelector('.fe').textContent='';
     DK.forEach(function(k){var r=showDim(panel,k,force);if(r){var inp=panel.querySelector('[data-field="'+k+'"]'),lab=inp.closest('[data-derived]');
-      if(lab&&lab.hidden&&rs){dn++;return}n++;if(!first)first=inp}});
+      if(lab&&lab.hidden&&rs){dn++;return}n++;if(!first){first=inp;if(panel.dataset.tip==='Kuhinja'&&(k==='width'||k==='height')){var kw=panel._kg?panel._kg.walls.indexOf(panel):0,ki=panel.querySelector('[data-kdw="'+kw+'"][data-kdf="'+k+'"]');if(ki)first=ki}}}});
     /* brojeve (polja, police, fioke, vrata...) računa crtež rasporeda: za validaciju je to jedna stavka */
     if(dn&&rs){n++;if(!first)first=rs}
     if(rs)rs.classList.toggle('bad',dn>0&&!!(force||att2));
@@ -78,9 +78,12 @@
   /* provera jedne faze čarobnjaka; vraća {m:poruka} ili null */
   window.zsPhaseCheck=function(panel,ph){
     if(ph===1){var tb=panel.querySelector('[data-tipbox]');if(!panel.dataset.tip){tb.classList.add('bad');tb.querySelector('.fe').textContent='Izaberite šta pravite';return{m:'Izaberite šta pravite.'}}tb.classList.remove('bad');tb.querySelector('.fe').textContent='';return null}
-    if(ph===2){if(panel.dataset.tip==='Kuhinja'&&window.ZSOblik){var ob=ZSOblik.check(panel);if(ob)return ob}
+    if(ph===2){if(panel.dataset.tip==='Kuhinja'&&window.ZSOblik){var ob=ZSOblik.check(panel);if(ob)return ob;
+        /* mere zidova (dužina i visina) upisuju se samo ovde, uz oblik kuhinje */
+        var wl=ZSOblik.groupOf(panel),wb=0;wl.forEach(function(wp,q){['width','height'].forEach(function(k){var r=dimRule(wp,k);ZSOblik.mark(panel,q,k,!!r);if(r)wb++})});
+        if(wb)return{m:'Upišite dužinu i visinu '+(wl.length>1?'svih zidova':'zida')+' kuhinje (označena polja).'}}
       if(panel.dataset.pi===''||panel.dataset.pi==null)return{m:'Izaberite gotov model ili „Po sopstvenoj meri“.'};return null}
-    if(ph===3){var bad=0;['width','height','depth','sokla'].forEach(function(k){if(showDim(panel,k,true))bad++});
+    if(ph===3){var bad=0;(panel.dataset.tip==='Kuhinja'?['depth','sokla']:['width','height','depth','sokla']).forEach(function(k){if(showDim(panel,k,true))bad++});
       var tab=tabsEl.querySelector('[data-item="'+panel.dataset.item+'"]');if(tab)tab.classList.toggle('bad',!!bad);
       return bad?{m:'Proverite dimenzije, označena polja nisu ispravna.'}:null}
     if(ph===4){if(panel.dataset.kind==='sto')return dekSync(panel).korpus?null:{m:'Izaberite dekor stola (može i „Još ne znam“).'};
