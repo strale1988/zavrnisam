@@ -1,0 +1,6 @@
+Kako dodati slike uz komentar
+1. Ubacite slike u ovaj folder (jpg ili webp, širina oko 1200 px).
+2. Imena bez razmaka i kvačica, npr. tamara-plakar-1.jpg
+3. U komentari.json dodajte polje "slike" u komentar:
+   {"ime": "Tamara", ..., "tekst": "...", "slike": ["tamara-plakar-1.jpg", "tamara-plakar-2.jpg"]}
+Prikazuju se najviše 4 slike. Velika i mala slova u imenu moraju biti ista kao kod fajla.
