@@ -74,11 +74,19 @@
     }
     return { od: od, 'do': doo, kategorija: kat, kuhPopust: kuhPop };
   }
-  function elementUlaz(e) {
+  /* Ostrvo u kuhinji: računa se kao dodatni dužni metar kuhinje (cene.json -> crtanje.kuhinja.ostrvo_faktor, podrazumevano 1).
+     Ostrvo stiže u svakom zidu iste kuhinje, pa se uračunava samo jednom: na prvom zidu (zid_redni 1 ili bez rednog broja). */
+  function ostrvoMm(cene, kuh) {
+    var o = kuh && kuh.ostrvo, d = o ? num(o.duzina_mm) : 0;
+    if (!(d > 0) || num(kuh.zid_redni) > 1) return 0;
+    var K = cene && cene.crtanje && cene.crtanje.kuhinja, f = K && K.ostrvo_faktor != null ? num(K.ostrvo_faktor) : 1;
+    return d * (f >= 0 ? f : 1);
+  }
+  function elementUlaz(e, cene) {
     var d = e.dimenzije || {}, k = /mm/i.test(d.jedinica || '') ? 1 : 10, s = e.sadrzi || [], x = e.dodatno || [];
     var tip = String(e.tip || ''); if (/^Ostalo/i.test(tip)) tip = 'Ostalo';
     var sir = num(d.sirina) * k, kuh = e.kuhinja;
-    if (kuh) { var z = kuh.zidovi_mm || kuh.zidovi || [], zs = 0; for (var i = 0; i < z.length; i++) zs += num(z[i]); if (zs > 0) sir = zs; }
+    if (kuh) { var z = kuh.zidovi_mm || kuh.zidovi || [], zs = 0; for (var i = 0; i < z.length; i++) zs += num(z[i]); if (zs > 0) sir = zs + ostrvoMm(cene, kuh); }
     return { tip: tip, sirina_mm: sir, visina_mm: num(d.visina) * k,
       fioke: num(e.broj_fioka) > 0 || s.indexOf('Fioke') > -1 ? Math.max(1, num(e.broj_fioka)) : 0,
       klizna: s.indexOf('Klizna vrata') > -1,
@@ -91,7 +99,7 @@
     var ak = akcijaAktivna(c, danas), out = { stavke: [], popust: qp, akcija: ak ? { naziv: ak.naziv, procenat: ak.procenat, 'do': ak['do'] } : null,
       ukupno: { od: 0, 'do': 0, akcija_od: 0, akcija_do: 0 } };
     (elementi || []).forEach(function (e, i) {
-      var u = elementUlaz(e), b = osnova(c, u), naziv = e.naziv || ('Element ' + (i + 1));
+      var u = elementUlaz(e, cene), b = osnova(c, u), naziv = e.naziv || ('Element ' + (i + 1));
       if (!b) { out.stavke.push({ naziv: naziv, tip: e.tip || '', nema: true }); return; }
       var pop = Math.max(qp, b.kuhPopust), cnc = u.cnc ? c.dodaci.cnc_procenat : 0, f = (1 - pop / 100) * (1 + cnc / 100);
       var od = r10(b.od * f), doo = r10(b['do'] * f), aod = od, ado = doo;
@@ -154,7 +162,7 @@
         if (ak.sabira_sa_popustom === false) jedAk = r10(r.cena * (1 - Math.max(pop, ak.procenat) / 100) * (1 + cnc / 100));
         else jedAk = r10(jed * (1 - ak.procenat / 100));
       }
-      out.stavke.push({ naziv: naziv, tip: e.tip || '', kategorija: r.kategorija, komada: q, osnova: r.osnova, linije: r.linije, po_pravilima: r.po_pravilima,
+      out.stavke.push({ naziv: naziv, tip: e.tip || '', kategorija: r.kategorija, komada: q, ostrvo_mm: num(e.ostrvo_mm), osnova: r.osnova, linije: r.linije, po_pravilima: r.po_pravilima,
         iznad_raspona: r.iznad_raspona, raspon_od: r.raspon_od, raspon_do: r.raspon_do, popust: pop, cnc: cnc, redovno: redovno, cena: jed, akcija_cena: jedAk });
       out.ukupno.redovno += redovno * q; out.ukupno.sa_popustom += jed * q; out.ukupno.akcija += (jedAk == null ? jed : jedAk) * q;
     });
@@ -170,7 +178,7 @@
     var S = (cene && cene.sajt) || {}, D = S.delovi || {}, d = e.dimenzije || {}, k = /mm/i.test(d.jedinica || '') ? 1 : 10,
         s = e.sadrzi || [], x = e.dodatno || [], miss = [], has = function (t) { return s.indexOf(t) > -1; },
         sir = num(d.sirina) * k, vis = num(d.visina) * k, tip = String(e.tip || '');
-    if (e.kuhinja) { var zz = e.kuhinja.zidovi_mm || e.kuhinja.zidovi || [], zsum = 0; for (var zi = 0; zi < zz.length; zi++) zsum += num(zz[zi]); if (zsum > 0) sir = zsum; }  /* kuhinja se računa po dužini zida */
+    if (e.kuhinja) { var zz = e.kuhinja.zidovi_mm || e.kuhinja.zidovi || [], zsum = 0; for (var zi = 0; zi < zz.length; zi++) zsum += num(zz[zi]); var ostM = 0; if (zsum > 0) { ostM = ostrvoMm(cene, e.kuhinja); sir = zsum + ostM; } }  /* kuhinja se računa po dužini zida, a ostrvo je dodatni dužni metar */
     var nr = !!e.raspored_nepotvrdjen, nrIma = false, IZVEDENO = ['broj_polja', 'broj_polica', 'broj_fioka', 'broj_vrata', 'broj_klizna', 'broj_ogledala', 'broj_staklena', 'broj_sipki'];
     function broj(key, ime, min) {
       /* raspored sa crteža još nije potvrđen: umesto spiska brojeva traži se jedna stvar */
@@ -183,7 +191,7 @@
         sipke = broj('broj_sipki', 'broj šipki'), led = broj('broj_led', 'LED osvetljenje');
     var krila = vrata + klizna + stakl, push = (e.broj_push != null && e.broj_push !== '' && !isNaN(+e.broj_push)) ? Math.max(0, Math.floor(+e.broj_push)) : ((e.otvaranje === 'Bez ručica (push)' || has('Bez ručica (push)')) ? Math.max(1, krila + fioke) : 0);
     var delova = (D.osnova || 0) + polja * (D.po_polju || 0) + police * (D.po_polici || 0) + fioke * (D.po_fioci || 0) + krila * (D.po_krilu || 0);
-    return { miss: miss, ulaz: { naziv: e.naziv || ('Element ' + (i + 1)), tip: tip, sirina_mm: sir, visina_mm: vis, komada: 1,
+    return { miss: miss, ulaz: { naziv: e.naziv || ('Element ' + (i + 1)), tip: tip, sirina_mm: sir, ostrvo_mm: ostM || 0, visina_mm: vis, komada: 1,
       cnc: x.some(function (t) { return /CNC/i.test(t); }), fioke: fioke, vrata: vrata, klizna_vrata: klizna, ogledala: ogl, polja: polja, delova: delova,
       sipke: sipke, push_krila: push, led: led, izvlacni: izv, staklena: stakl, police: police } };
   }

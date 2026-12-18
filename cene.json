@@ -39,6 +39,7 @@
       "do": 2200,
       "jedinica": "RSD / dužni metar",
       "opis": "Donji i gornji elementi.",
+      "ostrvo_faktor": 1,
       "popust_od_metara": 5,
       "popust_procenat": 10
     },

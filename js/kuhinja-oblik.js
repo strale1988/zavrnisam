@@ -1,6 +1,7 @@
 /* Oblik kuhinje: prvi korak je izbor ravna / L / U / prilagođeni oblik.
    Sajt sam pravi zidove (svaki zid je jedan element „Kuhinja“) i spojeve: ugaoni element na krajevima koji se spajaju
    (to radi crtez-kuhinje.js preko ZSKuhinja.setLink), a klijent unosi ugao između zidova (90° običan, 120°/135° kosi zid, erker).
+   Ostrvo (opciono, jedno po kuhinji): kuhinja.ostrvo = { duzina_mm, dubina_mm|null, prolaz_mm|null, sedenje, prepust_mm, sudopera, ploca, napa, sudomasina, gornji_red, napomena }.
    U narudžbinu ide: kuhinja.oblik, zid_redni, zidova, uglovi_deg[j] (spoj zida j+1 i j+2, mereno u prostoriji), raspored.zid.redni/od. */
 (function () {
   'use strict';
@@ -19,15 +20,25 @@
   function wallsOf(p) { return p && p._kg ? p._kg.walls.length : 0; }
 
   /* ---------- tlocrt (pogled odozgo): zidovi pod uglovima ---------- */
-  function plan(ang, W, H, act, labels) {
-    var n = ang.length + 1, th = 0, x = 0, y = 0, P = [[0, 0]], i;
+  function plan(ang, W, H, act, labels, isl) {
+    var n = ang.length + 1, th = 0, x = 0, y = 0, P = [[0, 0]], i, IC = null;
     for (i = 0; i < n; i++) { x += Math.cos(th); y += Math.sin(th); P.push([x, y]); if (i < n - 1) th += (180 - ang[i]) * Math.PI / 180; }
+    /* ostrvo: shematski, u sredini prostorije (prostorija je sa one strane na koju se zidovi savijaju) */
+    if (isl) {
+      if (n === 1) { IC = [0.5, 0.5]; P.push([0.5, 0.9]); }
+      else { var qx = P.map(function (q) { return q[0]; }), qy = P.map(function (q) { return q[1]; }); var ry = Math.max.apply(null, qy) - Math.min.apply(null, qy); IC = [(Math.min.apply(null, qx) + Math.max.apply(null, qx)) / 2, (Math.min.apply(null, qy) + Math.max.apply(null, qy)) / 2 + 0.12 * ry]; }
+    }
     var x0 = Math.min.apply(null, P.map(function (q) { return q[0]; })), x1 = Math.max.apply(null, P.map(function (q) { return q[0]; })),
       y0 = Math.min.apply(null, P.map(function (q) { return q[1]; })), y1 = Math.max.apply(null, P.map(function (q) { return q[1]; })),
       pad = labels ? 34 : 12, bw = Math.max(0.6, x1 - x0), bh = Math.max(0.6, y1 - y0), sc = Math.min((W - 2 * pad) / bw, (H - 2 * pad) / bh),
       ox = (W - bw * sc) / 2 - x0 * sc, oy = (H - bh * sc) / 2 - y0 * sc,
       T = function (q) { return [ox + q[0] * sc, oy + q[1] * sc]; }, o = [];
     o.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" class="ksvg" role="img" aria-hidden="true">');
+    if (IC) {
+      var ic = T(IC), hl = Math.max(10, Math.min(0.9, Math.max(0.2, isl.r || 0.5)) * sc / 2), th2 = labels ? 7 : 5;
+      o.push('<rect x="' + (ic[0] - hl).toFixed(1) + '" y="' + (ic[1] - th2).toFixed(1) + '" width="' + (hl * 2).toFixed(1) + '" height="' + (th2 * 2) + '" rx="3" class="ksi"/>');
+      if (labels) o.push('<text x="' + ic[0].toFixed(1) + '" y="' + (ic[1] + th2 + 12).toFixed(1) + '" text-anchor="middle" class="ksit">ostrvo</text>');
+    }
     for (i = 0; i < n; i++) {
       var a = T(P[i]), b = T(P[i + 1]), on = act === i + 1;
       o.push('<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" class="ksw' + (on ? ' on' : '') + '"/>');
@@ -93,7 +104,7 @@
   }
   function startGroup(p) {
     if (p._kg) return p._kg;
-    var g = { id: ++GID, shape: '', ang: [], walls: [p], bad: {}, pod: 'sokla', zl: false, zd: false }; p._kg = g; G.push(g); return g;
+    var g = { id: ++GID, shape: '', ang: [], walls: [p], bad: {}, pod: 'sokla', zl: false, zd: false, isl: newIsl() }; p._kg = g; G.push(g); return g;
   }
   function touched(p) { return p.dataset.conf === '1' || !!(p.querySelector('[data-field="width"]') || {}).value; }
   function activateFirst(g) { if (g.walls.length && PN()) PN().activate(g.walls[0]); }
@@ -200,6 +211,66 @@
     var host = panel.querySelector('[data-kshape]'), el = host && host.querySelector('[data-kdw="' + q + '"][data-kdf="' + f + '"]'), lb = el && el.closest('label');
     if (lb) lb.classList.toggle('bad', !!bad);
   }
+
+  /* ---------- ostrvo u kuhinji (opciono) ---------- */
+  function newIsl() { return { on: false, l: '', d: '', p: '', sed: false, ov: '300', sud: false, plo: false, nap: false, sam: false, gor: false, nt: '' }; }
+  function isl(g) { if (!g.isl) g.isl = newIsl(); return g.isl; }
+  function uOf(g) { return fval(g.walls[0], 'unit') || 'cm'; }
+  function mmOf(g, v) { var q = parseFloat(String(v).replace(',', '.')); return q > 0 ? Math.round(q * (uOf(g) === 'cm' ? 10 : 1)) : 0; }
+  function islArg(g) {
+    var s = isl(g); if (!s.on) return null;
+    var l = parseFloat(String(s.l).replace(',', '.')), w1 = parseFloat(String(fval(g.walls[0], 'width')).replace(',', '.'));
+    return { r: l > 0 && w1 > 0 ? l / w1 : 0.5 };
+  }
+  function islNote(g) {
+    var s = isl(g), p = mmOf(g, s.p);
+    return p > 0 && p < 1000 ? 'Prolaz od ' + p + ' mm je uži od 1000 mm. Studio na to upozorava (ne blokira), pa proverite meru.' : '';
+  }
+  function islHtml(g) {
+    var s = isl(g), u = uOf(g);
+    var num = function (k, lab, ph) { return '<label>' + lab + '<span class="ksin"><input type="number" inputmode="decimal" step="any" min="0" data-ki="' + k + '" value="' + esc(s[k]) + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + ' aria-label="' + lab.replace(/<[^>]*>/g, '') + ' (' + u + ')"><b>' + u + '</b></span></label>'; };
+    var cb = function (k, lab, dis) { return '<label class="kh-c"><input type="checkbox" data-ki="' + k + '"' + (s[k] ? ' checked' : '') + (dis ? ' disabled' : '') + '> ' + lab + '</label>'; };
+    var h = '<div class="ksisl"><span class="lt">Kuhinjsko ostrvo (nije obavezno)</span>' + cb('on', 'Želim i ostrvo u kuhinji (slobodnostojeći niz elemenata sa radnom pločom)');
+    if (s.on) {
+      h += '<div class="ksig">' + num('l', 'Dužina ostrva (obavezno)') + num('d', 'Dubina ostrva', 'kao donji elementi') + num('p', 'Slobodan prolaz oko ostrva', 'ne znam') + '</div>' +
+        '<p class="note ksiw" data-kiw style="margin:6px 0">' + esc(islNote(g)) + '</p>' +
+        '<span class="lt" style="margin-top:8px">Šta ide na ostrvo</span><div class="ksic">' +
+        cb('sud', 'Sudopera') + cb('plo', 'Ploča za kuvanje') + cb('nap', 'Napa iznad ploče', !s.plo) + cb('sam', 'Sudomašina') + cb('gor', 'Gornji red iznad ostrva') + '</div>' +
+        '<div class="ksic" style="margin-top:6px">' + cb('sed', 'Sedenje uz ostrvo (barska strana sa prepustom ploče)') +
+        (s.sed ? '<label>Prepust ploče<span class="ksin"><input type="number" inputmode="numeric" step="10" min="0" data-ki="ov" value="' + esc(s.ov) + '" aria-label="Prepust ploče u mm"><b>mm</b></span></label>' : '') + '</div>' +
+        '<label style="display:block;margin-top:8px">Napomena za ostrvo<input type="text" maxlength="300" data-ki="nt" value="' + esc(s.nt) + '" placeholder="npr. stolice, izvod za struju, položaj u prostoriji"></label>' +
+        '<figure class="ksishema"><svg viewBox="0 0 380 280" role="img" aria-label="Shematski tlocrt: elementi uz zid, ostrvo u sredini, kuhinjska i barska strana, slobodan prolaz"><rect x="30" y="30" width="300" height="36" fill="#E2E8F0" stroke="#18314F" stroke-width="1.6"/><rect x="30" y="66" width="36" height="190" fill="#E2E8F0" stroke="#18314F" stroke-width="1.6"/><rect x="120" y="140" width="180" height="44" rx="4" fill="#FFF3EB" stroke="#D96B27" stroke-width="2"/><g stroke="#D96B27" stroke-width="1.4"><line x1="165" y1="140" x2="165" y2="150"/><line x1="210" y1="140" x2="210" y2="150"/><line x1="255" y1="140" x2="255" y2="150"/></g><text x="210" y="168" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#18314F">OSTRVO</text><text x="120" y="132" font-family="Inter, sans-serif" font-size="10" fill="#475569">kuhinjska strana: vrata, fioke</text><g fill="#fff" stroke="#18314F" stroke-width="1.4"><circle cx="150" cy="208" r="9"/><circle cx="210" cy="208" r="9"/><circle cx="270" cy="208" r="9"/></g><text x="120" y="240" font-family="Inter, sans-serif" font-size="10" fill="#475569">barska strana: sedenje, prepust ploče</text><g stroke="#D96B27" stroke-width="1.5" fill="none"><line x1="352" y1="68" x2="352" y2="138"/><polyline points="348,74 352,68 356,74"/><polyline points="348,132 352,138 356,132"/></g><text x="344" y="98" text-anchor="end" font-family="Inter, sans-serif" font-size="10" fill="#475569">slobodan</text><text x="344" y="111" text-anchor="end" font-family="Inter, sans-serif" font-size="10" fill="#475569">prolaz</text></svg><figcaption>Shema, pogled odozgo. Razmere su orijentacione.</figcaption></figure>' +
+        '<p class="note" style="margin:8px 0 0">Ostrvo ulazi u cenu kuhinje, a konačnu cenu vidite pre slanja narudžbine. Ostrvo ima dve strane: kuhinjsku (vrata i fioke) i barsku (zatvoren panel, a uz sedenje i prepust ploče). Gornji red nad ostrvom kači se bez zida, pa se nosač ili plafon proveravaju na licu mesta.</p>';
+    }
+    return h + '</div>';
+  }
+  function refreshIsl(g, full) {
+    if (full) { g.walls.forEach(render); return; }
+    g.walls.forEach(function (p, i) {
+      var host = p.querySelector('[data-kshape]'); if (!host) return;
+      var pl = host.querySelector('.ksplan'); if (pl) pl.innerHTML = plan(g.ang, 220, 150, i + 1, true, islArg(g));
+      var w = host.querySelector('[data-kiw]'); if (w) w.textContent = islNote(g);
+      Array.prototype.forEach.call(host.querySelectorAll('[data-ki]'), function (el) {
+        var k = el.getAttribute('data-ki'); if (el === document.activeElement || el.type === 'checkbox') return;
+        if (String(g.isl[k]) !== el.value) el.value = g.isl[k];
+      });
+    });
+  }
+  function setIsl(panel, k, v) {
+    var g = panel._kg; if (!g) return; var s = isl(g);
+    if (!(k in s)) return;
+    s[k] = typeof s[k] === 'boolean' ? !!v : String(v);
+    if (k === 'plo' && !s.plo) s.nap = false;
+    if (k === 'l') g.walls.forEach(function (p) { var e = p.querySelector('[data-ki="l"]'), lb = e && e.closest('label'); if (lb) lb.classList.remove('bad'); });
+    refreshIsl(g, typeof s[k] === 'boolean');
+    if (window.zsRefresh) window.zsRefresh();
+  }
+  function islInfo(g) {
+    var s = isl(g); if (!s.on) return null;
+    var d = mmOf(g, s.d), p = mmOf(g, s.p), ov = parseFloat(s.ov);
+    return { duzina_mm: mmOf(g, s.l), dubina_mm: d || null, prolaz_mm: p || null, sedenje: !!s.sed, prepust_mm: s.sed ? (ov >= 0 ? Math.round(ov) : 300) : 0,
+      sudopera: !!s.sud, ploca: !!s.plo, napa: !!(s.plo && s.nap), sudomasina: !!s.sam, gornji_red: !!s.gor, napomena: String(s.nt || '').trim() };
+  }
   function render(panel) {
     var host = panel.querySelector('[data-kshape]'); if (!host) return;
     var on = isKuh(panel); host.hidden = !on; if (!on) { host.innerHTML = ''; return; }
@@ -212,7 +283,7 @@
     });
     h += '</div><p class="kserr" data-kmsg hidden></p>';
     if (g && n > 0) {
-      h += '<div class="ksbox"><div class="ksplan">' + plan(g.ang, 220, 150, i + 1, true) + '</div><div class="ksside">';
+      h += '<div class="ksbox"><div class="ksplan">' + plan(g.ang, 220, 150, i + 1, true, islArg(g)) + '</div><div class="ksside">';
       h += dimsHtml(g, i);
       if (n > 1) {
         h += '<p class="note" style="margin:0 0 8px">Ugao između zidova merite u prostoriji, sa strane gde ide kuhinja. Običan ugao je 90°, a kosi zid ili erker obično ima 120° ili 135°.</p>';
@@ -238,6 +309,7 @@
         }).join('') + '</div>' +
         (g.pod === 'nogice' ? '<p class="note" style="margin:8px 0 4px">Ima li zid sa strane? Tamo se bočna sokla ne pravi.</p><label class="kh-c"><input type="checkbox" data-kz="l"' + (g.zl ? ' checked' : '') + '> Levi kraj kuhinje (zid 1) je uz zid</label><label class="kh-c"><input type="checkbox" data-kz="d"' + (g.zd ? ' checked' : '') + '> Desni kraj kuhinje' + (n > 1 ? ' (zid ' + n + ')' : '') + ' je uz zid</label>' : '') + '</div>';
     }
+    if (g && n > 0) h += islHtml(g);
     host.innerHTML = h;
   }
   function setPod(panel, pod, zl, zd) {
@@ -259,16 +331,18 @@
     });
     host.addEventListener('input', function (e) {
       var t = e.target; if (t && t.getAttribute && t.getAttribute('data-kdf')) setDim(panel, +t.getAttribute('data-kdw'), t.getAttribute('data-kdf'), t.value);
+      else if (t && t.getAttribute && t.getAttribute('data-ki') && t.type !== 'checkbox') setIsl(panel, t.getAttribute('data-ki'), t.value);
     });
     host.addEventListener('change', function (e) {
-      var t = e.target; if (t && t.getAttribute && t.getAttribute('data-kj') != null) setAngle(panel, +t.getAttribute('data-kj'), t.value);
+      var t = e.target; if (t && t.getAttribute && t.getAttribute('data-ki') && t.type === 'checkbox') setIsl(panel, t.getAttribute('data-ki'), t.checked);
+      else if (t && t.getAttribute && t.getAttribute('data-kj') != null) setAngle(panel, +t.getAttribute('data-kj'), t.value);
       else if (t && t.getAttribute && t.getAttribute('data-kz')) setPod(panel, null, t.getAttribute('data-kz') === 'l' ? t.checked : null, t.getAttribute('data-kz') === 'd' ? t.checked : null);
     });
     host.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT') { e.preventDefault(); e.target.blur(); } });
     var fromOther = function (e) {
       var k = e.target && e.target.getAttribute && e.target.getAttribute('data-field');
       if (k === 'unit') { var g0 = panel._kg; (g0 ? g0.walls : [panel]).forEach(render); }
-      else if (k === 'width' || k === 'height') refreshDims(panel._kg || { walls: [panel] });
+      else if (k === 'width' || k === 'height') { refreshDims(panel._kg || { walls: [panel] }); if (panel._kg && panel._kg.isl && panel._kg.isl.on) refreshIsl(panel._kg, false); }
     };
     panel.addEventListener('input', function (e) { onField(panel, e); fromOther(e); });
     panel.addEventListener('change', function (e) { onField(panel, e); fromOther(e); });
@@ -295,12 +369,17 @@
     var g = panel._kg;
     if (!g || !g.shape) { var m = panel.querySelector('[data-kmsg]'); if (m) { m.textContent = 'Izaberite oblik kuhinje.'; m.hidden = false; } return { m: 'Izaberite oblik kuhinje (ravna, L, U ili prilagođeni).' }; }
     for (var j = 0; j < g.ang.length; j++) if (!(g.ang[j] >= AMIN && g.ang[j] <= AMAX) || g.bad[j]) return { m: 'Proverite ugao između zida ' + (j + 1) + ' i zida ' + (j + 2) + ' (' + AMIN + '°–' + AMAX + '°).' };
+    var si = isl(g);
+    if (si.on && !(mmOf(g, si.l) > 0)) {
+      var e = panel.querySelector('[data-ki="l"]'), lb = e && e.closest('label'); if (lb) lb.classList.add('bad');
+      return { m: 'Upišite dužinu ostrva (ili isključite ostrvo).', el: e || panel.querySelector('[data-kshape]') };
+    }
     return null;
   }
   function info(panel) {
     var g = panel._kg; if (!g) return null;
     var i = g.walls.indexOf(panel), n = g.walls.length;
-    return { oblik: LBL[g.shape] || 'Ravna', redni: i + 1, od: n, uglovi: g.ang.slice(), prethodni: i > 0 ? g.ang[i - 1] : null, sledeci: i < n - 1 ? g.ang[i] : null };
+    return { oblik: LBL[g.shape] || 'Ravna', redni: i + 1, od: n, uglovi: g.ang.slice(), prethodni: i > 0 ? g.ang[i - 1] : null, sledeci: i < n - 1 ? g.ang[i] : null, ostrvo: islInfo(g) };
   }
 
   /* za crtež: spisak zidova ove kuhinje, mali tlocrt i prelazak na drugi zid */
@@ -308,6 +387,6 @@
   function siblings(panel) { var g = panel._kg; return g ? g.walls.filter(function (p) { return p !== panel; }) : []; }
   function groupOf(panel) { var g = panel._kg; return g ? g.walls.slice() : [panel]; }
   function go(panel, q) { var g = panel._kg, w = g && g.walls[q]; if (w && w !== panel && PN()) PN().draw(w); }
-  function planOf(panel, W, H) { var g = panel._kg; return g ? plan(g.ang, W, H, g.walls.indexOf(panel) + 1, true) : ''; }
+  function planOf(panel, W, H) { var g = panel._kg; return g ? plan(g.ang, W, H, g.walls.indexOf(panel) + 1, true, islArg(g)) : ''; }
   window.ZSOblik = { mark: mark, siblings: siblings, groupOf: groupOf, walls: walls, go: go, planOf: planOf, mount: mount, onType: onType, left: left, chosen: chosen, check: check, info: info, rename: rename, wallsOf: wallsOf, _choose: choose, _setAngle: setAngle, _setWalls: setWalls, _groups: G };
 })();
