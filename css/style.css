@@ -1581,3 +1581,8 @@ html.gal-open{overflow:hidden}
 .ksig .ksin{width:100%}.ksig .ksin input{width:100%;min-width:0;flex:1}
 
 .ksishema{margin:10px 0 0;max-width:340px}.ksishema svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px}.ksishema figcaption{font-size:.8rem;color:var(--muted);margin-top:4px}
+
+/* dekor kuhinje: isti na svim zidovima dok klijent ne izabere drugačije */
+.dkk{margin:0 0 10px;padding:10px 12px;border:1px solid rgba(36,69,110,.3);border-radius:12px;background:#EAF1FA}
+.dkk[hidden],.dkk [hidden]{display:none}
+.dk-ist .dek-note,.dk-ist .uz,.dk-ist .dek-grid{display:none!important}
