@@ -52,9 +52,9 @@
     if(CNT[k]){var ci=panel.querySelector('[data-field="'+k+'"]'),cr=String(ci.value||'').trim(),cv=parseFloat(cr.replace(',','.')),lo=CNT[k][0],hi=panel.dataset.tip==='Kuhinja'?300:CNT[k][1]; /* granice važe za jedan element, ne za ceo zid kuhinje */
       if(cr===''||isNaN(cv))return{m:lo===0?'Upišite količinu (0 ako nema)':'Upišite broj (najmanje '+lo+')',soft:1};
       if(cv<lo)return{m:'Najmanje '+lo};if(cv>hi)return{m:'Najviše '+hi};if(cv!==Math.round(cv))return{m:'Unesite ceo broj'};return null}
-    if(k==='sokla'){var sl=panel.querySelector('[data-soklaf]'),si=panel.querySelector('[data-field="sokla"]'),su=panel.querySelector('[data-field="unit"]').value||'cm',sr=String(si.value||'').trim().replace(',','.'),sv=parseFloat(sr);
+    if(k==='sokla'){var sl=panel.querySelector('[data-soklaf]'),si=panel.querySelector('[data-field="sokla"]'),su=panel.querySelector('[data-field="unit"]').value||'mm',sr=String(si.value||'').trim().replace(',','.'),sv=parseFloat(sr);
       if(!sl||sl.hidden||sr==='')return null;if(isNaN(sv)||sv<0)return{m:'Unesite broj'};var sm=su==='cm'?30:300;if(sv>sm)return{m:'Najviše '+sm+' '+su+'. Proverite jedinicu'};return null}
-    var inp=panel.querySelector('[data-field="'+k+'"]'),unit=panel.querySelector('[data-field="unit"]').value||'cm',raw=String(inp.value||'').trim().replace(',','.'),v=parseFloat(raw);
+    var inp=panel.querySelector('[data-field="'+k+'"]'),unit=panel.querySelector('[data-field="unit"]').value||'mm',raw=String(inp.value||'').trim().replace(',','.'),v=parseFloat(raw);
     var max=unit==='cm'?500:5000,min=unit==='mm'?10:0.5;if(k==='width'&&panel.dataset.tip==='Kuhinja')max*=1.6;
     if(raw===''||isNaN(v))return{m:'Obavezno polje',soft:1};
     if(v<=0)return{m:'Unesite broj veći od 0'};
@@ -91,8 +91,8 @@
     if(ph===3){var bad=0;(panel.dataset.tip==='Kuhinja'?['depth','sokla']:['width','height','depth','sokla']).forEach(function(k){if(showDim(panel,k,true))bad++});
       var tab=tabsEl.querySelector('[data-item="'+panel.dataset.item+'"]');if(tab)tab.classList.toggle('bad',!!bad);
       return bad?{m:'Proverite dimenzije, označena polja nisu ispravna.',el:panel.querySelector('[data-ph="3"] label.bad input, [data-ph="3"] label.bad select')}:null}
-    if(ph===4){if(panel.dataset.kind==='sto')return dekSync(panel).korpus?null:{m:'Izaberite dekor stola (može i „Još ne znam“).',el:panel.querySelector('[data-field="dk_korpus"]')};
-      if(panel.dataset.tip==='Kuhinja'){var kh=panel.querySelector('.kh'),kok=window.ZSKuhinja?ZSKuhinja.confirmed(panel):true;if(kh)kh.classList.toggle('bad',!kok);if(!kok)return{m:'Popunite zid kuhinje na crtežu, pa kliknite „✓ Potvrđujem raspored“.',el:kh};if(!dekSync(panel).korpus)return{m:'Izaberite dekor korpusa (može i „Još ne znam“).',el:panel.querySelector('[data-field="dk_korpus"]')};var pl=plocaSync(panel);if(pl.kuh&&!pl.v)return{m:'Izaberite radnu ploču.',el:panel.querySelector('[data-field="ploca"]')};return null}
+    if(ph===4){if(window.zsPlain(panel))return dekSync(panel).korpus?null:{m:panel.dataset.kind==='sto'?'Izaberite dekor stola (može i „Još ne znam“).':'Izaberite dekor (može i „Još ne znam“).',el:panel.querySelector('[data-field="dk_korpus"]')};
+      if(panel.dataset.tip==='Kuhinja'){var kh=panel.querySelector('.kh'),kok=window.ZSKuhinja?ZSKuhinja.confirmed(panel):true;if(kh)kh.classList.toggle('bad',!kok);if(!kok)return{m:'Popunite zid kuhinje na crtežu, pa kliknite „✓ Potvrđujem raspored“.',el:kh};if(!dekSync(panel).korpus){var gm=window.ZSOblik&&ZSOblik.groupOf?ZSOblik.groupOf(panel)[0]:panel;return{m:gm!==panel?'Izaberite dekor cele kuhinje na zidu 1.':'Izaberite dekor kuhinje (može i „Još ne znam“).',el:gm.querySelector('[data-field="dk_korpus"]')}}var pl=plocaSync(panel);if(pl.kuh&&!pl.v)return{m:'Izaberite radnu ploču.',el:panel.querySelector('[data-field="ploca"]')};return null}
       var rs=panel.querySelector('.rsp'),ok=window.ZSRaspored?ZSRaspored.confirmed(panel):true;
       if(rs)rs.classList.toggle('bad',!ok);if(!ok)return{m:'Prilagodite raspored na crtežu, pa kliknite „✓ Potvrđujem raspored“.',el:rs};if(!dekSync(panel).korpus)return{m:'Izaberite dekor korpusa (može i „Još ne znam“).',el:panel.querySelector('[data-field="dk_korpus"]')};return null}
     return null};

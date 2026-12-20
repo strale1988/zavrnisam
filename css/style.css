@@ -1453,6 +1453,7 @@ summary{min-height:44px}
 .uz-opis{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:.82rem;line-height:1.35}
 .uz-opis b{font-size:.95rem}
 .uz-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;max-height:330px;overflow:auto;padding:3px}
+.uz-grupa{grid-column:1/-1;font-weight:700;font-size:.8rem;padding:6px 2px 0;border-bottom:1px solid currentColor;opacity:.75}
 .uz .uz-kom{padding:5px;font-size:.76rem;line-height:1.25}
 .uz-kom i{display:block;height:58px;border-radius:5px;margin-bottom:4px;background-size:200px}
 @media(max-width:560px){.uz-veliki{grid-template-columns:1fr}.uz-ploha{height:110px}}
@@ -1586,3 +1587,12 @@ html.gal-open{overflow:hidden}
 .dkk{margin:0 0 10px;padding:10px 12px;border:1px solid rgba(36,69,110,.3);border-radius:12px;background:#EAF1FA}
 .dkk[hidden],.dkk [hidden]{display:none}
 .dk-ist .dek-note,.dk-ist .uz,.dk-ist .dek-grid{display:none!important}
+
+/* dekor kuhinje: jedan glavni dekor + poseban dekor po elementu */
+.fs[hidden],.dek-note[hidden]{display:none!important}
+.khsvg .km.ov-f .kfr{fill:var(--m-f)}.khsvg .km.ov-f .khd,.khsvg .km.ov-f .kfr~.kl{stroke:var(--m-fl)}
+.kh-dk{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--yellow,#D96B27);margin-left:5px;vertical-align:middle}
+.kh-dkbox{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 12px;padding:10px 12px;border:1px dashed rgba(36,69,110,.35);border-radius:12px;background:#F6F9FD}
+.kh-dkbox>.rsp-st,.kh-dkbox>.rsp-hint{grid-column:1/-1;margin:0}
+.rsp-tool{cursor:pointer}.rsp-tool.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.rsp svg.tool{cursor:crosshair}.rsp svg .gd{stroke:var(--yellow);stroke-width:2.5;stroke-dasharray:7 5;vector-effect:non-scaling-stroke;pointer-events:none}

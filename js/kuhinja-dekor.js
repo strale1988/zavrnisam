@@ -1,11 +1,13 @@
-/* Dekor kuhinje: podrazumevano isti na svim zidovima.
-   Dekor se bira jednom, na zidu 1. Svaki drugi zid ima kvačicu „Isti dekor kao na zidu 1“ (uključena); dok je uključena,
-   izbor sa zida 1 se prepisuje u sva polja dekora tog zida (korpus, frontovi, police, kutije fioka, leđa).
-   Ako klijent isključi kvačicu, taj zid ima svoj dekor. Vraćanje kvačice ponovo prepisuje dekor sa zida 1.
+/* Dekor kuhinje: jedan glavni dekor za celu kuhinju.
+   Bira se jednom, u prvom zidu („Dekor cele kuhinje“). Ostali zidovi ga uvek preuzimaju: njihovo polje za dekor je sakriveno,
+   a izbor sa glavnog zida se prepisuje u sva polja dekora (korpus, frontovi, police, kutije fioka, leđa).
+   Ako klijent želi drugačiji dekor za jedan element, klikne taj element na crtežu zida i tamo izabere dekor korpusa i / ili
+   fronta samo za njega (crtez-kuhinje.js, opcije.dekor_korpus / opcije.dekor_front).
    Polja (select) ostaju izvor istine, pa cena, crtež i narudžbina rade kao i do sada. */
 (function () {
   'use strict';
   var KEYS = ['dk_korpus', 'dk_front', 'dk_unutra', 'dk_fioke', 'dk_ledja'], tmr = 0;
+  var NOTE = 'Ovaj dekor važi za celu kuhinju, na svim zidovima. Ako neki element treba da bude drugačiji, kliknite na njega na crtežu zida i tamo izaberite dekor samo za taj element.';
   function panels() { return Array.prototype.slice.call(document.querySelectorAll('#item-panels .item-panel')); }
   function isKuh(p) { return p.dataset.tip === 'Kuhinja'; }
   function fld(p, k) { return p.querySelector('[data-field="' + k + '"]'); }
@@ -16,15 +18,11 @@
     var g = p.querySelector('.dek-grid'), fs = g && g.closest('fieldset'); if (!fs) return null;
     var u = fs.querySelector('.dkk');
     if (!u) {
-      u = document.createElement('div'); u.className = 'dkk'; u.hidden = true;
-      u.innerHTML = '<p class="note" data-dkm hidden style="margin:0 0 8px">Ovaj dekor važi za celu kuhinju, na svim zidovima. Na drugom zidu možete da izaberete drugačiji, ako želite.</p>' +
-        '<div data-dks hidden><label class="kh-c"><input type="checkbox" data-dkk checked> Isti dekor kao na zidu 1 (preporuka)</label><p class="note" data-dksum style="margin:6px 0 0"></p></div>';
+      u = document.createElement('div'); u.className = 'dkk';
+      u.innerHTML = '<p class="note" data-dkm style="margin:0 0 8px">' + NOTE + '</p>';
       fs.insertBefore(u, fs.querySelector('.dek-note') || g);
-      u.querySelector('[data-dkk]').addEventListener('change', function (e) {
-        p.dataset.dkRaz = e.target.checked ? '0' : '1'; sync();
-      });
     }
-    return { fs: fs, u: u, m: u.querySelector('[data-dkm]'), s: u.querySelector('[data-dks]'), cb: u.querySelector('[data-dkk]'), sum: u.querySelector('[data-dksum]') };
+    return { fs: fs, u: u, lg: fs.querySelector('legend'), nt: fs.querySelector('.dek-note') };
   }
   /* prepiši dekor sa glavnog zida; vraća true ako je nešto promenjeno */
   function copy(main, p) {
@@ -39,16 +37,14 @@
     panels().filter(isKuh).forEach(function (p) {
       var x = ui(p); if (!x) return;
       var g = grp(p), main = g[0];
-      if (g.length < 2) { x.u.hidden = true; x.fs.classList.remove('dk-ist'); return; }
+      /* kuhinja ima jedan dekor: naslov i objašnjenje odgovaraju tome, a „Želite li više dekora?“ se ne prikazuje */
+      if (x.lg) x.lg.innerHTML = g.length > 1 ? 'Dekor cele kuhinje, obavezno' : 'Dekor kuhinje, obavezno';
+      if (x.nt) x.nt.hidden = true;
       x.u.hidden = false;
-      if (p === main) { x.m.hidden = false; x.s.hidden = true; x.fs.classList.remove('dk-ist'); return; }
-      x.m.hidden = true; x.s.hidden = false;
-      var raz = p.dataset.dkRaz === '1';
-      x.cb.checked = !raz; x.fs.classList.toggle('dk-ist', !raz);
-      if (raz) { x.sum.textContent = ''; return; }
+      if (p === main) { x.fs.hidden = false; return; }
+      /* ostali zidovi: bez sopstvenog izbora, uvek isto kao glavni dekor */
+      x.fs.hidden = true;
       if (copy(main, p) && window.dekSync) window.dekSync(p);
-      var k = fld(main, 'dk_korpus'), f = fld(main, 'dk_front');
-      x.sum.textContent = k && k.value ? 'Dekor sa zida 1: korpus ' + txt(k) + (f && f.value ? ', frontovi ' + txt(f) : ', frontovi isti kao korpus') + '.' : 'Prvo izaberite dekor na zidu 1.';
     });
   }
   function later() { clearTimeout(tmr); tmr = setTimeout(sync, 30); }

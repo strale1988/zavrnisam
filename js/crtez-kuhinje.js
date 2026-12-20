@@ -440,8 +440,8 @@
       }
       if (m.t === 'ugao') { if (k !== 0 && k !== st.d.length - 1) err.push('Ugaoni (L) element mora biti na levom ili desnom kraju zida.'); else uD = k === 0 ? 'levo' : 'desno'; if (inst.link && !(k === 0 ? inst.link.levo : inst.link.desno)) err.push('Na ovom kraju zida se kuhinja ne nastavlja uz drugi zid, ugaoni element nije potreban.'); }
       if (m.t === 'sudopera' && m.w < 500) warn.push('Sudopera je uska (' + fm(m.w) + '), proverite širinu korita.');
-      if (m.t === 'ploca' && (m.w < 450 || m.w > 900)) warn.push('Ploča za kuvanje je obično široka 45–90 cm.');
-      if (m.t === 'sudomasina' && m.w !== 450 && m.w !== 600) warn.push('Sudomašina je obično široka 45 ili 60 cm.');
+      if (m.t === 'ploca' && (m.w < 450 || m.w > 900)) warn.push('Ploča za kuvanje je obično široka 450–900 mm.');
+      if (m.t === 'sudomasina' && m.w !== 450 && m.w !== 600) warn.push('Sudomašina je obično široka 450 ili 600 mm.');
     });
     st.g.forEach(function (m, k) {
       var n = NAMES(m, 'g') + ' ' + (k + 1);
@@ -786,8 +786,8 @@
     runs.forEach(function (r) { o.push(R(r.a, H - rad, r.b - r.a, WT, 'kwtp')); });
     var selR = opt.sel ? opt.sel.r : '', selI = opt.sel ? opt.sel.i : -1;
     function grp(m, k, row, body, bx, by, bw, bh) {
-      var on = selR === row && selI === k;
-      return '<g class="km' + (on ? ' sel' : '') + '" data-r="' + row + '" data-i="' + k + '"><rect class="hit" x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + bh + '"/>' + body + (on ? '<rect class="ksel" x="' + (bx - 4) + '" y="' + (by - 4) + '" width="' + (bw + 8) + '" height="' + (bh + 8) + '"/>' : '') + '</g>';
+      var on = selR === row && selI === k, ds = dekStyle(m);
+      return '<g class="km' + (on ? ' sel' : '') + (ds ? ' ov-f' : '') + '"' + (ds ? ' style="' + ds + '"' : '') + ' data-r="' + row + '" data-i="' + k + '"><rect class="hit" x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + bh + '"/>' + body + (on ? '<rect class="ksel" x="' + (bx - 4) + '" y="' + (by - 4) + '" width="' + (bw + 8) + '" height="' + (bh + 8) + '"/>' : '') + '</g>';
     }
     S.g.forEach(function (m, k) { o.push(grp(m, k, 'g', upper(m, k), m.x, m.t === 'napa' && m.o.napa === 'dekorativna' ? 0 : gTop, m.w, m.t === 'napa' && m.o.napa === 'dekorativna' ? gBot : hG)); });
     S.d.forEach(function (m, k) {
@@ -830,7 +830,7 @@
   var PAL = {
     d: [
       { g: 'Osnovni elementi', i: [
-        { l: 'Korpa 15 cm', t: 'kargo', w: 150 }, { l: 'Korpa 20 cm', t: 'kargo', w: 200 }, { l: 'Korpa 30 cm', t: 'kargo', w: 300 }, { l: 'Vrata', t: 'vrata', w: 600 }, { l: 'Fioke (3)', t: 'fioke', w: 600 }, { l: 'Otvorene police', t: 'otvoreno', w: 600 },
+        { l: 'Korpa 150 mm', t: 'kargo', w: 150 }, { l: 'Korpa 200 mm', t: 'kargo', w: 200 }, { l: 'Korpa 300 mm', t: 'kargo', w: 300 }, { l: 'Vrata', t: 'vrata', w: 600 }, { l: 'Fioke (3)', t: 'fioke', w: 600 }, { l: 'Otvorene police', t: 'otvoreno', w: 600 },
         { l: 'Popuna', t: 'popuna', w: 50 }, { l: 'Prazan prostor', t: 'prazno', w: 600 }] },
       { g: 'Sudopera i pranje', i: [
         { l: 'Sudopera (jedno korito)', t: 'sudopera', w: 600, o: { korito: 'jedno' } },
@@ -904,7 +904,7 @@
       '<button type="button" data-a="del" class="kh-del" title="' + (lockedU(inst, m, row, k) && row === 'd' ? 'Ugaoni element je potreban jer se kuhinja ovde nastavlja uz drugi zid' : 'Obriši element') + '"' + (lockedU(inst, m, row, k) && row === 'd' ? ' disabled' : '') + '>🗑 Obriši</button></span></div>';
     h += '<div class="kh-grid">';
     h += '<label class="kh-f">Vrsta elementa<select data-a="type">' + Object.keys(tl).filter(function (t) { return t !== 'ugao' || m.t === 'ugao'; }).map(function (t) { return '<option value="' + t + '"' + (t === m.t ? ' selected' : '') + '>' + esc(tl[t].n) + '</option>'; }).join('') + '</select></label>';
-    h += '<label class="kh-f">Širina (' + u + ')<span class="kh-w"><button type="button" data-a="wstep" data-v="-10" aria-label="Uže 1 cm">−</button><input type="number" inputmode="decimal" step="any" min="0" data-a="w" value="' + inst.dv(m.w) + '"><button type="button" data-a="wstep" data-v="10" aria-label="Šire 1 cm">+</button></span></label>';
+    h += '<label class="kh-f">Širina (' + u + ')<span class="kh-w"><button type="button" data-a="wstep" data-v="-10" aria-label="Uže 10 mm">−</button><input type="number" inputmode="decimal" step="any" min="0" data-a="w" value="' + inst.dv(m.w) + '"><button type="button" data-a="wstep" data-v="10" aria-label="Šire 10 mm">+</button></span></label>';
     if (m.v) h += '<label class="kh-f">Visina od poda (' + u + ')<input type="number" inputmode="decimal" step="any" min="0" data-a="vis" value="' + inst.dv(o.visina) + '"></label>';
     var auto = (m.w > MAXLEAF ? 2 : 1), KR = [[0, 'Automatski (' + auto + ')'], [1, '1 krilo'], [2, '2 krila'], [3, '3 krila']];
     if (m.t === 'vrata' || m.t === 'staklo' || m.t === 'sudopera' || (m.t === 'ploca' && o.ispod === 'vrata') || (m.t === 'kolona' && o.kolona === 'ostava')) h += selCtrl('Broj krila vrata', 'krila', o.krila || 0, KR);
@@ -950,15 +950,34 @@
       h += sh;
     }
     if (o.rucke !== undefined) h += '<label class="kh-f">Otvaranje<select data-o="rucke"><option value="da"' + (o.rucke !== false ? ' selected' : '') + '>Sa ručicama</option><option value="ne"' + (o.rucke === false ? ' selected' : '') + '>Bez ručica (push)</option></select></label>';
-    h += '<label class="kh-f kh-wide">Napomena za Studio<input type="text" maxlength="120" data-a="nap" value="' + esc(m.nap || '') + '" placeholder="npr. ploča 75 cm, rerna Bosch..."></label>';
+    if (!/^(prazno|sporet)$/.test(m.t) && !(m.t === 'napa' && o.napa === 'dekorativna')) h += dekBox(m);
+    h += '<label class="kh-f kh-wide">Napomena za Studio<input type="text" maxlength="120" data-a="nap" value="' + esc(m.nap || '') + '" placeholder="npr. ploča 750 mm, rerna Bosch..."></label>';
     h += '</div><div class="kh-wq"><span class="rsp-st">Brza širina</span>' + [30, 40, 45, 50, 60, 80, 90, 100, 120].map(function (c) { return '<button type="button" data-a="wq" data-v="' + (c * 10) + '"' + (m.w === c * 10 ? ' class="on"' : '') + '>' + (inst.dm.K === 1 ? c * 10 : c) + '</button>'; }).join('') + '</div>';
     return h;
+  }
+  /* poseban dekor jednog elementa (podrazumevano važi dekor cele kuhinje): opcije.dekor_korpus / opcije.dekor_front */
+  function plocePopis() { return (window.PLOCE || []).filter(function (x) { return x && x.grupa === 'ploca'; }); }
+  function dekBox(m) {
+    var P = plocePopis(); if (!P.length) return '';
+    var o = m.o || {};
+    function sel(k, lab, def, uloga) {
+      var cur = o[k] || '';
+      return '<label class="kh-f">' + lab + '<select data-o="' + k + '"><option value="">' + def + '</option>' + (window.ZSMat && ZSMat.opcije ? ZSMat.opcije(window.PLOCE, 'ploca', uloga, cur) : '') + '</select></label>';
+    }
+    return '<div class="kh-dkbox"><span class="rsp-st">Poseban dekor samo za ovaj element</span>' +
+      sel('dekor_korpus', 'Dekor korpusa', 'Kao cela kuhinja', 'korpus') + sel('dekor_front', 'Dekor fronta', 'Kao korpus ovog elementa (ili cela kuhinja)', 'front') +
+      '<p class="rsp-hint">Ako ništa ne izaberete, element ima dekor cele kuhinje. Ako izaberete samo korpus, i frontovi su u tom dekoru.</p></div>';
+  }
+  /* boja fronta na crtežu za element sa posebnim dekorom (CSS promenljive samo za taj element) */
+  function dekStyle(m) {
+    var id = m.o && (m.o.dekor_front || m.o.dekor_korpus), x = id && window.ZSMat && ZSMat.info ? ZSMat.info(id) : null;
+    return x ? '--m-f:' + x.f + ';--m-fl:' + x.l : '';
   }
   function stripHtml(inst) {
     var row = inst.sel.r, L = inst.st[row], h = '';
     L.forEach(function (m, k) {
       var on = inst.sel.i === k;
-      h += '<button type="button" class="kh-chip' + (on ? ' on' : '') + (m.v ? ' tall' : '') + '" data-a="selm" data-i="' + k + '"' + (on ? ' aria-pressed="true"' : ' aria-pressed="false"') + '><b>' + (k + 1) + '</b><span>' + esc(NAMES(m, row)) + '</span><i>' + inst.f(m.w) + '</i></button>';
+      h += '<button type="button" class="kh-chip' + (on ? ' on' : '') + (m.v ? ' tall' : '') + '" data-a="selm" data-i="' + k + '"' + (on ? ' aria-pressed="true"' : ' aria-pressed="false"') + '><b>' + (k + 1) + '</b><span>' + esc(NAMES(m, row)) + '</span><i>' + inst.f(m.w) + '</i>' + (m.o && (m.o.dekor_korpus || m.o.dekor_front) ? '<em class="kh-dk" title="Poseban dekor"></em>' : '') + '</button>';
     });
     h += '<button type="button" class="kh-chip add" data-a="add">＋ Dodaj element</button>';
     return h;
@@ -1117,7 +1136,7 @@
       case 'del': if (!m) return; mutate(function () { L.splice(s.i, 1); s.i = L.length ? Math.min(s.i, L.length - 1) : -1; }, false, true); return;
       case 'dup': if (!m) return; mutate(function () { var c = mk(s.r, m.t, m.w, null, m.v); c.o = clone(m.o); c.nap = m.nap; L.splice(s.i + 1, 0, c); s.i++; }, false, true); return;
       case 'mv': if (!m) return; mutate(function () { var j = s.i + (+v); if (j < 0 || j >= L.length) return; var t = L[s.i]; L[s.i] = L[j]; L[j] = t; s.i = j; }, false, true); return;
-      case 'type': if (!m) return; mutate(function () { var nt = el.value; m.t = nt; var keep = m.o.rucke; m.o = defO(s.r, nt, m.v); if (keep === false && m.o.rucke !== undefined) m.o.rucke = false; if (m.v) m.o.visina = m.o.visina || Math.min(D.H - 50, 2120); }); return;
+      case 'type': if (!m) return; mutate(function () { var nt = el.value; m.t = nt; var keep = m.o.rucke, kdk = m.o.dekor_korpus, kdf = m.o.dekor_front; m.o = defO(s.r, nt, m.v); if (kdk) m.o.dekor_korpus = kdk; if (kdf) m.o.dekor_front = kdf; if (keep === false && m.o.rucke !== undefined) m.o.rucke = false; if (m.v) m.o.visina = m.o.visina || Math.min(D.H - 50, 2120); }); return;
       case 'w': if (!m) return; mm = toMM(inst, el.value); if (!(mm > 0)) { redraw(inst, false); return; } mutate(function () { m.w = Math.round(mm); }, false, true); return;
       case 'wstep': if (!m) return; mutate(function () { m.w = Math.max(50, m.w + (+v) * (inst.dm.K === 1 ? 1 : 1)); }, false, true); return;
       case 'wq': if (!m) return; mutate(function () { m.w = +v; }, false, true); return;
@@ -1167,6 +1186,7 @@
     else if (k === 'front') v = el.value !== 'ne';
     else if (/^(krila|broj)$/.test(k)) v = +el.value;
     else v = el.value;
+    if (/^dekor_(korpus|front)$/.test(k)) { if (v) m.o[k] = v; else delete m.o[k]; touch(inst); redraw(inst); return; }
     if (m.t === 'kolona' && k === 'kolona' && v === 'sekcije' && !m.o.sek) m.o.sek = toSek(m.o.kolona);
     m.o[k] = v;
     if (m.t === 'ploca' && k === 'ispod' && v === 'vrata') m.o.krila = m.o.krila || 0;

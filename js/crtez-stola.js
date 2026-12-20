@@ -9,7 +9,7 @@
   function fmt(v) { return String(Math.round(v * 10) / 10).replace('.', ','); }
   function draw(panel) {
     var host = panel.querySelector('[data-sto-draw]'); if (!host || panel.getAttribute('data-kind') !== 'sto') return;
-    var unit = fv(panel, 'unit') || 'cm', mm = unit === 'cm' ? 10 : 1, rw = num(panel, 'width'), rh = num(panel, 'height'), rd = num(panel, 'depth');
+    var unit = fv(panel, 'unit') || 'mm', mm = unit === 'cm' ? 10 : 1, rw = num(panel, 'width'), rh = num(panel, 'height'), rd = num(panel, 'depth');
     var W = rw * mm, H = rh * mm, D = rd * mm, ok = W > 0 && H > 0 && D > 0;
     if (!ok) { W = 1400; H = 750; D = 700; }
     var t = 18; /* shema: debljina ploče se ne prikazuje, fiksna tanka linija */

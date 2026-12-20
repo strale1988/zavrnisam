@@ -11,6 +11,15 @@
   "sifra": "W1000",
   "boja": "#F4F4F0",
   "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
   "sara": ""
  },
  {
@@ -25,6 +34,15 @@
   "sifra": "W980",
   "boja": "#EDEDEB",
   "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
   "sara": ""
  },
  {
@@ -39,6 +57,15 @@
   "sifra": "U104",
   "boja": "#ECE8DF",
   "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
   "sara": ""
  },
  {
@@ -53,6 +80,15 @@
   "sifra": "U156",
   "boja": "#D7C9B8",
   "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
   "sara": ""
  },
  {
@@ -67,6 +103,15 @@
   "sifra": "U201",
   "boja": "#C8C2B8",
   "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
   "sara": ""
  },
  {
@@ -81,6 +126,15 @@
   "sifra": "U702",
   "boja": "#CFC7BE",
   "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
   "sara": ""
  },
  {
@@ -95,6 +149,15 @@
   "sifra": "U705",
   "boja": "#C2BBB3",
   "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
   "sara": ""
  },
  {
@@ -109,6 +172,15 @@
   "sifra": "U708",
   "boja": "#C5C7C4",
   "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
   "sara": ""
  },
  {
@@ -123,6 +195,15 @@
   "sifra": "U963",
   "boja": "#545658",
   "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
   "sara": ""
  },
  {
@@ -137,6 +218,15 @@
   "sifra": "H1180",
   "boja": "#A98358",
   "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
   "sara": "drvo"
  },
  {
@@ -151,6 +241,15 @@
   "sifra": "H1176",
   "boja": "#D8CFC2",
   "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
   "sara": "drvo"
  },
  {
@@ -165,6 +264,15 @@
   "sifra": "H3303",
   "boja": "#B48B5B",
   "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
   "sara": "drvo"
  },
  {
@@ -179,6 +287,15 @@
   "sifra": "H3309",
   "boja": "#D5CEC4",
   "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
   "sara": "drvo"
  },
  {
@@ -193,6 +310,15 @@
   "sifra": "H3326",
   "boja": "#9E8D7B",
   "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
   "sara": "drvo"
  },
  {
@@ -207,6 +333,15 @@
   "sifra": "H1145",
   "boja": "#B59A7B",
   "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
   "sara": "drvo"
  },
  {
@@ -221,6 +356,15 @@
   "sifra": "F186",
   "boja": "#B4B2AD",
   "grupa": "ploca",
+  "kat": "Kamen, mermer i beton",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
   "sara": "kamen"
  },
  {
@@ -235,6 +379,15 @@
   "sifra": "F274",
   "boja": "#C2C0BA",
   "grupa": "ploca",
+  "kat": "Kamen, mermer i beton",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
   "sara": "kamen"
  },
  {
@@ -249,6 +402,15 @@
   "sifra": "F206",
   "boja": "#333334",
   "grupa": "ploca",
+  "kat": "Kamen, mermer i beton",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
   "sara": "kamen"
  },
  {
@@ -263,6 +425,15 @@
   "sifra": "U999",
   "boja": "#222324",
   "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
   "sara": ""
  },
  {
@@ -277,6 +448,10 @@
   "sifra": "H1180",
   "boja": "#A98358",
   "grupa": "radna",
+  "kat": "Radne ploče (HPL / Compact)",
+  "uloge": [
+   "radna_ploca"
+  ],
   "sara": "drvo"
  },
  {
@@ -291,6 +466,10 @@
   "sifra": "H3303",
   "boja": "#B48B5B",
   "grupa": "radna",
+  "kat": "Radne ploče (HPL / Compact)",
+  "uloge": [
+   "radna_ploca"
+  ],
   "sara": "drvo"
  },
  {
@@ -305,6 +484,10 @@
   "sifra": "F186",
   "boja": "#B4B2AD",
   "grupa": "radna",
+  "kat": "Radne ploče (HPL / Compact)",
+  "uloge": [
+   "radna_ploca"
+  ],
   "sara": "kamen"
  },
  {
@@ -319,6 +502,10 @@
   "sifra": "F204",
   "boja": "#E7E6E2",
   "grupa": "radna",
+  "kat": "Radne ploče (HPL / Compact)",
+  "uloge": [
+   "radna_ploca"
+  ],
   "sara": "kamen"
  },
  {
@@ -333,6 +520,10 @@
   "sifra": "F206",
   "boja": "#333334",
   "grupa": "radna",
+  "kat": "Radne ploče (HPL / Compact)",
+  "uloge": [
+   "radna_ploca"
+  ],
   "sara": "kamen"
  },
  {
@@ -347,6 +538,10 @@
   "sifra": "F638",
   "boja": "#A8A6A1",
   "grupa": "radna",
+  "kat": "Radne ploče (HPL / Compact)",
+  "uloge": [
+   "radna_ploca"
+  ],
   "sara": "kamen"
  },
  {
@@ -361,6 +556,10 @@
   "sifra": "F235",
   "boja": "#4D4E4F",
   "grupa": "radna",
+  "kat": "Radne ploče (HPL / Compact)",
+  "uloge": [
+   "radna_ploca"
+  ],
   "sara": "kamen"
  },
  {
@@ -375,6 +574,10 @@
   "sifra": "K003",
   "boja": "#A67C4E",
   "grupa": "radna",
+  "kat": "Radne ploče (HPL / Compact)",
+  "uloge": [
+   "radna_ploca"
+  ],
   "sara": "drvo"
  },
  {
@@ -389,6 +592,10 @@
   "sifra": "K551",
   "boja": "#EAE8E3",
   "grupa": "radna",
+  "kat": "Radne ploče (HPL / Compact)",
+  "uloge": [
+   "radna_ploca"
+  ],
   "sara": "kamen"
  },
  {
@@ -403,6 +610,11 @@
   "sifra": "HDF-101",
   "boja": "#F3F3F0",
   "grupa": "ledja",
+  "kat": "Lesomal / Tanki MDF za leđa (3–4 mm)",
+  "uloge": [
+   "ledja",
+   "dno_fioke"
+  ],
   "sara": ""
  },
  {
@@ -417,6 +629,11 @@
   "sifra": "HDF-102",
   "boja": "#EAE1CF",
   "grupa": "ledja",
+  "kat": "Lesomal / Tanki MDF za leđa (3–4 mm)",
+  "uloge": [
+   "ledja",
+   "dno_fioke"
+  ],
   "sara": ""
  },
  {
@@ -431,6 +648,11 @@
   "sifra": "HDF-103",
   "boja": "#CFC7BE",
   "grupa": "ledja",
+  "kat": "Lesomal / Tanki MDF za leđa (3–4 mm)",
+  "uloge": [
+   "ledja",
+   "dno_fioke"
+  ],
   "sara": ""
  },
  {
@@ -445,6 +667,11 @@
   "sifra": "HDF-104",
   "boja": "#C2C4C1",
   "grupa": "ledja",
+  "kat": "Lesomal / Tanki MDF za leđa (3–4 mm)",
+  "uloge": [
+   "ledja",
+   "dno_fioke"
+  ],
   "sara": ""
  },
  {
@@ -459,6 +686,11 @@
   "sifra": "HDF-105",
   "boja": "#8D8E8C",
   "grupa": "ledja",
+  "kat": "Lesomal / Tanki MDF za leđa (3–4 mm)",
+  "uloge": [
+   "ledja",
+   "dno_fioke"
+  ],
   "sara": ""
  },
  {
@@ -473,6 +705,11 @@
   "sifra": "HDF-106",
   "boja": "#4B4D4F",
   "grupa": "ledja",
+  "kat": "Lesomal / Tanki MDF za leđa (3–4 mm)",
+  "uloge": [
+   "ledja",
+   "dno_fioke"
+  ],
   "sara": ""
  },
  {
@@ -487,6 +724,11 @@
   "sifra": "HDF-107",
   "boja": "#222324",
   "grupa": "ledja",
+  "kat": "Lesomal / Tanki MDF za leđa (3–4 mm)",
+  "uloge": [
+   "ledja",
+   "dno_fioke"
+  ],
   "sara": ""
  },
  {
@@ -501,6 +743,11 @@
   "sifra": "HDF-108",
   "boja": "#8D9988",
   "grupa": "ledja",
+  "kat": "Lesomal / Tanki MDF za leđa (3–4 mm)",
+  "uloge": [
+   "ledja",
+   "dno_fioke"
+  ],
   "sara": ""
  },
  {
@@ -515,6 +762,11 @@
   "sifra": "HDF-201",
   "boja": "#C0A484",
   "grupa": "ledja",
+  "kat": "Lesomal / Tanki MDF za leđa (3–4 mm)",
+  "uloge": [
+   "ledja",
+   "dno_fioke"
+  ],
   "sara": "drvo"
  },
  {
@@ -529,6 +781,11 @@
   "sifra": "HDF-202",
   "boja": "#AE885C",
   "grupa": "ledja",
+  "kat": "Lesomal / Tanki MDF za leđa (3–4 mm)",
+  "uloge": [
+   "ledja",
+   "dno_fioke"
+  ],
   "sara": "drvo"
  },
  {
@@ -543,6 +800,11 @@
   "sifra": "HDF-203",
   "boja": "#D6CEC2",
   "grupa": "ledja",
+  "kat": "Lesomal / Tanki MDF za leđa (3–4 mm)",
+  "uloge": [
+   "ledja",
+   "dno_fioke"
+  ],
   "sara": "drvo"
  },
  {
@@ -557,6 +819,11 @@
   "sifra": "HDF-204",
   "boja": "#6E4F35",
   "grupa": "ledja",
+  "kat": "Lesomal / Tanki MDF za leđa (3–4 mm)",
+  "uloge": [
+   "ledja",
+   "dno_fioke"
+  ],
   "sara": "drvo"
  },
  {
@@ -571,6 +838,11 @@
   "sifra": "HDF-205",
   "boja": "#75533B",
   "grupa": "ledja",
+  "kat": "Lesomal / Tanki MDF za leđa (3–4 mm)",
+  "uloge": [
+   "ledja",
+   "dno_fioke"
+  ],
   "sara": "drvo"
  },
  {
@@ -585,6 +857,11 @@
   "sifra": "HDF-206",
   "boja": "#C89B6E",
   "grupa": "ledja",
+  "kat": "Lesomal / Tanki MDF za leđa (3–4 mm)",
+  "uloge": [
+   "ledja",
+   "dno_fioke"
+  ],
   "sara": "drvo"
  },
  {
@@ -599,6 +876,11 @@
   "sifra": "HDF-207",
   "boja": "#DECBB0",
   "grupa": "ledja",
+  "kat": "Lesomal / Tanki MDF za leđa (3–4 mm)",
+  "uloge": [
+   "ledja",
+   "dno_fioke"
+  ],
   "sara": "drvo"
  },
  {
@@ -613,6 +895,3369 @@
   "sifra": "HDF-208",
   "boja": "#3B2D25",
   "grupa": "ledja",
+  "kat": "Lesomal / Tanki MDF za leđa (3–4 mm)",
+  "uloge": [
+   "ledja",
+   "dno_fioke"
+  ],
   "sara": "drvo"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "PM",
+  "povrsina": "Supermat anti-fingerprint",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "egger-w1000-pm",
+  "naziv": "Premijum bela PerfectSense Matt",
+  "sifra": "W1000",
+  "boja": "#F5F5F2",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "PG",
+  "povrsina": "Visoki sjaj",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "egger-w1000-pg",
+  "naziv": "Premijum bela Visoki sjaj",
+  "sifra": "W1000",
+  "boja": "#F7F7F5",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-w1100-st9",
+  "naziv": "Alpin bela",
+  "sifra": "W1100",
+  "boja": "#F1F1EE",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-w1200-st9",
+  "naziv": "Porcelan bela",
+  "sifra": "W1200",
+  "boja": "#EFECE6",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-u108-st9",
+  "naziv": "Vanila žuta",
+  "sifra": "U108",
+  "boja": "#EFE3C6",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-u115-st9",
+  "naziv": "Karuba bež",
+  "sifra": "U115",
+  "boja": "#E3D9C6",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "PM",
+  "povrsina": "Supermat anti-fingerprint",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "egger-u702-pm",
+  "naziv": "Kašmir siva PerfectSense Matt",
+  "sifra": "U702",
+  "boja": "#CFC7BE",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-u727-st9",
+  "naziv": "Kamen siva",
+  "sifra": "U727",
+  "boja": "#9E9B95",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-u732-st9",
+  "naziv": "Prašnjavo siva",
+  "sifra": "U732",
+  "boja": "#858583",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-u740-st9",
+  "naziv": "Tamno taupe",
+  "sifra": "U740",
+  "boja": "#6E655F",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-u748-st9",
+  "naziv": "Tartuf braon",
+  "sifra": "U748",
+  "boja": "#7D7168",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-u750-st9",
+  "naziv": "Taupe siva",
+  "sifra": "U750",
+  "boja": "#8B8178",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-u763-st9",
+  "naziv": "Biser siva",
+  "sifra": "U763",
+  "boja": "#B5B7B6",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-u960-st9",
+  "naziv": "Oniks siva",
+  "sifra": "U960",
+  "boja": "#5A5A58",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST2",
+  "povrsina": "Blaga kora pomorandže",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-u961-st2",
+  "naziv": "Grafit siva",
+  "sifra": "U961",
+  "boja": "#4A4B4D",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-u968-st9",
+  "naziv": "Karbon siva",
+  "sifra": "U968",
+  "boja": "#3B3C3E",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "PM",
+  "povrsina": "Supermat anti-fingerprint",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "egger-u999-pm",
+  "naziv": "Crna PerfectSense Matt",
+  "sifra": "U999",
+  "boja": "#1E1F20",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-u604-st9",
+  "naziv": "Žalfija zelena",
+  "sifra": "U604",
+  "boja": "#8D9988",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-u608-st9",
+  "naziv": "Pistaći zelena",
+  "sifra": "U608",
+  "boja": "#A9B59E",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-u636-st9",
+  "naziv": "Fjord zelena",
+  "sifra": "U636",
+  "boja": "#4B6763",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-u665-st9",
+  "naziv": "Kamen zelena",
+  "sifra": "U665",
+  "boja": "#5C685E",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-u504-st9",
+  "naziv": "Tirolsko plava",
+  "sifra": "U504",
+  "boja": "#5E7688",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-u540-st9",
+  "naziv": "Denim plava",
+  "sifra": "U540",
+  "boja": "#4E657A",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-u599-st9",
+  "naziv": "Indigo plava",
+  "sifra": "U599",
+  "boja": "#2B3B4E",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-u325-st9",
+  "naziv": "Antik roze",
+  "sifra": "U325",
+  "boja": "#C89B96",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-u335-st9",
+  "naziv": "Rđa crvena / Terakota",
+  "sifra": "U335",
+  "boja": "#9C4B3B",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-u131-st9",
+  "naziv": "Citrus žuta",
+  "sifra": "U131",
+  "boja": "#E3B842",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Kronospan",
+  "struktura": "BS",
+  "povrsina": "Kancelarijska mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "krono-8685-bs",
+  "naziv": "Snežno bela",
+  "sifra": "8685",
+  "boja": "#F3F3F0",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Kronospan",
+  "struktura": "SU",
+  "povrsina": "Super Matt",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "krono-8681-su",
+  "naziv": "Brilijant bela",
+  "sifra": "8681",
+  "boja": "#F6F6F4",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Kronospan",
+  "struktura": "PE",
+  "povrsina": "Kora pomorandže",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "krono-0101-pe",
+  "naziv": "Bela kora (Korpus bela)",
+  "sifra": "0101",
+  "boja": "#EFEFED",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Kronospan",
+  "struktura": "PE",
+  "povrsina": "Kora pomorandže",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "krono-0514-pe",
+  "naziv": "Slonova kost",
+  "sifra": "0514",
+  "boja": "#EAE1CF",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Kronospan",
+  "struktura": "BS",
+  "povrsina": "Kancelarijska mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "krono-5981-bs",
+  "naziv": "Kašmir",
+  "sifra": "5981",
+  "boja": "#D1C8BE",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Kronospan",
+  "struktura": "PE",
+  "povrsina": "Kora pomorandže",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "krono-0112-pe",
+  "naziv": "Kamen siva",
+  "sifra": "0112",
+  "boja": "#B8BAB7",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Kronospan",
+  "struktura": "PE",
+  "povrsina": "Kora pomorandže",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "krono-0171-pe",
+  "naziv": "Škriljac siva",
+  "sifra": "0171",
+  "boja": "#7D7F80",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Kronospan",
+  "struktura": "PE",
+  "povrsina": "Kora pomorandže",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "krono-0164-pe",
+  "naziv": "Antracit",
+  "sifra": "0164",
+  "boja": "#4B4D4F",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Kronospan",
+  "struktura": "PE",
+  "povrsina": "Kora pomorandže",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "krono-0190-pe",
+  "naziv": "Crna",
+  "sifra": "0190",
+  "boja": "#212224",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Kronospan",
+  "struktura": "BS",
+  "povrsina": "Kancelarijska mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "krono-5994-bs",
+  "naziv": "Žalfija zelena",
+  "sifra": "5994",
+  "boja": "#8D9B8B",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Fundermax",
+  "struktura": "FH",
+  "povrsina": "Fina struktura",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 18, 25",
+  "smer": "v",
+  "id": "fmax-0085-fh",
+  "naziv": "Bela (Fundermax)",
+  "sifra": "0085",
+  "boja": "#F3F3F1",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Fundermax",
+  "struktura": "FH",
+  "povrsina": "Fina struktura",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 18, 25",
+  "smer": "v",
+  "id": "fmax-0077-fh",
+  "naziv": "Antracit (Fundermax)",
+  "sifra": "0077",
+  "boja": "#454749",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Kastamonu",
+  "struktura": "MAT",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 18",
+  "smer": "v",
+  "id": "kasta-d126",
+  "naziv": "Bela kora (Kastamonu)",
+  "sifra": "D126",
+  "boja": "#F2F2EF",
+  "grupa": "ploca",
+  "kat": "Uni dekori (Jednobojni)",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST37",
+  "povrsina": "Sinhropora hrast",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-h1181-st37",
+  "naziv": "Hrast Halifax tabak",
+  "sifra": "H1181",
+  "boja": "#6E4F35",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST10",
+  "povrsina": "Duboka hrapava struktura",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-h3331-st10",
+  "naziv": "Hrast Nebraska natur",
+  "sifra": "H3331",
+  "boja": "#9D7D5C",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST10",
+  "povrsina": "Duboka hrapava struktura",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-h1146-st10",
+  "naziv": "Hrast Bardolino sivi",
+  "sifra": "H1146",
+  "boja": "#948A7E",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST10",
+  "povrsina": "Duboka hrapava struktura",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-h1318-st10",
+  "naziv": "Hrast Divlji natur",
+  "sifra": "H1318",
+  "boja": "#B0895A",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST32",
+  "povrsina": "Rustični hrast",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-h1344-st32",
+  "naziv": "Hrast Sherman konjak braon",
+  "sifra": "H1344",
+  "boja": "#7D5638",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST32",
+  "povrsina": "Rustični hrast",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-h1345-st32",
+  "naziv": "Hrast Sherman sivi",
+  "sifra": "H1345",
+  "boja": "#7E776F",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST12",
+  "povrsina": "Nepravilne pore drveta",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-h3170-st12",
+  "naziv": "Hrast Kendal natur",
+  "sifra": "H3170",
+  "boja": "#B8976E",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST12",
+  "povrsina": "Nepravilne pore drveta",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-h3171-st12",
+  "naziv": "Hrast Kendal konjak",
+  "sifra": "H3171",
+  "boja": "#8F6746",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST12",
+  "povrsina": "Nepravilne pore drveta",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-h3157-st12",
+  "naziv": "Hrast Vicenza",
+  "sifra": "H3157",
+  "boja": "#A88D6D",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST40",
+  "povrsina": "Duboka sinhropora fino brušenog hrasta",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-h1367-st40",
+  "naziv": "Hrast Casella svetli natur",
+  "sifra": "H1367",
+  "boja": "#C2A683",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST40",
+  "povrsina": "Duboka sinhropora fino brušenog hrasta",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-h1385-st40",
+  "naziv": "Hrast Casella natur braon",
+  "sifra": "H1385",
+  "boja": "#9C7B58",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST10",
+  "povrsina": "Duboka hrapava struktura",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-h3730-st10",
+  "naziv": "Hikori natur",
+  "sifra": "H3730",
+  "boja": "#AC855C",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST10",
+  "povrsina": "Duboka hrapava struktura",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-h3700-st10",
+  "naziv": "Orah Pacifik natur",
+  "sifra": "H3700",
+  "boja": "#7E593E",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST10",
+  "povrsina": "Duboka hrapava struktura",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-h3702-st10",
+  "naziv": "Orah Pacifik tabak",
+  "sifra": "H3702",
+  "boja": "#5E4330",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST19",
+  "povrsina": "Prirodna struktura drveta",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-h1714-st19",
+  "naziv": "Orah Linkoln",
+  "sifra": "H1714",
+  "boja": "#664935",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST12",
+  "povrsina": "Nepravilne pore drveta",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-h3710-st12",
+  "naziv": "Orah Karini natur",
+  "sifra": "H3710",
+  "boja": "#6B4D38",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST36",
+  "povrsina": "Četkano drvo",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-h1250-st36",
+  "naziv": "Jasen Navara",
+  "sifra": "H1250",
+  "boja": "#D2C5B4",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST12",
+  "povrsina": "Nepravilne pore drveta",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-h1222-st12",
+  "naziv": "Jasen Molina sivi",
+  "sifra": "H1222",
+  "boja": "#A9A197",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST15",
+  "povrsina": "Glatko baršunasto",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-h1511-st15",
+  "naziv": "Bukva Bavarska",
+  "sifra": "H1511",
+  "boja": "#C89B6E",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST15",
+  "povrsina": "Glatko baršunasto",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-h1582-st15",
+  "naziv": "Bukva Elmau",
+  "sifra": "H1582",
+  "boja": "#CFA67E",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-h1733-st9",
+  "naziv": "Breza Mainau",
+  "sifra": "H1733",
+  "boja": "#DECBB0",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST22",
+  "povrsina": "Linearni godovi",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-h3450-st22",
+  "naziv": "Ariš beli",
+  "sifra": "H3450",
+  "boja": "#DDD6CC",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST38",
+  "povrsina": "Duboka struktura četinara",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-h3406-st38",
+  "naziv": "Ariš planinski antracit",
+  "sifra": "H3406",
+  "boja": "#4A4744",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST22",
+  "povrsina": "Linearni godovi",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-h1401-st22",
+  "naziv": "Bor Kaskada",
+  "sifra": "H1401",
+  "boja": "#DED7CC",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Kronospan",
+  "struktura": "PW",
+  "povrsina": "Prirodno drvo",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "krono-k003-pw",
+  "naziv": "Hrast Gold Craft",
+  "sifra": "K003",
+  "boja": "#A67C4E",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Kronospan",
+  "struktura": "PW",
+  "povrsina": "Prirodno drvo",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "krono-k001-pw",
+  "naziv": "Hrast White Craft",
+  "sifra": "K001",
+  "boja": "#D7CFC4",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Kronospan",
+  "struktura": "PW",
+  "povrsina": "Prirodno drvo",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "krono-k002-pw",
+  "naziv": "Hrast Grey Craft",
+  "sifra": "K002",
+  "boja": "#92887D",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Kronospan",
+  "struktura": "PW",
+  "povrsina": "Prirodno drvo",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "krono-k365-pw",
+  "naziv": "Hrast Coast Evoke",
+  "sifra": "K365",
+  "boja": "#B5936B",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Kronospan",
+  "struktura": "PW",
+  "povrsina": "Prirodno drvo",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "krono-k366-pw",
+  "naziv": "Hrast Sunset Evoke",
+  "sifra": "K366",
+  "boja": "#966F4B",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Kronospan",
+  "struktura": "SN",
+  "povrsina": "Super Natural",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "krono-3025-sn",
+  "naziv": "Hrast Sonoma svetli",
+  "sifra": "3025",
+  "boja": "#C2A787",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Kronospan",
+  "struktura": "SU",
+  "povrsina": "Super Matt",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "krono-k013-su",
+  "naziv": "Hrast Artisan",
+  "sifra": "K013",
+  "boja": "#AC8256",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Fundermax",
+  "struktura": "FH",
+  "povrsina": "Fina struktura",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 18, 25",
+  "smer": "v",
+  "id": "fmax-0427-fh",
+  "naziv": "Hrast Natur (Fundermax)",
+  "sifra": "0427",
+  "boja": "#B28E64",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Kastamonu",
+  "struktura": "MAT",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 18",
+  "smer": "v",
+  "id": "kasta-a424",
+  "naziv": "Hrast Sonoma (Kastamonu)",
+  "sifra": "A424",
+  "boja": "#C0A484",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Cleaf",
+  "struktura": "S072",
+  "povrsina": "Duboki reljef hrasta",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 18",
+  "smer": "v",
+  "id": "cleaf-s072",
+  "naziv": "Sherwood svetli hrast",
+  "sifra": "S072",
+  "boja": "#B69874",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Cleaf",
+  "struktura": "S123",
+  "povrsina": "Rustični duboki reljef",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 18",
+  "smer": "v",
+  "id": "cleaf-s123",
+  "naziv": "Pembroke rustični hrast",
+  "sifra": "S123",
+  "boja": "#8A6B4D",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Kaindl",
+  "struktura": "AT",
+  "povrsina": "Prirodna tekstura drveta",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 18",
+  "smer": "v",
+  "id": "kaindl-34139",
+  "naziv": "Hrast San Remo",
+  "sifra": "34139",
+  "boja": "#B89A76",
+  "grupa": "ploca",
+  "kat": "Drvni dekori",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-f187-st9",
+  "naziv": "Beton Čikago tamno sivi",
+  "sifra": "F187",
+  "boja": "#757470",
+  "grupa": "ploca",
+  "kat": "Kamen, mermer i beton",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "kamen"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST9",
+  "povrsina": "Glatko mat",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-f204-st9",
+  "naziv": "Mermer Karara beli",
+  "sifra": "F204",
+  "boja": "#E7E6E2",
+  "grupa": "ploca",
+  "kat": "Kamen, mermer i beton",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "kamen"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST76",
+  "povrsina": "Hrapavi kamen",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-f235-st76",
+  "naziv": "Škriljac Scivaro",
+  "sifra": "F235",
+  "boja": "#4D4E4F",
+  "grupa": "ploca",
+  "kat": "Kamen, mermer i beton",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "kamen"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST75",
+  "povrsina": "Saten kamen",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-f028-st75",
+  "naziv": "Teraco Triestino sivi",
+  "sifra": "F028",
+  "boja": "#9E9B95",
+  "grupa": "ploca",
+  "kat": "Kamen, mermer i beton",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "kamen"
+ },
+ {
+  "brend": "Kronospan",
+  "struktura": "SU",
+  "povrsina": "Super Matt",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "krono-k551-su",
+  "naziv": "Mermer Kalakata",
+  "sifra": "K551",
+  "boja": "#EAE8E3",
+  "grupa": "ploca",
+  "kat": "Kamen, mermer i beton",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "kamen"
+ },
+ {
+  "brend": "Kronospan",
+  "struktura": "RT",
+  "povrsina": "Rustična tekstura betona/kamena",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "krono-k353-rt",
+  "naziv": "Beton Atelier svetli",
+  "sifra": "K353",
+  "boja": "#ABA9A4",
+  "grupa": "ploca",
+  "kat": "Kamen, mermer i beton",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": "kamen"
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST2",
+  "povrsina": "Blaga kora pomorandže",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-f501-st2",
+  "naziv": "Brušeni aluminijum",
+  "sifra": "F501",
+  "boja": "#C2C5C7",
+  "grupa": "ploca",
+  "kat": "Metal i tekstil",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST2",
+  "povrsina": "Blaga kora pomorandže",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-f509-st2",
+  "naziv": "Aluminijum tamni",
+  "sifra": "F509",
+  "boja": "#6E7173",
+  "grupa": "ploca",
+  "kat": "Metal i tekstil",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST20",
+  "povrsina": "Brušeni metal",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-f784-st20",
+  "naziv": "Brušeni mesing",
+  "sifra": "F784",
+  "boja": "#B59A63",
+  "grupa": "ploca",
+  "kat": "Metal i tekstil",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST10",
+  "povrsina": "Duboka hrapava struktura",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-f424-st10",
+  "naziv": "Lan braon",
+  "sifra": "F424",
+  "boja": "#9C8F82",
+  "grupa": "ploca",
+  "kat": "Metal i tekstil",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger",
+  "struktura": "ST10",
+  "povrsina": "Duboka hrapava struktura",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 10, 16, 18, 25",
+  "smer": "v",
+  "id": "egger-f433-st10",
+  "naziv": "Lan antracit",
+  "sifra": "F433",
+  "boja": "#545557",
+  "grupa": "ploca",
+  "kat": "Metal i tekstil",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Cleaf",
+  "struktura": "S172",
+  "povrsina": "Struktura lana/tkanine",
+  "materijal": "Oplemenjena iverica",
+  "debljine": "8, 18",
+  "smer": "v",
+  "id": "cleaf-s172",
+  "naziv": "Tivoli lan tekstura",
+  "sifra": "S172",
+  "boja": "#BFB8AE",
+  "grupa": "ploca",
+  "kat": "Metal i tekstil",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica",
+   "ledja",
+   "dno_fioke",
+   "bok_fioke"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "RAL Classic",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ral-9016",
+  "naziv": "Saobraćajno bela (Najčešća čista bela)",
+  "sifra": "RAL 9016",
+  "boja": "#F1F0EA",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "RAL Classic",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ral-9003",
+  "naziv": "Signalno bela",
+  "sifra": "RAL 9003",
+  "boja": "#ECECE7",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "RAL Classic",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ral-9010",
+  "naziv": "Čisto bela (Topla bela)",
+  "sifra": "RAL 9010",
+  "boja": "#F1ECE1",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "RAL Classic",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ral-9001",
+  "naziv": "Krem bela",
+  "sifra": "RAL 9001",
+  "boja": "#EFE9D8",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "RAL Classic",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ral-1013",
+  "naziv": "Biserno bela / Slonova kost",
+  "sifra": "RAL 1013",
+  "boja": "#E3D9C6",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "RAL Classic",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ral-1015",
+  "naziv": "Svetla slonova kost",
+  "sifra": "RAL 1015",
+  "boja": "#E6D2B5",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "NCS",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ncs-s0500-n",
+  "naziv": "Neutralna arhitektonska bela",
+  "sifra": "NCS S 0500-N",
+  "boja": "#F2F2F0",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "NCS",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ncs-s0502-y",
+  "naziv": "Skandinavska bela (Blago topla)",
+  "sifra": "NCS S 0502-Y",
+  "boja": "#F0EDE4",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "NCS",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ncs-s1502-y50r",
+  "naziv": "Kašmir svetli",
+  "sifra": "NCS S 1502-Y50R",
+  "boja": "#D8D1C9",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "NCS",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ncs-s2005-y50r",
+  "naziv": "Kašmir / Greige (Najtraženiji trend)",
+  "sifra": "NCS S 2005-Y50R",
+  "boja": "#C8BDB2",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "NCS",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ncs-s3005-y50r",
+  "naziv": "Topli Taupe",
+  "sifra": "NCS S 3005-Y50R",
+  "boja": "#AFA296",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "NCS",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ncs-s4005-y50r",
+  "naziv": "Tamni Taupe / Kakao siva",
+  "sifra": "NCS S 4005-Y50R",
+  "boja": "#94877B",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "RAL Classic",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ral-7032",
+  "naziv": "Šljunak siva",
+  "sifra": "RAL 7032",
+  "boja": "#B5B0A1",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "RAL Classic",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ral-7044",
+  "naziv": "Svila siva",
+  "sifra": "RAL 7044",
+  "boja": "#B7B3A8",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "RAL Classic",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ral-7035",
+  "naziv": "Svetlo siva",
+  "sifra": "RAL 7035",
+  "boja": "#CBD0CC",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "RAL Classic",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ral-7047",
+  "naziv": "Telegrey 4 (Nežna svetlo siva)",
+  "sifra": "RAL 7047",
+  "boja": "#C8C8C7",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "RAL Classic",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ral-7037",
+  "naziv": "Prašnjavo siva",
+  "sifra": "RAL 7037",
+  "boja": "#7A7B7A",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "RAL Classic",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ral-7012",
+  "naziv": "Bazalt siva",
+  "sifra": "RAL 7012",
+  "boja": "#575D5E",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "RAL Classic",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ral-7016",
+  "naziv": "Antracit siva",
+  "sifra": "RAL 7016",
+  "boja": "#383E42",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "RAL Classic",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ral-7021",
+  "naziv": "Crno-siva (Tamni antracit)",
+  "sifra": "RAL 7021",
+  "boja": "#2F3234",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "RAL Classic",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ral-9005",
+  "naziv": "Duboko crna (Jet Black)",
+  "sifra": "RAL 9005",
+  "boja": "#18181A",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "RAL Classic",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ral-9004",
+  "naziv": "Signalno crna (Blago meka crna)",
+  "sifra": "RAL 9004",
+  "boja": "#282829",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "NCS",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ncs-s2005-g20y",
+  "naziv": "Svetla žalfija zelena",
+  "sifra": "NCS S 2005-G20Y",
+  "boja": "#BCC4B8",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "NCS",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ncs-s3010-g30y",
+  "naziv": "Žalfija zelena (Sage Green)",
+  "sifra": "NCS S 3010-G30Y",
+  "boja": "#9CA695",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "RAL Classic",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ral-6021",
+  "naziv": "Bledo zelena / Žalfija",
+  "sifra": "RAL 6021",
+  "boja": "#8A9977",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "NCS",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ncs-s5010-g30y",
+  "naziv": "Maslinasto zelena",
+  "sifra": "NCS S 5010-G30Y",
+  "boja": "#6E7865",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "RAL Classic",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ral-6004",
+  "naziv": "Plavo-zelena (Teal)",
+  "sifra": "RAL 6004",
+  "boja": "#1F474B",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "RAL Classic",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ral-6005",
+  "naziv": "Mahovina zelena (Tamno zelena)",
+  "sifra": "RAL 6005",
+  "boja": "#114232",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "NCS",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ncs-s2010-b10g",
+  "naziv": "Ledeno plava / Pastel plava",
+  "sifra": "NCS S 2010-B10G",
+  "boja": "#B4C4C9",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "NCS",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ncs-s4020-b10g",
+  "naziv": "Nordic plava / Sivo-plava",
+  "sifra": "NCS S 4020-B10G",
+  "boja": "#68828E",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "RAL Classic",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ral-5008",
+  "naziv": "Sivo-plava (Tamna)",
+  "sifra": "RAL 5008",
+  "boja": "#313C44",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "RAL Classic",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ral-5011",
+  "naziv": "Čelično plava (Teget)",
+  "sifra": "RAL 5011",
+  "boja": "#232C3F",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "RAL Classic",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ral-5003",
+  "naziv": "Safirno plava",
+  "sifra": "RAL 5003",
+  "boja": "#1F3057",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "NCS",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ncs-s2010-y70r",
+  "naziv": "Puder roze",
+  "sifra": "NCS S 2010-Y70R",
+  "boja": "#D4B6AF",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "NCS",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ncs-s4030-y70r",
+  "naziv": "Terakota / Cigla",
+  "sifra": "NCS S 4030-Y70R",
+  "boja": "#A66353",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "RAL Classic",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ral-3012",
+  "naziv": "Bež crvena",
+  "sifra": "RAL 3012",
+  "boja": "#C1876B",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "RAL Classic",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ral-3005",
+  "naziv": "Vino crvena (Bordo)",
+  "sifra": "RAL 3005",
+  "boja": "#5E2129",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "NCS",
+  "struktura": "MAT_10",
+  "povrsina": "10% sjaja",
+  "materijal": "",
+  "debljine": "6, 8, 10, 12, 16, 18, 19, 22, 25, 30, 38",
+  "smer": "v",
+  "id": "ncs-s3030-y20r",
+  "naziv": "Senf / Oker",
+  "sifra": "NCS S 3030-Y20R",
+  "boja": "#B88C52",
+  "grupa": "ploca",
+  "kat": "Farbani MDF (RAL / NCS)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Senosan / Rehau / Kronospan",
+  "struktura": "ACR_GLOSS",
+  "povrsina": "Ogledalo efekat, anti-scratch",
+  "materijal": "",
+  "debljine": "18, 19",
+  "smer": "v",
+  "id": "acr-white-gloss",
+  "naziv": "Akril Bela Visoki sjaj",
+  "sifra": "ACR-W-HG",
+  "boja": "#F7F7F5",
+  "grupa": "ploca",
+  "kat": "Akril / PET i Furnirani MDF",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Senosan / Rehau / AGT",
+  "struktura": "ACR_MATT",
+  "povrsina": "Baršunasti anti-fingerprint",
+  "materijal": "",
+  "debljine": "18, 19",
+  "smer": "v",
+  "id": "acr-white-matt",
+  "naziv": "Akril / PET Bela Supermat",
+  "sifra": "ACR-W-SM",
+  "boja": "#F4F4F1",
+  "grupa": "ploca",
+  "kat": "Akril / PET i Furnirani MDF",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Senosan / Kronospan",
+  "struktura": "ACR_GLOSS",
+  "povrsina": "Ogledalo efekat, anti-scratch",
+  "materijal": "",
+  "debljine": "18, 19",
+  "smer": "v",
+  "id": "acr-cashmere-gloss",
+  "naziv": "Akril Kašmir Visoki sjaj",
+  "sifra": "ACR-CA-HG",
+  "boja": "#CFC7BE",
+  "grupa": "ploca",
+  "kat": "Akril / PET i Furnirani MDF",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Senosan / Rehau / AGT",
+  "struktura": "ACR_MATT",
+  "povrsina": "Baršunasti anti-fingerprint",
+  "materijal": "",
+  "debljine": "18, 19",
+  "smer": "v",
+  "id": "acr-cashmere-matt",
+  "naziv": "Akril / PET Kašmir Supermat",
+  "sifra": "ACR-CA-SM",
+  "boja": "#CFC7BE",
+  "grupa": "ploca",
+  "kat": "Akril / PET i Furnirani MDF",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Senosan / Rehau / AGT",
+  "struktura": "ACR_MATT",
+  "povrsina": "Baršunasti anti-fingerprint",
+  "materijal": "",
+  "debljine": "18, 19",
+  "smer": "v",
+  "id": "acr-anthracite-matt",
+  "naziv": "Akril / PET Antracit Supermat",
+  "sifra": "ACR-AN-SM",
+  "boja": "#3B3D3F",
+  "grupa": "ploca",
+  "kat": "Akril / PET i Furnirani MDF",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Senosan / Rehau / AGT",
+  "struktura": "ACR_MATT",
+  "povrsina": "Baršunasti anti-fingerprint",
+  "materijal": "",
+  "debljine": "18, 19",
+  "smer": "v",
+  "id": "acr-black-matt",
+  "naziv": "Akril / PET Crna Supermat",
+  "sifra": "ACR-BK-SM",
+  "boja": "#1D1E20",
+  "grupa": "ploca",
+  "kat": "Akril / PET i Furnirani MDF",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "AGT / Rehau",
+  "struktura": "ACR_MATT",
+  "povrsina": "Baršunasti anti-fingerprint",
+  "materijal": "",
+  "debljine": "18, 19",
+  "smer": "v",
+  "id": "acr-sage-matt",
+  "naziv": "Akril / PET Žalfija zelena Supermat",
+  "sifra": "ACR-SG-SM",
+  "boja": "#8D9988",
+  "grupa": "ploca",
+  "kat": "Akril / PET i Furnirani MDF",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Furnirani MDF",
+  "struktura": "VENEER_RAW",
+  "povrsina": "Sirov / spreman za lakiranje",
+  "materijal": "",
+  "debljine": "19",
+  "smer": "v",
+  "id": "ven-oak-natural",
+  "naziv": "Furnirani MDF Hrast (Prirodni furnir)",
+  "sifra": "FUR-HRAST",
+  "boja": "#B0895A",
+  "grupa": "ploca",
+  "kat": "Akril / PET i Furnirani MDF",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica"
+  ],
+  "sara": "drvo"
+ },
+ {
+  "brend": "Furnirani MDF",
+  "struktura": "VENEER_RAW",
+  "povrsina": "Sirov / spreman za lakiranje",
+  "materijal": "",
+  "debljine": "19",
+  "smer": "v",
+  "id": "ven-walnut-american",
+  "naziv": "Furnirani MDF Američki orah",
+  "sifra": "FUR-ORAH",
+  "boja": "#664935",
+  "grupa": "ploca",
+  "kat": "Akril / PET i Furnirani MDF",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Furnirani MDF",
+  "struktura": "VENEER_RAW",
+  "povrsina": "Sirov / spreman za lakiranje",
+  "materijal": "",
+  "debljine": "19",
+  "smer": "v",
+  "id": "ven-ash-natural",
+  "naziv": "Furnirani MDF Jasen",
+  "sifra": "FUR-JASEN",
+  "boja": "#D2C5B4",
+  "grupa": "ploca",
+  "kat": "Akril / PET i Furnirani MDF",
+  "uloge": [
+   "korpus",
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Staklo",
+  "struktura": "GLASS_CLEAR",
+  "povrsina": "Providno / Tonirano staklo",
+  "materijal": "",
+  "debljine": "",
+  "smer": "v",
+  "id": "glass-clear-4mm",
+  "naziv": "Staklo Providno (Float 4mm)",
+  "sifra": "ST-PROV",
+  "boja": "#DCE8E6",
+  "grupa": "ploca",
+  "kat": "Staklo i Ogledala (Za frontove)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Staklo",
+  "struktura": "GLASS_CLEAR",
+  "povrsina": "Providno / Tonirano staklo",
+  "materijal": "",
+  "debljine": "",
+  "smer": "v",
+  "id": "glass-stopsol-grey",
+  "naziv": "Staklo Stopsol Sivo (Dimljeno)",
+  "sifra": "ST-STOP-SIV",
+  "boja": "#54595C",
+  "grupa": "ploca",
+  "kat": "Staklo i Ogledala (Za frontove)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Staklo",
+  "struktura": "GLASS_CLEAR",
+  "povrsina": "Providno / Tonirano staklo",
+  "materijal": "",
+  "debljine": "",
+  "smer": "v",
+  "id": "glass-stopsol-bronze",
+  "naziv": "Staklo Stopsol Bronza",
+  "sifra": "ST-STOP-BRZ",
+  "boja": "#6E5B4B",
+  "grupa": "ploca",
+  "kat": "Staklo i Ogledala (Za frontove)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Staklo",
+  "struktura": "GLASS_FLUTED",
+  "povrsina": "Fluted",
+  "materijal": "",
+  "debljine": "",
+  "smer": "v",
+  "id": "glass-fluted-clear",
+  "naziv": "Staklo Rebrasto / Katedral (Fluted)",
+  "sifra": "ST-FLUTED",
+  "boja": "#D6E2E0",
+  "grupa": "ploca",
+  "kat": "Staklo i Ogledala (Za frontove)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "AGC Lacobel",
+  "struktura": "GLASS_CLEAR",
+  "povrsina": "Providno / Tonirano staklo",
+  "materijal": "",
+  "debljine": "",
+  "smer": "v",
+  "id": "glass-lacobel-white",
+  "naziv": "Lacobel Bela (Bojeno staklo)",
+  "sifra": "LAC-9003",
+  "boja": "#F2F3F0",
+  "grupa": "ploca",
+  "kat": "Staklo i Ogledala (Za frontove)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "AGC Lacobel",
+  "struktura": "GLASS_CLEAR",
+  "povrsina": "Providno / Tonirano staklo",
+  "materijal": "",
+  "debljine": "",
+  "smer": "v",
+  "id": "glass-lacobel-black",
+  "naziv": "Lacobel Crna (Bojeno staklo)",
+  "sifra": "LAC-9005",
+  "boja": "#18191B",
+  "grupa": "ploca",
+  "kat": "Staklo i Ogledala (Za frontove)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Ogledalo",
+  "struktura": "MIRROR",
+  "povrsina": "Reflektujuće",
+  "materijal": "",
+  "debljine": "",
+  "smer": "v",
+  "id": "mirror-silver",
+  "naziv": "Ogledalo Klasično (Srebro)",
+  "sifra": "OGL-SREBRO",
+  "boja": "#E2E6E8",
+  "grupa": "ploca",
+  "kat": "Staklo i Ogledala (Za frontove)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Ogledalo",
+  "struktura": "MIRROR",
+  "povrsina": "Reflektujuće",
+  "materijal": "",
+  "debljine": "",
+  "smer": "v",
+  "id": "mirror-grey",
+  "naziv": "Ogledalo Sivo (Antracit refleksija)",
+  "sifra": "OGL-SIVO",
+  "boja": "#8B9094",
+  "grupa": "ploca",
+  "kat": "Staklo i Ogledala (Za frontove)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Ogledalo",
+  "struktura": "MIRROR",
+  "povrsina": "Reflektujuće",
+  "materijal": "",
+  "debljine": "",
+  "smer": "v",
+  "id": "mirror-bronze",
+  "naziv": "Ogledalo Bronza",
+  "sifra": "OGL-BRONZA",
+  "boja": "#9E846C",
+  "grupa": "ploca",
+  "kat": "Staklo i Ogledala (Za frontove)",
+  "uloge": [
+   "front",
+   "polica"
+  ],
+  "sara": ""
+ },
+ {
+  "brend": "Egger / Fundermax",
+  "struktura": "ST76",
+  "povrsina": "Hrapavi kamen",
+  "materijal": "",
+  "debljine": "12",
+  "smer": "v",
+  "id": "wt-compact-white-12",
+  "naziv": "Compact ploča 12mm Bela (Belo jezgro)",
+  "sifra": "W1100-COMP",
+  "boja": "#F1F1EE",
+  "grupa": "radna",
+  "kat": "Radne ploče (HPL / Compact)",
+  "uloge": [
+   "front",
+   "radna_ploca"
+  ],
+  "sara": "kamen"
+ },
+ {
+  "brend": "Egger / Fundermax",
+  "struktura": "ST76",
+  "povrsina": "Hrapavi kamen",
+  "materijal": "",
+  "debljine": "12",
+  "smer": "v",
+  "id": "wt-compact-black-12",
+  "naziv": "Compact ploča 12mm Crna / Antracit (Crno jezgro)",
+  "sifra": "U999-COMP",
+  "boja": "#252628",
+  "grupa": "radna",
+  "kat": "Radne ploče (HPL / Compact)",
+  "uloge": [
+   "front",
+   "radna_ploca"
+  ],
+  "sara": "kamen"
+ },
+ {
+  "brend": "Egger / Fundermax",
+  "struktura": "ST75",
+  "povrsina": "Saten kamen",
+  "materijal": "",
+  "debljine": "12",
+  "smer": "h",
+  "id": "wt-compact-marble-12",
+  "naziv": "Compact ploča 12mm Mermer Karara",
+  "sifra": "F204-COMP",
+  "boja": "#E7E6E2",
+  "grupa": "radna",
+  "kat": "Radne ploče (HPL / Compact)",
+  "uloge": [
+   "front",
+   "radna_ploca"
+  ],
+  "sara": "kamen"
+ },
+ {
+  "brend": "Prirodni Granit",
+  "struktura": "STONE_POLISHED",
+  "povrsina": "Visoki sjaj",
+  "materijal": "",
+  "debljine": "",
+  "smer": "v",
+  "id": "stone-granite-nero-assoluto",
+  "naziv": "Granit Nero Assoluto (Crni)",
+  "sifra": "GR-NERO",
+  "boja": "#1B1C1E",
+  "grupa": "radna",
+  "kat": "Prirodni kamen, Kvarc i Keramika (Po meri)",
+  "uloge": [
+   "radna_ploca"
+  ],
+  "sara": "kamen"
+ },
+ {
+  "brend": "Prirodni Granit",
+  "struktura": "STONE_HONED",
+  "povrsina": "Honed / Leather",
+  "materijal": "",
+  "debljine": "",
+  "smer": "v",
+  "id": "stone-granite-steel-grey",
+  "naziv": "Granit Steel Grey (Tamno sivi)",
+  "sifra": "GR-STEEL",
+  "boja": "#4E5154",
+  "grupa": "radna",
+  "kat": "Prirodni kamen, Kvarc i Keramika (Po meri)",
+  "uloge": [
+   "radna_ploca"
+  ],
+  "sara": "kamen"
+ },
+ {
+  "brend": "Prirodni Granit",
+  "struktura": "STONE_POLISHED",
+  "povrsina": "Visoki sjaj",
+  "materijal": "",
+  "debljine": "",
+  "smer": "v",
+  "id": "stone-granite-rosa-beta",
+  "naziv": "Granit Rosa Beta (Svetlo sivi zrnasti)",
+  "sifra": "GR-ROSA",
+  "boja": "#B5B0AC",
+  "grupa": "radna",
+  "kat": "Prirodni kamen, Kvarc i Keramika (Po meri)",
+  "uloge": [
+   "radna_ploca"
+  ],
+  "sara": "kamen"
+ },
+ {
+  "brend": "Prirodni Mermer",
+  "struktura": "STONE_POLISHED",
+  "povrsina": "Visoki sjaj",
+  "materijal": "",
+  "debljine": "",
+  "smer": "h",
+  "id": "stone-marble-carrara",
+  "naziv": "Mermer Bianco Carrara",
+  "sifra": "MR-CARRARA",
+  "boja": "#EAE9E5",
+  "grupa": "radna",
+  "kat": "Prirodni kamen, Kvarc i Keramika (Po meri)",
+  "uloge": [
+   "radna_ploca"
+  ],
+  "sara": "kamen"
+ },
+ {
+  "brend": "Prirodni Mermer",
+  "struktura": "STONE_POLISHED",
+  "povrsina": "Visoki sjaj",
+  "materijal": "",
+  "debljine": "",
+  "smer": "h",
+  "id": "stone-marble-calacatta",
+  "naziv": "Mermer Calacatta Gold",
+  "sifra": "MR-CALACATTA",
+  "boja": "#EFECE6",
+  "grupa": "radna",
+  "kat": "Prirodni kamen, Kvarc i Keramika (Po meri)",
+  "uloge": [
+   "radna_ploca"
+  ],
+  "sara": "kamen"
+ },
+ {
+  "brend": "Prirodni Mermer",
+  "struktura": "STONE_POLISHED",
+  "povrsina": "Visoki sjaj",
+  "materijal": "",
+  "debljine": "",
+  "smer": "h",
+  "id": "stone-marble-nero-marquina",
+  "naziv": "Mermer Nero Marquina (Crni sa belim žilama)",
+  "sifra": "MR-MARQUINA",
+  "boja": "#222325",
+  "grupa": "radna",
+  "kat": "Prirodni kamen, Kvarc i Keramika (Po meri)",
+  "uloge": [
+   "radna_ploca"
+  ],
+  "sara": "kamen"
+ },
+ {
+  "brend": "Kvarc (Silestone / Technistone)",
+  "struktura": "STONE_POLISHED",
+  "povrsina": "Visoki sjaj",
+  "materijal": "",
+  "debljine": "",
+  "smer": "v",
+  "id": "stone-quartz-pure-white",
+  "naziv": "Kvarc Čisto beli",
+  "sifra": "QZ-WHITE",
+  "boja": "#F5F5F3",
+  "grupa": "radna",
+  "kat": "Prirodni kamen, Kvarc i Keramika (Po meri)",
+  "uloge": [
+   "radna_ploca"
+  ],
+  "sara": "kamen"
+ },
+ {
+  "brend": "Kvarc (Silestone / Technistone)",
+  "struktura": "STONE_HONED",
+  "povrsina": "Honed / Leather",
+  "materijal": "",
+  "debljine": "",
+  "smer": "v",
+  "id": "stone-quartz-concrete",
+  "naziv": "Kvarc Beton sivi mat",
+  "sifra": "QZ-CONCRETE",
+  "boja": "#9C9A95",
+  "grupa": "radna",
+  "kat": "Prirodni kamen, Kvarc i Keramika (Po meri)",
+  "uloge": [
+   "radna_ploca"
+  ],
+  "sara": "kamen"
+ },
+ {
+  "brend": "Keramika velikog formata (Dekton / Laminam)",
+  "struktura": "STONE_HONED",
+  "povrsina": "Honed / Leather",
+  "materijal": "",
+  "debljine": "",
+  "smer": "h",
+  "id": "stone-porcelain-travertine",
+  "naziv": "Keramika Travertin bež",
+  "sifra": "CR-TRAVERTINE",
+  "boja": "#D5C8B6",
+  "grupa": "radna",
+  "kat": "Prirodni kamen, Kvarc i Keramika (Po meri)",
+  "uloge": [
+   "radna_ploca"
+  ],
+  "sara": "kamen"
+ },
+ {
+  "brend": "Po izboru klijenta",
+  "struktura": "STONE_POLISHED",
+  "povrsina": "Visoki sjaj",
+  "materijal": "",
+  "debljine": "",
+  "smer": "v",
+  "id": "stone-custom-other",
+  "naziv": "Drugo (Granit / Mermer / Kvarc po izboru klijenta)",
+  "sifra": "CUSTOM-STONE",
+  "boja": "#C8C6C1",
+  "grupa": "radna",
+  "kat": "Prirodni kamen, Kvarc i Keramika (Po meri)",
+  "uloge": [
+   "radna_ploca"
+  ],
+  "sara": "kamen"
+ },
+ {
+  "brend": "Standard",
+  "struktura": "HDF_RAW",
+  "povrsina": "Sirovi lesomal / MDF 3mm",
+  "materijal": "Lesomal (HDF) 3 mm",
+  "debljine": "3, 4",
+  "smer": "v",
+  "id": "hdf-raw-3mm",
+  "naziv": "Sirovi Lesomal / MDF 3mm (Nelakiran)",
+  "sifra": "HDF-000",
+  "boja": "#9E7E5D",
+  "grupa": "ledja",
+  "kat": "Lesomal / Tanki MDF za leđa (3–4 mm)",
+  "uloge": [
+   "ledja",
+   "dno_fioke"
+  ],
+  "sara": ""
  }
 ]

@@ -24,15 +24,16 @@ function cabinet(p,sc){
     else o+=R(t*2.5,Hb,W-t*5,base,'fill="'+SOFT+'" '+TH)}
   /* korpus */
   o+=R(0,0,W,Hb,'fill="'+SUR+'" '+LN);
-  var F=(p.l&&p.l.f)||[],n=Math.max(1,F.length),cw=(W-(n+1)*t)/n,ih=Hb-2*t,fx=[];
+  var F=(p.l&&p.l.f)||[],n=Math.max(1,F.length),ih=Hb-2*t,fx=[],cws=[],xa=t,wts=(p.l&&p.l.w&&p.l.w.length===F.length)?p.l.w:F.map(function(){return 1}),wsum=wts.reduce(function(a,b){return a+b},0)||1;
   F.forEach(function(parts,i){
-    var x=t+i*(cw+t);fx.push(x);
+    var cw=(W-(n+1)*t)*wts[i]/wsum,x=xa;xa+=cw+t;fx.push(x);cws.push(cw);
     if(i>0)o+=R(x-t,t,t,ih,'fill="'+INK+'" opacity=".85"');
     var fixed=0,free=0;
     parts.forEach(function(q){if(q[2])fixed+=q[2]*sc;else free++});
     var each=free?Math.max(4,(ih-fixed)/free):0,y=t;
-    parts.forEach(function(q){
+    parts.forEach(function(q,pi){
       var hh=q[2]?q[2]*sc:each,k=q[0],c=q[1]||1;
+      if(pi>0)o+=R(x,y-t/2,cw,Math.max(1.2,t*.8),'fill="'+INK+'" opacity=".8"');
       if(k==='police'){for(var s=1;s<=c;s++){var yy=y+hh*s/(c+1);o+=R(x,yy-t/2,cw,Math.max(1.2,t*.8),'fill="'+INK+'" opacity=".8"')}}
       else if(k==='fioke'){var dh=hh/c;for(var d=0;d<c;d++){o+=R(x+1,y+d*dh+1,cw-2,dh-2,'fill="'+SOFT+'" '+TH)+L(x+cw*.38,y+d*dh+dh/2,x+cw*.62,y+d*dh+dh/2,'stroke="'+ACC+'" stroke-width="1.6" stroke-linecap="round"')}}
       else if(k==='sipka'){var ry=y+Math.min(hh*.12,10);o+=L(x+2,ry,x+cw-2,ry,'stroke="'+ACC+'" stroke-width="2" stroke-linecap="round"');
@@ -41,7 +42,7 @@ function cabinet(p,sc){
   /* vrata: puna, preko polja od-do */
   (p.l&&p.l.d||[]).forEach(function(d){
     var a=d.od,b=d['do']==null?d.od:d['do'],m=d.m||1;
-    var x0=fx[a]-t/2,x1=fx[b]+cw+t/2,w=(x1-x0)/m;
+    var x0=fx[a]-t/2,x1=fx[b]+cws[b]+t/2,w=(x1-x0)/m;
     for(var i=0;i<m;i++){
       o+=R(x0+i*w+.6,t*.4,w-1.2,Hb-t*.8,'fill="'+SUR+'" fill-opacity=".72" '+LN)
        +R(i%2?x0+i*w+3:x0+(i+1)*w-4.5,Hb*.48,1.8,Math.min(16,Hb*.14),'fill="'+ACC+'"')}});
@@ -64,7 +65,36 @@ function sto(p,sc){
   o+=R(0,0,W,tt,'fill="'+SUR+'" '+LN);
   return wrap(W,H,o,p.n)}
 
-function preset(p,sc){return p.sto?sto(p,sc):cabinet(p,sc)}
+/* lebdeće police: iste dužine/pomaci kao u Studiju (Studio/js/police.js, lbLay) */
+function lbLay(p){var b=p.lb,lt=b.lt||36,n=Math.max(1,Math.min(10,b.n||1)),W=p.w,H=n===1?lt:Math.max(p.h,lt*n),ras=b.ras||'lin',fac=[1,.7,.85,.55,.95,.65,.8,.6,.9,.75],bs=[],i,L,x;
+  function f5(v){return Math.round(v/5)*5}
+  for(i=0;i<n;i++){L=W;x=0;
+    if(n>1){if(ras==='kra')L=f5(W*(1-.45*i/(n-1)));else if(ras==='cik'){if(i%2){L=f5(W*.62);x=W-L}}
+      else if(ras==='step'){L=f5(W*.55);x=f5(i*(W-L)/(n-1));if(x+L>W)x=W-L}else if(ras==='asi')L=f5(W*fac[i%10])}
+    L=Math.max(250,Math.min(W,L));bs.push({l:L,x:x,y:n===1?0:Math.round(i*(H-lt)/(n-1))})}
+  return{lt:lt,H:H,W:W,bs:bs,lam:b.lam?1:0}}
+function lebd(p,sc){var Y=lbLay(p),m=Y.lam?60:0,W=(Y.W+2*m)*sc,H=(Y.H+2*m)*sc,th=Math.max(2.4,Y.lt*sc),o='',i,pitch=45*sc,ns=Math.max(1,Math.floor((W+15*sc)/pitch)),cov=ns*30*sc+(ns-1)*15*sc,off=(W-cov)/2;
+  if(Y.lam){o+=R(0,0,W,H,'fill="'+SOFT+'" '+TH);for(i=0;i<ns;i++)o+=R(off+i*pitch,0,30*sc,H,'fill="'+INK+'" opacity=".55"')}
+  Y.bs.forEach(function(b){var x=(m+b.x)*sc,y=H-(m+b.y)*sc-th,w=b.l*sc;
+    o+=R(x,y,w,th,'fill="'+SUR+'" '+LN);if(Y.lt>=30)o+=L(x,y+th/2,x+w,y+th/2,'stroke="'+INK+'" stroke-width=".5" opacity=".45"');
+    o+=R(x+w*.18,y+th,1.6,Math.max(2,th*.35),'fill="'+ACC+'" opacity=".0"')});
+  o+=L(-3,-4,W+3,-4,'stroke="'+ACC+'" stroke-width="1.6" stroke-dasharray="3 2"');
+  return wrap(W,H,o,p.n)}
+/* mozaik okvira: kutije po mreži, susedne dele zid; horizontalne ploče idu kroz ceo niz, vertikalne se seku */
+function moz(p,sc){var rows=p.mz.m,NR=rows.length,NC=0,j,i,t=18,o='';rows.forEach(function(r){if(r.length>NC)NC=r.length});
+  function occ(a,b){return b>=0&&b<NR&&a>=0&&a<NC&&rows[b].charAt(a)==='X'}
+  function nrm(a,n){var r=[],s=0,k;if(a&&a.length===n)for(k=0;k<n;k++){r.push(+a[k]);s+=+a[k]}else{for(k=0;k<n;k++)r.push(1);s=n}return r.map(function(v){return v/s})}
+  var iw=p.w-(NC+1)*t,ih=p.h-(NR+1)*t,cw=nrm(p.mz.cr,NC).map(function(v){return v*iw}),rh=nrm(p.mz.rr,NR).map(function(v){return v*ih}),Lx=[],Ty=[],a=0,b=0;
+  for(i=0;i<=NC;i++){Lx.push(i*t+a);if(i<NC)a+=cw[i]}
+  for(j=0;j<=NR;j++){Ty.push(j*t+b);if(j<NR)b+=rh[j]}
+  var W=p.w*sc,H=p.h*sc,tt=Math.max(1.6,t*sc);
+  for(j=0;j<NR;j++)for(i=0;i<NC;i++)if(occ(i,j))o+=R((Lx[i]+t)*sc,(Ty[j]+t)*sc,cw[i]*sc,rh[j]*sc,'fill="'+SOFT+'"');
+  var WL='fill="'+INK+'" opacity=".88"';
+  for(j=0;j<=NR;j++){i=0;while(i<NC){if(!(occ(i,j-1)||occ(i,j))){i++;continue}var a0=i;while(i<NC&&(occ(i,j-1)||occ(i,j)))i++;o+=R(Lx[a0]*sc,Ty[j]*sc,(Lx[i]+t-Lx[a0])*sc,tt,WL)}}
+  for(i=0;i<=NC;i++)for(j=0;j<NR;j++)if(occ(i-1,j)||occ(i,j))o+=R(Lx[i]*sc,(Ty[j]+t)*sc,tt,rh[j]*sc,WL);
+  o+=L(-3,-4,W+3,-4,'stroke="'+ACC+'" stroke-width="1.6" stroke-dasharray="3 2"');
+  return wrap(W,H,o,p.n)}
+function preset(p,sc){return p.lb?lebd(p,sc):p.mz?moz(p,sc):p.sto?sto(p,sc):cabinet(p,sc)}
 function fit(list,mw,mh){var W=1,H=1;list.forEach(function(p){if(p.w>W)W=p.w;if(p.h>H)H=p.h});return Math.min(mw/W,mh/H)}
 
 var REP={'Plakar':1,'Komoda / cipelarnik':1,'TV komoda / polica':0,'Regal / biblioteka':0,'Police':1,'Radni sto':0,'Ormarić za kupatilo':0,'Vitrina / servant':0,'Garderober / hodnik':0};

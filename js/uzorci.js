@@ -54,8 +54,12 @@
       var p = el('span', 'uz-ploha'); p.style.backgroundImage = slika(m);
       veliki.appendChild(p); veliki.appendChild(opis(m));
     };
+    var zadnja = null;
     Array.prototype.forEach.call(s.options, function (o) {
       if (/^—/.test(o.text)) return;
+      var gl = o.parentNode && o.parentNode.tagName === 'OPTGROUP' ? o.parentNode.label : '';
+      if (gl && gl !== zadnja) { lista.appendChild(el('div', 'uz-grupa', gl)); }
+      zadnja = gl;
       var m = nadji(o.value), b = el('button', m ? 'uz-kom' : 'uz-kom uz-tekst'); b.type = 'button';
       if (m) { var p = el('i'); p.style.backgroundImage = slika(m); b.appendChild(p); }
       b.appendChild(el('span', '', m ? m.naziv : o.text));
