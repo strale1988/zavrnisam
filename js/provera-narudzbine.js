@@ -19,7 +19,8 @@
       if (!conf && !p.dataset.tip) return;                       /* prazan element koji još nije počet */
       if (kuh) return;                                          /* kuhinja se proverava po grupi zidova niže */
       if (!conf) add('err', '„' + title + '“ nije potvrđen.', p);
-      else items.problems.forEach(function (m) { if (m.indexOf(title + ': ') === 0) add('err', m, p); });
+      else { items.problems.forEach(function (m) { if (m.indexOf(title + ': ') === 0) add('err', m, p); });
+        (items.warnings || []).forEach(function (m) { if (m.indexOf(title + ': ') === 0) add('warn', m, p); }); }
     });
     /* kuhinje: po grupi zidova */
     ps.forEach(function (p, i) {

@@ -66,17 +66,17 @@ function sto(p,sc){
   return wrap(W,H,o,p.n)}
 
 /* lebdeće police: iste dužine/pomaci kao u Studiju (Studio/js/police.js, lbLay) */
-function lbLay(p){var b=p.lb,lt=b.lt||36,n=Math.max(1,Math.min(10,b.n||1)),W=p.w,H=n===1?lt:Math.max(p.h,lt*n),ras=b.ras||'lin',fac=[1,.7,.85,.55,.95,.65,.8,.6,.9,.75],bs=[],i,L,x;
+function lbLay(p){var b=p.lb,lt=b.lt||(b.dbl?36:18),n=Math.max(1,Math.min(10,b.n||1)),W=p.w,H=n===1?lt:Math.max(p.h,lt*n),ras=b.ras||'lin',fac=[1,.7,.85,.55,.95,.65,.8,.6,.9,.75],bs=[],i,L,x;
   function f5(v){return Math.round(v/5)*5}
   for(i=0;i<n;i++){L=W;x=0;
     if(n>1){if(ras==='kra')L=f5(W*(1-.45*i/(n-1)));else if(ras==='cik'){if(i%2){L=f5(W*.62);x=W-L}}
       else if(ras==='step'){L=f5(W*.55);x=f5(i*(W-L)/(n-1));if(x+L>W)x=W-L}else if(ras==='asi')L=f5(W*fac[i%10])}
     L=Math.max(250,Math.min(W,L));bs.push({l:L,x:x,y:n===1?0:Math.round(i*(H-lt)/(n-1))})}
-  return{lt:lt,H:H,W:W,bs:bs,lam:b.lam?1:0}}
+  return{lt:lt,dbl:b.dbl!=null?!!b.dbl:lt>=30,H:H,W:W,bs:bs,lam:b.lam?1:0}}
 function lebd(p,sc){var Y=lbLay(p),m=Y.lam?60:0,W=(Y.W+2*m)*sc,H=(Y.H+2*m)*sc,th=Math.max(2.4,Y.lt*sc),o='',i,pitch=45*sc,ns=Math.max(1,Math.floor((W+15*sc)/pitch)),cov=ns*30*sc+(ns-1)*15*sc,off=(W-cov)/2;
   if(Y.lam){o+=R(0,0,W,H,'fill="'+SOFT+'" '+TH);for(i=0;i<ns;i++)o+=R(off+i*pitch,0,30*sc,H,'fill="'+INK+'" opacity=".55"')}
   Y.bs.forEach(function(b){var x=(m+b.x)*sc,y=H-(m+b.y)*sc-th,w=b.l*sc;
-    o+=R(x,y,w,th,'fill="'+SUR+'" '+LN);if(Y.lt>=30)o+=L(x,y+th/2,x+w,y+th/2,'stroke="'+INK+'" stroke-width=".5" opacity=".45"');
+    o+=R(x,y,w,th,'fill="'+SUR+'" '+LN);if(Y.dbl)o+=L(x,y+th/2,x+w,y+th/2,'stroke="'+INK+'" stroke-width=".5" opacity=".45"');
     o+=R(x+w*.18,y+th,1.6,Math.max(2,th*.35),'fill="'+ACC+'" opacity=".0"')});
   o+=L(-3,-4,W+3,-4,'stroke="'+ACC+'" stroke-width="1.6" stroke-dasharray="3 2"');
   return wrap(W,H,o,p.n)}

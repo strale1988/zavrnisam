@@ -124,18 +124,18 @@
     {n:'Mozaik tri visine',g:'Zanimljivi dizajni',s:'tri kolone, svaka drugačije podeljena',w:1200,h:1200,d:250,pos:VS,l:{f:[[['prazno',0,200],['prazno',0,300],['prazno']],[['prazno',0,500],['prazno']],[['prazno',0,300],['prazno',0,300],['prazno']]]}},
     {n:'Kula i niša',g:'Zanimljivi dizajni',s:'uska kula sa policama, široka kolona od tri kockice',w:1200,h:1600,d:280,pos:VS,l:{w:[1,2],f:[[['police',7]],[['prazno',0,600],['prazno',0,400],['prazno']]]}},
     {n:'Mozaik sa policama',g:'Zanimljivi dizajni',s:'kockice i police u poljima, na zid',w:1200,h:1000,d:250,pos:VS,l:{f:[[['prazno',0,300],['police',1]],[['police',2]],[['prazno',0,500],['prazno']],[['prazno',0,300],['police',1]]]}},
-    {n:'Jedna lebdeća polica',g:'Lebdeće police',s:'daska bez stranica, skriveni nosači',w:800,h:36,d:200,pos:VS,lb:{n:1,ras:'lin',lt:36,lam:0}},
-    {n:'Duga lebdeća polica',g:'Lebdeće police',s:'jedna duga daska, za dnevnu sobu',w:1200,h:36,d:250,pos:VS,lb:{n:1,ras:'lin',lt:36,lam:0}},
-    {n:'Polica za kupatilo i hodnik',g:'Lebdeće police',s:'kratka tanka daska',w:600,h:18,d:150,pos:VS,lb:{n:1,ras:'lin',lt:18,lam:0}},
-    {n:'Dve lebdeće police',g:'Lebdeće police',s:'dve daske jedna iznad druge',w:800,h:400,d:200,pos:VS,lb:{n:2,ras:'lin',lt:36,lam:0}},
-    {n:'Tri lebdeće police',g:'Lebdeće police',s:'tri iste daske u nizu',w:900,h:900,d:200,pos:VS,lb:{n:3,ras:'lin',lt:36,lam:0}},
-    {n:'Tri police, kraće ka vrhu',g:'Lebdeće police',s:'svaka sledeća daska je kraća',w:1000,h:800,d:200,pos:VS,lb:{n:3,ras:'kra',lt:36,lam:0}},
-    {n:'Cik-cak police',g:'Lebdeće police',s:'četiri daske, naizmenično levo i desno',w:900,h:1000,d:200,pos:VS,lb:{n:4,ras:'cik',lt:36,lam:0}},
-    {n:'Stepenice naviše',g:'Lebdeće police',s:'četiri kratke daske penju se udesno',w:1000,h:1100,d:200,pos:VS,lb:{n:4,ras:'step',lt:36,lam:0}},
-    {n:'Pet polica različitih dužina',g:'Lebdeće police',s:'dekorativan raspored, uz levu ivicu',w:1000,h:1300,d:200,pos:VS,lb:{n:5,ras:'asi',lt:36,lam:0}},
-    {n:'Police na lamelama',g:'Lebdeće police',s:'četiri daske ispred rebraste pozadine',w:900,h:1100,d:200,pos:VS,lb:{n:4,ras:'asi',lt:36,lam:1}},
-    {n:'Cik-cak na lamelama',g:'Lebdeće police',s:'tri daske naizmenično, rebrasta pozadina',w:700,h:800,d:200,pos:VS,lb:{n:3,ras:'cik',lt:36,lam:1}},
-    {n:'Dugačke police iznad kreveta',g:'Lebdeće police',s:'dve duge daske, mirna linija',w:1800,h:300,d:200,pos:VS,lb:{n:2,ras:'lin',lt:36,lam:0}},
+    {n:'Jedna lebdeća polica',g:'Lebdeće police',s:'daska bez stranica, skriveni nosači',w:800,h:36,d:200,pos:VS,lb:{n:1,ras:'lin',dbl:1,lam:0}},
+    {n:'Duga lebdeća polica',g:'Lebdeće police',s:'jedna duga daska, za dnevnu sobu',w:1200,h:36,d:250,pos:VS,lb:{n:1,ras:'lin',dbl:1,lam:0}},
+    {n:'Polica za kupatilo i hodnik',g:'Lebdeće police',s:'kratka tanka daska',w:600,h:18,d:150,pos:VS,lb:{n:1,ras:'lin',dbl:0,lam:0}},
+    {n:'Dve lebdeće police',g:'Lebdeće police',s:'dve daske jedna iznad druge',w:800,h:400,d:200,pos:VS,lb:{n:2,ras:'lin',dbl:1,lam:0}},
+    {n:'Tri lebdeće police',g:'Lebdeće police',s:'tri iste daske u nizu',w:900,h:900,d:200,pos:VS,lb:{n:3,ras:'lin',dbl:1,lam:0}},
+    {n:'Tri police, kraće ka vrhu',g:'Lebdeće police',s:'svaka sledeća daska je kraća',w:1000,h:800,d:200,pos:VS,lb:{n:3,ras:'kra',dbl:1,lam:0}},
+    {n:'Cik-cak police',g:'Lebdeće police',s:'četiri daske, naizmenično levo i desno',w:900,h:1000,d:200,pos:VS,lb:{n:4,ras:'cik',dbl:1,lam:0}},
+    {n:'Stepenice naviše',g:'Lebdeće police',s:'četiri kratke daske penju se udesno',w:1000,h:1100,d:200,pos:VS,lb:{n:4,ras:'step',dbl:1,lam:0}},
+    {n:'Pet polica različitih dužina',g:'Lebdeće police',s:'dekorativan raspored, uz levu ivicu',w:1000,h:1300,d:200,pos:VS,lb:{n:5,ras:'asi',dbl:1,lam:0}},
+    {n:'Police na lamelama',g:'Lebdeće police',s:'četiri daske ispred rebraste pozadine',w:900,h:1100,d:200,pos:VS,lb:{n:4,ras:'asi',dbl:1,lam:1}},
+    {n:'Cik-cak na lamelama',g:'Lebdeće police',s:'tri daske naizmenično, rebrasta pozadina',w:700,h:800,d:200,pos:VS,lb:{n:3,ras:'cik',dbl:1,lam:1}},
+    {n:'Dugačke police iznad kreveta',g:'Lebdeće police',s:'dve duge daske, mirna linija',w:1800,h:300,d:200,pos:VS,lb:{n:2,ras:'lin',dbl:1,lam:0}},
     {n:'Stepenice',g:'Mozaik i spojeni okviri',s:'šest kutija, silueta stepenica',w:900,h:900,d:250,pos:VS,mz:{m:['X..', 'XX.', 'XXX']}},
     {n:'Krst',g:'Mozaik i spojeni okviri',s:'pet kutija u obliku krsta',w:900,h:900,d:250,pos:VS,mz:{m:['.X.', 'XXX', '.X.']}},
     {n:'Veliko L',g:'Mozaik i spojeni okviri',s:'pet kutija u obliku slova L',w:900,h:900,d:250,pos:VS,mz:{m:['XXX', 'X..', 'X..']}},
@@ -202,6 +202,8 @@
    {n:'Ormar za obuću i jakne',s:'police za cipele dole, šipka gore',w:800,h:2000,d:550,pos:SK,sk:100,l:{f:[[['sipka'],['police',3,600]]],d:[{od:0,m:2}]}},
    {n:'Zidni panel sa policom',s:'viseća polica za ključeve i poštu',w:800,h:200,d:150,pos:VS,l:{f:[[['prazno']]]}}]};
  window.ZS_PRESETI=PRE;
+ function bMM(v){var m=String(v||'').match(/^\s*(\d+)/);return m?+m[1]:18}
+ window.zsBoardMM=bMM;
  window.zsPlain=function(p){var k=p.dataset.kind;return k==='sto'||k==='lebd'||k==='moz'};
  function esc2(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  function tipCards(){return TIPS.map(function(t){return '<button type="button" class="tipcard" role="radio" aria-checked="false" data-tip="'+esc2(t.v)+'"><span class="pimg">'+(window.ZSSlike?(t.v==='Kuhinja'?ZSSlike.kuhinja():ZSSlike.tip(t.v)):'')+'</span><strong>'+t.t+'</strong></button>'}).join('')}
@@ -224,8 +226,14 @@
    function setKind(kd){var isKuh=panel.dataset.tip==='Kuhinja';panel.setAttribute('data-kind',kd);sto.hidden=kd!=='sto';lbf.hidden=kd!=='lebd';mzf.hidden=kd!=='moz';
      panel.querySelectorAll('[data-cab],[data-cabonly]').forEach(function(e){e.hidden=!!kd||isKuh});drawKind()}
    function mmv(k){var v=parseFloat(String(q(k).value||'').replace(',','.'));return isNaN(v)?0:v*(unit()==='cm'?10:1)}
-   function drawKind(){if(!window.ZSSlike)return;var kd=panel.dataset.kind,box,p;
-     if(kd==='lebd'){box=panel.querySelector('[data-lb-draw]');p={n:'',w:mmv('width')||800,h:mmv('height')||36,d:mmv('depth')||200,pos:VS,lb:{n:+q('lb_n').value||1,ras:q('lb_ras').value,lt:+q('lb_lt').value||36,lam:+q('lb_lam').value||0}};
+   /* jedna debljina ploče za ceo element: 18 / 16 / 25 mm; „Ne znam, predložite“ = 18. Polica je 1× ili 2× ta debljina. */
+   function boardMM(){return window.zsBoardMM((q('board')||{}).value)}
+   function lbThick(){return boardMM()*(+q('lb_dbl').value===1?2:1)}
+   function syncLb(){var sel=q('lb_dbl');if(!sel)return;var b=boardMM(),o=sel.options;
+     o[0].textContent='Dve lepljene ploče ('+2*b+' mm, masivniji izgled)';o[1].textContent='Jedna ploča ('+b+' mm)';
+     if(panel.dataset.kind==='lebd'&&(+q('lb_n').value||1)===1){var hv=conv(lbThick()),hf=q('height');if(hf&&hf.value!==hv){hf.value=hv;ev(hf,'input')}}}
+   function drawKind(){if(panel.dataset.kind==='lebd')syncLb();if(!window.ZSSlike)return;var kd=panel.dataset.kind,box,p;
+     if(kd==='lebd'){box=panel.querySelector('[data-lb-draw]');p={n:'',w:mmv('width')||800,h:mmv('height')||36,d:mmv('depth')||200,pos:VS,lb:{n:+q('lb_n').value||1,ras:q('lb_ras').value,lt:lbThick(),lam:+q('lb_lam').value||0}};
        if(box)box.innerHTML=ZSSlike.preset(p,Math.min(260/(p.w+120),190/(p.h+120)))}
      else if(kd==='moz'){box=panel.querySelector('[data-mz-draw]');var b=(PRE[panel.dataset.tip]||[])[+panel.dataset.pi];
        if(box&&b&&b.mz){p={n:'',w:mmv('width')||b.w,h:mmv('height')||b.h,d:mmv('depth')||b.d,pos:VS,mz:b.mz};box.innerHTML=ZSSlike.preset(p,Math.min(260/p.w,190/p.h))}}}
@@ -257,9 +265,9 @@
      if(tip==='Kuhinja'&&window.ZSKuhinja){var kn=ZSKuhinja.pick(panel,i);if(kn===null){panel.dataset.pi='';renderPresets();return}panel.dataset.preset=i>=0?kn:'';setName('Kuhinja');if(window.ZSOblik)ZSOblik.rename(panel);ev(panel,'change');return}
      if(tip!=='Radni sto')setKind(!p?'':p.lb?'lebd':p.mz?'moz':'');
      if(!p){panel.dataset.preset='';if(window.ZSRaspored)ZSRaspored.reset(panel);return}
-     setVal('width',conv(p.w));setVal('height',conv(p.h));setVal('depth',conv(p.d));setVal('board','18 mm (standard)');setVal('push','Sa ručicama');
+     setVal('width',conv(p.w));setVal('height',conv(p.h));setVal('depth',conv(p.d));setVal('push','Sa ručicama');
      if(cab){setVal('position',p.pos||SK);setVal('sokla',p.sk?conv(p.sk):'')}
-     if(p.lb){setVal('lb_n',String(p.lb.n));setVal('lb_ras',p.lb.ras);setVal('lb_lt',String(p.lb.lt));setVal('lb_lam',String(p.lb.lam))}
+     if(p.lb){setVal('lb_n',String(p.lb.n));setVal('lb_ras',p.lb.ras);setVal('lb_dbl',String(p.lb.dbl));setVal('lb_lam',String(p.lb.lam))}
      if(!cab){setVal('sto_kon',p.sto.kon);var cb=q('sto_pojas');cb.checked=!!p.sto.pojas;ev(cb,'change')}
      panel.dataset.preset=p.n;
      if(cab&&!p.lb&&!p.mz&&window.ZSRaspored)ZSRaspored.setPreset(panel,p.l);else if(cab&&window.ZSRaspored)ZSRaspored.reset(panel);
@@ -341,13 +349,13 @@
  function toMM(d){var k=d.dimenzije.jedinica==='cm'?10:1;return{w:d.dimenzije.sirina*k,h:d.dimenzije.visina*k,d:d.dimenzije.dubina*k}}
  function specOf(d){var m=toMM(d),p={n:d.naziv,w:m.w,h:m.h,d:m.d,pos:d.kako_stoji||'',sk:d.visina_sokle_mm||0};
    if(d.sto){p.sto={kon:d.sto.konstrukcija,pojas:d.sto.pojas};return p}
-   if(d.lebdeca){p.lb={n:d.lebdeca.broj,ras:d.lebdeca.raspored,lt:d.lebdeca.debljina_mm,lam:d.lebdeca.lamele?1:0};return p}
+   if(d.lebdeca){p.lb={n:d.lebdeca.broj,ras:d.lebdeca.raspored,lt:d.lebdeca.debljina_mm,dbl:(d.lebdeca.lepljena!=null?d.lebdeca.lepljena:d.lebdeca.debljina_mm>=30)?1:0,lam:d.lebdeca.lamele?1:0};return p}
    if(d.mozaik){p.mz={m:d.mozaik.sema,cr:d.mozaik.sirine,rr:d.mozaik.visine};return p}
    var R=d.raspored;
    if(R&&R.polja)p.l={f:R.polja.map(function(f){return f.delovi.map(function(q){return q.tip==='prazno'?['prazno']:[q.tip,q.n||1,q.visina_mm||0]})}),d:(R.vrata||[]).map(function(v){return{od:v.od,'do':v['do'],m:v.krila}}),kl:R.klizna?R.klizna.krila:0};
    return p}
  window.zsThumb=function(d,mw,mh){if(d&&d.kuhinja&&d.kuhinja.raspored&&window.ZSKuhinja)return ZSKuhinja.thumb(d.kuhinja.raspored,mw||150,mh||120);if(!window.ZSSlike||!d||!d.dimenzije)return '';try{var p=specOf(d);return ZSSlike.preset(p,ZSSlike.fit([p],mw||150,mh||120))}catch(e){return ''}};
- window.zsSummary=function(d){if(d.lebdeca)return d.lebdeca.broj+(d.lebdeca.broj===1?' polica':' polica')+', '+d.lebdeca.debljina_mm+' mm'+(d.lebdeca.lamele?', lamele':'');if(d.mozaik)return d.mozaik.sema.join('').split('X').length-1+' kutija';if(d.sto)return d.sto.konstrukcija==='ploce'?'Bočne ploče':'Noge'+(d.sto.pojas?' sa pojasom':' bez pojasa');
+ window.zsSummary=function(d){if(d.lebdeca)return d.lebdeca.broj+(d.lebdeca.broj===1?' polica':' polica')+', '+d.lebdeca.debljina_mm+' mm'+(d.lebdeca.lepljena?' (2 lepljene)':'')+(d.lebdeca.lamele?', lamele':'');if(d.mozaik)return d.mozaik.sema.join('').split('X').length-1+' kutija';if(d.sto)return d.sto.konstrukcija==='ploce'?'Bočne ploče':'Noge'+(d.sto.pojas?' sa pojasom':' bez pojasa');
    var L=[[d.broj_polja,'polja'],[d.broj_polica,'polica'],[d.broj_fioka,'fioka'],[d.broj_vrata,'vrata'],[d.broj_klizna,'kliznih krila'],[d.broj_sipki,'šipki']].filter(function(x){return x[0]>0}).map(function(x){return x[0]+' '+x[1]});return L.join(', ')};
  function fmtN(v){return String(Math.round(v*100)/100).replace('.',',')}
  /* detalji elementa (isti kao nekadašnji pregled): koristi ih lista elemenata */
@@ -369,7 +377,7 @@
         else if(KR.ugao&&KR.ugao.strana)rows.appendChild(row('Ugaoni (L) element','na '+(KR.ugao.strana==='levo'?'levom':'desnom')+' kraju zida'));
         if(d.kuhinja.aparati&&d.kuhinja.aparati.length)rows.appendChild(row('Aparati',d.kuhinja.aparati.join(', ')))}
       if(!d.sto&&!d.lebdeca&&!d.mozaik)rows.appendChild(row('Raspored',L.length?L.join(', '):'—'));
-      if(d.lebdeca)rows.appendChild(row('Lebdeće police',d.lebdeca.broj+' kom, debljina '+d.lebdeca.debljina_mm+' mm, raspored: '+({lin:'iste dužine',kra:'kraće ka vrhu',cik:'cik-cak',step:'stepenice',asi:'različite dužine'}[d.lebdeca.raspored]||d.lebdeca.raspored)+(d.lebdeca.lamele?', sa lamelama':'')));
+      if(d.lebdeca)rows.appendChild(row('Lebdeće police',d.lebdeca.broj+' kom, debljina '+d.lebdeca.debljina_mm+' mm'+(d.lebdeca.lepljena?' (dve lepljene ploče od '+d.lebdeca.debljina_mm/2+' mm)':' (jedna ploča)')+', raspored: '+({lin:'iste dužine',kra:'kraće ka vrhu',cik:'cik-cak',step:'stepenice',asi:'različite dužine'}[d.lebdeca.raspored]||d.lebdeca.raspored)+(d.lebdeca.lamele?', sa lamelama':'')));
       if(d.dekor)rows.appendChild(row('Dekor',d.dekor));
       if(d.ploca_opis)rows.appendChild(row(d.tip==='Kuhinja'?'Radna ploča':'Gornja ploča',d.ploca_opis));
       if(d.klizaci)rows.appendChild(row('Klizači za fioke',KLIZ[d.klizaci]));
@@ -426,7 +434,7 @@
     '<label data-ph="3">Debljina ploče (dekor potvrdite uživo u radnji)<select data-field="board" name="item_'+n+'_board"><option>18 mm (standard)</option><option>16 mm</option><option>25 mm</option><option>Ne znam, predložite</option></select></label>'+
     '<label data-soklaf data-ph="3" hidden><span class="lt">Visina sokle / nogica (<span data-sunit>mm</span>)</span><input data-field="sokla" name="item_'+n+'_sokla" type="number" inputmode="decimal" min="0" step="any" placeholder="50"><span class="fe"></span></label>'+
     '<fieldset class="fs wide" data-sto data-ph="3" hidden><legend>Konstrukcija stola</legend><div class="sto-wrap"><div class="sto-draw" data-sto-draw></div><div class="sto-opt"><label>Oslonac<select data-field="sto_kon" name="item_'+n+'_sto_kon"><option value="noge">Noge (radni, pisaći sto)</option><option value="ploce">Bočne ploče (trpezarijski sto)</option></select></label><label class="chk" data-sto-pojas><input type="checkbox" data-field="sto_pojas" name="item_'+n+'_sto_pojas" checked> Pojas (okvir) ispod ploče</label><fieldset class="chips" style="border:0;padding:0;margin:8px 0 0"><legend>Dodatno za sto</legend><label><input type="checkbox" data-field="extra" name="item_'+n+'_extra" value="Rupa za kablove"> Rupa za kablove</label><label><input type="checkbox" data-field="extra" name="item_'+n+'_extra" value="Fioka ispod ploče"> Fioka ispod ploče</label><label><input type="checkbox" data-field="extra" name="item_'+n+'_extra" value="Zaštitna ploča pozadi"> Zaštitna ploča pozadi</label></fieldset><p class="note" style="margin:8px 0 0">Crtež je shema, mere ploče su one koje ste upisali iznad. Dodatke ćemo ubaciti pri crtanju.</p></div></div></fieldset>'+
-    '<fieldset class="fs wide" data-lbf data-ph="3" hidden><legend>Lebdeće police</legend><div class="sto-wrap"><div class="sto-draw" data-lb-draw style="max-width:300px"></div><div class="sto-opt"><label>Broj polica<select data-field="lb_n" name="item_'+n+'_lb_n">'+[1,2,3,4,5,6,7,8,9,10].map(function(k){return '<option value="'+k+'">'+k+'</option>'}).join('')+'</select></label><label>Raspored<select data-field="lb_ras" name="item_'+n+'_lb_ras"><option value="lin">Iste dužine, jedna iznad druge</option><option value="kra">Sve kraće ka vrhu</option><option value="cik">Cik-cak: naizmenično levo i desno</option><option value="step">Stepenice naviše udesno</option><option value="asi">Različite dužine, uz levu ivicu</option></select></label><label>Debljina police<select data-field="lb_lt" name="item_'+n+'_lb_lt"><option value="36">36 mm (dve lepljene ploče, masivniji izgled)</option><option value="18">18 mm (jedna ploča)</option></select></label><label>Rebrasta pozadina (panel sa lamelama)<select data-field="lb_lam" name="item_'+n+'_lb_lam"><option value="0">Ne</option><option value="1">Da</option></select></label><p class="note" style="margin:8px 0 0">Police vise na skrivenim nosačima, bez vidljivih šrafova. Širina je dužina najduže police, visina je cela grupa (za jednu policu ostavite debljinu). Panel sa lamelama je malo širi i viši od polica.</p></div></div></fieldset>'+
+    '<fieldset class="fs wide" data-lbf data-ph="3" hidden><legend>Lebdeće police</legend><div class="sto-wrap"><div class="sto-draw" data-lb-draw style="max-width:300px"></div><div class="sto-opt"><label>Broj polica<select data-field="lb_n" name="item_'+n+'_lb_n">'+[1,2,3,4,5,6,7,8,9,10].map(function(k){return '<option value="'+k+'">'+k+'</option>'}).join('')+'</select></label><label>Raspored<select data-field="lb_ras" name="item_'+n+'_lb_ras"><option value="lin">Iste dužine, jedna iznad druge</option><option value="kra">Sve kraće ka vrhu</option><option value="cik">Cik-cak: naizmenično levo i desno</option><option value="step">Stepenice naviše udesno</option><option value="asi">Različite dužine, uz levu ivicu</option></select></label><label>Izvedba police<select data-field="lb_dbl" name="item_'+n+'_lb_dbl"><option value="1">Dve lepljene ploče (masivniji izgled)</option><option value="0">Jedna ploča</option></select></label><label>Rebrasta pozadina (panel sa lamelama)<select data-field="lb_lam" name="item_'+n+'_lb_lam"><option value="0">Ne</option><option value="1">Da</option></select></label><p class="note" style="margin:8px 0 0">Debljina police se računa od debljine ploče koju ste izabrali iznad: jedna ploča ili dve zalepljene. Police vise na skrivenim nosačima, bez vidljivih šrafova. Širina je dužina najduže police, visina je cela grupa (za jednu policu visina je debljina police i upisuje se sama). Panel sa lamelama je malo širi i viši od polica.</p></div></div></fieldset>'+
     '<fieldset class="fs wide" data-mzf data-ph="3" hidden><legend>Mozaik okvira</legend><div class="sto-wrap"><div class="sto-draw" data-mz-draw style="max-width:300px"></div><div class="sto-opt"><p class="note" style="margin:0">Kutije dele zajedničke zidove i kače se na zid kao jedan komad. Mere iznad su spoljašnje mere cele grupe, kutije se razmeravaju srazmerno. Za drugačiji oblik izaberite drugi model iznad ili nam opišite svoj u napomeni.</p></div></div></fieldset>'+
     '<fieldset class="fs wide" data-cab data-ph="4"><legend>Raspored elementa, obavezno</legend><p class="note" style="margin:0 0 10px">Mere ste već upisali, pa na crtežu fronta složite raspored: polja (vertikalne pregrade), police, fioke, šipku i vrata. Ništa ne morate da brojite, brojevi se računaju sami i od njih se računa konačna cena.</p><div data-rsp-host></div><div class="cnt-grid" style="margin-top:14px">'+
     '<label hidden data-derived><span class="lt">Vertikalna polja (pregrade)<i class="rq">*</i></span><input data-field="n_polja" name="item_'+n+'_n_polja" type="number" inputmode="numeric" min="1" max="12" step="1" placeholder="1"><span class="fe"></span></label>'+
@@ -486,7 +494,7 @@
  add.addEventListener('click',function(){create();try{step2.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}});
  create();
  window.zsCollectItems=function(){
-   var output=[],data=[],hasUrgent=false,problems=[];
+   var output=[],data=[],hasUrgent=false,problems=[],warnings=[];
    panels.querySelectorAll('.item-panel').forEach(function(panel,i){
      var get=function(k){var x=panel.querySelector('[data-field="'+k+'"]');return x?String(x.value||'').trim():''};
      var num=function(k){var v=parseFloat(get(k).replace(',','.'));return isNaN(v)?0:v};
@@ -507,7 +515,7 @@
      var side='',kuh=null,sokOn=get('position')==='Na podu, sa soklom'||get('position')==='Na nogicama',sokV=sokOn&&num('sokla')>0?num('sokla'):0,isSto=panel.dataset.kind==='sto',stoPojas=!!(panel.querySelector('[data-field="sto_pojas"]')||{}).checked;
      if(get('type')==='Kuhinja'){var KR=window.ZSKuhinja?ZSKuhinja.json(panel):null,KM=window.ZSKuhinja?ZSKuhinja.misc(panel):null,kmul=unit==='cm'?10:1;kuh={oblik:KM&&KM.zid==='treci'?'U':(KM&&(KM.zid==='prvi'||KM.zid==='drugi'||KM.ugao)?'L':'Ravna'),zidovi_mm:[Math.round(w*kmul)],aparati:KM?KM.aparati:[],raspored:KR};
        var OB=window.ZSOblik?ZSOblik.info(panel):null;if(OB){kuh.oblik=OB.oblik;kuh.format=3;kuh.zid_redni=OB.redni;kuh.zidova=OB.od;kuh.uglovi_deg=OB.uglovi;if(OB.ostrvo)kuh.ostrvo=OB.ostrvo;kuh.ugao_prema_prethodnom_deg=OB.prethodni;kuh.ugao_prema_sledecem_deg=OB.sledeci}}
-     var bits=['ELEMENT '+(i+1)+': '+title,'Tip: '+get('type'),'Gotov model: '+(panel.dataset.preset||'po sopstvenoj meri'),'Dimenzije: '+dims,(isSto?'Konstrukcija: '+(get('sto_kon')==='ploce'?'bočne ploče':'noge'+(stoPojas?' sa pojasom':' bez pojasa')):panel.dataset.kind==='lebd'?'Lebdeće police: '+get('lb_n')+' kom, raspored '+get('lb_ras')+', debljina '+get('lb_lt')+' mm'+(get('lb_lam')==='1'?', sa lamelama':''):panel.dataset.kind==='moz'?'Mozaik okvira: '+(panel.dataset.preset||''):'Kako stoji: '+get('position')),'Visina sokle / nogica: '+(sokV?sokV+' '+unit:'nije navedeno'),'Debljina ploče: '+get('board'),'Sadržaj: polja '+C.polja+', polica '+C.police+', fioka '+C.fioke+', vrata '+C.vrata+', kliznih '+C.klizna+', ogledala '+C.ogledala+', staklenih '+C.staklena+', izvlačnih '+C.izvlacni+', šipki '+C.sipke+', LED '+C.led+', ručke: '+(push?C.push+' otvaranja bez ručice':'sva otvaranja sa ručicama'),'Dodatno: '+(extras.join(', ')||'nije navedeno'),'Opis i želje: '+(description||'nije navedeno'),'Komentar / napomena: '+(comment||'nije navedeno')];
+     var bits=['ELEMENT '+(i+1)+': '+title,'Tip: '+get('type'),'Gotov model: '+(panel.dataset.preset||'po sopstvenoj meri'),'Dimenzije: '+dims,(isSto?'Konstrukcija: '+(get('sto_kon')==='ploce'?'bočne ploče':'noge'+(stoPojas?' sa pojasom':' bez pojasa')):panel.dataset.kind==='lebd'?'Lebdeće police: '+get('lb_n')+' kom, raspored '+get('lb_ras')+', debljina police '+(bMM(get('board'))*(get('lb_dbl')==='1'?2:1))+' mm ('+(get('lb_dbl')==='1'?'dve lepljene ploče':'jedna ploča')+')'+(get('lb_lam')==='1'?', sa lamelama':''):panel.dataset.kind==='moz'?'Mozaik okvira: '+(panel.dataset.preset||''):'Kako stoji: '+get('position')),'Visina sokle / nogica: '+(sokV?sokV+' '+unit:'nije navedeno'),'Debljina ploče: '+get('board'),'Sadržaj: polja '+C.polja+', polica '+C.police+', fioka '+C.fioke+', vrata '+C.vrata+', kliznih '+C.klizna+', ogledala '+C.ogledala+', staklenih '+C.staklena+', izvlačnih '+C.izvlacni+', šipki '+C.sipke+', LED '+C.led+', ručke: '+(push?C.push+' otvaranja bez ručice':'sva otvaranja sa ručicama'),'Dodatno: '+(extras.join(', ')||'nije navedeno'),'Opis i želje: '+(description||'nije navedeno'),'Komentar / napomena: '+(comment||'nije navedeno')];
      if(kuh&&kuh.zid_redni&&kuh.zidova>1)bits.splice(2,0,'Oblik kuhinje: '+kuh.oblik+', zid '+kuh.zid_redni+' od '+kuh.zidova+(kuh.uglovi_deg&&kuh.uglovi_deg.length?', uglovi između zidova: '+kuh.uglovi_deg.join('°, ')+'°':''));
      if(kuh&&kuh.ostrvo){var KO2=kuh.ostrvo;bits.splice(3,0,'Ostrvo u kuhinji: dužina '+KO2.duzina_mm+' mm'+(KO2.dubina_mm?', dubina '+KO2.dubina_mm+' mm':'')+(KO2.sedenje?', sedenje (prepust '+KO2.prepust_mm+' mm)':', bez sedenja')+', sudopera '+(KO2.sudopera?'da':'ne')+', ploča '+(KO2.ploca?'da':'ne')+(KO2.ploca?', napa '+(KO2.napa?'da':'ne'):'')+', sudomašina '+(KO2.sudomasina?'da':'ne')+', gornji red '+(KO2.gornji_red?'da':'ne')+(KO2.prolaz_mm?', prolaz '+KO2.prolaz_mm+' mm':'')+(KO2.oblik==='poluostrvo'?', poluostrvo uz zid '+KO2.poluostrvo_zid+' ('+KO2.poluostrvo_kraj+' kraj)':'')+(KO2.zadnja_strana&&KO2.zadnja_strana!=='panel'?', zadnja strana: '+({vrata:'vrata sa obe strane',police:'otvorene police',otvoreno:'otvoreno'}[KO2.zadnja_strana]||KO2.zadnja_strana):'')+(KO2.bocne_strane==='police'?', bočne otvorene police':'')+(KO2.napomena?', napomena: '+KO2.napomena:''))}
      if(KL)bits.push('Klizači za fioke: '+KLIZ[KL]);
@@ -521,13 +529,14 @@
      output.push(bits.join('\n'));
      var cnt=function(feat,k){return features.indexOf(feat)>-1&&num(k)>0?Math.round(num(k)):null};
      var rowObj={redni_broj:i+1,naziv:title,tip:get('type'),dimenzije:{sirina:w||null,visina:h||null,dubina:d||null,jedinica:unit},kako_stoji:get('position'),visina_sokle_mm:sokV?Math.round(sokV*(unit==='cm'?10:1)*10)/10:null,debljina_ploce:get('board'),sadrzi:features,dodatno:extras,opis:description,komentar:comment,broj_polica:C.police,broj_fioka:C.fioke,broj_vrata:C.vrata,broj_klizna:C.klizna,broj_ogledala:C.ogledala,broj_izvlacni:C.izvlacni,broj_staklena:C.staklena,broj_polja:C.polja,broj_sipki:C.sipke,broj_led:C.led,broj_push:C.push||0,klizaci:KL,dno_fioke:DN,sarke:SR,radna_ploca:PL.kuh?PL.v:'',gornja_ploca:PL.kuh?'':PL.v,ploca_opis:PL.tekst,dekor_korpus:DK.korpus,dekor_front:DK.front,dekor_unutra:DK.unutra,dekor_fioke:DK.fioke,dekor_ledja:DK.ledja,raspored:RS,raspored_nepotvrdjen:isK?!(kuh&&kuh.raspored):(!!window.ZSRaspored&&!window.zsPlain(panel)&&!RS),preset:panel.dataset.preset||'',sto:isSto?{konstrukcija:get('sto_kon')==='ploce'?'ploce':'noge',pojas:get('sto_kon')==='ploce'?false:stoPojas}:null,otvaranje:push?'Bez ručica (push)':'Sa ručicama',strana_sarki:features.indexOf('Vrata na šarke')>-1?side:'',kuhinja:kuh};
-     if(panel.dataset.kind==='lebd')rowObj.lebdeca={broj:+get('lb_n')||1,raspored:get('lb_ras')||'lin',debljina_mm:+get('lb_lt')||36,lamele:get('lb_lam')==='1'};
+     if(panel.dataset.kind==='lebd')rowObj.lebdeca={broj:+get('lb_n')||1,raspored:get('lb_ras')||'lin',lepljena:get('lb_dbl')==='1',ploca_mm:bMM(get('board')),debljina_mm:bMM(get('board'))*(get('lb_dbl')==='1'?2:1),lamele:get('lb_lam')==='1'};
      if(panel.dataset.kind==='moz'){var mzp=(PRE[panel.dataset.tip]||[])[+panel.dataset.pi];if(mzp&&mzp.mz)rowObj.mozaik={sema:mzp.mz.m.slice(),sirine:mzp.mz.cr||null,visine:mzp.mz.rr||null}}
      if(!rowObj.raspored_nepotvrdjen)delete rowObj.raspored_nepotvrdjen;
      if(DK.tekst)rowObj.dekor=DK.tekst;
+      if(window.ZSSmisao){var sm=ZSSmisao.proveri(rowObj);sm.err.forEach(function(m){problems.push(title+': '+m)});sm.warn.forEach(function(m){warnings.push(title+': '+m)})}
       data.push(rowObj);
    });
-   return {text:output.join('\n\n--------------------\n\n'),data:data,problems:problems,urgent:hasUrgent,count:output.length};
+   return {text:output.join('\n\n--------------------\n\n'),data:data,problems:problems,warnings:warnings,urgent:hasUrgent,count:output.length};
  };
 })();
 
@@ -713,6 +722,7 @@ function sendOnline(payload){
       if(!r.ok){
         if(r.greska==='duplikat'){if(!autoPreimenuj(r.duplikati,r.postojeci))dupFail(r.duplikati,r.postojeci);return null}
         if(r.greska==='limit'){qs('err').textContent=r.poruka||'Previše narudžbina. Pokušajte kasnije ili pišite na zavrnisam@gmail.com.';return null}
+        if(r.greska==='smisao'||r.greska==='podaci'){qs('err').textContent=(r.poruke&&r.poruke.length?r.poruke.join(' '):(r.poruka||'Proverite unete podatke.'));return null}
         throw new Error(r.greska||'greska')}
       stage='fajl';
       /* lokacija u oblaku ide u sam fajl: lokalni folder u studiju dobija isti broj narudžbine */

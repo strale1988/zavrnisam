@@ -43,6 +43,13 @@
   }
 
   var DELOVI = [['dk_korpus', 'Korpus'], ['dk_front', 'Frontovi'], ['dk_unutra', 'Police'], ['dk_fioke', 'Kutije fioka'], ['dk_ledja', 'Leđa'], ['ploca', 'Radna / gornja ploča']];
+  /* nazivi delova zavise od vrste komada: lebdeće police imaju police i (uz lamele) panel, mozaik samo okvire */
+  var naziv = function (panel, d) {
+    var k = panel.getAttribute('data-kind') || '';
+    if (k === 'lebd') { if (d[0] === 'dk_korpus') return 'Police'; if (d[0] === 'dk_unutra') return 'Panel sa lamelama'; }
+    if (k === 'moz' && d[0] === 'dk_korpus') return 'Mozaik';
+    return d[1];
+  };
   var polje = function (panel, k) { return panel.querySelector('[data-field="' + k + '"]'); };
 
   /* jedan birač: prikaz izabranog dekora + svi dekori; klik bira (bez promene prikaza na hover) */
@@ -92,14 +99,14 @@
       var delovi = DELOVI.slice(0, 5).filter(function (d) { return !polje(panel, d[0]).parentNode.hidden; });
       var akt = delovi.filter(function (d) { return d[0] === host.dataset.deo; })[0] || delovi[0];
       host.dataset.deo = akt[0];
-      var potpis = akt[0] + '|' + delovi.map(function (d) { return d[0] + '=' + polje(panel, d[0]).value; }).join('|');
+      var potpis = akt[0] + '|' + polje(panel, akt[0]).options.length + '|' + (panel.getAttribute('data-kind') || '') + '|' + delovi.map(function (d) { return d[0] + '=' + polje(panel, d[0]).value; }).join('|');
       crtaj(host, potpis, function () {
         var tabs = el('div', 'uz-tabovi');
         delovi.forEach(function (d) {
           var s = polje(panel, d[0]), m = dekor(panel, s, s.value), b = el('button', 'uz-tab'); b.type = 'button';
           b.setAttribute('aria-pressed', String(d[0] === akt[0]));
           var i = el('i'); if (m) i.style.backgroundImage = slika(m); b.appendChild(i);
-          var t = el('span'); t.appendChild(el('b', '', d[1]));
+          var t = el('span'); t.appendChild(el('b', '', naziv(panel, d)));
           t.appendChild(el('small', '', m ? m.naziv : (s.value ? s.options[s.selectedIndex].text : 'izaberite')));
           b.appendChild(t);
           b.addEventListener('click', function () { host.dataset.deo = d[0]; osvezi(panel); });
