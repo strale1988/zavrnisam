@@ -1596,3 +1596,23 @@ html.gal-open{overflow:hidden}
 .kh-dkbox>.rsp-st,.kh-dkbox>.rsp-hint{grid-column:1/-1;margin:0}
 .rsp-tool{cursor:pointer}.rsp-tool.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .rsp svg.tool{cursor:crosshair}.rsp svg .gd{stroke:var(--yellow);stroke-width:2.5;stroke-dasharray:7 5;vector-effect:non-scaling-stroke;pointer-events:none}
+
+/* ===== vrsta ručke: kartice sa ikonom (šipka, gombica, školjka, G / J / C profil) ===== */
+.rsp-ht{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px;margin:6px 0 0}
+.rsp-ht .ht-c{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px 7px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-size:.8rem;text-align:center;margin:0;background:#fff;position:relative}
+.rsp-ht .ht-c input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.rsp-ht .ht-c.on{border-color:var(--accent);background:rgba(0,88,163,.08)}
+.rsp-ht .ht-c:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.rsp-ht .ht-c b{font-weight:600;line-height:1.15}.rsp-ht .ht-c small{color:var(--muted,#5b6472);font-size:.72rem}
+.ht-ic{display:block;max-width:100%;height:auto}
+.ht-box{margin-top:6px}.ht-op{margin:6px 0 4px}.ht-b select{max-width:100%}
+.hprof{stroke:#18314F;stroke-width:1.5;vector-effect:non-scaling-stroke;pointer-events:none}
+.hknob{stroke:#18314F;stroke-width:1.5;vector-effect:non-scaling-stroke;pointer-events:none}
+.hshell{fill:#18314F;fill-opacity:.8;stroke:none;pointer-events:none}
+.pcard:disabled{opacity:.55;cursor:default}.pcard:disabled:hover{border-color:var(--line)}.pcard .pno{color:#a11;font-weight:600}
+
+/* t.2: izabrani dekor ima okvir i kvačicu */
+.uz .uz-kom[aria-pressed="true"]{position:relative;outline:2px solid #d9691f}
+.uz-kom[aria-pressed="true"]::after{content:"✓";position:absolute;top:2px;right:4px;background:#d9691f;color:#fff;border-radius:50%;width:18px;height:18px;line-height:18px;text-align:center;font-weight:700}
+.uz-ploca:not(:has(.bad)){display:none}
+.uz-alat{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.uz-alat input{flex:1;min-width:160px}.uz .uz-alat button{padding:6px 12px}.uz .uz-alat button[aria-pressed="true"]{border-color:#d9691f;outline:1px solid #d9691f}

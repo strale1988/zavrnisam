@@ -8,17 +8,30 @@
   var OPSEG = {
     'Plakar': [300, 6000, 600, 3200, 250, 1000],
     'Komoda / cipelarnik': [250, 3500, 200, 2600, 150, 800],
-    'TV komoda / polica': [300, 3500, 100, 1200, 150, 700],
+    'TV komoda / polica': [300, 3500, 100, 2000, 150, 700],
     'Regal / biblioteka': [150, 4500, 250, 3200, 100, 800],
     'Police': [100, 4500, 10, 3200, 60, 800],
     'Radni sto': [400, 4000, 400, 1300, 300, 1300],
     'Ormarić za kupatilo': [200, 2500, 150, 2600, 80, 800],
     'Vitrina / servant': [250, 3000, 500, 2600, 150, 800],
-    'Garderober / hodnik': [300, 6000, 500, 3200, 250, 1100],
+    'Garderober / hodnik': [300, 6000, 200, 3200, 150, 1100],
     'Kuhinja': [500, 8000, 500, 3200, 250, 1000]
   };
   var IME = ['Širina', 'Visina', 'Dubina'];
   var n = function (x) { x = Number(x); return isFinite(x) ? x : 0; };
+
+  /* najšire krilo na šarke prema crtežu (vrata mogu da pokrivaju samo neka polja); 0 = nema crteža */
+  function sirinaKrila(r) {
+    var max = 0;
+    if (!r || !Array.isArray(r.polja) || !Array.isArray(r.vrata)) return 0;
+    for (var i = 0; i < r.vrata.length; i++) {
+      var v = r.vrata[i], w = 0;
+      if (!v || v.vrsta === 'klizna') continue;
+      for (var j = n(v.od); j <= n(v['do']); j++) { var p = r.polja[j]; if (!p || !(n(p.sirina_mm) > 0)) return 0; w += n(p.sirina_mm); }
+      max = Math.max(max, w / Math.max(1, n(v.krila)));
+    }
+    return max;
+  }
 
   function proveri(e) {
     var err = [], warn = [];
@@ -47,8 +60,11 @@
       if (vr > 0) {
         var krilo = W / vr;
         if (krilo < 150) err.push(vr + ' vrata na širini ' + f(W) + ' mm su preuska (' + f(krilo) + ' mm po krilu, najmanje 150).');
-        else if (sarke > 0 && klizna === 0 && krilo > 1200) err.push('Vrata na šarke širine ' + f(krilo) + ' mm su preširoka (najviše 1200 mm). Dodajte krila.');
-        else if (sarke > 0 && klizna === 0 && krilo > 700) warn.push('Vrata na šarke od ' + f(krilo) + ' mm su vrlo široka, preporuka je do 600 mm po krilu.');
+        else if (sarke > 0 && klizna === 0) {
+          var sk = sirinaKrila(e.raspored) || krilo;
+          if (sk > 1200) err.push('Vrata na šarke širine ' + f(sk) + ' mm su preširoka (najviše 1200 mm). Dodajte krila.');
+          else if (sk > 700) warn.push('Vrata na šarke od ' + f(sk) + ' mm su vrlo široka, preporuka je do 600 mm po krilu.');
+        }
       }
       if (fioke > 0) {
         var poKol = Math.ceil(fioke / polja);

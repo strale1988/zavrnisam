@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="css/style.css?v=9358d58a">
+<link rel="stylesheet" href="css/style.css?v=c554076e">
 </head>
 <body>
 <a class="skip" href="#top">Preskoči na sadržaj</a>
@@ -161,9 +161,10 @@
 <script src="js/qr.js?v=c1008078"></script>
 <script src="js/uplata.js?v=f5b022c4"></script>
 <script src="js/red-lista.js?v=88069fa3"></script>
-<script src="js/crtez-rasporeda.js?v=59c481f4"></script>
+<script src="js/rucke-tipovi.js?v=0a4124e0"></script>
+<script src="js/crtez-rasporeda.js?v=5dbb7ee4"></script>
 <script src="js/kuhinja-katalog.js?v=654937e5"></script>
-<script src="js/crtez-kuhinje.js?v=baaa2e20"></script>
+<script src="js/crtez-kuhinje.js?v=ec84f967"></script>
 <script src="js/kuhinja-oblik.js?v=f197be15"></script>
 <script src="js/crtez-stola.js?v=153def3c"></script>
 <script src="js/materijali.js?v=37e17dc3"></script>
@@ -181,6 +182,7 @@ function plocaSync(panel){
  var f=function(k){var i=panel.querySelector('[data-field="'+k+'"]');return i?i.value:''};
  var tip=f('type'),kuh=tip==='Kuhinja',vis=parseFloat(f('height'))*(f('unit')==='mm'?1:10);
  var on=kuh||(ODOZGO.indexOf(tip)>-1&&(tip==='Radni sto'||!(vis>1400)))&&!(!kuh&&(/polic/i.test(panel.dataset.preset||'')||(/^Vise/.test(f('position'))&&!(+f('n_fioke')>0)&&!(+f('n_vrata')>0)&&!panel.querySelector('[data-field="ploca"]').value&&/polica/i.test(tip))));
+ if(/^(moz|lebd)$/.test(panel.getAttribute('data-kind')||''))on=false;
  s.closest('[data-plocabox]').hidden=!on;
  var mod=(kuh?'k':'g')+PLOCE.length;
  if(s.dataset.mod!==mod){var v=s.value;s.dataset.mod=mod;s.innerHTML=plocaOpcije(kuh);s.value=v||(kuh?window.ZS_RADNA||'':'');if(s.selectedIndex<0)s.selectedIndex=0}
@@ -253,12 +255,12 @@ function klizSync(panel){
 }
 </script>
 <script>if(window.ZSCene)ZSCene.ucitaj("cene.json").then(function(c){window.ZS_CENE=c}).catch(function(){})</script>
-<script src="js/uzorci.js?v=03e04177"></script>
-<script src="js/smisao.js?v=d76d7bd4"></script>
-<script src="js/narudzbina-1.js?v=9a884412"></script>
-<script src="js/narudzbina-2.js?v=d684c327"></script>
+<script src="js/uzorci.js?v=1aeb6904"></script>
+<script src="js/smisao.js?v=94637314"></script>
+<script src="js/narudzbina-1.js?v=d4ca37e5"></script>
+<script src="js/narudzbina-2.js?v=ab184780"></script>
 <script src="js/narudzbina-3.js?v=67bf5a62"></script>
-<script src="js/kuhinja-dekor.js?v=955234e7"></script>
+<script src="js/kuhinja-dekor.js?v=dabbb8f4"></script>
 <script src="js/provera-narudzbine.js?v=0a10038c"></script>
 <script>
 (function(){

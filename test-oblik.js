@@ -100,7 +100,7 @@ const {JSDOM}=require("jsdom"),path=require("path");
  {const ws=P(),ang=[135,120];
   const inp2=[...ws[0].querySelectorAll("[data-kj]")];inp2[1].value="120";inp2[1].dispatchEvent(new w.Event("change",{bubbles:true}));
   ws.forEach((p,i)=>{const set=(k,v)=>{const x=p.querySelector('[data-field="'+k+'"]');x.value=v;x.dispatchEvent(new w.Event(x.tagName=="SELECT"?"change":"input",{bubbles:true}))};
-   set("unit","mm");set("width",["3000","2600","2400"][i]);set("height","2600");set("depth","600");set("sokla","100");p.querySelector("[data-pcards] .pcard").click()});
+   set("unit","mm");set("width",["3000","2600","2400"][i]);set("height","2600");set("depth","600");set("sokla","100");p.querySelector("[data-pcards] .pcard:not(:disabled):not(.own)").click()});
   await new Promise(r=>setTimeout(r,300));
   ws.forEach(p=>{const bt=p.querySelector('.kh-sum button[data-a="confirm"]');if(bt&&!bt.disabled)bt.click()});
   const RU=JSON.parse(w.eval("JSON.stringify(zsCollectItems().data)"));

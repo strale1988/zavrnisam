@@ -34,10 +34,19 @@
     return ch;
   }
   function sync() {
+    /* t.1: kad komad više nije kuhinja, vrati naslov, napomenu i izbor */
+    panels().forEach(function (p) {
+      if (isKuh(p) || !p.querySelector('.dkk')) return;
+      var x = ui(p); if (!x) return;
+      if (x.lg && x.lg.dataset.orig != null) x.lg.innerHTML = x.lg.dataset.orig;
+      if (x.nt) x.nt.hidden = false;
+      x.u.hidden = true; x.fs.hidden = false;
+    });
     panels().filter(isKuh).forEach(function (p) {
       var x = ui(p); if (!x) return;
       var g = grp(p), main = g[0];
       /* kuhinja ima jedan dekor: naslov i objašnjenje odgovaraju tome, a „Želite li više dekora?“ se ne prikazuje */
+      if (x.lg && x.lg.dataset.orig == null) x.lg.dataset.orig = x.lg.innerHTML;
       if (x.lg) x.lg.innerHTML = g.length > 1 ? 'Dekor cele kuhinje, obavezno' : 'Dekor kuhinje, obavezno';
       if (x.nt) x.nt.hidden = true;
       x.u.hidden = false;

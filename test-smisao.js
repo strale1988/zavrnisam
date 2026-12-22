@@ -32,4 +32,10 @@ warn("šipka u niskom elementu",el("Plakar",100,70,60,"cm",{broj_sipki:1}));
 warn("plitak plakar sa šipkom",el("Plakar",100,240,35,"cm",{broj_sipki:1}));
 ok("kuhinja: brojevi se ne proveravaju po širini",S.proveri(el("Kuhinja",800,260,60,"cm",{broj_vrata:40,broj_polja:30})).err.length==0);
 ok("lebdeće police: nema pravila za brojeve",S.proveri(el("Police",150,5,20,"cm",{lebdeca:{broj:3},broj_polja:50})).err.length==0);
+/* gotovi modeli sajta (tačka 23): visoka TV komoda, zidni panel, vrata samo na srednjem polju */
+ok("visoki TV regal 180 cm prolazi",S.proveri(el("TV komoda / polica",500,1800,350,"mm")).err.length==0);
+ok("zidni panel 800×200×150 prolazi",S.proveri(el("Garderober / hodnik",800,200,150,"mm")).err.length==0);
+const rsp=(od,d,krila)=>({raspored:{polja:[{sirina_mm:476},{sirina_mm:476},{sirina_mm:476}],vrata:[{od,do:d,vrsta:"sarke",krila}]},broj_vrata:krila});
+ok("jedno krilo preko srednjeg polja u komadu od 150 cm prolazi",S.proveri(el("Regal / biblioteka",1500,1800,350,"mm",rsp(1,1,1))).err.length==0);
+err("jedno krilo preko sva tri polja se odbija",el("Regal / biblioteka",1500,1800,350,"mm",rsp(0,2,1)),/preširoka/);
 console.log(bad?"\n"+bad+" GREŠAKA":"\nsve prošlo");process.exit(bad?1:0)

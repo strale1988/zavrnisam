@@ -76,7 +76,7 @@
     if(rs){rs.classList.toggle('bad',dn>0&&!!(force||att2));
       /* kaži šta tačno ne valja, a ne samo crveni okvir */
       var wb=panel.querySelector('.zs-why');if(wb)wb.remove();
-      if(dn&&(force||att2)){wb=document.createElement('div');wb.className='zs-why';wb.setAttribute('role','alert');wb.style.cssText='color:#9b1c1c;font-weight:700;margin:8px 0';wb.textContent='! '+why.join(' · ');rs.parentNode.insertBefore(wb,rs)}}
+      if(dn&&(force||att2)){wb=document.createElement('div');wb.className='zs-why';wb.setAttribute('role','alert');wb.style.cssText='color:#9b1c1c;font-weight:700;margin:8px 0';wb.textContent=why.map(function(t){return String(t).replace(/^[^:]*: /,'')}).filter(function(m,i,a){return a.indexOf(m)===i}).join(' · ');rs.parentNode.insertBefore(wb,rs)}}
     var tab=tabsEl.querySelector('[data-item="'+panel.dataset.item+'"]');
     if(tab)tab.classList.toggle('bad',!!panel.querySelector('label.bad'));
     return{n:n,first:first,panel:panel}}

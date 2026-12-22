@@ -310,6 +310,8 @@
    if(lb){var fe=lb.querySelector('.fe');if(!fe){fe=el_('span','fe');fe.setAttribute('data-pwfe','1');lb.appendChild(fe)}fe.textContent=msg||'';el.setAttribute('aria-invalid','true')}
    setTimeout(function(){try{tg.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}try{if(el.focus)el.focus({preventScroll:true})}catch(e){}},60)}
  function clearFlags(p){p.querySelectorAll('[data-pwflag]').forEach(function(t){t.classList.remove('bad','pw-flag');t.removeAttribute('data-pwflag');var fe=t.querySelector('[data-pwfe]');if(fe)fe.textContent='';var i=t.querySelector&&t.querySelector('[aria-invalid="true"]');if(i)i.setAttribute('aria-invalid','false')})}
+ /* t.14: crvena oznaka nestaje čim polje dobije vrednost, i kada ga je označio drugi zid */
+ ['input','change'].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target,tg=t.closest&&t.closest('.pw-flag');if(!tg)return;var v=String(t.value||'').trim(),n=parseFloat(v.replace(',','.'));if(!v||(t.inputMode==='numeric'||t.inputMode==='decimal'||t.type==='number')&&!(n>0))return;tg.classList.remove('bad','pw-flag');tg.removeAttribute('data-pwflag');var fe=tg.querySelector('[data-pwfe]');if(fe)fe.remove();t.removeAttribute('aria-invalid')},true)});
  function showErr(p,r){var er=p.querySelector('.pw-err');if(er)er.textContent=r.m;flag(p,r.el,r.m)}
  /* prvi korak koji nije u redu: otvara ga i označava polje (koristi se pri prelasku na podatke i pri potvrdi) */
  window.zsWizardFix=function(p){var L=phases(p);for(var i=0;i<L.length;i++){var r=checkPh(p,L[i]);if(r){setPhase(p,L[i],true);showErr(p,r);return r}}return null};
@@ -383,7 +385,9 @@
       if(d.klizaci)rows.appendChild(row('Klizači za fioke',KLIZ[d.klizaci]));
       if(d.dno_fioke)rows.appendChild(row('Dno fioke',DNO[d.dno_fioke]));
       if(d.sarke)rows.appendChild(row('Šarke',SARKE[d.sarke]));
+      var HRL=window.zsHandleList?window.zsHandleList(d):[];
       if(!d.sto&&!d.lebdeca&&!d.mozaik)rows.appendChild(row('Otvaranje',d.broj_push>0?d.broj_push+' bez ručice (push), ostalo sa ručicama':'Sa ručicama'));
+      if(HRL.length)rows.appendChild(row('Ručke',HRL.join(', ')));
       if(d.dodatno&&d.dodatno.length)rows.appendChild(row('Dodatno',d.dodatno.join(', ')));
       if(d.opis)rows.appendChild(row('Opis i želje',d.opis));
       if(d.komentar)rows.appendChild(row('Napomena',d.komentar));
@@ -887,4 +891,26 @@ qs('s-share').addEventListener('click',function(){
   if(!canShareFile(fl)){downloadFile();return}
   navigator.share({files:[fl],title:mailSub,text:mailBody}).catch(function(e){if(e&&e.name!=='AbortError')downloadFile()});
 });
+/* vrste ručki izabrane na crtežu (šipka, gombica, školjka, profili): kratak spisak za pregled narudžbine; prazno ako je sve šipka */
+window.zsHandleList=function(d){var Z=window.ZSRucke;if(!Z||!d)return[];var c={},any=0;
+  function add(t,b){if(!t)return;var n=Z.norm(t);if(n!=='sipka')any=1;var k=n+'|'+Z.normBoja(b);c[k]=(c[k]||0)+1}
+  var r=d.raspored;if(r){(r.vrata||[]).forEach(function(v){if(v.rucke!==false)add(v.rucka_tip,v.rucka_boja)});(r.polja||[]).forEach(function(p){(p.delovi||[]).forEach(function(x){if(x.rucke)add(x.rucka_tip,x.rucka_boja)})})}
+  var K=d.kuhinja&&d.kuhinja.raspored;if(K)['donji','visoki','gornji'].forEach(function(n){(K[n]||[]).forEach(function(m){var o=m.opcije||{};if(o.rucke!==false)add(o.rucka_tip,o.rucka_boja)})});
+  if(!any)return[];return Object.keys(c).map(function(k){var a=k.split('|');return Z.naziv(a[0],a[1])+(c[k]>1?' ×'+c[k]:'')})};
 
+/* t.23: preporuka za široke police. Prag 600 mm je PRETPOSTAVKA (isti kao shelfInfo u Studiju); ne blokira. */
+(function(){
+ var PRAG=600;
+ function upd(e){var p=e.target.closest&&e.target.closest('[data-item]');if(!p||!p.querySelector)return;
+  var f=function(k){return p.querySelector('[data-field="'+k+'"]')},w=f('width'),b=f('board'),u=f('unit');if(!w||!b)return;
+  var mm=parseFloat(String(w.value).replace(',','.'))*(u&&u.value==='cm'?10:1),n=p.querySelector('[data-polica]');
+  var show=mm>PRAG&&!/^25/.test(b.value)&&!p.getAttribute('data-kind')&&p.dataset.tip!=='Kuhinja';
+  if(!show){if(n)n.remove();return}
+  if(!n){n=document.createElement('p');n.className='note';n.setAttribute('data-polica','');
+   n.appendChild(document.createTextNode('Ako je polica šira od 60 cm i nema pregradu, preporučujemo deblju ploču (25 mm, za ceo element) ili pregradu po sredini. '));
+   var t=document.createElement('button');t.type='button';t.textContent='Stavi 25 mm';
+   t.onclick=function(){var o=[].filter.call(b.options,function(x){return /^25/.test(x.value)})[0];if(!o)return;b.value=o.value;
+    b.dispatchEvent(new Event('input',{bubbles:true}));b.dispatchEvent(new Event('change',{bubbles:true}))};
+   n.appendChild(t);(b.closest('label')||b).insertAdjacentElement('afterend',n)}}
+ ['input','change'].forEach(function(ev){document.addEventListener(ev,upd,true)});
+})();
