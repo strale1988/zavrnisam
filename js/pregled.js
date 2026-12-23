@@ -9,7 +9,11 @@
   $('upl').hidden=false;ZSUplata.render($('upl'),{uid:u.poziv||'',iznos:+u.iznos,naslov:'Uplatite ostatak (50%)',svrha:u.svrha||('Ostatak '+(u.poziv||''))})}).catch(function(){UPL=false})}
  window.addEventListener('message',function(e){if(e.source===$('f').contentWindow&&e.data&&e.data.zs==='napomene')NAP=e.data});
  var ST={ceka:'Pogledajte prikaz, pa ga potvrdite ili napišite šta da izmenimo.',potvrdjeno:'Potvrdili ste pregled. Hvala! Podaci za uplatu ostatka su ispod, a stižu i mejlom.',izmene:'Zahtev za izmene je primljen. Javićemo vam se sa novim pregledom.',zamenjen:'Poslali smo vam noviji pregled. Otvorite link iz poslednjeg mejla.'};
+ var CI=null,CT='';
+ function cenaT(){return CI?(CI.iznos?Math.round(CI.iznos).toLocaleString('sr-RS')+' RSD':CI.procenat+'% cene'):''}
+ function cena(){rpc('pregled_cena_izmene',{p_token:tok}).then(function(c){CI=c;var b=document.querySelector('[data-v=izmene]');CT=CT||b.textContent;delete b.dataset.sig;b.textContent=CT+(c?' (+'+cenaT()+')':'')}).catch(function(){})}
  function prikazi(d){
+  if(d.status==='ceka'&&!CI)cena();
   $('st').textContent='Narudžbina '+d.uid+'. '+ST[d.status];
   var c=$('chat');c.textContent='';d.poruke.forEach(function(m){var e=document.createElement('div');e.className='pr-m';e.textContent=(m.od==='studio'?'ZavrniSam':'Vi')+': '+(m.vrsta==='potvrda'?'✔ Potvrđujem. ':m.vrsta==='izmene'?'✎ Izmene: ':'')+String(m.tekst).replace(/^(nap|izb|sag):.*$/gm,'').trim();c.appendChild(e)});
   if(d.status==='potvrdjeno')uplata();
@@ -23,6 +27,7 @@
   if(v!=='potvrda'&&!t){$('t').focus();$('t').placeholder='Upišite poruku pa kliknite ponovo.';return}
   if(v==='potvrda'&&NAP&&!NAP.kompletno){alert('Pre potvrde označite izbore ispod 3D prikaza ('+(NAP.ukupno-NAP.odgovoreno)+' bez odgovora).');return}
   if(v==='potvrda'&&!e.target.dataset.sig){e.target.dataset.sig=1;e.target.textContent='Kliknite još jednom za potvrdu';return}
+  if(v==='izmene'&&CI&&!e.target.dataset.sig){e.target.dataset.sig=1;e.target.textContent='Izmena se naplaćuje '+cenaT()+'. Kliknite još jednom';return}
   e.target.disabled=true;
   /* izbor iz 3D prikaza ide na kraj poruke, Studio ga čita iz teksta; baza čuva najviše 2000 znakova */
   if(v==='potvrda'&&NAP&&NAP.tekst)t=(t.slice(0,Math.max(0,1999-NAP.tekst.length))+'\n'+NAP.tekst).trim();
