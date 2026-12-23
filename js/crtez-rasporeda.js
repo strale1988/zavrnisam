@@ -207,15 +207,17 @@
     var R = function (x, y, w, h, extra) { return '<rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(Math.max(0, w)) + '" height="' + f1(Math.max(0, h)) + '" ' + (extra || '') + '/>'; };
     var T = function (x, y, s, extra) { return '<text x="' + f1(x) + '" y="' + f1(y) + '" font-size="' + f1(fs * .95) + '" ' + (extra || '') + '>' + esc(s) + '</text>'; };
     var Lf = function (x1, y1, x2, y2, extra) { return '<line x1="' + f1(x1) + '" y1="' + f1(y1) + '" x2="' + f1(x2) + '" y2="' + f1(y2) + '" ' + (extra || '') + '/>'; };
-    /* izgled ručke na frontu: šipka = crtica kao do sada; gombica, školjka i profili (celom dužinom ivice) iz ZSRucke */
+    /* izgled ručke na frontu: šipka = crtica kao do sada; gombica, školjka i ivične ručke / profil iz ZSRucke */
     var hdLook = function (ht, hb, x, y, w, h, door, hl) {
       var Z = window.ZSRucke, id = Z ? Z.norm(ht) : 'sipka', cx = x + w / 2, cy = y + h / 2, hex = Z ? Z.boja(hb).hex : '#888', st = 'style="fill:' + hex + '"';
       if (id === 'sipka') return door ? '' : Lf(cx - 30, y + Math.min(28, h * .3), cx + 30, y + Math.min(28, h * .3), 'class="hd"');
       if (id === 'gombica') return '<circle cx="' + f1(door ? (hl ? x + w - 36 : x + 36) : cx) + '" cy="' + f1(door ? cy : y + Math.min(40, h * .35)) + '" r="15" class="hknob" ' + st + '/>';
       if (id === 'skoljka') return R((door ? (hl ? x + w - 50 : x + 22) : cx - 50), (door ? cy - 50 : y + Math.min(20, h * .2)), door ? 28 : 100, door ? 100 : 30, 'rx="12" class="hshell"');
       var P2 = Z.get(id), vh = P2.vh || 24;
-      if (door && h >= 1200) return R(hl ? x + w - vh : x, y, vh, h, 'class="hprof" ' + st);     /* visoka vrata: uspravni profil uz slobodnu ivicu */
-      return R(x, g.kind === 'zid' && h < 1200 ? y + h - vh : y, w, vh, 'class="hprof" ' + st);
+      var kr = id === 'iv-rucka', L;
+      if (door && h >= 1200) { L = kr ? Math.min(200, h - 40) : h; return R(hl ? x + w - vh : x, y + (h - L) / 2, vh, L, 'class="hprof" ' + st); }     /* visoka vrata: uspravno uz slobodnu ivicu */
+      L = kr ? Math.min(200, w - 40) : w;
+      return R(!kr ? x : !door ? x + (w - L) / 2 : hl ? x + w - 20 - L : x + 20, g.kind === 'zid' && h < 1200 ? y + h - vh : y, L, vh, 'class="hprof" ' + st);
     };
     var PH = function (x, y, w) { return R(x, y + cc, w, tv, P); };            /* vodoravna ploča (gornji rub y) */
     var PV = function (x, y, h) { return R(x + cc, y, tv, h, P); };            /* uspravna ploča (levi rub x) */

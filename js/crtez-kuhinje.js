@@ -629,8 +629,10 @@
       function rc(x, y, w, h, c) { return '<rect class="' + c + '"' + st + ' x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(0, w).toFixed(1) + '" height="' + Math.max(0, h).toFixed(1) + '"/>'; }
       if (id === 'gombica') return '<circle class="khknob"' + st + ' cx="' + (door ? hxs : rx + rw / 2).toFixed(1) + '" cy="' + (door ? (top === 'mid' ? ry + rh / 2 : top ? ry + 50 : ry + rh - 50) : ry + Math.min(40, rh * 0.3)).toFixed(1) + '" r="15"/>';
       if (id === 'skoljka') return door ? '<rect class="khshell" x="' + (hxs - 14).toFixed(1) + '" y="' + (top === 'mid' ? ry + rh / 2 - 50 : top ? ry + 20 : ry + rh - 120).toFixed(1) + '" width="28" height="100"/>' : '<rect class="khshell" x="' + (rx + rw / 2 - 50).toFixed(1) + '" y="' + (ry + Math.min(20, rh * 0.2)).toFixed(1) + '" width="100" height="30"/>';
-      if (door && (top === 'mid' || rh >= 1200)) return rc(hxs > rx + rw / 2 ? rx + rw - vh : rx, ry, vh, rh, 'khprof');
-      return rc(rx, top === false && door ? ry + rh - vh : ry, rw, vh, 'khprof');
+      var kr = id === 'iv-rucka', L;
+      if (door && (top === 'mid' || rh >= 1200)) { L = kr ? Math.min(200, rh - 40) : rh; return rc(hxs > rx + rw / 2 ? rx + rw - vh : rx, ry + (rh - L) / 2, vh, L, 'khprof'); }
+      L = kr ? Math.min(200, rw - 40) : rw;
+      return rc(!kr ? rx : !door ? rx + (rw - L) / 2 : hxs > rx + rw / 2 ? rx + rw - 20 - L : rx + 20, top === false && door ? ry + rh - vh : ry, L, vh, 'khprof');
     }
     function doors(x, y, w, h, n, rk, top, cls) {
       var g = 3, lw = (w - g * (n + 1)) / n, s = '', i, hx;
@@ -1071,6 +1073,7 @@
     return '<div class="kh-sg">' + num('rad', 'Radna ploča od poda', M.rad) + num('gd', 'Gornji elementi od poda', M.gd) + num('gv', 'Visina gornjih elemenata', M.gv) +
       (inst.link ? '<div class="kh-f kh-wide kh-wall"><span>Ovaj zid</span><b>' + esc(inst.link.opis) + '</b></div>' : '<label class="kh-f">Ovaj zid je<select data-a="zid"><option value="jedan"' + (st.zid === 'jedan' ? ' selected' : '') + '>Jedini zid kuhinje</option><option value="prvi"' + (st.zid === 'prvi' ? ' selected' : '') + '>Prvi zid (L ili U)</option><option value="drugi"' + (st.zid === 'drugi' ? ' selected' : '') + '>Drugi zid (L ili U)</option><option value="treci"' + (st.zid === 'treci' ? ' selected' : '') + '>Treći zid (U)</option></select></label>') + '</div>' +
       (inst.link ? '<div class="kh-pod"><div class="kh-f kh-wide kh-wall"><span>Postolje</span><b>' + (st.pod === 'nogice' ? 'Podesive nogice + sokla na klik' + (st.zl ? ' · levi kraj uz zid' : '') + (st.zd ? ' · desni kraj uz zid' : '') : 'Sokla po elementu') + '</b><span>(menja se u koraku „Model“, važi za celu kuhinju)</span></div></div>' : '<div class="kh-pod"><label class="kh-f">Dole ispod elemenata<select data-a="pod"><option value="sokla"' + (st.pod !== 'nogice' ? ' selected' : '') + '>Sokla (zatvorena, elementi stoje na podu)</option><option value="nogice"' + (st.pod === 'nogice' ? ' selected' : '') + '>Podesive nogice + sokla na klik (napred i sa strane)</option></select></label>' +
+      (st.pod === 'nogice' ? '<p class="rsp-hint">Ukupna visina zavisi od nogica. Prvo izaberite i pogledajte nogice, pa proverite visinu na mestu.</p>' : '') +
       (st.pod === 'nogice' ? '<span class="kh-pz"><span class="rsp-st">Ima li zid sa strane? Tamo sokla ne ide.</span><label class="kh-c"><input type="checkbox" data-a="zl"' + (st.zl ? ' checked' : '') + '> Levi kraj je uz zid</label><label class="kh-c"><input type="checkbox" data-a="zd"' + (st.zd ? ' checked' : '') + '> Desni kraj je uz zid</label></span>' : '') + '</div>') +
       '<label class="kh-c kh-sync"><input type="checkbox" data-a="sync"' + (st.sync ? ' checked' : '') + '> Gornji elementi prate širine donjih</label>' +
       '<div class="kh-q"><span class="rsp-st">Gornji red</span><button type="button" data-a="qg" data-v="vrata">Sva vrata</button><button type="button" data-a="qg" data-v="police">Otvorene police</button><button type="button" data-a="qg" data-v="stakla">Staklena vrata</button><button type="button" data-a="qg" data-v="nema">Bez gornjih</button>' +

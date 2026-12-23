@@ -11,7 +11,7 @@
  var ST={ceka:'Pogledajte prikaz, pa ga potvrdite ili napišite šta da izmenimo.',potvrdjeno:'Potvrdili ste pregled. Hvala! Podaci za uplatu ostatka su ispod, a stižu i mejlom.',izmene:'Zahtev za izmene je primljen. Javićemo vam se sa novim pregledom.',zamenjen:'Poslali smo vam noviji pregled. Otvorite link iz poslednjeg mejla.'};
  function prikazi(d){
   $('st').textContent='Narudžbina '+d.uid+'. '+ST[d.status];
-  var c=$('chat');c.textContent='';d.poruke.forEach(function(m){var e=document.createElement('div');e.className='pr-m';e.textContent=(m.od==='studio'?'ZavrniSam':'Vi')+': '+(m.vrsta==='potvrda'?'✔ Potvrđujem. ':m.vrsta==='izmene'?'✎ Izmene: ':'')+String(m.tekst).replace(/^(nap|izb):.*$/gm,'').trim();c.appendChild(e)});
+  var c=$('chat');c.textContent='';d.poruke.forEach(function(m){var e=document.createElement('div');e.className='pr-m';e.textContent=(m.od==='studio'?'ZavrniSam':'Vi')+': '+(m.vrsta==='potvrda'?'✔ Potvrđujem. ':m.vrsta==='izmene'?'✎ Izmene: ':'')+String(m.tekst).replace(/^(nap|izb|sag):.*$/gm,'').trim();c.appendChild(e)});
   if(d.status==='potvrdjeno')uplata();
   [].forEach.call(document.querySelectorAll('[data-v]'),function(b){b.hidden=b.dataset.v!=='poruka'&&d.status!=='ceka';b.disabled=d.status==='zamenjen'})}
  function osvezi(prvi){return rpc('pregled_ucitaj',{p_token:tok,p_html:!!prvi}).then(function(d){

@@ -385,9 +385,11 @@
       if(d.klizaci)rows.appendChild(row('Klizači za fioke',KLIZ[d.klizaci]));
       if(d.dno_fioke)rows.appendChild(row('Dno fioke',DNO[d.dno_fioke]));
       if(d.sarke)rows.appendChild(row('Šarke',SARKE[d.sarke]));
+      if(/nogic/i.test(d.kako_stoji||'')||(d.kuhinja&&d.kuhinja.raspored&&d.kuhinja.raspored.mere&&d.kuhinja.raspored.mere.postolje==='nogice'))rows.appendChild(row('O nogicama','Ukupna visina zavisi od nogica. Prvo izaberite i pogledajte nogice (visinu i raspon podešavanja), pa proverite visinu na mestu gde element stoji.'));
       var HRL=window.zsHandleList?window.zsHandleList(d):[];
       if(!d.sto&&!d.lebdeca&&!d.mozaik)rows.appendChild(row('Otvaranje',d.broj_push>0?d.broj_push+' bez ručice (push), ostalo sa ručicama':'Sa ručicama'));
       if(HRL.length)rows.appendChild(row('Ručke',HRL.join(', ')));
+      if(window.ZSRucke&&!d.sto&&!d.lebdeca&&!d.mozaik)rows.appendChild(row('O ručkama',window.ZSRucke.NAPOMENA));
       if(d.dodatno&&d.dodatno.length)rows.appendChild(row('Dodatno',d.dodatno.join(', ')));
       if(d.opis)rows.appendChild(row('Opis i želje',d.opis));
       if(d.komentar)rows.appendChild(row('Napomena',d.komentar));
@@ -891,7 +893,7 @@ qs('s-share').addEventListener('click',function(){
   if(!canShareFile(fl)){downloadFile();return}
   navigator.share({files:[fl],title:mailSub,text:mailBody}).catch(function(e){if(e&&e.name!=='AbortError')downloadFile()});
 });
-/* vrste ručki izabrane na crtežu (šipka, gombica, školjka, profili): kratak spisak za pregled narudžbine; prazno ako je sve šipka */
+/* vrste ručki izabrane na crtežu (šipka, gombica, školjka, ivične): kratak spisak za pregled narudžbine; prazno ako je sve šipka */
 window.zsHandleList=function(d){var Z=window.ZSRucke;if(!Z||!d)return[];var c={},any=0;
   function add(t,b){if(!t)return;var n=Z.norm(t);if(n!=='sipka')any=1;var k=n+'|'+Z.normBoja(b);c[k]=(c[k]||0)+1}
   var r=d.raspored;if(r){(r.vrata||[]).forEach(function(v){if(v.rucke!==false)add(v.rucka_tip,v.rucka_boja)});(r.polja||[]).forEach(function(p){(p.delovi||[]).forEach(function(x){if(x.rucke)add(x.rucka_tip,x.rucka_boja)})})}
