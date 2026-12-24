@@ -21,7 +21,7 @@ const {JSDOM}=require("jsdom"),path=require("path"),fs=require("fs");
   p.querySelector("[data-pcards] .pcard").click();
  }
  await wait(300);
- const svgOf=p=>p.querySelector(".kh-svg svg");
+ const svgOf=p=>p.querySelector(".kh-one.on svg")||p.querySelector(".kh-svg svg");
  const cnt=(p,sel)=>svgOf(p).querySelectorAll(sel).length;
  ok(cnt(a,".kcov")>=1&&cnt(b,".kcov")>=1,"oba zida crtaju zaklonjen deo uz ugao (kcov: "+cnt(a,".kcov")+"/"+cnt(b,".kcov")+")");
  const rects=(p,cls)=>[...svgOf(p).querySelectorAll("rect."+cls)].map(r=>({x:+r.getAttribute("x"),w:+r.getAttribute("width")}));
@@ -30,7 +30,7 @@ const {JSDOM}=require("jsdom"),path=require("path"),fs=require("fs");
  ok(/front 30/.test(svgOf(a).textContent),"na crtežu piše vidljivi front 30 (cm)");
  const hdr=x=>[...x.querySelectorAll(".kh-opts, .kh-strip")].map(n=>n.textContent).join(" ");
  /* izaberi ugaoni element zida 1 i promeni vrata */
- const kms=[...a.querySelectorAll(".kh .km[data-r='d']")];const last=kms[kms.length-1];last.dispatchEvent(new w.MouseEvent("click",{bubbles:true}));await wait(150);
+ const kms=[...a.querySelectorAll(".kh-one.on .km[data-r='d']")];const last=kms[kms.length-1];last.dispatchEvent(new w.MouseEvent("click",{bubbles:true}));await wait(150);
  const btn=v=>a.querySelector('.kh button[data-a="ugv"][data-v="'+v+'"]');
  ok(!!btn("ovde")&&!!btn("drugi")&&!!btn("oba")&&!!btn("kosa")&&!!btn("auto"),"panel ugla nudi 5 izbora vrata");
  ok(a.querySelectorAll(".kh .kh-ug svg").length==5,"svaki izbor ima mali tlocrt");
@@ -48,7 +48,7 @@ const {JSDOM}=require("jsdom"),path=require("path"),fs=require("fs");
  ok(!R.problems.some(x=>/ugao/i.test(x)),"nema problema vezanih za ugao: "+R.problems.join(" | "));
  fs.writeFileSync("/tmp/order_L_vrata.json",JSON.stringify({format:"zavrnisam-upit",verzija:2,poslato:new Date().toISOString(),kontakt:"a",materijali:{radna_ploca:"=korpus"},elementi:R.data}));
  /* preuzak ugaoni element: front < 100 mm = greška */
- const kms2=[...a.querySelectorAll(".kh .km[data-r='d']")];kms2[kms2.length-1].dispatchEvent(new w.MouseEvent("click",{bubbles:true}));await wait(100);
+ const kms2=[...a.querySelectorAll(".kh-one.on .km[data-r='d']")];kms2[kms2.length-1].dispatchEvent(new w.MouseEvent("click",{bubbles:true}));await wait(100);
  const wi=a.querySelector('.kh-opts input[type="number"]');
  if(wi){wi.value="65";wi.dispatchEvent(new w.Event("change",{bubbles:true}));await wait(150);
   ok(/preuzak/.test(a.querySelector(".kh").textContent),"ugaoni od 65 cm (dubina 60) javlja da je preuzak")}

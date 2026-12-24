@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="css/style.css?v=632c3f85">
+<link rel="stylesheet" href="css/style.css?v=c5566551">
 </head>
 <body>
 <a class="skip" href="#top">Preskoči na sadržaj</a>
@@ -63,6 +63,7 @@
     <form id="f" novalidate>
       <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden"><label>Ne popunjavajte ovo polje<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="wspace" id="wspace" role="group" aria-label="Širina radnog prostora"><span>Radni prostor:</span><button type="button" data-w="uze" aria-pressed="false">Uže</button><button type="button" data-w="siroko" aria-pressed="true">Široko</button><button type="button" data-w="celo" aria-pressed="false">Celi ekran</button></div>
+      <div class="jed" role="group" aria-label="Jedinica mere"><span>Mere u:</span><button type="button" data-jed="cm" aria-pressed="true">cm</button><button type="button" data-jed="mm" aria-pressed="false">mm</button></div>
       <ol class="wsteps" id="steps" aria-label="Koraci narudžbine">
         <li class="on"><button type="button" data-go="1"><span class="n">1</span><span class="t">Elementi</span></button></li>
         <li><button type="button" data-go="2"><span class="n">2</span><span class="t">Podaci i naručivanje</span></button></li>
@@ -155,6 +156,7 @@
   </div>
 </footer>
 
+<script src="js/jedinice.js?v=fd53a7ca"></script>
 <script src="js/back-guard.js?v=ea9d5cc4"></script>
 <script src="js/cene-racun.js?v=73986ede"></script>
 <script src="js/slike.js?v=af2d189d"></script>
@@ -164,8 +166,8 @@
 <script src="js/rucke-tipovi.js?v=b8d02948"></script>
 <script src="js/crtez-rasporeda.js?v=bdc7e70a"></script>
 <script src="js/kuhinja-katalog.js?v=654937e5"></script>
-<script src="js/crtez-kuhinje.js?v=623778cb"></script>
-<script src="js/kuhinja-oblik.js?v=f197be15"></script>
+<script src="js/crtez-kuhinje.js?v=f3843a92"></script>
+<script src="js/kuhinja-oblik.js?v=75bae306"></script>
 <script src="js/crtez-stola.js?v=153def3c"></script>
 <script src="js/materijali.js?v=37e17dc3"></script>
 <script>
@@ -257,7 +259,7 @@ function klizSync(panel){
 <script>if(window.ZSCene)ZSCene.ucitaj("cene.json").then(function(c){window.ZS_CENE=c}).catch(function(){})</script>
 <script src="js/uzorci.js?v=1aeb6904"></script>
 <script src="js/smisao.js?v=94637314"></script>
-<script src="js/narudzbina-1.js?v=313dcf06"></script>
+<script src="js/narudzbina-1.js?v=a556d944"></script>
 <script src="js/narudzbina-2.js?v=ab184780"></script>
 <script src="js/narudzbina-3.js?v=67bf5a62"></script>
 <script src="js/kuhinja-dekor.js?v=dabbb8f4"></script>

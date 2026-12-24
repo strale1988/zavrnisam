@@ -1616,3 +1616,17 @@ html.gal-open{overflow:hidden}
 .uz-kom[aria-pressed="true"]::after{content:"✓";position:absolute;top:2px;right:4px;background:#d9691f;color:#fff;border-radius:50%;width:18px;height:18px;line-height:18px;text-align:center;font-weight:700}
 .uz-ploca:not(:has(.bad)){display:none}
 .uz-alat{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.uz-alat input{flex:1;min-width:160px}.uz .uz-alat button{padding:6px 12px}.uz .uz-alat button[aria-pressed="true"]{border-color:#d9691f;outline:1px solid #d9691f}
+
+/* prekidač jedinice mere (cm / mm) */
+.jed{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:0 0 10px;font-size:.9rem;color:var(--muted,#666)}
+.jed button{min-width:52px;min-height:36px;padding:5px 12px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--text);font:600 .85rem var(--sans);cursor:pointer}
+.jed button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent)}
+.jed button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
+
+/* svi zidovi kuhinje odjednom */
+.kh-all{display:flex;gap:10px;align-items:flex-end}
+.kh-one{flex:1 1 0;min-width:280px;margin:0;border:1.5px solid var(--line);border-radius:8px;padding:4px;cursor:pointer}
+.kh-one.on{border-color:var(--accent);cursor:default}
+.kh-one figcaption{font:600 .85rem var(--sans);padding:2px 6px}
+.kh-svg:has(.kh-all){min-width:0}
+@media(max-width:700px){.kh-all{flex-direction:column;align-items:stretch}.kh-one{min-width:640px;flex:none}}

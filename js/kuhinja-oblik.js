@@ -218,6 +218,11 @@
   function isl(g) { if (!g.isl) g.isl = newIsl(); return g.isl; }
   function uOf(g) { return fval(g.walls[0], 'unit') || 'mm'; }
   function mmOf(g, v) { var q = parseFloat(String(v).replace(',', '.')); return q > 0 ? Math.round(q * (uOf(g) === 'cm' ? 10 : 1)) : 0; }
+  /* mere ostrva se čuvaju kako su upisane, pa se pri promeni jedinice preračunavaju */
+  function islUnit(g) {
+    var s = isl(g), u = uOf(g), old = g.islU || u; g.islU = u; if (old === u) return;
+    ['l', 'd', 'p', 'ov'].forEach(function (k) { var v = parseFloat(String(s[k]).replace(',', '.')); if (!isNaN(v)) s[k] = String(Math.round(v * (u === 'cm' ? 0.1 : 10) * 10) / 10); });
+  }
   function islArg(g) {
     var s = isl(g); if (!s.on) return null;
     var l = parseFloat(String(s.l).replace(',', '.')), w1 = parseFloat(String(fval(g.walls[0], 'width')).replace(',', '.'));
@@ -278,7 +283,7 @@
   function setIsl(panel, k, v) {
     var g = panel._kg; if (!g) return; var s = isl(g);
     if (!(k in s)) return;
-    s[k] = typeof s[k] === 'boolean' ? !!v : String(v);
+    g.islU = uOf(g); s[k] = typeof s[k] === 'boolean' ? !!v : String(v);
     if (k === 'plo' && !s.plo) s.nap = false;
     if (k === 'l') g.walls.forEach(function (p) { var e = p.querySelector('[data-ki="l"]'), lb = e && e.closest('label'); if (lb) lb.classList.remove('bad'); });
     refreshIsl(g, typeof s[k] === 'boolean' || !!ISL_FULL[k]);
@@ -363,7 +368,7 @@
     host.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT') { e.preventDefault(); e.target.blur(); } });
     var fromOther = function (e) {
       var k = e.target && e.target.getAttribute && e.target.getAttribute('data-field');
-      if (k === 'unit') { var g0 = panel._kg; (g0 ? g0.walls : [panel]).forEach(render); }
+      if (k === 'unit') { var g0 = panel._kg; if (g0) islUnit(g0); (g0 ? g0.walls : [panel]).forEach(render); }
       else if (k === 'width' || k === 'height') { refreshDims(panel._kg || { walls: [panel] }); if (panel._kg && panel._kg.isl && panel._kg.isl.on) refreshIsl(panel._kg, false); }
     };
     panel.addEventListener('input', function (e) { onField(panel, e); fromOther(e); });

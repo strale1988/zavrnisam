@@ -1037,7 +1037,7 @@
       '<div class="rsp-row"><span class="rsp-st">Isti izbor ručke:</span><button type="button" class="lnk" data-a="hdall" data-v="' + inst.sel.r + '">svi ' + (inst.sel.r === 'g' ? 'gornji' : 'donji') + ' elementi</button><button type="button" class="lnk" data-a="hdall" data-v="all">cela kuhinja</button></div></div>';
     if (!/^(prazno|sporet)$/.test(m.t) && !(m.t === 'napa' && o.napa === 'dekorativna')) h += dekBox(m);
     h += '<label class="kh-f kh-wide">Napomena za Studio<input type="text" maxlength="120" data-a="nap" value="' + esc(m.nap || '') + '" placeholder="npr. ploča 750 mm, rerna Bosch..."></label>';
-    h += '</div><div class="kh-wq"><span class="rsp-st">Brza širina</span>' + [30, 40, 45, 50, 60, 80, 90, 100, 120].map(function (c) { return '<button type="button" data-a="wq" data-v="' + (c * 10) + '"' + (m.w === c * 10 ? ' class="on"' : '') + '>' + (inst.dm.K === 1 ? c * 10 : c) + '</button>'; }).join('') + '</div>';
+    h += '</div><div class="kh-wq"><span class="rsp-st">Brza širina (' + u + ')</span>' + [30, 40, 45, 50, 60, 80, 90, 100, 120].map(function (c) { return '<button type="button" data-a="wq" data-v="' + (c * 10) + '"' + (m.w === c * 10 ? ' class="on"' : '') + '>' + (inst.dm.K === 1 ? c * 10 : c) + '</button>'; }).join('') + '</div>';
     return h;
   }
   /* poseban dekor jednog elementa (podrazumevano važi dekor cele kuhinje): opcije.dekor_korpus / opcije.dekor_front */
@@ -1110,6 +1110,20 @@
     });
     return h + '</div><p class="rsp-hint">' + (l.levo ? 'Levi kraj se spaja sa zidom ' + (l.redni - 1) + '. ' : 'Levi kraj je slobodan. ') + (l.desno ? 'Desni kraj se spaja sa zidom ' + (l.redni + 1) + '. ' : 'Desni kraj je slobodan. ') + 'Kliknite zid ili isprekidani nastavak na crtežu da ga otvorite.</p></div>';
   }
+  /* svi zidovi iste kuhinje jedan pored drugog (telefon: jedan ispod drugog), redom obilaska */
+  function allWalls(inst, sc, K) {
+    var none = '<p class="kh-empty">Upišite dužinu i visinu zida u koraku „Dimenzije“ da bi se zid nacrtao.</p>';
+    var G = window.ZSOblik && inst.link && inst.link.od > 1 && INST ? ZSOblik.groupOf(inst.panel) : null;
+    if (!G || G.length < 2) return inst.dm.ok ? draw(sc, { sel: inst.sel, K: K }) : none;
+    return '<div class="kh-all">' + G.map(function (p, i) {
+      var o = p === inst.panel ? inst : INST.get(p), on = o === inst, body = none, w = 3000;
+      if (o) {
+        if (!on) { o.dm = dims(o); o.f = inst.f; o.dv = inst.dv; if (o.dm.ok) o.V = validate(o); }
+        if (o.dm.ok) { w = o.dm.W; body = draw(on ? sc : sceneLive(o), { sel: on ? o.sel : { r: 'd', i: -1 }, K: K }); }
+      }
+      return '<figure class="kh-one' + (on ? ' on' : '') + '" data-wall="' + i + '" style="flex-grow:' + Math.max(1000, w) + '"><figcaption>Zid ' + (i + 1) + (on ? ' (menjate ovaj)' : '') + '</figcaption>' + body + '</figure>';
+    }).join('') + '</div>';
+  }
   function render(inst, only) {
     inst.dm = dims(inst); var K = inst.dm.K;
     inst.f = function (mm) { return numFmt(mm, K) + (K === 1 ? ' mm' : ' cm'); };
@@ -1120,7 +1134,7 @@
     q('.kh-walls').innerHTML = wallsHtml(inst);
     q('.kh-bar').innerHTML = msgHtml(V, inst);
     var sc = sceneLive(inst);
-    q('.kh-svg').innerHTML = inst.dm.ok ? draw(sc, { sel: inst.sel, K: K }) : '<p class="kh-empty">Upišite dužinu i visinu zida u koraku „Dimenzije“ da bi se zid nacrtao.</p>';
+    q('.kh-svg').innerHTML = allWalls(inst, sc, K);
     if (only !== 'lite') {
       q('.kh-set').innerHTML = settingsHtml(inst);
       q('.kh-tabs').innerHTML = '<button type="button" data-a="row" data-v="d"' + (inst.sel.r === 'd' ? ' class="on"' : '') + '>Donji elementi <i>' + st.d.length + '</i></button><button type="button" data-a="row" data-v="g"' + (inst.sel.r === 'g' ? ' class="on"' : '') + '>Gornji elementi <i>' + st.g.length + '</i></button>';
@@ -1304,10 +1318,17 @@
       '<div class="kh-draw"><div class="kh-scroll"><div class="kh-svg"></div></div><p class="rsp-hint">Dodirnite element na crtežu da ga menjate. Donji i gornji red se podešavaju odvojeno, a visoki elementi (frižider, kolona) stoje u donjem redu i gornji red ih zaobilazi. Na telefonu možete da pomerate crtež prstom.</p></div>' +
       '<div class="kh-tabs" role="tablist"></div><div class="kh-strip"></div><div class="kh-opts"></div><div class="kh-sum"></div></div>';
     inst.root = host.querySelector('.kh');
+    /* kad crtež postane vidljiv, ponovo ga nacrtaj: ostali zidovi su možda u međuvremenu promenjeni */
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) { if (es[0].isIntersecting && inst.link && inst.link.od > 1) render(inst, 'lite'); }).observe(inst.root);
     inst.root.addEventListener('click', function (e) {
       var wg = e.target.closest ? e.target.closest('[data-kgo]') : null;
       if (wg && window.ZSOblik) { ZSOblik.go(inst.panel, +wg.getAttribute('data-kgo')); return; }
       var g = e.target.closest ? e.target.closest('.km') : null;
+      var fw = e.target.closest ? e.target.closest('.kh-one:not(.on)') : null;
+      if (fw && window.ZSOblik) { /* klik na drugi zid: otvara ga i bira isti element */
+        var n = +fw.getAttribute('data-wall'), p = ZSOblik.groupOf(inst.panel)[n], o = INST.get(p), pick = g && { r: g.getAttribute('data-r'), i: +g.getAttribute('data-i') };
+        ZSOblik.go(inst.panel, n); if (o) { if (pick) act(o, 'sel', pick); else render(o); } return;
+      }
       if (g) { act(inst, 'sel', { r: g.getAttribute('data-r'), i: +g.getAttribute('data-i') }); return; }
       var b = e.target.closest ? e.target.closest('button[data-a]') : null; if (!b || b.disabled) return;
       act(inst, b.getAttribute('data-a'), b);

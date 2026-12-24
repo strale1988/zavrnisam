@@ -69,7 +69,7 @@ const {JSDOM}=require("jsdom"),path=require("path");
  { const w2=P()[1], bar=w2.querySelector('.kh-walls');
    ok(bar&&bar.querySelectorAll('[data-kgo]').length==3,"traka zidova ima 3 dugmeta na zidu 2");
    ok(/zid 2 od 3/.test(bar&&bar.textContent||""),"traka kaže da je otvoren zid 2 od 3");
-   const gh=w2.querySelectorAll('.khsvg .kgo');
+   const gh=w2.querySelectorAll('.kh-one.on .khsvg .kgo');
    ok(gh.length==2,"nastavci levo i desno su klikabilni ("+gh.length+")");
    ok(/zid 2 od 3/.test((w2.querySelector('.kh-svg')||{}).textContent||""),"crtež označava zid 2 od 3");
    w.ZSPanels.activate(w2);await new Promise(r=>setTimeout(r,100));const before=d.querySelector(".item-panel.on");
