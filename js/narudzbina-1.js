@@ -242,6 +242,7 @@
      panel.dataset.tip=tip;panel.dataset.preset='';panel.dataset.pi='';panel.setAttribute('data-kind',isSto?'sto':'');sel.value=tip;
      tb.querySelectorAll('.tipcard[data-tip]').forEach(function(b){var on=b.dataset.tip===tip;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false')});
      var isKuh=tip==='Kuhinja';panel.setAttribute('data-kuhinja',isKuh?'1':'');
+     panel._kauto=null;var ka=panel.querySelector('[data-krasp]');if(ka&&!isKuh){ka.hidden=true;ka.innerHTML=''}
      rest.hidden=false;sto.hidden=!isSto;lbf.hidden=true;mzf.hidden=true;
      panel.querySelectorAll('[data-cab],[data-cabonly]').forEach(function(e){e.hidden=isSto||isKuh});
      var kd=panel.querySelector('[data-kuhdraw]');if(kd)kd.hidden=!isKuh;
@@ -275,7 +276,7 @@
      setName(p.n);ev(panel,'change')}
    tb.addEventListener('click',function(e){var b=e.target.closest('.tipcard[data-tip]');if(b&&b.dataset.tip!==panel.dataset.tip)applyType(b.dataset.tip)});
    pc.addEventListener('click',function(e){var b=e.target.closest('.pcard');if(b)applyPreset(+b.dataset.pi)});
-   panel.addEventListener('zs:presets',function(){if(panel.dataset.tip==='Kuhinja')renderPresets()});
+   panel.addEventListener('zs:presets',function(){if(panel.dataset.tip==='Kuhinja')renderPresets();if(window.ZSRasporedKuh&&ZSRasporedKuh.render)ZSRasporedKuh.render(panel)});
    var lastU=unit();
    q('unit').addEventListener('change',function(){var u=unit();
      if(u!==lastU){var k=u==='mm'?10:0.1;['width','height','depth','sokla'].forEach(function(f){var x=q(f),v=parseFloat(String(x.value||'').replace(',','.'));if(!isNaN(v)&&v>0)x.value=String(Math.round(v*k*10)/10)});lastU=u;ev(q('width'),'input')}
@@ -432,6 +433,7 @@
     '<div class="tipbox wide" data-tipbox data-ph="1"><span class="lt">Šta pravite?<i class="rq">*</i></span><div class="tipcards" role="radiogroup" aria-label="Tip elementa">'+tipCards()+'</div><span class="fe"></span></div>'+
     '<select data-field="type" name="item_'+n+'_type" hidden aria-hidden="true" tabindex="-1"><option value="">—</option><option value="Plakar">Plakar</option><option value="Komoda / cipelarnik">Komoda / cipelarnik</option><option value="Kuhinja">Kuhinja</option><option value="TV komoda / polica">TV komoda / polica</option><option value="Radni sto">Radni sto</option><option value="Regal / biblioteka">Regal / biblioteka</option><option value="Police">Police</option><option value="Ormarić za kupatilo">Ormarić za kupatilo</option><option value="Vitrina / servant">Vitrina / servant</option><option value="Garderober / hodnik">Garderober / hodnik</option></select>'+
     '<div class="kshape wide" data-kshape data-ph="2" hidden></div>'+
+    '<div class="kauto wide" data-krasp data-ph="2" hidden></div>'+
     '<div class="presets wide" data-presets data-ph="2" hidden><span class="lt">Izaberite najbliži gotov model, pa sve možete da promenite</span><div class="pcards" data-pcards></div></div>'+
     '<div class="item-rest" data-rest hidden>'+
     '<details class="wide namebox" data-namebox data-ph="3"><summary>Naziv elementa: <b data-nm>Element '+n+'</b> <span>(promeni)</span></summary><label>Naziv elementa<input data-field="name" maxlength="100" name="item_'+n+'_name" value="Element '+n+'" placeholder="npr. TV komoda u dnevnoj sobi"></label></details>'+

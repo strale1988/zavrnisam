@@ -1630,3 +1630,17 @@ html.gal-open{overflow:hidden}
 .kh-one figcaption{font:600 .85rem var(--sans);padding:2px 6px}
 .kh-svg:has(.kh-all){min-width:0}
 @media(max-width:700px){.kh-all{flex-direction:column;align-items:stretch}.kh-one{min-width:640px;flex:none}}
+
+/* „Napravi mi raspored“ (kuhinja-raspored.js) */
+.kauto{display:grid;gap:10px;padding:14px;border:1.5px solid var(--accent);border-radius:12px;min-width:0}
+.kauto[hidden]{display:none}.kauto .note{margin:0}
+.kauto-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.kauto-c{display:flex;gap:9px;align-items:flex-start;margin:0;font-size:.92rem;padding:8px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.kauto-c input{width:18px;height:18px;margin:1px 0 0;flex:0 0 auto}.kauto-c.off{opacity:.55;cursor:default}
+.kauto-c i{display:block;font-style:normal;font-size:.76rem;color:var(--muted)}
+.kauto-s{display:grid;gap:3px;margin:0;font-size:.82rem;color:var(--muted)}
+.kauto-a{display:flex;flex-wrap:wrap;gap:8px}.kauto-a button{padding:11px 18px;border-radius:10px;cursor:pointer}
+.kauto-p{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;min-width:0}
+.kauto-z{flex:1 1 320px;margin:0;min-width:0}.kauto-z figcaption{font-weight:700;font-size:.86rem;margin-bottom:4px}
+.kauto-z .khsvg{display:block;width:100%;height:auto;max-height:420px}
+@media (max-width:640px){.kauto{padding:10px}.kauto-z{flex-basis:100%}.kauto-a button{flex:1 1 100%}}

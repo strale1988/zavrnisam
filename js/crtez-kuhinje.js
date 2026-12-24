@@ -380,6 +380,13 @@
     return d;
   }
   function build(key, W, H, side) {
+    /* „Napravi mi raspored“ (kuhinja-raspored.js): gotov spisak donjih i visokih elemenata jednog zida */
+    if (key && key.charAt(0) === 'a') {
+      var A = JSON.parse(key.slice(1)), ad = A.items.map(function (e) { return mk('d', e[0], e[1], e[2], e[3]); }), ag = mirror(ad, 'vrata', A.sm);
+      /* bez nape iznad ploče ne stoji ništa */
+      if (!A.napa) ag.forEach(function (q) { if (q.t === 'napa') { q.t = 'prazno'; q.o = defO('g', 'prazno'); } });
+      return { d: ad, g: ag };
+    }
     if (key && key.charAt(0) === '{') return buildRole(JSON.parse(key), W, H, side);
     var d = [], g = [], items, tw = 0, o = { sm: false };
     var big = W >= 2400;
@@ -1409,6 +1416,40 @@
     render(inst); commit(inst, true);
     return inst.presetName;
   }
+  /* ---------- „Napravi mi raspored“ ---------- */
+  function autoInsts(panel) {
+    var w = window.ZSOblik ? ZSOblik.groupOf(panel) : null, a = (w && w.length ? w : [panel]).map(function (p) { return INST.get(p); });
+    return a.some(function (x) { return !x; }) ? null : a;
+  }
+  /* mere zidova i širine ugaonih elemenata; null dok dužina i visina nisu upisane */
+  function autoZidovi(panel) {
+    var a = autoInsts(panel); if (!a) return null;
+    var out = a.map(function (x) { var d = dims(x); x.dm = d; return d.ok ? { W: Math.round(d.W), H: Math.round(d.H), cwL: x.link && x.link.levo ? defCW(x, 'd', 'l') : 0, cwR: x.link && x.link.desno ? defCW(x, 'd', 'r') : 0 } : null; });
+    return out.indexOf(null) >= 0 ? null : out;
+  }
+  function autoRadjeno(panel) { return (autoInsts(panel) || []).some(function (x) { return x.st.touched || x.st.confirmed || x.st.d.concat(x.st.g).some(function (m) { return m.t !== 'ugao'; }); }); }
+  function autoMere(panel) { return (autoInsts(panel) || []).map(function (x) { var d = dims(x); return [d.W, d.H, x.st.d.map(function (m) { return m.t + m.w; }).join(), x.st.g.map(function (m) { return m.t + m.w; }).join()].join('/'); }).join('|'); }
+  function autoMenjano(panel, mere) { return autoMere(panel) !== mere; }
+  function autoPrimeni(panel, zidovi, izbor) {
+    var a = autoInsts(panel); if (!a || a.length !== zidovi.length) return false;
+    a.forEach(function (x, q) {
+      applyPick(x, 'a' + JSON.stringify({ items: zidovi[q], napa: !!izbor.napa, sm: !!izbor.sudomasina }), 'Automatski raspored');
+      /* raspored je sada kupčev: promena mera ga ne pravi ponovo iz spiska fiksnih širina */
+      x.presetKey = ''; x.st.touched = true; x.panel.dataset.preset = 'Automatski raspored'; x.panel.dataset.pi = 'auto';
+    });
+    a.forEach(function (x) { redraw(x, true); });
+    cardsAgain(panel); if (window.zsRefresh) window.zsRefresh();
+    return true;
+  }
+  /* frontalni prikaz svih zidova, kao na crtežu u koraku „Raspored“ */
+  function autoPrikaz(panel) {
+    var a = autoInsts(panel) || [];
+    return a.map(function (x, q) {
+      var d = dims(x); if (!d.ok) return '';
+      x.dm = d; x.f = x.f || function (mm) { return numFmt(mm, d.K) + (d.K === 1 ? ' mm' : ' cm'); }; validate(x);
+      return '<figure class="kauto-z" style="flex-grow:' + Math.max(1000, d.W) + '">' + (a.length > 1 ? '<figcaption>Zid ' + (q + 1) + '</figcaption>' : '') + draw(Object.assign(sceneLive(x), { goL: null, goR: null }), { K: d.K }) + '</figure>';
+    }).join('');
+  }
   function reset(panel) {
     var inst = INST && INST.get(panel); if (!inst) return;
     inst.st = newState(); inst.sel = { r: 'd', i: -1 }; inst.hist = []; inst.palOpen = false; inst.msg = ''; inst.presetKey = ''; inst.presetName = '';
@@ -1518,5 +1559,5 @@
     var st = inst.st; st.pod = pod === 'nogice' ? 'nogice' : 'sokla'; st.zl = st.pod === 'nogice' && !!zl; st.zd = st.pod === 'nogice' && !!zd;
     if (val(panel, 'type') === 'Kuhinja') render(inst);
   }
-  window.ZSKuhinja = { check: check, share: share, setPod: setPod, setLink: setLink, mount: mount, pick: pick, reset: reset, refresh: refresh, json: json, confirmed: confirmed, misc: misc, cardsHtml: cardsHtml, thumb: thumb, PRESETS: PRESETS, MPL: MPL, MPU: MPU, _build: build, _layout: layout, _validate: validate, _counts: counts, _draw: draw, _sync: syncUpper, _mk: mk, _export: exportSt, _toSek: toSek };
+  window.ZSKuhinja = { check: check, share: share, setPod: setPod, setLink: setLink, mount: mount, pick: pick, reset: reset, refresh: refresh, json: json, confirmed: confirmed, misc: misc, cardsHtml: cardsHtml, thumb: thumb, PRESETS: PRESETS, MPL: MPL, MPU: MPU, _build: build, _layout: layout, _validate: validate, _counts: counts, _draw: draw, _sync: syncUpper, _mk: mk, _export: exportSt, _toSek: toSek, autoZidovi: autoZidovi, autoRadjeno: autoRadjeno, autoMere: autoMere, autoMenjano: autoMenjano, autoPrimeni: autoPrimeni, autoPrikaz: autoPrikaz };
 })();
