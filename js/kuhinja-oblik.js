@@ -257,7 +257,7 @@
     var cb = function (k, lab, dis) { return '<label class="kh-c"><input type="checkbox" data-ki="' + k + '"' + (s[k] ? ' checked' : '') + (dis ? ' disabled' : '') + '> ' + lab + '</label>'; };
     var h = '<div class="ksisl"><span class="lt">Kuhinjsko ostrvo (nije obavezno)</span>' + cb('on', 'Želim i ostrvo u kuhinji (slobodnostojeći niz elemenata sa radnom pločom)');
     if (s.on) {
-      h += '<div class="ksig">' + num('l', 'Dužina ostrva (obavezno)') + num('d', 'Dubina ostrva', 'kao donji elementi') + num('p', 'Slobodan prolaz oko ostrva', 'ne znam') + '</div>' +
+      h += '<div class="ksig">' + num('l', 'Dužina ostrva (obavezno)') + num('p', 'Slobodan prolaz oko ostrva', 'ne znam') + '</div>' +
         '<p class="note ksiw" data-kiw style="margin:6px 0">' + esc(islNote(g)) + '</p>' +
         '<span class="lt" style="margin-top:8px">Šta ide na ostrvo</span><div class="ksic">' +
         cb('sud', 'Sudopera') + cb('plo', 'Ploča za kuvanje') + cb('nap', 'Napa iznad ploče', !s.plo) + cb('sam', 'Sudomašina') + cb('gor', 'Gornji red iznad ostrva') + '</div>' +
@@ -293,7 +293,7 @@
   }
   function islInfo(g) {
     var s = isl(g); if (!s.on) return null;
-    var d = mmOf(g, s.d), p = mmOf(g, s.p), ovq = parseFloat(String(s.ov).replace(',', '.')), ov = ovq >= 0 ? ovq * (uOf(g) === 'cm' ? 10 : 1) : 300;
+    var d = 0, p = mmOf(g, s.p), ovq = parseFloat(String(s.ov).replace(',', '.')), ov = ovq >= 0 ? ovq * (uOf(g) === 'cm' ? 10 : 1) : 300;
     return { duzina_mm: mmOf(g, s.l), dubina_mm: d || null, prolaz_mm: p || null, sedenje: !!s.sed, prepust_mm: s.sed ? (ov >= 0 ? Math.round(ov) : 300) : 0,
       sudopera: !!s.sud, ploca: !!s.plo, napa: !!(s.plo && s.nap), sudomasina: !!s.sam, gornji_red: !!s.gor, napomena: String(s.nt || '').trim(), rotacija_90: !!s.rot && s.ob !== 'poluostrvo',
       oblik: s.ob === 'poluostrvo' ? 'poluostrvo' : 'ostrvo', poluostrvo_zid: s.ob === 'poluostrvo' ? Math.max(1, Math.min(g.walls.length, parseInt(s.pz, 10) || 1)) : null, poluostrvo_kraj: s.ob === 'poluostrvo' ? (s.pk === 'levo' ? 'levo' : 'desno') : null,
@@ -402,6 +402,13 @@
     if (si.on && !(mmOf(g, si.l) > 0)) {
       var e = panel.querySelector('[data-ki="l"]'), lb = e && e.closest('label'); if (lb) lb.classList.add('bad');
       return { m: 'Upišite dužinu ostrva (ili isključite ostrvo).', el: e || panel.querySelector('[data-kshape]') };
+    }
+    if (si.on) {
+      /* ostrvo mora da primi uređaje i da ima prolaz koji može da se napravi (PRETPOSTAVKA: sudopera 800, ploča i sudomašina 600, razmak 300) */
+      var need = (si.sud ? 800 : 0) + (si.plo ? 600 : 0) + (si.sam ? 600 : 0) + (si.sud && si.plo ? 300 : 0), pr = mmOf(g, si.p);
+      var no = function (k, msg) { var f = panel.querySelector('[data-ki="' + k + '"]'), l = f && f.closest('label'); if (l) l.classList.add('bad'); return { m: msg, el: f || panel.querySelector('[data-kshape]') }; };
+      if (mmOf(g, si.l) < need) return no('l', 'Za izabrane uređaje ostrvo mora biti dugačko najmanje ' + need / 10 + ' cm. Produžite ga ili uklonite neki uređaj.');
+      if (pr > 0 && pr < 1000) return no('p', 'Prolaz oko ostrva mora biti najmanje 100 cm.');
     }
     return null;
   }
