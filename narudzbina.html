@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="css/style.css?v=cef29770">
+<link rel="stylesheet" href="css/style.css?v=755ec5bd">
 </head>
 <body>
 <a class="skip" href="#top">Preskoči na sadržaj</a>
@@ -125,22 +125,17 @@
       <div class="rdy" id="need" aria-live="polite"></div>
       <div class="err" id="err" role="alert"></div>
       <p class="note" style="margin:0 0 10px">Broj narudžbine vidite i posle slanja. Zapišite ga, njime vas lakše pronalazimo.</p>
-      <div class="step-nav"><button type="button" class="btn btn-o" data-go="1">← Nazad na elemente</button><button class="btn btn-p" type="submit">Naručite</button></div>
+      <p class="note">Slanjem narudžbine prihvatate <a href="uslovi.html" target="_blank" rel="noopener">uslove naručivanja</a>. Pročitajte i <a href="uslovi.html#odustanak" target="_blank" rel="noopener">kada nemate pravo na odustanak</a> i <a href="uslovi.html#privatnost" target="_blank" rel="noopener">šta radimo sa vašim podacima</a>.</p>
+      <div class="step-nav"><button type="button" class="btn btn-o" data-go="1">← Nazad na elemente</button><button class="btn btn-p" type="submit">Naručite uz obavezu plaćanja</button></div>
       <div class='ok' id='ok' role='status'>
-        <strong>Narudžbina je spremna kao fajl. Izaberite kako da je pošaljete:</strong>
+        <strong></strong>
         <div id='s-procena' hidden style='margin:10px 0;padding:12px 14px;border:1px solid currentColor;border-radius:10px'></div>
         <div id='s-uplata' hidden></div>
         <p class='note' id='s-koraci' hidden style='margin:10px 0'></p>
         <p class='note' id='s-mejl' hidden style='margin:10px 0'></p>
         <div id='s-idbox' hidden style='margin:10px 0;padding:12px 14px;border:1px dashed currentColor;border-radius:10px'><div class='note' style='margin:0 0 6px'>Vaš broj narudžbine. Zapišite ga ili napravite screenshot, njime vas lakše pronalazimo:</div><div style='display:flex;gap:10px;align-items:center;flex-wrap:wrap'><span id='s-id' data-notr style='font-size:1.25em;font-weight:700;letter-spacing:.03em'></span><button class='btn btn-o' type='button' id='s-copy' style='width:auto;padding:6px 12px'>Kopiraj broj</button><a class='btn btn-o' id='s-red' href='red.html' style='width:auto;padding:6px 12px'>Pratite mesto u redu</a></div></div>
         <div style='margin:14px 0 4px'><a class='btn btn-o' id='s-nova' href='narudzbina.html' hidden style='width:auto'>+ Nova narudžbina</a></div>
-        <div class='send'>
-          <button class='btn btn-p' type='button' id='s-share' hidden>Pošalji fajl narudžbine</button>
-          <a class='btn btn-p' id='s-mail' href='#'>Email program</a>
-          <a class='btn btn-o' id='s-gm' href='#' target='_blank' rel='noopener'>Gmail u browseru</a>
-          <button class='btn btn-o' type='button' id='s-dl'>Preuzmi fajl (.json)</button>
-        </div>
-        <p class='note' style='margin:0' id='s-help'>Fajl se preuzima na vaš uređaj. U mejl ga dodajte kao prilog (attachment) i pošaljite na zavrnisam@gmail.com. Javljamo se sa podacima za uplatu avansa.</p>
+        <p class='note' style='margin:0' id='s-help'></p>
       </div>
           </div>
     </form>
@@ -152,7 +147,7 @@
   <div class="wrap foot">
     <div><strong>Zavrni<i>Sam</i></strong><br>Nameštaj po meri na papiru, ostalo je šrafilica</div>
     <div>Email: <a href='mailto:zavrnisam@gmail.com'>zavrnisam@gmail.com</a><br>Poslujemo online, širom Srbije</div>
-    <div>© <span id="y"></span> ZavrniSam</div>
+    <div>© <span id="y"></span> ZavrniSam<br><a href="uslovi.html">Uslovi i privatnost</a></div>
   </div>
 </footer>
 
@@ -166,8 +161,8 @@
 <script src="js/rucke-tipovi.js?v=b8d02948"></script>
 <script src="js/crtez-rasporeda.js?v=bdc7e70a"></script>
 <script src="js/kuhinja-katalog.js?v=654937e5"></script>
-<script src="js/crtez-kuhinje.js?v=b727a2e0"></script>
-<script src="js/kuhinja-oblik.js?v=75bae306"></script>
+<script src="js/crtez-kuhinje.js?v=2fbbd375"></script>
+<script src="js/kuhinja-oblik.js?v=7379e750"></script>
 <script src="js/kuhinja-raspored.js?v=261748ec"></script>
 <script src="js/crtez-stola.js?v=153def3c"></script>
 <script src="js/materijali.js?v=37e17dc3"></script>
@@ -260,11 +255,13 @@ function klizSync(panel){
 <script>if(window.ZSCene)ZSCene.ucitaj("cene.json").then(function(c){window.ZS_CENE=c}).catch(function(){})</script>
 <script src="js/uzorci.js?v=1aeb6904"></script>
 <script src="js/smisao.js?v=94637314"></script>
-<script src="js/narudzbina-1.js?v=3c84a93d"></script>
+<script src="js/narudzbina-1.js?v=81c4e255"></script>
 <script src="js/narudzbina-2.js?v=ab184780"></script>
 <script src="js/narudzbina-3.js?v=67bf5a62"></script>
 <script src="js/kuhinja-dekor.js?v=dabbb8f4"></script>
 <script src="js/provera-narudzbine.js?v=0a10038c"></script>
+<script src="js/popravi-ovde.js?v=972a5458"></script>
+<script src="js/vodic-merenja.js?v=55c14285"></script>
 <script>
 (function(){
   document.documentElement.classList.add('js');

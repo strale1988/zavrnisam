@@ -1644,3 +1644,23 @@ html.gal-open{overflow:hidden}
 .kauto-z{flex:1 1 320px;margin:0;min-width:0}.kauto-z figcaption{font-weight:700;font-size:.86rem;margin-bottom:4px}
 .kauto-z .khsvg{display:block;width:100%;height:auto;max-height:420px}
 @media (max-width:640px){.kauto{padding:10px}.kauto-z{flex-basis:100%}.kauto-a button{flex:1 1 100%}}
+
+/* izbor odmah ispod poruke o grešci (js/popravi-ovde.js) */
+.po{grid-column:1/-1;flex-basis:100%;margin:10px 0;padding:12px;border:2px solid #c62f2f;border-radius:10px}
+.po.ok{border-color:#2e7d4f}.po-n{display:block;margin:0 0 8px}
+.po-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;max-height:340px;overflow:auto;padding:3px}
+.po-g{grid-column:1/-1;font-weight:700;font-size:.8rem;opacity:.75}
+.po-k{display:flex;flex-direction:column;gap:5px;padding:6px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:.76rem;line-height:1.25;text-align:left;cursor:pointer}
+.po-k i{display:block;height:54px;border-radius:5px;border:1px solid #8886}
+.po-k[aria-pressed="true"]{outline:3px solid #2e7d4f}
+
+/* vodič za merenje (js/vodic-merenja.js) */
+.vm{grid-column:1/-1;flex-basis:100%;margin:0 0 12px;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.vm summary{cursor:pointer;font-weight:700}
+.vm ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:14px}
+.vm li{display:grid;grid-template-columns:160px minmax(0,1fr);gap:12px;align-items:center}
+.vm p{margin:4px 0 0;font-size:.88rem;line-height:1.45}
+.vm svg{width:160px;height:110px;fill:currentColor;font-size:10px}
+.vm .vm-z{fill:none;stroke:currentColor;stroke-width:2}
+.vm .vm-m{fill:none;stroke:#d9691f;stroke-width:2;stroke-dasharray:5 3}
+@media(max-width:560px){.vm li{grid-template-columns:1fr}}

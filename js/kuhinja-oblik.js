@@ -1,7 +1,7 @@
 /* Oblik kuhinje: prvi korak je izbor ravna / L / U / prilagođeni oblik.
    Sajt sam pravi zidove (svaki zid je jedan element „Kuhinja“) i spojeve: ugaoni element na krajevima koji se spajaju
    (to radi crtez-kuhinje.js preko ZSKuhinja.setLink), a klijent unosi ugao između zidova (90° običan, 120°/135° kosi zid, erker).
-   Ostrvo (opciono, jedno po kuhinji): kuhinja.ostrvo = { duzina_mm, dubina_mm|null, prolaz_mm|null, sedenje, prepust_mm, sudopera, ploca, napa, sudomasina, gornji_red, napomena }.
+   Ostrvo (opciono, jedno po kuhinji): kuhinja.ostrvo = { duzina_mm, dubina_mm|null, prolaz_mm|null, sedenje, prepust_mm, sudopera, ploca, napa, sudomasina, gornji_red, napomena, rotacija_90 }.
    U narudžbinu ide: kuhinja.oblik, zid_redni, zidova, uglovi_deg[j] (spoj zida j+1 i j+2, mereno u prostoriji), raspored.zid.redni/od. */
 (function () {
   'use strict';
@@ -36,8 +36,9 @@
     o.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" class="ksvg" role="img" aria-hidden="true">');
     if (IC) {
       var ic = T(IC), hl = Math.max(10, Math.min(0.9, Math.max(0.2, isl.r || 0.5)) * sc / 2), th2 = labels ? 7 : 5;
-      o.push('<rect x="' + (ic[0] - hl).toFixed(1) + '" y="' + (ic[1] - th2).toFixed(1) + '" width="' + (hl * 2).toFixed(1) + '" height="' + (th2 * 2) + '" rx="3" class="ksi"/>');
-      if (labels) o.push('<text x="' + ic[0].toFixed(1) + '" y="' + (ic[1] + th2 + 12).toFixed(1) + '" text-anchor="middle" class="ksit">ostrvo</text>');
+      var rx = isl.rot ? th2 : hl, ry2 = isl.rot ? Math.min(hl, 0.35 * sc) : th2;
+      o.push('<rect x="' + (ic[0] - rx).toFixed(1) + '" y="' + (ic[1] - ry2).toFixed(1) + '" width="' + (rx * 2).toFixed(1) + '" height="' + (ry2 * 2).toFixed(1) + '" rx="3" class="ksi"/>');
+      if (labels) o.push('<text x="' + ic[0].toFixed(1) + '" y="' + (ic[1] + ry2 + 12).toFixed(1) + '" text-anchor="middle" class="ksit">ostrvo</text>');
     }
     for (i = 0; i < n; i++) {
       var a = T(P[i]), b = T(P[i + 1]), on = act === i + 1;
@@ -213,7 +214,7 @@
   }
 
   /* ---------- ostrvo u kuhinji (opciono) ---------- */
-  function newIsl() { return { on: false, l: '', d: '', p: '', sed: false, ov: '', sud: false, plo: false, nap: false, sam: false, gor: false, nt: '', ob: 'ostrvo', pz: '1', pk: 'desno', zs: 'panel', zn: '2', bs: 'panel', bn: '2' }; }
+  function newIsl() { return { on: false, l: '', d: '', p: '', sed: false, ov: '', sud: false, plo: false, nap: false, sam: false, gor: false, nt: '', ob: 'ostrvo', rot: false, pz: '1', pk: 'desno', zs: 'panel', zn: '2', bs: 'panel', bn: '2' }; }
   var ISL_FULL = { ob: 1, zs: 1, bs: 1 };
   function isl(g) { if (!g.isl) g.isl = newIsl(); return g.isl; }
   function uOf(g) { return fval(g.walls[0], 'unit') || 'mm'; }
@@ -226,7 +227,7 @@
   function islArg(g) {
     var s = isl(g); if (!s.on) return null;
     var l = parseFloat(String(s.l).replace(',', '.')), w1 = parseFloat(String(fval(g.walls[0], 'width')).replace(',', '.'));
-    return { r: l > 0 && w1 > 0 ? l / w1 : 0.5 };
+    return { r: l > 0 && w1 > 0 ? l / w1 : 0.5, rot: !!s.rot && s.ob !== 'poluostrvo' };
   }
   function islNote(g) {
     var s = isl(g), p = mmOf(g, s.p);
@@ -240,6 +241,7 @@
     var cnt = function (k, lab) { return '<label>' + lab + '<span class="ksin"><input type="number" min="0" max="6" step="1" data-ki="' + k + '" value="' + esc(s[k]) + '"><b>kom</b></span></label>'; };
     var h = '<span class="lt" style="margin-top:10px">Izvedba ostrva</span><div class="ksig">' +
       sel('ob', 'Oblik', [['ostrvo', 'Slobodnostojeće ostrvo'], ['poluostrvo', 'Poluostrvo (jednim krajem uz kuhinju)']]);
+    if (s.ob !== 'poluostrvo') h += '<label class="kh-c"><input type="checkbox" data-ki="rot"' + (s.rot ? ' checked' : '') + '> Zarotiraj ostrvo za 90°</label>';
     if (s.ob === 'poluostrvo') h += sel('pz', 'Uz koji zid', wz) + sel('pk', 'Na kom kraju zida', [['levo', 'Levi kraj'], ['desno', 'Desni kraj']]);
     h += sel('zs', 'Zadnja (barska) strana', [['panel', 'Zatvoreno, panel kao front'], ['vrata', 'Vrata sa obe strane'], ['police', 'Otvorene police'], ['otvoreno', 'Otvoreno, bez fronta']]);
     if (s.zs === 'police') h += cnt('zn', 'Broj polica (zadnja strana)');
@@ -293,7 +295,7 @@
     var s = isl(g); if (!s.on) return null;
     var d = mmOf(g, s.d), p = mmOf(g, s.p), ovq = parseFloat(String(s.ov).replace(',', '.')), ov = ovq >= 0 ? ovq * (uOf(g) === 'cm' ? 10 : 1) : 300;
     return { duzina_mm: mmOf(g, s.l), dubina_mm: d || null, prolaz_mm: p || null, sedenje: !!s.sed, prepust_mm: s.sed ? (ov >= 0 ? Math.round(ov) : 300) : 0,
-      sudopera: !!s.sud, ploca: !!s.plo, napa: !!(s.plo && s.nap), sudomasina: !!s.sam, gornji_red: !!s.gor, napomena: String(s.nt || '').trim(),
+      sudopera: !!s.sud, ploca: !!s.plo, napa: !!(s.plo && s.nap), sudomasina: !!s.sam, gornji_red: !!s.gor, napomena: String(s.nt || '').trim(), rotacija_90: !!s.rot && s.ob !== 'poluostrvo',
       oblik: s.ob === 'poluostrvo' ? 'poluostrvo' : 'ostrvo', poluostrvo_zid: s.ob === 'poluostrvo' ? Math.max(1, Math.min(g.walls.length, parseInt(s.pz, 10) || 1)) : null, poluostrvo_kraj: s.ob === 'poluostrvo' ? (s.pk === 'levo' ? 'levo' : 'desno') : null,
       zadnja_strana: ['vrata', 'police', 'otvoreno'].indexOf(s.zs) >= 0 ? s.zs : 'panel', police_broj: s.zs === 'police' ? Math.max(0, Math.min(6, parseInt(s.zn, 10) || 0)) : null,
       bocne_strane: s.bs === 'police' ? 'police' : 'panel', bocne_police_broj: s.bs === 'police' ? Math.max(0, Math.min(6, parseInt(s.bn, 10) || 0)) : null };

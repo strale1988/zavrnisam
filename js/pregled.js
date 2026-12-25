@@ -7,7 +7,12 @@
  function uplata(){if(UPL||!window.ZSUplata)return;UPL=true;rpc('pregled_uplata',{p_token:tok}).then(function(u){
   if(!u||!(+u.iznos>0)){UPL=false;return}
   $('upl').hidden=false;ZSUplata.render($('upl'),{uid:u.poziv||'',iznos:+u.iznos,naslov:'Uplatite ostatak (50%)',svrha:u.svrha||('Ostatak '+(u.poziv||''))})}).catch(function(){UPL=false})}
- window.addEventListener('message',function(e){if(e.source===$('f').contentWindow&&e.data&&e.data.zs==='napomene')NAP=e.data});
+ window.addEventListener('message',function(e){if(e.source!==$('f').contentWindow||!e.data)return;if(e.data.zs==='napomene')NAP=e.data;
+  if(e.data.zs==='visina'&&+e.data.h>200)$('f').style.height=Math.ceil(+e.data.h)+'px'});
+ /* jedna traka za pomeranje: okvir sa prikazom se rasteže na visinu svog sadržaja (javlja je sam, jer je u sandbox-u).
+    3D ima stalnu visinu po ekranu kupca – 62vh bi unutar rastegnutog okvira raslo bez kraja. */
+ function uOkvir(html){var h=Math.max(360,Math.round(window.innerHeight*.62));
+  return html.replace('</head>','<style>#odg{display:none!important}#st{height:'+h+'px!important}</style><script>addEventListener("DOMContentLoaded",function(){var b=document.body,zadnje=0;function javi(){var n=Math.ceil(b.getBoundingClientRect().bottom+(parseFloat(getComputedStyle(b).marginBottom)||0)+scrollY);if(Math.abs(n-zadnje)>1){zadnje=n;parent.postMessage({zs:"visina",h:n},"*")}}document.documentElement.style.overflow="hidden";if(window.ResizeObserver)new ResizeObserver(javi).observe(b);addEventListener("load",javi);setInterval(javi,1000);javi()})<\/script></head>')}
  var ST={ceka:'Pogledajte prikaz, pa ga potvrdite ili napišite šta da izmenimo.',potvrdjeno:'Potvrdili ste pregled. Hvala! Podaci za uplatu ostatka su ispod, a stižu i mejlom.',izmene:'Zahtev za izmene je primljen. Javićemo vam se sa novim pregledom.',zamenjen:'Poslali smo vam noviji pregled. Otvorite link iz poslednjeg mejla.'};
  var CI=null,CT='';
  function cenaT(){return CI?(CI.iznos?Math.round(CI.iznos).toLocaleString('sr-RS')+' RSD':CI.procenat+'% cene'):''}
@@ -20,7 +25,7 @@
   [].forEach.call(document.querySelectorAll('[data-v]'),function(b){b.hidden=b.dataset.v!=='poruka'&&d.status!=='ceka';b.disabled=d.status==='zamenjen'})}
  function osvezi(prvi){return rpc('pregled_ucitaj',{p_token:tok,p_html:!!prvi}).then(function(d){
   if(!d)throw new Error('Link nije ispravan ili je istekao.');
-  if(prvi){$('c').hidden=false;$('f').srcdoc=d.html.replace('</head>','<style>#odg{display:none!important}</style></head>')}
+  if(prvi){$('c').hidden=false;$('f').srcdoc=uOkvir(d.html)}
   prikazi(d)})}
  document.addEventListener('click',function(e){var v=e.target.dataset&&e.target.dataset.v;if(!v)return;
   var t=$('t').value.trim();
